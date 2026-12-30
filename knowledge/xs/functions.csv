@@ -1,0 +1,175 @@
+name,returns,max_arguments,parameters
+xsDisableRule,void,1,"string ruleName = """""
+xsDisableRuleGroup,void,1,"string ruleGroupName = """""
+xsDisableSelf,void,0,
+xsEnableRule,void,1,"string ruleName = """""
+xsEnableRuleGroup,void,1,"string ruleGroupName = """""
+xsIsRuleEnabled,bool,1,"string ruleName = """""
+xsIsRuleGroupEnabled,bool,1,"string ruleGroupName = """""
+xsSetRuleMaxInterval,void,2,"string ruleName = """", int interval = -1"
+xsSetRuleMaxIntervalSelf,void,1,int interval = -1
+xsSetRuleMinInterval,void,2,"string ruleName = """", int interval = -1"
+xsSetRuleMinIntervalSelf,void,1,int interval = -1
+xsSetRulePriority,void,2,"string ruleName = """", int rulePriority = -1"
+xsSetRulePrioritySelf,void,1,int rulePriority = -1
+xsVectorGetX,float,1,"vector v = vector(-1, -1, -1)"
+xsVectorGetY,float,1,"vector v = vector(-1, -1, -1)"
+xsVectorGetZ,float,1,"vector v = vector(-1, -1, -1)"
+xsVectorLength,float,1,"vector v = vector(-1, -1, -1)"
+xsVectorNormalize,vector,1,"vector v = vector(-1, -1, -1)"
+xsVectorSet,vector,3,"float x = -1.0, float y = -1.0, float z = -1.0"
+xsVectorSetX,vector,2,"vector v = vector(-1, -1, -1), float x = -1.0"
+xsVectorSetY,vector,2,"vector v = vector(-1, -1, -1), float y = -1.0"
+xsVectorSetZ,vector,2,"vector v = vector(-1, -1, -1), float z = -1.0"
+xsArrayCreateBool,int,3,"int size = -1, bool defaultValue = false, string uniqueName = """""
+xsArrayCreateFloat,int,3,"int size = -1, float defaultValue = -1.0, string uniqueName = """""
+xsArrayCreateInt,int,3,"int size = -1, int defaultValue = -1, string uniqueName = """""
+xsArrayCreateString,int,3,"int size = -1, string defaultValue = """", string uniqueName = """""
+xsArrayCreateVector,int,3,"int size = -1, vector defaultValue = vector(-1, -1, -1), string uniqueName = """""
+xsArrayGetBool,bool,2,"int arrayId = -1, int index = -1"
+xsArrayGetFloat,float,2,"int arrayId = -1, int index = -1"
+xsArrayGetInt,int,2,"int arrayId = -1, int index = -1"
+xsArrayGetSize,int,1,int arrayId = -1
+xsArrayGetString,string,2,"int arrayId = -1, int index = -1"
+xsArrayGetVector,vector,2,"int arrayId = -1, int index = -1"
+xsArrayResizeBool,int,2,"int arrayId = -1, int newSize = -1"
+xsArrayResizeFloat,int,2,"int arrayId = -1, int newSize = -1"
+xsArrayResizeInt,int,2,"int arrayId = -1, int newSize = -1"
+xsArrayResizeString,int,2,"int arrayId = -1, int newSize = -1"
+xsArrayResizeVector,int,2,"int arrayId = -1, int newSize = -1"
+xsArraySetBool,int,3,"int arrayId = -1, int index = -1, bool value = false"
+xsArraySetFloat,int,3,"int arrayId = -1, int index = -1, float value = -1.0"
+xsArraySetInt,int,3,"int arrayId = -1, int index = -1, int value = -1"
+xsArraySetString,int,3,"int arrayId = -1, int index = -1, string value = """""
+xsArraySetVector,int,3,"int arrayId = -1, int index = -1, vector value = vector(-1, -1, -1)"
+abs,float,1,float x = -1.0
+acos,float,1,float x = -1.0
+asin,float,1,float x = -1.0
+atan,float,1,float x = -1.0
+atan2,float,2,"float y = -1.0, float x = -1.0"
+atan2v,float,1,"vector v = vector(-1, -1, -1)"
+bitCastToFloat,float,1,int number = -1
+bitCastToInt,int,1,float number = -1.0
+ceil,float,1,float x = -1.0
+cos,float,1,float x = -1.0
+exp,float,1,float x = -1.0
+floor,float,1,float x = -1.0
+pow,float,2,"float x = -1.0, float y = -1.0"
+sin,float,1,float x = -1.0
+sqrt,float,1,float x = -1.0
+tan,float,1,float x = -1.0
+xsCeilToInt,int,1,float value = -1.0
+xsChatData,void,2,"string message = """", int value = -1"
+xsCreateUnit,int,6,"int objectId = -1, int playerId = -1, vector location = vector(-1, -1, -1), bool foundation = false, bool playCreatedSound = false, bool checkCollision = false"
+xsDoesUnitExist,bool,1,int unitId = -1
+xsEffectAmount,void,5,"int effectId = -1, int objectOrTechnologyId = -1, int attributeOrOperation = -1, float value = -1.0, int playerNumber = -1"
+xsGetColorMood,int,0,
+xsGetDifficulty,int,0,
+xsGetDiplomacy,int,2,"int sourcePlayerId = -1, int targetPlayerId = -1"
+xsGetGameTime,int,0,
+xsGetGarrisonedInUnitId,int,1,int unitId = -1
+xsGetGarrisonedUnitIds,int,1,int unitId = -1
+xsGetGroupMoveTarget,vector,1,int groupId = -1
+xsGetHandicapMultiplier,float,1,int playerId = -1
+xsGetMapHeight,int,0,
+xsGetMapID,int,0,
+xsGetMapName,string,1,bool showFileExtension = false
+xsGetMapWidth,int,0,
+xsGetNumPlayers,int,0,
+xsGetObjectAttribute,float,4,"int playerId = -1, int objectId = -1, int attribute = -1, int damageClass = -1"
+xsGetObjectClass,int,2,"int playerId = -1, int objectId = -1"
+xsGetObjectCopyId,int,2,"int playerId = -1, int objectId = -1"
+xsGetObjectCount,int,2,"int playerId = -1, int objectOrClassId = -1"
+xsGetObjectCountTotal,int,2,"int playerId = -1, int objectOrClassId = -1"
+xsGetObjectName,string,3,"int objectId = -1, int playerId = -1, bool internalName = false"
+xsGetObjectTaskCount,int,2,"int objectId = -1, int playerId = -1"
+xsGetObjectType,int,2,"int playerId = -1, int objectId = -1"
+xsGetPlayerCivilization,int,1,int playerNumber = -1
+xsGetPlayerInGame,bool,1,int playerNumber = -1
+xsGetPlayerName,string,1,int playerId = -1
+xsGetPlayerNumberOfTechs,int,1,int playerNumber = -1
+xsGetPlayerType,int,1,int playerId = -1
+xsGetPlayerUnitIds,int,3,"int playerId = -1, int objectOrClassId = -1, int arrayId = -1"
+xsGetRandomNumber,int,0,
+xsGetRandomNumberLH,int,2,"int low = -1, int high = -1"
+xsGetRandomNumberMax,int,1,int max = -1
+xsGetTaskAmount,float,1,int taskFieldId = -1
+xsGetTechName,string,3,"int techId = -1, int playerId = -1, bool internalName = false"
+xsGetTechState,int,2,"int techId = -1, int playerId = -1"
+xsGetTime,int,0,
+xsGetTurn,int,0,
+xsGetUnitAttribute,float,3,"int unitId = -1, int attribute = -1, int damageClass = -1"
+xsGetUnitAttributeHeld,float,2,"int unitId = -1, int attributeId = -1"
+xsGetUnitAttributeTypesHeld,int,1,int unitId = -1
+xsGetUnitBuildPoints,float,1,int unitId = -1
+xsGetUnitCharge,float,1,int unitId = -1
+xsGetUnitClass,int,1,int unitId = -1
+xsGetUnitCopyId,int,1,int unitId = -1
+xsGetUnitGroupId,int,1,int unitId = -1
+xsGetUnitHitpoints,float,1,int unitId = -1
+xsGetUnitMoveTarget,vector,1,int unitId = -1
+xsGetUnitName,string,2,"int unitId = -1, bool internalName = false"
+xsGetUnitObjectId,int,1,int unitId = -1
+xsGetUnitOwner,int,1,int unitId = -1
+xsGetUnitPosition,vector,1,int unitId = -1
+xsGetUnitTargetUnitId,int,1,int unitId = -1
+xsGetUnitTaskCount,int,1,int unitId = -1
+xsGetUnitType,int,1,int unitId = -1
+xsGetVictoryCondition,int,0,
+xsGetVictoryConditionForSecondaryGameMode,int,0,
+xsGetVictoryPlayer,int,0,
+xsGetVictoryPlayerForSecondaryGameMode,int,0,
+xsGetVictoryTime,int,0,
+xsGetVictoryTimeForSecondaryGameMode,int,0,
+xsGetVictoryType,int,0,
+xsGetWorldPlayerId,int,1,int scxPlayerId = -1
+xsGetWorldTime,int,0,
+xsIsObjectAvailable,bool,2,"int objectId = -1, int playerId = -1"
+xsModifyObjectTasks,bool,4,"int objectId = -1, int playerId = -1, int taskId = -1, bool edit = false"
+xsModifyUnitTasks,bool,4,"int objectId = -1, int playerId = -1, int taskId = -1, bool edit = false"
+xsObjectHasAction,bool,6,"int playerId = -1, int objectOrClassId = -1, int actionId = -1, int targetPlayerId = -1, int targetType = -1, int targetUnitLevel = -1"
+xsObjectTaskAmount,bool,3,"int objectId = -1, int playerId = -1, int taskId = -1"
+xsPlayerAttribute,float,2,"int playerNumber = -1, int resourceId = -1"
+xsRemoveTask,void,4,"int objectOrClassId = -1, int actionType = -1, int targetObjectOrClassId = -1, int playerId = -1"
+xsRemoveUnit,bool,1,int unitId = -1
+xsResearchTechnology,bool,4,"int techId = -1, bool force = false, bool techAvailable = false, int playerNumber = -1"
+xsResetTaskAmount,void,0,
+xsSetColorMood,bool,2,"int colorMood = -1, int interval = -1"
+xsSetDiplomacy,bool,4,"int sourcePlayerId = -1, int targetPlayerId = -1, int diploStance = -1, bool mirror = false"
+xsSetPlayerAttribute,void,3,"int playerNumber = -1, int resourceId = -1, float value = -1.0"
+xsSetTriggerVariable,void,2,"int variableId = -1, int value = -1"
+xsSetUnitAttributeHeld,bool,3,"int unitId = -1, float value = -1.0, int attributeId = -1"
+xsSetUnitBuildPoints,bool,2,"int unitId = -1, float value = -1.0"
+xsSetUnitCharge,bool,2,"int unitId = -1, float value = -1.0"
+xsSetUnitHitpoints,bool,2,"int unitId = -1, float value = -1.0"
+xsSetUnitPosition,bool,3,"int unitId = -1, vector position = vector(-1, -1, -1), bool checkCollision = false"
+xsTask,void,4,"int objectOrClassId = -1, int actionType = -1, int targetObjectOrClassId = -1, int playerId = -1"
+xsTaskAmount,void,2,"int taskFieldId = -1, float value = -1.0"
+xsTriggerVariable,int,1,int variableId = -1
+xsUnitTaskAmount,bool,2,"int unitId = -1, int taskId = -1"
+xsCloseFile,bool,0,
+xsCreateFile,bool,1,bool append = false
+xsGetDataTypeSize,int,1,int type = -1
+xsGetFilePosition,int,0,
+xsGetFileSize,int,0,
+xsOffsetFilePosition,bool,2,"int dataType = -1, bool forward = false"
+xsOpenFile,bool,1,"string filename = """""
+xsReadFloat,float,0,
+xsReadInt,int,0,
+xsReadString,string,0,
+xsReadVector,vector,0,
+xsSetFilePosition,bool,1,int byteOffset = -1
+xsWriteFloat,bool,1,float data = -1.0
+xsWriteInt,bool,1,int data = -1
+xsWriteString,bool,1,"string data = """""
+xsWriteVector,bool,1,"vector data = vector(-1, -1, -1)"
+xsGetGoal,int,1,int id = -1
+xsGetStrategicNumber,int,1,int id = -1
+xsSetGoal,int,2,"int id = -1, int value = -1"
+xsSetStrategicNumber,int,2,"int id = -1, int value = -1"
+xsAddRuntimeEvent,bool,3,"string runtimeName = """", string functionName = """", int functionArgument = -1"
+xsBreakPoint,void,0,
+xsDumpArrays,void,0,
+xsGetContextPlayer,int,0,
+xsGetFunctionID,int,1,"string functionName = """""
+xsSetContextPlayer,void,1,int playerNumber = -1

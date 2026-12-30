@@ -1,0 +1,277 @@
+command,used_in,scripts,example
+create_terrain,TERRAIN_GENERATION,929,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+number_of_clumps,create_terrain,929,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+land_percent,create_terrain,929,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+base_terrain,create_terrain,928,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+create_object,OBJECTS_GENERATION,917,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+spacing_to_other_terrain_types,create_terrain,915,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+endif,anywhere,915,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+if,anywhere,915,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+number_of_objects,create_object,915,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+number_of_groups,create_object,893,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+min_distance_to_players,create_object,888,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+set_gaia_object_only,create_object,885,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+min_distance_group_placement,create_object,882,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+base_terrain,LAND_GENERATION,877,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+set_place_for_every_player,create_object,872,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+set_tight_grouping,create_object,862,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+set_avoid_player_start_areas,create_terrain,856,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+group_placement_radius,create_object,853,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+set_scaling_to_map_size,create_object,846,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+max_distance_to_players,create_object,842,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+set_scale_by_groups,create_terrain,839,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+create_player_lands,LAND_GENERATION,836,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+terrain_type,create_player_lands,833,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+temp_min_distance_group_placement,create_object,832,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+max_distance_to_other_zones,create_object,829,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+set_loose_grouping,create_object,825,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+base_size,create_player_lands,818,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+random_placement,PLAYER_SETUP,812,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+else,anywhere,778,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+#define,anywhere,744,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+number_of_tiles,create_elevation,720,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+create_elevation,ELEVATION_GENERATION,720,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+base_terrain,create_elevation,718,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+number_of_clumps,create_elevation,716,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+land_percent,create_player_lands,712,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+start_random,anywhere,712,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+percent_chance,anywhere,712,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+end_random,anywhere,712,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+terrain_to_place_on,create_object,708,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+#const,anywhere,704,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+create_land,LAND_GENERATION,694,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+terrain_type,create_land,694,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+elseif,anywhere,684,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+land_percent,create_land,656,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+top_border,create_land,618,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+bottom_border,create_land,618,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+right_border,create_land,618,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+left_border,create_land,618,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+other_zone_avoidance_distance,create_player_lands,612,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+border_fuzziness,create_player_lands,532,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+set_scale_by_groups,create_elevation,529,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+clumping_factor,create_player_lands,524,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+left_border,create_player_lands,523,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+right_border,create_player_lands,522,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+top_border,create_player_lands,521,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+bottom_border,create_player_lands,521,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+set_scale_by_size,create_elevation,515,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+set_scale_by_size,create_terrain,513,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+clumping_factor,create_terrain,472,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+#include_drs,anywhere,454,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Anniversary Pack v2.1 Single Maps/AP_Agricultural(MR).rms
+group_variance,create_object,452,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+border_fuzziness,create_land,438,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+base_size,create_land,434,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+other_zone_avoidance_distance,create_land,428,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+clumping_factor,create_land,399,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+create_connect_all_players_land,CONNECTION_GENERATION,376,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+replace_terrain,create_connect_all_players_land,370,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+terrain_size,create_connect_all_players_land,369,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+min_number_of_cliffs,CLIFF_GENERATION,366,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+max_number_of_cliffs,CLIFF_GENERATION,366,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+min_length_of_cliff,CLIFF_GENERATION,364,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+max_length_of_cliff,CLIFF_GENERATION,364,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+terrain_cost,create_connect_all_players_land,356,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+set_zone_by_team,create_player_lands,356,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+ai_info_map_type,PLAYER_SETUP,352,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+number_of_tiles,create_terrain,345,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+zone,create_land,342,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Anniversary Pack v2.1 Single Maps/AP_Agricultural(MR).rms
+zone,create_player_lands,321,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Anniversary Pack v2.1 Single Maps/AP_Agricultural(MR).rms
+min_distance_cliffs,CLIFF_GENERATION,312,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+number_of_tiles,create_player_lands,304,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Anniversary Pack v2.1 Single Maps/AP_Agricultural(MR).rms
+terrain_mask,create_terrain,297,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+number_of_tiles,create_land,297,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Anniversary Pack v2.1 Single Maps/AP_Agricultural(MR).rms
+set_flat_terrain_only,create_terrain,288,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+replace_terrain,create_connect_all_lands,287,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Anniversary Pack v2.1 Single Maps/AP_Agricultural(MR).rms
+create_connect_all_lands,CONNECTION_GENERATION,287,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Anniversary Pack v2.1 Single Maps/AP_Agricultural(MR).rms
+land_id,create_land,286,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Acropolis.rms
+terrain_size,create_connect_all_lands,285,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Anniversary Pack v2.1 Single Maps/AP_Agricultural(MR).rms
+land_position,create_land,282,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+base_elevation,create_player_lands,278,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+terrain_cost,create_connect_all_lands,273,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Anniversary Pack v2.1 Single Maps/AP_Agricultural(MR).rms
+create_connect_teams_lands,CONNECTION_GENERATION,261,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+terrain_cost,create_connect_teams_lands,259,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+terrain_size,create_connect_teams_lands,258,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+avoid_forest_zone,create_object,256,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+replace_terrain,create_connect_teams_lands,255,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+avoid_actor_area,create_object,250,rms/Zetnus/ZN@Antarctica.rms
+height_limits,create_terrain,247,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+actor_area,create_object,229,rms/Zetnus/ZN@Antarctica.rms
+actor_area_radius,create_object,227,rms/Zetnus/ZN@Antarctica.rms
+place_on_specific_land_id,create_object,224,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Acropolis.rms
+set_zone_randomly,create_player_lands,219,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Anniversary Pack v2.1 Single Maps/AP_Agricultural(MR).rms
+effect_amount,PLAYER_SETUP,202,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+circle_radius,create_player_lands,196,rms/Zetnus/ZN@BR_Cornucopia.rms
+grouped_by_team,PLAYER_SETUP,195,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+find_closest,create_object,194,rms/Zetnus/ZN@Antarctica.rms
+cliff_curliness,CLIFF_GENERATION,191,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Acropolis.rms
+color_correction,TERRAIN_GENERATION,184,rms/Zetnus/ZN@Antarctica.rms
+set_scaling_to_player_number,create_object,179,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+create_object,CONNECTION_GENERATION,166,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+set_loose_grouping,create_terrain,159,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+set_avoid_player_start_areas,CLIFF_GENERATION,158,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+nomad_resources,PLAYER_SETUP,155,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+actor_area_to_place_in,create_object,152,rms/Zetnus/ZN@Antarctica.rms
+second_object,create_object,148,rms/Zetnus/ZN@Antarctica.rms
+base_elevation,create_land,141,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+border_fuzziness,create_terrain,135,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Anniversary Pack v2.1 Single Maps/AP_Agricultural(MR).rms
+enable_balanced_elevation,create_elevation,126,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+resource_delta,create_object,126,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+avoid_cliff_zone,create_object,126,rms/Zetnus/ZN@Antarctica.rms
+spacing,create_elevation,112,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+set_circular_placement,create_object,110,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+set_avoid_player_start_areas,create_object,108,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+set_avoid_player_start_areas,create_elevation,103,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Anniversary Pack v2.1 Single Maps/AP_Agricultural(MR).rms
+behavior_version,PLAYER_SETUP,103,rms/Zetnus/ZN@Antarctica.rms
+create_player_lands,TERRAIN_GENERATION,102,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Anniversary Pack v2.1 Single Maps/AP_Agricultural(MR).rms
+base_terrain,TERRAIN_GENERATION,102,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Anniversary Pack v2.1 Single Maps/AP_Agricultural(MR).rms
+place_on_forest_zone,create_object,102,rms/Zetnus/ZN@BF_RandomRiver.rms
+enable_waves,LAND_GENERATION,89,rms/misc/Acclivity.rms
+min_distance_to_map_edge,create_object,76,rms/Zetnus/ZN@LakeNomad.rms
+effect_percent,PLAYER_SETUP,74,rms/Zetnus/ZN@Antarctica.rms
+direct_placement,PLAYER_SETUP,68,rms/Zetnus/ZN@Elysium.rms
+clumping_factor,create_elevation,61,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+cliff_type,CLIFF_GENERATION,60,rms/Zetnus/ZN@Deadwood.rms
+assign_to,create_land,58,rms/Zetnus/ZN@Eye.rms
+ignore_terrain_restrictions,create_object,57,rms/Zetnus/ZN@Canberra.rms
+base_terrain,create_player_lands,56,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Acropolis.rms
+number_of_tiles,create_connect_all_players_land,48,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Acropolis.rms
+create_elevation,create_connect_all_players_land,48,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Acropolis.rms
+number_of_clumps,create_connect_all_players_land,48,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Acropolis.rms
+base_terrain,create_connect_all_players_land,48,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Acropolis.rms
+set_scale_by_groups,create_connect_all_players_land,48,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Acropolis.rms
+set_scale_by_size,create_connect_all_players_land,48,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Acropolis.rms
+water_definition,PLAYER_SETUP,46,rms/misc/Arabia.rms
+layer_to_place_on,create_object,41,rms/Zetnus/ZN@BarrierReef.rms
+avoid_all_actor_areas,create_object,40,rms/misc/Fortress.rms
+force_placement,create_object,36,rms/Zetnus/ZN@GlacialSprings.rms
+spacing_to_other_terrain_types,create_elevation,34,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+base_terrain,create_land,34,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+min_distance_group_placement,OBJECTS_GENERATION,33,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+max_distance_to_other_zones,OBJECTS_GENERATION,33,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+set_scaling_to_map_size,OBJECTS_GENERATION,33,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+number_of_objects,OBJECTS_GENERATION,33,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+set_gaia_object_only,OBJECTS_GENERATION,33,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+set_scale_by_groups,create_object,29,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+set_scale_by_size,create_object,29,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+find_closest_to_map_center,create_object,29,rms/Zetnus/ZN@AnyWallArena.rms
+create_connect_to_nonplayer_land,CONNECTION_GENERATION,29,rms/Zetnus/ZN@BR_ForestNothing.rms
+force_nomad_treaty,PLAYER_SETUP,29,rms/Zetnus/ZN@Elysium.rms
+set_gaia_unconvertible,create_object,28,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+other_zone_avoidance_distance,create_terrain,28,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+replace_terrain,create_connect_to_nonplayer_land,27,rms/Zetnus/ZN@BR_ForestNothing.rms
+min_placement_distance,create_land,26,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+terrain_size,create_connect_to_nonplayer_land,26,rms/Zetnus/ZN@Canberra.rms
+guard_state,PLAYER_SETUP,26,rms/Zetnus/ZN@Kraken.rms
+terrain_cost,create_connect_to_nonplayer_land,22,rms/Zetnus/ZN@Eye.rms
+base_layer,create_terrain,20,rms/Zetnus/ZN@Antarctica.rms
+accumulate_connections,CONNECTION_GENERATION,20,rms/Zetnus/ZN@Elysium.rms
+land_id,create_player_lands,20,rms/misc/Aftermath.rms
+beach_terrain,create_terrain,20,rms/misc/Alpine_Lakes.rms
+override_actor_radius_if_required,create_object,19,rms/misc/Acclivity.rms
+enable_tile_shuffling,create_object,19,rms/misc/Bay Battle.rms
+assign_to_player,create_land,18,rms/Zetnus/ZN@Frontier.rms
+ai_info_map_type,before any section,14,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Dry Arabia.rms
+make_indestructible,create_object,14,rms/Zetnus/ZN@Danakil.rms
+create_object,CLIFF_GENERATION,12,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+set_circular_base,create_player_lands,12,rms/misc/Bay Battle.rms
+min_terrain_distance,CLIFF_GENERATION,11,rms/Zetnus/ZN@Kraken.rms
+require_path,create_object,11,rms/misc/Bay Battle.rms
+set_gaia_civilization,PLAYER_SETUP,10,rms/Zetnus/ZN@BR_Cornucopia.rms
+find_closest_to_map_edge,create_object,10,rms/Zetnus/ZN@Sheepfold.rms
+create_object,ELEVATION_GENERATION,9,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Turk Map Pack.rms
+set_circular_base,create_land,8,rms/misc/Bay Battle.rms
+set_avoid_player_start_areas,create_land,7,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+min_distance_group_placement,ELEVATION_GENERATION,7,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Acropolis.rms
+set_scaling_to_map_size,ELEVATION_GENERATION,7,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Acropolis.rms
+max_distance_to_other_zones,ELEVATION_GENERATION,7,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Acropolis.rms
+number_of_objects,ELEVATION_GENERATION,7,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Acropolis.rms
+set_gaia_object_only,ELEVATION_GENERATION,7,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Acropolis.rms
+circle_radius,create_land,7,rms/Zetnus/ZN@AnyWallArena.rms
+default_terrain_replacement,create_connect_teams_lands,7,rms/Zetnus/ZN@BF_Rivers.rms
+set_facet,create_object,7,rms/misc/Aquarena.rms
+set_scaling_to_map_size,create_terrain,6,rms/aoc-rms-master/data/SYNC2017/SYNC_Yucatan.rms
+override_map_size,before any section,6,rms/misc/Forest Michi.rms
+spacing_to_specific_terrain,create_terrain,6,rms/misc/Glacis.rms
+set_zone_randomly,create_land,5,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+number_of_clumps,TERRAIN_GENERATION,5,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+weather_type,PLAYER_SETUP,5,rms/Zetnus/ZN@BF_Rivers.rms
+create_terrain,create_terrain,5,rms/misc/Random World.rms
+max_distance_to_other_zones,create_terrain,5,Reference/aoc-reference-data-master/data/rms/ecl/ECL_Map_Pack.rms
+set_scale_by_size,TERRAIN_GENERATION,4,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+land_percent,TERRAIN_GENERATION,4,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+set_scale_by_groups,TERRAIN_GENERATION,4,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+ai_info_map_type,TERRAIN_GENERATION,4,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SLU_Map_Pack_v2.rms
+min_distance_group_placement,CLIFF_GENERATION,4,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Acropolis.rms
+max_distance_to_other_zones,CLIFF_GENERATION,4,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Acropolis.rms
+set_scaling_to_map_size,CLIFF_GENERATION,4,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Acropolis.rms
+number_of_objects,CLIFF_GENERATION,4,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Acropolis.rms
+set_gaia_object_only,CLIFF_GENERATION,4,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Acropolis.rms
+base_layer,LAND_GENERATION,4,rms/Zetnus/ZN@BF_RandomRiver.rms
+create_actor_area,OBJECTS_GENERATION,4,rms/Zetnus/ZN@Docklands.rms
+min_distance_to_players,create_terrain,4,rms/aoc-rms-master/data/ES/ES@Prairie_v2.rms
+max_distance_to_players,create_terrain,4,rms/aoc-rms-master/data/ES/ES@Prairie_v2.rms
+create_connect_land_zones,CONNECTION_GENERATION,4,rms/misc/Canals.rms
+terrain_cost,create_connect_land_zones,4,rms/misc/Canals.rms
+generate_mode,create_player_lands,4,rms/misc/Crownwood.rms
+base_size,create_object,3,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+min_placement_distance,create_player_lands,3,rms/Zetnus/ZN@Elysium.rms
+generate_mode,create_land,3,rms/misc/Bay Battle.rms
+replace_terrain,create_connect_land_zones,3,rms/misc/Canals.rms
+land_conformity,create_land,3,rms/misc/Canals.rms
+terrain_size,create_connect_land_zones,3,rms/misc/Canals.rms
+terrain_state,PLAYER_SETUP,3,Reference/aoc-reference-data-master/data/rms/aoelympics/AL_Mirage.rms
+ai_info_map_type,OBJECTS_GENERATION,3,Reference/aoc-reference-data-master/data/rms/boa/BoA_MapPack v3.rms
+replace_terrain,create_connect_same_land_zones,3,Reference/aoc-reference-data-master/data/rms/ecl/ECL_EU_West_Map_Pack.rms
+create_connect_same_land_zones,CONNECTION_GENERATION,3,Reference/aoc-reference-data-master/data/rms/ecl/ECL_EU_West_Map_Pack.rms
+terrain_size,create_connect_same_land_zones,3,Reference/aoc-reference-data-master/data/rms/ecl/ECL_EU_West_Map_Pack.rms
+default_terrain_replacement,create_connect_all_lands,3,Reference/aoc-reference-data-master/data/rms/ecl/ECL_Map_Pack.rms
+set_zone_by_team,create_land,3,Reference/aoc-reference-data-master/data/rms/ecl/ECL_Map_Pack.rms
+create_object_group,OBJECTS_GENERATION,2,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+add_object,create_object_group,2,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+#includeXS,anywhere,2,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+top_border,create_terrain,2,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Burning Plains_v2.rms
+left_border,create_terrain,2,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Burning Plains_v2.rms
+bottom_border,create_terrain,2,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Burning Plains_v2.rms
+right_border,create_terrain,2,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Burning Plains_v2.rms
+spacing_to_other_terrain_types,create_object,2,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+ai_info_map_type,ELEVATION_GENERATION,2,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Turk Map Pack.rms
+base_layer,create_elevation,2,rms/Zetnus/ZN@BF_RandomRiver.rms
+avoid_other_land_zones,create_object,2,rms/misc/Glacis.rms
+default_terrain_replacement,create_connect_land_zones,2,rms/misc/Nomad Ruins.rms
+effect_amount,before any section,2,rms/misc/Random World_v3.2 (frozen).rms
+height_limits,create_object,2,Reference/aoc-reference-data-master/data/rms/hc3/HC3_Slopes_v1.2.rms
+create_connect_teams_lands,create_connect_all_players_land,1,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+number_of_groups,create_elevation,1,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+create_connect_all_players_land,create_connect_all_players_land,1,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+create_terrain,ELEVATION_GENERATION,1,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+place_on_specific_land_id,create_connect_all_players_land,1,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Turk Map Pack.rms
+min_distance_group_placement,create_connect_all_players_land,1,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Turk Map Pack.rms
+set_tight_grouping,create_connect_all_players_land,1,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Turk Map Pack.rms
+terrain_to_place_on,create_connect_all_players_land,1,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Turk Map Pack.rms
+number_of_groups,create_connect_all_players_land,1,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Turk Map Pack.rms
+group_variance,create_connect_all_players_land,1,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Turk Map Pack.rms
+max_distance_to_players,create_connect_all_players_land,1,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Turk Map Pack.rms
+number_of_objects,create_connect_all_players_land,1,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Turk Map Pack.rms
+group_placement_radius,create_connect_all_players_land,1,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Turk Map Pack.rms
+set_gaia_object_only,create_connect_all_players_land,1,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Turk Map Pack.rms
+create_object,create_connect_all_players_land,1,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Turk Map Pack.rms
+ai_info_map_type,CLIFF_GENERATION,1,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC Contest Map Pack v1.0.rms
+create_elevation,create_elevation,1,rms/aoc-rms-master/data/SYNC2017/SYNC_Black_Forest.rms
+override_map_size,create_player_lands,1,rms/misc/Aquarena.rms
+set_avoid_player_start_areas,TERRAIN_GENERATION,1,rms/misc/Gold_Rush.rms
+set_flat_terrain_only,TERRAIN_GENERATION,1,rms/misc/Gold_Rush.rms
+spacing_to_other_terrain_types,TERRAIN_GENERATION,1,rms/misc/Gold_Rush.rms
+other_zone_avoidance_distance,create_object,1,rms/misc/Loch Ness.rms
+default_terrain_replacement,create_connect_to_nonplayer_land,1,rms/misc/Ruin Rumble.rms
+override_map_size,PLAYER_SETUP,1,rms/misc/Sardis.rms
+set_building_capturable,create_object,1,rms/misc/Sardis.rms
+top_border,LAND_GENERATION,1,rms/misc/Scandanavia.rms
+left_border,LAND_GENERATION,1,rms/misc/Scandanavia.rms
+bottom_border,LAND_GENERATION,1,rms/misc/Scandanavia.rms
+right_border,LAND_GENERATION,1,rms/misc/Scandanavia.rms
+set_scale_by_size,create_land,1,Reference/aoc-reference-data-master/data/rms/aoelympics/AL_MegaRandom.rms2
+create_connect_all_players_land,create_elevation,1,Reference/aoc-reference-data-master/data/rms/wcl7/MegaRandom (WCL 7).rms
+replace_terrain,create_elevation,1,Reference/aoc-reference-data-master/data/rms/wcl7/MegaRandom (WCL 7).rms
+terrain_cost,create_elevation,1,Reference/aoc-reference-data-master/data/rms/wcl7/MegaRandom (WCL 7).rms
+terrain_size,create_elevation,1,Reference/aoc-reference-data-master/data/rms/wcl7/MegaRandom (WCL 7).rms

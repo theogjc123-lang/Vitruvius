@@ -1,0 +1,102 @@
+word,scripts,example
+54000,257,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Anniversary Pack v2.1 Single Maps/AP_Agricultural(MR).rms
+1,229,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Anniversary Pack v2.1 Single Maps/AP_Agricultural(MR).rms
+20,171,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+15,169,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+max_distance_group_placement,164,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+set_scale_by_group,158,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+set_zone_by_teams,107,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+start,105,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+25,104,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Anniversary Pack v2.1 Single Maps/AP_Agricultural(MR).rms
+#NO_MED_WATER_SPOT,103,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Anniversary Pack v2.1 Single Maps/AP_Agricultural(MR).rms
+define,101,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Anniversary Pack v2.1 Single Maps/AP_Agricultural(MR).rms
+NO_MODES,101,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Anniversary Pack v2.1 Single Maps/AP_Agricultural(MR).rms
+----------------------------,101,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Anniversary Pack v2.1 Single Maps/AP_Agricultural(MR).rms
+min_distance_cliff,84,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+group_varience,82,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Acropolis.rms
+5,75,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Acropolis.rms
+10,71,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Acropolis.rms
+54102,67,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Acropolis.rms
+max_length_cliff,62,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Acropolis.rms
+min_length_cliff,62,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Acropolis.rms
+*/,58,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Acropolis.rms
+set_Scale_by_groups,57,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+//GIGANTIC_MAP,57,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Acropolis.rms
+set_gaia_objects_only,55,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Acropolis.rms
+max_distance_cliffs,55,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Acropolis.rms
+set_scale_by_Size,54,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Acropolis.rms
+0,17,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+circle_placement,16,Reference/aoc-reference-data-master/data/rms/aoelympics/AL_Baltic.rms
+of,13,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+tiles,12,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+number,12,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+2,12,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+54101,11,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+150,10,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+4,8,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+54103,7,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+distance_to_other_terrain_types,6,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+32,6,rms/aoc-rms-master/data/MRC/MRC_Cornucopia v1.0.rms
+MAP,6,Reference/aoc-reference-data-master/data/rms/ecl/DA_Map_Pack.rms
+7,5,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+3,5,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+WSVG_MEATBALLS,5,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Acropolis.rms
+WSVG_ELDORADO,5,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Acropolis.rms
+WSVG_CRATER_LAKE,5,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Acropolis.rms
+WSVG_HAMBURGER,5,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Acropolis.rms
+WSVG_CHAOS_PIT,5,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Acropolis.rms
+WSVG_ACROPOLIS,5,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Chaos Pit.rms
+temp_max_distance_group_placement,5,rms/aoc-rms-master/data/SYNC2017/SYNC_Valley.rms
+set_close_grouping,5,rms/aoc-rms-master/data/SYNC2017/SYNC_Valley.rms
+200,5,rms/misc/Forest Michi.rms
+<,5,rms/misc/Forest Michi.rms
+>,5,rms/misc/Forest Michi.rms
+1087955536,4,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Hunger Games.rms
+other_zones_avoidance_distance,4,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+placement_radius,4,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+16,4,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+144,4,rms/misc/Forest Michi.rms
+220,4,rms/misc/Forest Michi.rms
+168,4,rms/misc/Forest Michi.rms
+40,4,Reference/aoc-reference-data-master/data/rms/ecl/DA_Map_Pack.rms
+base_height,4,Reference/aoc-reference-data-master/data/rms/hc2/HC2_Bay.rms
+//max_distance_to_players,3,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+set_scale_by_gorups,3,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+random,3,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+//min_distance_group_placement,3,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+end,3,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+30,3,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+//max_distance_to_other_zones,3,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+//min_distance_to_players,3,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+e,3,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+CAPTAINFINOUCH,3,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Crater Lake_v2.rms
+///////////////////////////////////////////,3,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Shorelands_v2.rms
+´,3,rms/Zetnus/ZN@GlacialSprings.rms
+8,3,rms/aoc-rms-master/data/MRC/MRC_Cornucopia v1.0.rms
+grouping,3,rms/misc/BR_BattleontheIce.rms
+set_loose,3,rms/misc/BR_BattleontheIce.rms
+240,3,rms/misc/Forest River.rms
+CIRCLE_AVOIDANCE,3,rms/misc/Kilimanjaro.rms
+avoidance_distance,3,rms/misc/Kilimanjaro.rms
+in_distance_group_placement,3,Reference/aoc-reference-data-master/data/rms/ecl/ECL_EU_West_Map_Pack.rms
+12,2,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+boder_fuzziness,2,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+50,2,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+﻿/*,2,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+made,2,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+-,2,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+Maps,2,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+for,2,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY_Map_Pack_v4.rms
+9,2,rms/aoc-rms-master/data/MRC/MRC_Cornucopia v1.0.rms
+35,2,rms/aoc-rms-master/data/MRC/MRC_Cornucopia v1.0.rms
+34,2,rms/aoc-rms-master/data/MRC/MRC_Cornucopia v1.0.rms
+31,2,rms/aoc-rms-master/data/MRC/MRC_Cornucopia v1.0.rms
+6,2,rms/aoc-rms-master/data/MRC/MRC_Cornucopia v1.0.rms
+33,2,rms/aoc-rms-master/data/MRC/MRC_Cornucopia v1.0.rms
+place_on_specifc_land_id,2,rms/aoc-rms-master/data/MRC/MRC_Ring Nomad v2.1.rms
+building_architecture,2,rms/misc/BR_BattleontheIce.rms
+includes/regicide.inc,2,rms/misc/Border Dispute.rms
+120,2,rms/misc/Forest Michi.rms
+man_distance_to_players,2,Reference/aoc-reference-data-master/data/rms/ae/AE_Scandinavia.rms
+500,2,Reference/aoc-reference-data-master/data/rms/dmwc2/DMWC2_Atacama.rms
+917,2,Reference/aoc-reference-data-master/data/rms/hc3/HC3_GoldRush_v1.2.rms
