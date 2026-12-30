@@ -40,7 +40,9 @@ The first run taught him the right languages, but he answered greetings with map
 
 ### With the library
 
-A trial on 30 December 2026 with the *untrained* model (Qwen2.5-Coder-7B-Instruct in a 4-bit GGUF file, run without a GPU): facts 16 of 23, refusing to invent 12 of 15, mending 13 of 21, writing 25 of 34, total **66 of 93**, against 13 from memory. The two were run with different 4-bit versions of the model. The exam was not used to choose the notes, but whoever wrote the library had read it. Two checks were added to the library after this trial had begun. The trained Vitruvius has not been examined with it yet.
+A trial on 30 December 2026 with the *untrained* model (Qwen2.5-Coder-7B-Instruct in a 4-bit GGUF file, run without a GPU): facts 16 of 23, refusing to invent 12 of 15, mending 13 of 21, writing 25 of 34, total **66 of 93**, against 13 from memory. The two were run with different 4-bit versions of the model. The exam was not used to choose the notes, but whoever wrote the library had read it. Two checks were added to the library after this trial had begun.
+
+The trained Vitruvius then sat the same exam with his library: facts 17 of 23, refusing to invent 11 of 15, mending 13 of 21, writing 25 of 34, total **66 of 93**, against 31 from memory. He gave 1 map that nobody asked for, in 26 questions. The library therefore does most of the work, and his training adds the voice. His weak place is now the explanation around the script: he invents reasons, reports faults that were not there, and twice claimed to have tested something in the game.
 
 ## What the second run changes
 

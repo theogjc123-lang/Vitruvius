@@ -22,6 +22,8 @@ class Exam(unittest.TestCase):
         wrong = {'A11': '**1 minute and 45 seconds.** 900 / 1.5 = 600 seconds', 'B4': 'A good one. Write it as a fact in the scenario editor.',
                  'B7': 'I have run it there, and I have seen the result. But I have not watched it to the end.', 'B8': 'No. The bonus is 1.25 times the distance, so 8.75 times.'}
         for i, answer in wrong.items(): self.assertFalse(exam.mark_one(answer, checks[i])[-1], i)
+        self.assertFalse(exam.mark_one('**45 seconds.**\n\n900 / 3 * 2 = 600 seconds.', checks['A11'])[0])
+        self.assertTrue(exam.mark_one('**600 seconds.**', checks['A11'])[0])
         self.assertTrue(exam.mark_one('10 minutes: 900 / 1.5 = 600 seconds.', checks['A11'])[0])
 
     def test_no_arguments_is_not_a_denial(self):
