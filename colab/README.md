@@ -38,6 +38,10 @@ The report in Drive says 35 for the second run. Four of those marks were for rig
 
 The first run taught him the right languages, but he answered greetings with maps and described commands that do not exist. The second run mended the habit with maps and improved his XS and AI scripts. It did not teach him facts: he read the price of a Castle (650 stone) in several lessons and still answered 1,080. He also denied two real commands, `create_terrain` and `chat-to-enemies`, while describing three invented ones.
 
+### With the library
+
+A trial on 30 December 2026 with the *untrained* model (Qwen2.5-Coder-7B-Instruct in a 4-bit GGUF file, run without a GPU): facts 16 of 23, refusing to invent 12 of 15, mending 13 of 21, writing 25 of 34, total **66 of 93**, against 13 from memory. The two were run with different 4-bit versions of the model. The exam was not used to choose the notes, but whoever wrote the library had read it. Two checks were added to the library after this trial had begun. The trained Vitruvius has not been examined with it yet.
+
 ## What the second run changes
 
 - New lessons: 119 conversations, 245 on what does and does not exist, 271 on prices and sums.
