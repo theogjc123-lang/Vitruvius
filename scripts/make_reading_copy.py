@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT, PAGE, LONG = ROOT / "reading", 60_000, 3_000
 TITLES = {"vitruvius_v1": "Facts: units, technologies, terrain, commands", "manners_v1": "Manners: how he treats people",
+          "talk_v1": "Conversation, with nothing built", "denials_v1": "What does not exist, and what does", "costs_v1": "Prices, hit points and sums",
           "restored_v1": "Old lessons, mended", "files_v1": "File types and converters", "projects_v1": "Projects of several files",
           "techniques_v1": "Techniques", "sieges_v1": "Sieges and fortification", "erudition_v1": "Erudition: the ancients on war",
           "maps_v1": "Whole maps", "maps_long_v1": "Whole maps, the longest", "scripts_v1": "Whole AI and XS files",

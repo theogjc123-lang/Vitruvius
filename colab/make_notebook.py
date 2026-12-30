@@ -1,10 +1,11 @@
-"""Write colab/first_run.ipynb.    python3 colab/make_notebook.py
+"""Write colab/second_run.ipynb.    python3 colab/make_notebook.py
+first_run.ipynb is kept as it was used on 30 December 2026.
 The install and training cells follow Unsloth's own notebook, Qwen2.5_Coder_(14B)-Conversational (December 2026)."""
 import json
 from pathlib import Path
 
 CELLS = [
-("text", """# Vitruvius, the first run
+("text", """# Vitruvius, the second run
 
 This page trains a small copy of Vitruvius on a free Google computer, and examines him before and after.
 
@@ -14,7 +15,9 @@ This page trains a small copy of Vitruvius on a free Google computer, and examin
 
 Keep this page open and the screen awake. If Google stops it, open it again and choose *Run all*: it goes on from the last saved point.
 
-This is a trial. **He cannot learn whole projects from it**, because the long lessons do not fit into the free computer's memory. They are left out, never cut."""),
+What is new: lessons on conversation, on saying "that does not exist", and on prices; fewer maps; and he reads everything twice, so this run takes longer than the first.
+
+**He still cannot learn whole projects from it**, because the long lessons do not fit into the free computer's memory. They are left out, never cut."""),
 ("code", """#@title 1. Install (a few minutes)
 %%capture
 !pip install sentencepiece protobuf "datasets==4.3.0" "huggingface_hub>=0.34.0" hf_transfer
@@ -26,8 +29,10 @@ This is a trial. **He cannot learn whole projects from it**, because the long le
 ("code", """#@title 2. Settings, lessons and a place for the results
 MODEL = "unsloth/Qwen2.5-Coder-7B-Instruct"   # 7 billion numbers, good at code, free to use
 LONGEST = 4096        # tokens; a longer lesson is left out. Higher needs more memory
-TIMES = 1             # how often he reads every lesson
+TIMES = 2             # how often he reads every lesson
 SAVE_EVERY = 25       # steps between two saved points
+AT_MOST = {"maps_v1": 25}      # only so many lessons from this file, or he answers everything with a map
+TWICE = ["talk_v1"]            # these count double
 
 import json, os, sys
 from pathlib import Path
@@ -44,11 +49,14 @@ import helpers
 try:
     from google.colab import drive
     drive.mount("/content/drive")
-    PLACE = Path("/content/drive/MyDrive/Vitruvius/first_run")
+    PLACE = Path("/content/drive/MyDrive/Vitruvius/second_run")
 except Exception as problem:
-    PLACE = Path("/content/first_run")
+    PLACE = Path("/content/second_run")
     print("Without Google Drive. The results are lost when this page closes.", problem)
 PLACE.mkdir(parents=True, exist_ok=True)
+EARLIER = PLACE.parent / "first_run"
+if (EARLIER / "before.jsonl").exists() and not (PLACE / "before.jsonl").exists():
+    (PLACE / "before.jsonl").write_bytes((EARLIER / "before.jsonl").read_bytes())   # the same model, so the same first exam
 print("Results go to", PLACE)"""),
 ("code", """#@title 3. Load the model (a few minutes)
 from unsloth import FastLanguageModel
@@ -64,7 +72,9 @@ model = FastLanguageModel.get_peft_model(
 as_text = lambda talk: tokenizer.apply_chat_template(talk, tokenize=False, add_generation_prompt=False).rstrip("\\n")
 count = lambda talk: len(tokenizer(as_text(talk), add_special_tokens=False)["input_ids"])
 kept, left_out = helpers.choose_lessons(count, LONGEST)
-lessons_table = helpers.table(kept, left_out)
+print(len(left_out), "lessons are too long and are left out whole.")
+kept, aside = helpers.balance(kept, AT_MOST, TWICE)
+lessons_table = helpers.table(kept, left_out + aside).replace("Too long", "Not used")
 print(lessons_table)"""),
 ("code", """#@title 5. The exam before training
 def ask(question, most=1000):
@@ -132,10 +142,10 @@ else:
 ("code", """#@title 7. The exam after training, and the report
 sit_exam("after.jsonl")
 losses = json.loads((PLACE / "losses.json").read_text())
-print(helpers.write_report(PLACE, f"Model {MODEL}, lessons up to {LONGEST} tokens, read {TIMES} time(s).", lessons_table, losses))
+print(helpers.write_report(PLACE, f"Model {MODEL}, lessons up to {LONGEST} tokens, read {TIMES} time(s).", lessons_table, losses, "The second run of Vitruvius", EARLIER))
 print("The whole report, with every answer:", PLACE / "report.md")"""),
 ("code", """#@title 8. Talk to him. Write a question, then press the round button on the left
-question = "Salve! Who are you, and what can you make for me?" #@param {type:"string"}
+question = "Hello, Vitruvius! How are you today?" #@param {type:"string"}
 print(ask(question, 1200)["answer"])"""),
 ]
 
@@ -151,6 +161,6 @@ def notebook():
 
 
 if __name__ == "__main__":
-    path = Path(__file__).with_name("first_run.ipynb")
+    path = Path(__file__).with_name("second_run.ipynb")
     path.write_text(json.dumps(notebook(), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print("Wrote", path.name, "with", len(CELLS), "cells")

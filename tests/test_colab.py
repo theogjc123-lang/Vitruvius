@@ -16,7 +16,7 @@ helpers, maker = load("helpers"), load("make_notebook")
 
 class Colab(unittest.TestCase):
     def test_notebook_is_up_to_date(self):
-        self.assertEqual(json.loads((ROOT / "colab/first_run.ipynb").read_text(encoding="utf-8")), maker.notebook())
+        self.assertEqual(json.loads((ROOT / "colab/second_run.ipynb").read_text(encoding="utf-8")), maker.notebook())
 
     def test_code_is_python(self):
         for kind, text in maker.CELLS:
@@ -45,6 +45,16 @@ class Colab(unittest.TestCase):
             for n in (75, 100): (Path(d) / f"checkpoint-{n}/trainer_state.json").write_text("{}")
             self.assertTrue(helpers.last_saved_point(d).endswith("checkpoint-100"))
 
+    def test_balance_keeps_whole_lessons_and_repeats_itself(self):
+        kept, _ = helpers.choose_lessons(lambda talk: sum(len(t["content"]) for t in talk), 13000)
+        chosen, aside = helpers.balance(kept, {"maps_v1": 25}, ["talk_v1"])
+        count = lambda rows, name: sum(x["file"] == name for x in rows)
+        self.assertEqual(count(chosen, "maps_v1"), 25)
+        self.assertEqual(count(chosen, "maps_v1") + count(aside, "maps_v1"), count(kept, "maps_v1"))
+        self.assertEqual(count(chosen, "talk_v1"), 2 * count(kept, "talk_v1"))
+        self.assertEqual(count(chosen, "costs_v1"), count(kept, "costs_v1"))
+        self.assertEqual(chosen, helpers.balance(kept, {"maps_v1": 25}, ["talk_v1"])[0])
+
     def test_report(self):
         with tempfile.TemporaryDirectory() as d:
             for name in ("before", "after"):
@@ -53,6 +63,7 @@ class Colab(unittest.TestCase):
             short = helpers.write_report(d, "settings", "table", [2.0, 1.0])
             whole = (Path(d) / "report.md").read_text(encoding="utf-8")
             self.assertIn("| Total |", short)
+            self.assertIn("| Earlier run |", helpers.write_report(d, "settings", "table", [2.0], "Second", d))
             for q in helpers.questions(): self.assertIn(f"after {q['id']}\n", whole)
 
 

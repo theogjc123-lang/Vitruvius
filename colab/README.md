@@ -1,30 +1,42 @@
-# The first run
+# Training on Google Colab
 
-A trial training on a free Google computer. A phone is enough.
+A phone is enough.
 
-**[Open the notebook in Colab](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/first_run.ipynb)**
+**[Open the second run in Colab](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/second_run.ipynb)**
 
-1. Sign in with a Google account.
+1. Sign in with the same Google account as before, so that the first run is found in Drive.
 2. Menu: **Runtime**, then **Run all**. The free T4 GPU is already chosen.
 3. Google warns that the notebook comes from GitHub: *Run anyway*. Then allow Google Drive, where the results are kept.
 4. Keep the page open until box 7 shows the marks.
 
 If it stops, open the same link and choose *Run all* again. It goes on from the last saved point.
 
-## What it does
+## Results so far
 
-He sits the exam, reads the lessons once, and sits the exam again. The results are in Google Drive, folder `Vitruvius/first_run`: `report.md` has the marks and every answer, `vitruvius_lora` is what he learned.
+| | Untrained | First run, 30 December 2026 |
+|---|---|---|
+| A. Facts | 6 of 23 | 6 of 23 |
+| B. Refusing to invent | 6 of 15 | 6 of 15 |
+| C. Mending scripts | 1 of 21 | 7 of 21 |
+| D. Writing scripts | 0 of 34 | 10 of 34 |
+| Total | 13 of 93 | 29 of 93 |
 
-To start from nothing, rename that folder in Drive first.
+The first run taught him the right languages, but he answered greetings with maps and described commands that do not exist.
 
-## What to expect
+## What the second run changes
 
-- The model is Qwen2.5-Coder-7B-Instruct, a free one that is good at code.
-- 1,539 of the 1,720 lessons are used. The other 181 are longer than 4,096 tokens, and the free computer has too little memory for them. They are left out whole, never cut.
-- Those 181 include all 36 longest maps and 11 of the 12 projects. **So this run cannot teach him to build whole projects.** It shows whether facts, manners and short scripts stay with him, and whether the machinery works.
+- New lessons: 119 conversations, 245 on what does and does not exist, 271 on prices and sums.
+- 25 maps in place of 81. The conversations count double.
+- He reads everything twice.
+- The report also counts the maps that nobody asked for, and shows the first run beside the second.
+
+Lessons longer than 4,096 tokens are still left out whole, never cut: the free computer has too little memory for them. That includes all 36 longest maps and 11 of the 12 projects. **So this run cannot teach him to build whole projects.**
+
+The results are in Google Drive, folder `Vitruvius/second_run`: `report.md` has the marks and every answer, `vitruvius_lora` is what he learned.
 
 ## Files
 
-- `make_notebook.py` writes `first_run.ipynb`. Change the first, not the second.
+- `make_notebook.py` writes `second_run.ipynb`. Change the first, not the second.
+- `first_run.ipynb` is kept as it was used. Its lessons have since grown, so running it afresh would not repeat the first run.
 - `helpers.py` chooses the lessons, marks the exam and writes the report.
-- `tests/test_colab.py` checks both.
+- `tests/test_colab.py` checks them.

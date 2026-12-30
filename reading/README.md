@@ -1,6 +1,6 @@
 # The lessons of Vitruvius, for reading
 
-All 1,720 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
+All 2,355 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
 
 ## Facts: units, technologies, terrain, commands
 
@@ -19,6 +19,24 @@ All 1,720 lessons, as pages that fit a phone. Where a map or script is long, its
 45 lessons.
 
 - [Lessons 1 to 45](manners_v1_01.md)
+
+## Conversation, with nothing built
+
+119 lessons.
+
+- [Lessons 1 to 119](talk_v1_01.md)
+
+## What does not exist, and what does
+
+245 lessons.
+
+- [Lessons 1 to 245](denials_v1_01.md)
+
+## Prices, hit points and sums
+
+271 lessons.
+
+- [Lessons 1 to 271](costs_v1_01.md)
 
 ## Old lessons, mended
 

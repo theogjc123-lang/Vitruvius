@@ -1,6 +1,6 @@
-"""Used by first_run.ipynb: choose the lessons, sit the exam, write a report that can be read on a phone.
+"""Used by the notebooks beside it: choose the lessons, sit the exam, write a report that can be read on a phone.
 Nothing here needs a GPU, so tests/test_colab.py can check it anywhere."""
-import contextlib, importlib.util, io, json, re, sys
+import contextlib, importlib.util, io, json, random, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -24,6 +24,25 @@ def choose_lessons(count_tokens, longest):
             size = count_tokens(talk)
             (kept if size <= longest else left_out).append({"file": f.stem, "number": n, "tokens": size, "conversations": talk})
     return kept, left_out
+
+
+def balance(kept, at_most, twice=()):
+    """Fewer lessons from the files in at_most (chosen by lot, the same every time), and a second copy of the files in twice.
+    Returns the lessons to learn from and those set aside."""
+    chosen, aside = [], []
+    for name in sorted({x["file"] for x in kept}):
+        mine = [x for x in kept if x["file"] == name]
+        if name in at_most:
+            random.Random(7).shuffle(mine)
+            aside += mine[at_most[name]:]; mine = mine[:at_most[name]]
+        chosen += mine * (2 if name in twice else 1)
+    return chosen, aside
+
+
+def unasked_maps(answers):
+    """How often he gave a map script to a question of parts A, B or F, where nobody wants one."""
+    mine = [r for i, r in answers.items() if i[0] in "ABF"]
+    return f"{sum('```rms' in r['answer'] for r in mine)} of {len(mine)}"
 
 
 def table(kept, left_out):
@@ -56,15 +75,21 @@ def marks(answers_file):
     return out.getvalue()
 
 
-def write_report(folder, settings, lessons_table, losses):
+def write_report(folder, settings, lessons_table, losses, title="The first run of Vitruvius", earlier=None):
     """report.md: the marks before and after, then every question with both answers."""
     folder = Path(folder)
     read = lambda name: {r["id"]: r for r in map(json.loads, (folder / name).read_text(encoding="utf-8").splitlines())}
     before, after = read("before.jsonl"), read("after.jsonl")
     totals = lambda text: dict(re.findall(r"^(Part \w|Total): (\d+ of \d+)", text, re.M))
     a, b = totals(marks(folder / "before.jsonl")), totals(marks(folder / "after.jsonl"))
-    out = ["# The first run of Vitruvius", "", settings, "", "## Marks", "", "| | Before | After |", "|---|---|---|"]
-    out += [f"| {k} | {a[k]} | {b[k]} |" for k in a]
+    columns = [("Before", a, before)]
+    if earlier and (Path(earlier) / "after.jsonl").exists():      # an earlier run, marked again by today's marker
+        old = {r["id"]: r for r in map(json.loads, (Path(earlier) / "after.jsonl").read_text(encoding="utf-8").splitlines())}
+        columns.append(("Earlier run", totals(marks(Path(earlier) / "after.jsonl")), old))
+    columns.append(("After", b, after))
+    out = [f"# {title}", "", settings, "", "## Marks", "", "| | " + " | ".join(n for n, _, _ in columns) + " |", "|---" * (len(columns) + 1) + "|"]
+    out += [f"| {k} | " + " | ".join(m[k] for _, m, _ in columns) + " |" for k in a]
+    out += ["| Maps nobody asked for | " + " | ".join(unasked_maps(r) for _, _, r in columns) + " |"]
     out += ["", "Part F (manners) is for a person to judge. Part E (whole projects) was not asked.", "", "## Lessons", "", lessons_table, ""]
     if losses: out += ["## How the learning went", "", "Loss, from first to last. Lower is better: " + ", ".join(f"{x:.2f}" for x in losses[::max(1, len(losses) // 12)]), ""]
     out += ["## Every answer", ""]
