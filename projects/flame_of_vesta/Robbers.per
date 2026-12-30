@@ -1,0 +1,14 @@
+; Robbers: the computer gives no orders of its own, so the bands obey the scenario,
+; which sends them to the temple. build.py puts this text inside the scenario.
+
+(defrule
+	(true)
+=>
+	(set-strategic-number sn-percent-attack-soldiers 0)
+	(set-strategic-number sn-number-attack-groups 0)
+	(set-strategic-number sn-number-explore-groups 0)
+	(set-strategic-number sn-total-number-explorers 0)
+	(set-strategic-number sn-task-ungrouped-soldiers 0)
+	(set-strategic-number sn-gather-defense-units 0)
+	(disable-self)
+)

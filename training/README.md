@@ -1,7 +1,7 @@
 # Training data
 
 - `vitruvius_v1.jsonl`: 1,183 exercises built from the verified tables by `scripts/build_training_data.py`. `vitruvius_v1_sources.csv` gives the source of each line.
-- `projects_v1.jsonl`: whole projects from one request, or from two: in four of the nine lessons a second request changes the first project, and every changed file is given again whole. The files in each answer are the ones in `projects/`, which are built and tested. Four scenarios, three random map mods and two computer opponents.
+- `projects_v1.jsonl`: whole projects from one request, or from two: in seven of the twelve lessons a second request changes the first project, and every changed file is given again whole. The files in each answer are the ones in `projects/`, which are built and tested. Six scenarios, four random map mods and two computer opponents.
 - `techniques_v1.jsonl`: map-making techniques, each with the reason it works. The first is round maps.
 - `erudition_v1.jsonl`: how ground shapes war, in history and in the game. Quotations are checked word for word by `scripts/build_warfare_training.py`.
 - `sieges_v1.jsonl`: walls, towers, engines and blockades. The numbers of blows are calculated from the game data in `scripts/siege_lessons.py`, not typed in.

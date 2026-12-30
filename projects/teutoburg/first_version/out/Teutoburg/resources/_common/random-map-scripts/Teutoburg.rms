@@ -1,0 +1,150 @@
+/* The Teutoburg Forest, for Definitive Edition.
+   One great wood. Each home is a clearing with a single narrow road,
+   and all the roads meet at a grove in the middle. */
+
+<PLAYER_SETUP>
+random_placement
+
+/* Fallen leaves: the floor of the roads. The game's number is safer than a name here. */
+#const PATH 5
+/* The floor of the hidden glades: another kind of ground, so that treasure can be placed on it alone */
+#const GLADE 9
+
+<LAND_GENERATION>
+base_terrain PINE_FOREST
+
+/* The sacred grove, where all roads meet */
+create_land {
+  terrain_type GRASS
+  land_position 50 50
+  base_size 6
+  number_of_tiles 260
+  land_id 30
+}
+create_player_lands {
+  terrain_type GRASS
+  base_size 9
+  number_of_tiles 480
+  circle_radius 38 0
+  other_zone_avoidance_distance 5
+}
+
+<CONNECTION_GENERATION>
+/* From every home to the grove, five tiles wide. This command joins homes to neutral lands only,
+   never home to home. The grove is the one neutral land, so every home has one road. */
+create_connect_to_nonplayer_land {
+  replace_terrain PINE_FOREST PATH
+  terrain_size PINE_FOREST 2 1
+}
+
+<TERRAIN_GENERATION>
+/* Hidden glades. No road leads to them: you must cut your way in. */
+create_terrain GLADE {
+  base_terrain PINE_FOREST
+  number_of_tiles 360
+  number_of_clumps 4
+  spacing_to_other_terrain_types 4
+  set_avoid_player_start_areas 24
+}
+
+<OBJECTS_GENERATION>
+create_object TOWN_CENTER {
+  set_place_for_every_player
+  max_distance_to_players 0
+}
+create_object VILLAGER {
+  set_place_for_every_player
+  min_distance_to_players 6
+  max_distance_to_players 7
+}
+create_object SCOUT {
+  set_place_for_every_player
+  min_distance_to_players 7
+  max_distance_to_players 9
+}
+
+/* What the grove and the glades hide */
+create_object RELIC {
+  number_of_objects 3
+  place_on_specific_land_id 30
+  set_gaia_object_only
+  max_distance_to_players 6
+}
+create_object RELIC {
+  number_of_objects 1
+  number_of_groups 2
+  set_tight_grouping
+  terrain_to_place_on GLADE
+  set_gaia_object_only
+  temp_min_distance_group_placement 12
+}
+create_object GOLD {
+  number_of_objects 5
+  number_of_groups 4
+  set_tight_grouping
+  terrain_to_place_on GLADE
+  set_gaia_object_only
+  temp_min_distance_group_placement 12
+}
+
+/* Home */
+create_object GOLD {
+  number_of_objects 7
+  set_tight_grouping
+  set_place_for_every_player
+  set_gaia_object_only
+  min_distance_to_players 8
+  max_distance_to_players 11
+}
+create_object STONE {
+  number_of_objects 5
+  set_tight_grouping
+  set_place_for_every_player
+  set_gaia_object_only
+  min_distance_to_players 8
+  max_distance_to_players 11
+}
+create_object FORAGE {
+  number_of_objects 6
+  set_tight_grouping
+  set_place_for_every_player
+  set_gaia_object_only
+  min_distance_to_players 7
+  max_distance_to_players 10
+}
+create_object SHEEP {
+  number_of_objects 8
+  set_place_for_every_player
+  set_gaia_object_only
+  min_distance_to_players 6
+  max_distance_to_players 9
+}
+create_object BOAR {
+  number_of_objects 2
+  set_place_for_every_player
+  set_gaia_object_only
+  min_distance_to_players 9
+  max_distance_to_players 12
+}
+create_object PINETREE {
+  number_of_objects 4
+  set_place_for_every_player
+  set_gaia_object_only
+  min_distance_to_players 7
+  max_distance_to_players 10
+}
+/* Deer in the grove, wolves in the glades */
+create_object DEER {
+  number_of_objects 6
+  set_loose_grouping
+  place_on_specific_land_id 30
+  set_gaia_object_only
+  max_distance_to_players 7
+}
+create_object WOLF {
+  number_of_objects 1
+  number_of_groups 4
+  set_loose_grouping
+  terrain_to_place_on GLADE
+  set_gaia_object_only
+}

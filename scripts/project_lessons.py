@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from file_lessons import ROOT, line, plataea, seven_hills
 import json
 
-KINDS = {'.xs': 'xs', '.per': 'per', '.py': 'python', '.md': 'markdown', '.rms': 'rms'}
+KINDS = {'.xs': 'xs', '.per': 'per', '.py': 'python', '.md': 'markdown', '.rms': 'rms', '.csv': 'csv'}
 
 
 def files(folder, names):
@@ -337,12 +337,194 @@ The rules were rehearsed outside the game on all six difficulties, but not playe
     return first, a1, second, a2
 
 
+def sphinx():
+    """Riddles inside the program first; then in a list that anyone can edit."""
+    first = ("I teach Latin to 12 year olds and they all play aoe2. Could you build me a scenario where the Sphinx asks riddles and you answer by walking to "
+             "the right spot? No killing, it's for a classroom. A handful of riddles, some tension, a proper ending.")
+    second = ("They LOVED it, one of them actually screamed. Now I want to put in my own questions, vocabulary and so on, a different set each week. "
+              "But I really can't program. Is there a way to have them in a simple list, like a spreadsheet?")
+    a1 = '''Magister, or magistra, salve! You propose to smuggle learning into a game of conquest. The Trojans would have admired the method. Here is a Sphinx who eats nobody your pupils will miss.
+
+## The plan
+You install one file. The finished scenario carries the script inside it.
+
+1. `sphinx.xs`: chooses the riddles, keeps the time, and judges.
+2. `build.py`: holds the eight riddles, makes the rock, the three squares and the triggers, and joins the script to them.
+3. `README.md`: how to play, change and rebuild it.
+
+**How it plays:** a riddle stands at the top of the screen for half a minute, with three answers. The pupil sends a villager to the square with one, two or three torches. Five right answers win; the third mistake loses. The first two mistakes each cost him a friend, who quietly disappears. No blood.
+
+**How they connect**
+- The script cannot show a riddle, and the triggers cannot choose one well. So the script draws a number and puts it into the variable `ASK`. Riddle 4 has a trigger that waits for `ASK` to be 4. It shows the words, and tells the script which square is right, through `CORRECT`.
+- In this way `sphinx.xs` never holds a single word of a riddle. We may change them all, and it will not notice.
+- The numbers of the nine variables must match in both files.
+
+**Two small cares**
+- No riddle comes twice in a game. The script ticks off each one, and draws only among those that are left.
+- Standing nowhere is a mistake. Otherwise the wisest strategy would be silence.
+'''
+    a1 += files('sphinx_of_thebes/first_version', ('sphinx.xs', 'build.py', 'README.md')) + '''
+## Before the lesson
+Run `python build.py`; it stops if the XS checker finds a fault. Then play it once yourself. I have rehearsed whole games outside the game, but have not seen the screen, so look whether the longest riddle fits.
+
+If half a minute is too short for twelve-year-olds, raise `THINKING` in `sphinx.xs`, and `display_time` in `build.py` to two seconds less.
+
+One of the riddles, the two sisters, was already old when Rome was young. They need not know.'''
+    a2 = '''A scream, over a riddle! Quintilian taught for twenty years and never records one. From now on you need no program, only a list. You change it on Sunday evening, and on Monday there is a new Sphinx.
+
+## What has changed
+1. `riddles.csv` is new. It opens in any spreadsheet. One line for each question: the question, the right answer, and two wrong ones.
+2. `build.py` no longer contains a single riddle. It reads the list, checks it, and makes the triggers from it.
+3. `sphinx.xs` is unchanged, for it never knew the words.
+
+**Each week**
+1. Open `riddles.csv` and write your questions over mine. Always put **the right answer first**. The program mixes the three, so nobody can learn that it is always the first square.
+2. Save it as CSV UTF-8, so that accents and long vowels survive.
+3. Run `python build.py`, and give the class the new file from `out`.
+
+You need at least seven questions, because a pupil who solves four and misses two must be asked a seventh. Ten or twenty are better, since then every game is different.
+
+**If something is wrong in the list**, nothing is built, and you are told where, in plain words: "line 7: needs a riddle and three answers", or "line 2: two answers are the same". Two other traps are dealt with quietly. In some countries Excel puts semicolons between the columns instead of commas, and it often leaves an invisible mark at the start of the file. Both are understood.
+'''
+    a2 += files('sphinx_of_thebes', ('riddles.csv', 'sphinx.xs', 'build.py', 'README.md')) + '''
+## Before Monday
+Put the four files in one folder, change a single line of the list, and run `python build.py`. The program tells you how many riddles it found. If that number is right, the rest will be too.
+
+For vocabulary, a line may be as short as this: `agricola,farmer,sailor,field`. Keep questions to about the length of mine, or they may not fit the screen.
+
+*Docendo discimus*, they say: we learn by teaching. Your pupils will soon ask to write the list themselves. Let them.'''
+    return first, a1, second, a2
+
+
+def teutoburg():
+    """One map first; then the same map in winter, from the same file."""
+    first = ("Map request! Teutoburg forest, like the whole map is dense woods and everybody sits in their own clearing, and theres only one little road out. "
+             "good stuff hidden in the woods. standard resources at home so its still a normal game. DE, 2-8 players")
+    second = ("so good. my friends want a snowy version too. BUT please not two separate map files that i have to keep in sync, "
+              "ive done that before, changed the gold in one and forgot the other and got yelled at")
+    a1 = '''Three legions marched into that forest, and the forest kept them. Your friends will at least have a Town Center. Let us plant some trees.
+
+## The plan
+A map and nothing more, so there is one script and a small program that packs it.
+
+1. `source/Teutoburg.rms`: the wood, the clearings, the roads and what is hidden.
+2. `build.py`: draws the icon and packs the mod.
+3. `README.md`: how to install, play and change it.
+
+**How the forest is made:** backwards. The whole map is `base_terrain PINE_FOREST`, and the homes are clearings cut out of it. So there is no place where the woods are thin.
+
+**The one road.** Here lies the trap of this map.
+- The usual command, `create_connect_all_players_land`, joins every home to every other home. With eight players that is twenty-eight roads, and no forest left.
+- Joining by zones does not help either, since lands that share a zone are all joined to each other.
+- So we use `create_connect_to_nonplayer_land`. It joins homes to neutral lands only. There is exactly one neutral land, the grove in the middle, and therefore exactly one road from each home.
+
+**The good stuff.** Four glades lie somewhere in the wood, each with five gold mines and a wolf, and with two relics among them. No road leads there. They are made after the roads, as a terrain of their own, so that the gold can be told to lie on that ground and nowhere else.
+'''
+    a1 += files('teutoburg/first_version', ('source/Teutoburg.rms', 'build.py', 'README.md')) + '''
+## Before the legions march
+Put the script in a folder named `source`, run `python build.py`, and copy `out/Teutoburg` into your local mods. Start one game alone with the map revealed, and count the roads and the glades. I have checked the script by program, but not in the game.
+
+If players cut through to each other too early, take the next larger map size. If the roads are too easy to wall, raise the 2 in `terrain_size`.
+
+*Quintili Vare, legiones redde!* cried Augustus, and beat his head on the door: Varus, give me back my legions. Mind the trees.'''
+    a2 = '''You were yelled at for a fault of method, not of character, and we can cure the method. There will be two maps in the game and one map in your folder. Change the gold once, and it is changed in both.
+
+## What has changed
+**The script now has gaps.** Where summer and winter differ, `source/Teutoburg.rms` no longer says `PINE_FOREST` but `@FOREST@`, not `GRASS` but `@GROUND@`, and so on. Everything else, the roads, the glades, the gold, stands there once.
+
+**`build.py` fills the gaps.** Near the top is a list named `SEASONS`, with one block for each map. The program goes through the list, fills in the words, and writes `Teutoburg.rms` and `Teutoburg Winter.rms` into the same mod, each with its own icon.
+
+**So, where do I change what?**
+
+| You want to change | Change it in |
+|---|---|
+| Something for both maps, like the gold | `source/Teutoburg.rms` |
+| Something for one season, like the wolves | its block in `SEASONS` |
+| Anything in `out` | never. It is written anew each time |
+
+**Winter is a little different to play**, not only to look at: fewer berries and deer, two more sheep to make up for it, and three wolves in every glade. If you want pure decoration, give both blocks the same numbers.
+
+**The trap, avoided.** If you add a gap to the map and forget it in one season, the game would find a word like `@DEER@` and make nonsense of it. So the program compares the gaps with each block, stops, and names the one that is missing.
+
+The summer map is, word for word, the one your friends already know.
+'''
+    a2 += files('teutoburg', ('source/Teutoburg.rms', 'build.py', 'README.md')) + '''
+## Before the first snow
+Replace your files with these, run `python build.py`, and copy the new `out/Teutoburg` over the old one. Then try your own misfortune on purpose: change the 7 of the home gold in the source to 8, build again, and look into both finished maps. Both should say 8.
+
+I have checked both by program, not in the game. Look whether the roads are easy to see in the snow. If not, choose another number for `PATH` in the winter block.
+
+Autumn would now cost you one more block of five lines. *Semel scribe, bis lege*, one might say: write once, read twice. Nobody ancient said it, but somebody should have.'''
+    return first, a1, second, a2
+
+
+def vesta():
+    """First too much; then the art of taking away."""
+    first = ("hello! i'd love a small moody scenario about the vestal virgins. you have to keep the sacred flame burning through the night, "
+             "it eats wood, and there's rain and thieves and stuff making it harder. one player, 10 to 15 minutes. definitive edition")
+    second = ("ok so i love the idea, but there is too much going on. the rain just feels unfair, and i don't want numbers and a timer in my face, "
+              "it kills the mood. can the fire itself show how it's doing? and fewer messages please. less, basically")
+    a1 = '''Salve! Six women, one fire, and the good fortune of Rome hanging on a stack of firewood. When the flame died in the real temple, the whole city held its breath. Yours has twelve minutes to go until dawn.
+
+## The plan
+You install one file. The finished scenario carries the script and the AI inside it.
+
+1. `flame.xs`: the fire, the rain, the robbers and the dawn.
+2. `Robbers.per`: a very short AI, so that the robbers obey the scenario and nobody else.
+3. `build.py`: makes the temple, the two woods and the triggers, and joins the others to them.
+4. `README.md`: how to play, change and rebuild it.
+
+**The one hard choice** in this night is where your women are. In the woods they bring wood. At the hearth they burn it. Six pairs of hands are never quite enough, and every ninety seconds somebody comes over the grass with a knife.
+
+**How they connect**
+- Six scenario variables. A trigger looks in every second whether somebody stands at the hearth, and sets `KEEPER`. The script reads it, takes the wood and feeds the flame.
+- For rain, robbers and the end, the script raises a variable, and a trigger answers and lowers it again.
+
+**A trap, avoided.** A villager who has cut wood is, for the game, another object than one who has not: the plain woman is number 293, the woodcutter 218. A trigger that looks for 293 at the hearth would miss exactly the women who carry the wood. So ours looks for any civilian.
+'''
+    order = ('flame.xs', 'Robbers.per', 'build.py', 'README.md')
+    a1 += files('flame_of_vesta/first_version', order) + '''
+## Before nightfall
+Run `python build.py`; it stops if the XS checker finds a fault. Then try to neglect the fire on purpose: it should die after not quite three minutes.
+
+I have rehearsed whole nights outside the game: a careful keeper reaches the dawn, a careless one does not, and with no wood there is no hope. Whether your four guards can hold the robbers, only a real night can tell. If they cannot, raise `FIRST_ROBBERS` in `flame.xs`.'''
+    a2 = '''You are right, and it is the harder half of the craft. I gave you a night full of announcements. Now you shall have a night.
+
+## What is gone
+- **The rain**, wholly: from the script, from the triggers, and from the text.
+- **The clock and the number of the flame.** One line stays on the screen: "Keep the flame alive until dawn."
+- **The messages about robbers.** You will see them, or you will not.
+
+## What is new
+**The fire shows itself.** The hearth has between one torch and five. Five is a strong fire. When there is only one, run.
+
+`flame.xs` counts as before, but tells the triggers only when the number of torches should change. `build.py` has five small triggers, one for each size of fire, which clear the hearth and light it anew.
+
+**Two cares in taking things away**
+- To delete something, one must find every place where it lives. Rain had a variable, three settings, two functions and two triggers. If only the triggers had gone, the fire would still have burned faster now and then, and nobody would have known why.
+- The variables that remain keep their old numbers, so there are gaps: 1, 4, 5 and 6. That looks untidy and is quite safe. To renumber them for beauty would mean changing both files at once, for nothing.
+
+**One trap, avoided.** At the border between two sizes, the fire would flicker: fed, burned, fed, burned. So a torch is lit at once, but goes out only when the fire has sunk clearly below its mark.
+
+`Robbers.per` is unchanged.
+'''
+    a2 += files('flame_of_vesta', order) + '''
+## Before the quiet night
+Replace all the files and run `python build.py` again. Then let the fire sink once, and watch the torches go: from three to two after about 75 seconds, and to one a minute later. At three minutes it is dark.
+
+The night is a little easier without the rain. If it has become too easy, raise `WOOD` in `flame.xs` from 3 to 4. That adds no noise, only worry.
+
+*Simplex munditiis*, says Horace of something else entirely: plain, in its elegance.'''
+    return first, a1, second, a2
+
+
 def talk(*turns):
     return json.dumps({'contents': [{'role': ('user', 'model')[i % 2], 'parts': [{'text': t}]} for i, t in enumerate(turns)]}, ensure_ascii=False)
 
 
 def lessons():
-    return [line(*plataea()), line(*seven_hills()), talk(*cincinnatus()), talk(*nile()), talk(*camp()), talk(*vesuvius()), talk(*circus()), talk(*fabius())]
+    return [line(*plataea()), line(*seven_hills()), talk(*cincinnatus()), talk(*nile()), talk(*camp()), talk(*vesuvius()), talk(*circus()), talk(*fabius()),
+            talk(*sphinx()), talk(*teutoburg()), talk(*vesta())]
 
 
 if __name__ == '__main__':

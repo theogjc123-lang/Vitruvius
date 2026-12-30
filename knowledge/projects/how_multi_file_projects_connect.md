@@ -61,3 +61,18 @@ Example: `projects/circus_maximus`. A trigger that must answer more than once lo
 
 ## Difficulty in an AI
 Example: `projects/fabius`. The game counts backwards: easiest 4, easy (Standard) 3, moderate 2, hard 1, hardest 0, extreme -1. So "easy or gentler" is `(difficulty >= easy)`. Let one file read the difficulty and set goals; the others read only the goals. The operator `c:/` rounds to the nearest whole number; `c:z/` cuts the rest off.
+
+## Content in a list, for people who do not program
+Example: `projects/sphinx_of_thebes`. Keep the words in a CSV file and let the build program make one trigger for each line. The script knows only numbers. Check the list and name the faulty line. Excel may write semicolons, an invisible mark at the start, or an encoding that is not UTF-8.
+
+## Several maps from one source
+Example: `projects/teutoburg`. The map script has marks; a list in the build program says what each mark becomes in each variant. Stop the build if a mark and the list do not agree.
+
+## One road for every home
+`create_connect_all_players_land` joins all homes to each other, and lands of the same zone are all joined in `create_connect_land_zones`. `create_connect_to_nonplayer_land` joins homes to neutral lands only; with one neutral land, each home gets one road. The guide reports a bug: it blocks every connection command after it.
+
+## Looking for a villager
+Villagers change their object number with their work (female: 293 plain, 218 woodcutter). Look for the type "civilian" and not for a number, unless they never work.
+
+## Taking something away
+Find every place where it lives: variable, settings, functions, triggers, texts. Remaining variables may keep their numbers; gaps do no harm.
