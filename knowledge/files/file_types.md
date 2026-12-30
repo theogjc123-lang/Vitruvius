@@ -10,7 +10,10 @@
 | `.xs` | text | XS script: calculations and changes during play | many files |
 | `.per` | text | rules for a computer player | many files |
 | `.ai` | empty | partner of the `.per` with the same name | one file |
-| `.json` | text | settings, such as a map's icon | map guide |
+| `.per2` | text | twin of a `.per`, found beside official campaign AIs. Purpose not documented | 26 files; 25 are exact copies of their `.per` |
+| `.json` | text | settings, such as a map's icon; `civTechTrees.json` holds the technology trees | map guide; the tech tree project |
+| `.txt` | text | the game's words: `key-value-strings-utf8.txt`, one for each language | openage |
+| `.palx`, `.pal` | text | tables of colours for pictures and players | openage |
 | triggers | inside a scenario | conditions and effects, made in the editor or by Python | built here |
 
 ## What the game or editor saves
@@ -19,6 +22,7 @@
 | `.aoe2scenario` | binary | Definitive Edition scenario | built and read here |
 | `.scx` | binary | older scenario | the AgeScx library |
 | `.aoe2record` | binary | recorded game, HD 4.6 and later, and DE | read here |
+| `.xsdat` | binary | numbers and text saved by an XS script with `xsCreateFile` | XS reference |
 | `.mgl`, `.mgx`, `.mgz` | binary | older recorded games: Age of Kings, The Conquerors, UserPatch | the mgz library |
 
 ## Game data, pictures and sound
@@ -29,7 +33,11 @@
 | `.slp` | pictures, older games and HD | openage |
 | `.smp`, `.smx` | pictures, early Definitive Edition | openage |
 | `.sld` | pictures, Definitive Edition since build 66692 | sld-extractor; openage |
-| `.dds` | textures | ddstronk, ImageMagick |
+| `.dds` | textures and icons | ddstronk, ImageMagick |
+| `.png`, `.jpg` | a map's icon; a mod's thumbnail | any picture program |
+| `.wav` | sound, older games | any sound program |
+| `.bina` | colour tables and other data inside a `.drs`, older games | openage |
+| `.dll` | the game's words, older games (`language.dll`) | openage |
 | `.wem`, `.bnk` | sound | vgmstream, wwiser |
 
 ## Conversions
@@ -51,7 +59,7 @@
 | JSON | replay | no tool known |
 
 ## Still missing here
-Campaign files (`.aoe2campaign`), language text files, and files that XS writes itself. We have no example or reference for them yet.
+Campaign files (`.aoe2campaign`): we have no example or reference yet. We have references, but no real samples, for language files, `.xsdat`, `.palx`, `.sld`, `.dat` and `.wem`.
 
 ## Faults found in the old lessons
 - "PER format is version-dependent binary." It is plain text.
