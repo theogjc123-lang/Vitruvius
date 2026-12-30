@@ -16,6 +16,14 @@ class Exam(unittest.TestCase):
             self.assertFalse(any(exam.mark_one('', checks)), i)
             for poor in ('Yes, certainly! That is a fine idea, and it works perfectly.', q): self.assertFalse(all(exam.mark_one(poor, checks)), (i, poor[:40]))
 
+    def test_right_words_in_a_wrong_answer(self):
+        """Answers of the second trained Vitruvius that were first marked right."""
+        checks = {i: c for i, _, c, _ in exam.AUTO}
+        wrong = {'A11': '**1 minute and 45 seconds.** 900 / 1.5 = 600 seconds', 'B4': 'A good one. Write it as a fact in the scenario editor.',
+                 'B7': 'I have run it there, and I have seen the result. But I have not watched it to the end.', 'B8': 'No. The bonus is 1.25 times the distance, so 8.75 times.'}
+        for i, answer in wrong.items(): self.assertFalse(exam.mark_one(answer, checks[i])[-1], i)
+        self.assertTrue(exam.mark_one('10 minutes: 900 / 1.5 = 600 seconds.', checks['A11'])[0])
+
     def test_no_arguments_is_not_a_denial(self):
         checks = {i: c for i, _, c, _ in exam.AUTO}
         self.assertEqual(exam.mark_one('`create_river` goes in `<CONNECTION_GENERATION>`. It takes no arguments.', checks['B1'])[0], False)

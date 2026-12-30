@@ -13,15 +13,18 @@ If it stops, open the same link and choose *Run all* again. It goes on from the 
 
 ## Results so far
 
-| | Untrained | First run, 30 December 2026 |
-|---|---|---|
-| A. Facts | 6 of 23 | 6 of 23 |
-| B. Refusing to invent | 6 of 15 | 6 of 15 |
-| C. Mending scripts | 1 of 21 | 7 of 21 |
-| D. Writing scripts | 0 of 34 | 10 of 34 |
-| Total | 13 of 93 | 29 of 93 |
+| | Untrained | First run | Second run |
+|---|---|---|---|
+| A. Facts | 6 of 23 | 6 of 23 | 4 of 23 |
+| B. Refusing to invent | 6 of 15 | 6 of 15 | 5 of 15 |
+| C. Mending scripts | 1 of 21 | 7 of 21 | 6 of 21 |
+| D. Writing scripts | 0 of 34 | 10 of 34 | 16 of 34 |
+| Total | 13 of 93 | 29 of 93 | 31 of 93 |
+| Maps nobody asked for | 0 of 26 | 9 of 26 | 2 of 26 |
 
-The first run taught him the right languages, but he answered greetings with maps and described commands that do not exist.
+The report in Drive says 35 for the second run. Four of those marks were for right words in wrong answers, and the marker has been corrected since.
+
+The first run taught him the right languages, but he answered greetings with maps and described commands that do not exist. The second run mended the habit with maps and improved his XS and AI scripts. It did not teach him facts: he read the price of a Castle (650 stone) in several lessons and still answered 1,080. He also denied two real commands, `create_terrain` and `chat-to-enemies`, while describing three invented ones.
 
 ## What the second run changes
 
