@@ -18,6 +18,8 @@ Built by `scripts/build_id_dictionary.py`, then `scripts/build_userpatch_tables.
 | `rms/custom_real_world_maps.md` | How a map such as Italy gets its shape |
 | `terrain/terrains.csv` | Terrain numbers and names |
 | `ai/*.csv` | AI (`.per`) commands, parameters and their values, strategic numbers, load-if symbols, unit lines, known bugs |
+| `ai/de_ignored.csv` | Strategic numbers airef says DE does not use. `ignored` means the number exists and the game pays it no mind. `absent` means it is not in DE at all. No command and no fact is marked that way: in `commands.csv` the version is the version that added it |
+| `rms/expanded/Arabia.medium.other_resources.other_game.rms` | Official Arabia object list after `GeneratingObjects.inc` is expanded, medium map, ordinary resources, ordinary game type |
 
 ## Rules for using IDs
 

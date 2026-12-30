@@ -1,0 +1,155 @@
+kind,id,name,introduced,de,effective,status,summary
+strategic-number,1,sn-percent-civilian-builders,AoE1,1,0,ignored,"AoE1 only. Controls the normal, formula-based percentage of builders allocated."
+strategic-number,2,sn-percent-civilian-gatherers,AoE1,1,0,ignored,"AoE1 only. Controls the normal, formula-based percentage of gatherers allocated."
+strategic-number,35,sn-minimum-civilian-explorers,AoE1,1,0,ignored,Sets a minimum number of civilian explorers.
+strategic-number,43,sn-minimum-explore-group-size,AoE1,1,0,ignored,Sets the minimum size of land-based soldier exploration groups. A group must meet its minimum size as one of the tasking prerequisites.
+strategic-number,44,sn-maximum-explore-group-size,AoE1,1,0,ignored,Sets the maximum size of land-based soldier exploration groups.
+strategic-number,62,sn-minimum-boat-explore-group-size,AoE1,1,0,ignored,Sets the minimum size of boat exploration groups.
+strategic-number,63,sn-maximum-boat-explore-group-size,AoE1,1,0,ignored,Sets the maximum size of boat exploration groups.
+strategic-number,241,sn-do-not-transport-from-same-zone,AoC,1,0,ignored,Set to 1 to influence transport ship behavior.
+strategic-number,313,sn-remove-units-from-control-groups,DE,1,0,ignored,Unknown. This SN is undocumented.
+strategic-number,315,sn-enable-full-vision,DE,1,0,ignored,Unknown. This SN is undocumented.
+strategic-number,6,sn-percent-soldier-explorers,AoE1,0,0,absent,AoE1 only. Unused.
+strategic-number,7,sn-percent-soldier-defenders,AoE1,0,0,absent,AoE1 only. Unused.
+strategic-number,8,sn-percent-soldier-attackers,AoE1,0,0,absent,AoE1 only. Unused.
+strategic-number,9,sn-cap-soldier-explorers,AoE1,0,0,absent,AoE1 only. Unused.
+strategic-number,10,sn-cap-soldier-defenders,AoE1,0,0,absent,AoE1 only. Unused.
+strategic-number,11,sn-cap-soldier-attackers,AoE1,0,0,absent,AoE1 only. Unused.
+strategic-number,12,sn-percent-boat-explorers,AoE1,0,0,absent,AoE1 only. Unused.
+strategic-number,13,sn-percent-boat-normal,AoE1,0,0,absent,AoE1 only. Unused.
+strategic-number,14,sn-cap-boat-explorers,AoE1,0,0,absent,AoE1 only. Unused.
+strategic-number,15,sn-cap-boat-normal,AoE1,0,0,absent,AoE1 only. Unused.
+strategic-number,17,sn-defense-buffer-violation-size,AoE1,0,0,absent,AoE1 only. Unused.
+strategic-number,21,sn-minimum-sentry-party-size,AoE1,0,0,absent,AoE1 only. Unused.
+strategic-number,23,sn-relic-return-distance,AoE1,0,0,absent,AoE1 only. Sets the distance that relics must be within to be considered returned to the Town Center.
+strategic-number,24,sn-percent-victory-clamp,AoE1,0,0,absent,AoE1 only. Sets the point at which computer players throw everything to the wind and begin to battle a player about to win the game.
+strategic-number,25,sn-minimum-defend-group-size,AoE1,0,0,absent,AoE1 only. Sets the minimum size of land-based defend groups. A group must meet its minimum size as one of the tasking prerequisites.
+strategic-number,27,sn-maximum-sentry-party-size,AoE1,0,0,absent,AoE1 only. Unused.
+strategic-number,28,sn-maximum-defend-group-size,AoE1,0,0,absent,AoE1 only. Sets the maximum size of land-based defend groups.
+strategic-number,29,sn-minimum-peace-like-level,AoE1,0,0,absent,AoE1 only. Sets the level at which computer players must like another player before allying with that player.
+strategic-number,30,sn-percent-health-retreat,AoE1,0,0,absent,AoE1 only. Sets the percentage of hit points that a group can lose (relative to what it started the attack with) before retreating. Must be >= 1 and <= 100.
+strategic-number,31,sn-percent-death-retreat,AoE1,0,0,absent,AoE1 only. Sets the percentage of units that a group can let die (relative to what it started the attack with) before retreating. Must be >= 1 and <= 100.
+strategic-number,33,sn-minimum-soldier-explorers,AoE1,0,0,absent,AoE1 only. Unused.
+strategic-number,37,sn-attack-group-makeup,AoE1,0,0,absent,AoE1 only. Selects the method by which units are assigned into land-based attack groups.
+strategic-number,38,sn-number-defend-groups,AoE1,0,0,absent,Sets the desired number of land-based defend groups.
+strategic-number,39,sn-defend-group-makeup,AoE1,0,0,absent,AoE1 only. Selects the method by which units are assigned into land-based defend groups.
+strategic-number,40,sn-group-fill-method,AoE1,0,0,absent,AoE1 only. Sets the method by which a computer player fills a group of units.
+strategic-number,45,sn-explore-group-makeup,AoE1,0,0,absent,AoE1 only. Selects the method by which units are assigned into land-based soldier exploration groups.
+strategic-number,46,sn-attack-separation-time,AoE1,0,0,absent,AoE1 only. Sets the amount of time that must pass between computer player attacks. Must be >= 0.
+strategic-number,47,sn-attack-coordination,AoE1,0,0,absent,AoE1 only. Selects the type of coordination between computer player attacks. 0 means no coordination. 1 means that one group may attack at a time. 2 means that multiple groups may attack at the same time. Must be >= 0 and <= 2.
+strategic-number,48,sn-attack-response-separation-time,AoE1,0,0,absent,AoE1 only. Sets the amount of time that must pass before units respond to a subsequent enemy attack distress call. Must be >= 0.
+strategic-number,49,sn-retreat-after-target-destroyed,AoE1,0,0,absent,AoE1 only. Selects what happens when a target is destroyed during an attack. 0 means that the attack group will never retreat and will recenter upon their current position. 1 means that the group will retreat if no other target is reachable. 2 means that the group will always retreat when the target is destroyed. 3 means that the group will go into extermination mode; they will explore unexplored territory and attack any enemies units they uncover. Must be >= 0 and <= 3.
+strategic-number,50,sn-gold-defend-priority,AoE1,0,0,absent,Allows gold mines to be added to the targetable sighted objects list.
+strategic-number,51,sn-stone-defend-priority,AoE1,0,0,absent,Allows stone mines to be added to the targetable sighted objects list.
+strategic-number,52,sn-forage-defend-priority,AoE1,0,0,absent,Allows forage bush class objects to be added to the targetable sighted objects list.
+strategic-number,53,sn-choke-point-defend-priority,AoE1,0,0,absent,AoE1 only. Sets the priority of defending choke points.
+strategic-number,54,sn-ruins-defend-priority,AoE1,0,0,absent,AoE1 only. Sets the priority of defending ruins.
+strategic-number,55,sn-relic-defend-priority,AoE1,0,0,absent,Allows relics to be added to the targetable sighted objects list.
+strategic-number,56,sn-town-defend-priority,AoE1,0,0,absent,Allows town centers to be added to the targetable sighted objects list.
+strategic-number,57,sn-defense-distance,AoE1,0,0,absent,Sets the distance at which items (town excluded) are defended.
+strategic-number,64,sn-desired-number-trade-escorts,AoE1,0,0,absent,AoE1 only. Sets the desired number of warboat escorts for tradeboats. Must be >= 0.
+strategic-number,65,sn-desired-number-fish-escorts,AoE1,0,0,absent,AoE1 only. Sets the desired number of warboat escorts for fishing boats. Must be >= 0.
+strategic-number,66,sn-desired-number-transport-escorts,AoE1,0,0,absent,AoE1 only. Sets the desired number of warboat escorts for transports. Must be >= 0.
+strategic-number,67,sn-number-boat-defend-groups,AoE1,0,0,absent,AoE1 only. Sets the desired number of boat defend groups.
+strategic-number,68,sn-minimum-boat-defend-group-size,AoE1,0,0,absent,Sets the minimum size of boat defend groups.
+strategic-number,69,sn-maximum-boat-defend-group-size,AoE1,0,0,absent,Sets the maximum size of boat defend groups.
+strategic-number,70,sn-dock-defend-priority,AoE1,0,0,absent,Allows docks to be added to the targetable sighted objects list.
+strategic-number,71,sn-lock-attack-and-attack-response,AoE1,0,0,absent,AoE1 only. This treats the sn-attack-separation-time and sn-attack-response-separation-time as the same numbers. Must be either 0 or 1.
+strategic-number,77,sn-target-evaluation-distance,AoE1,0,0,absent,AoE1 only. Sets the multiplier used for the distance rating in computer player target evaluation.
+strategic-number,78,sn-target-evaluation-hitpoints,AoE1,0,0,absent,AoE1 only. Sets the multiplier used for the hit point rating in computer player target evaluation.
+strategic-number,79,sn-target-evaluation-damage-capability,AoE1,0,0,absent,AoE1 only. Sets the multiplier used for the damage capability rating in computer player target evaluation.
+strategic-number,80,sn-target-evaluation-kills,AoE1,0,0,absent,AoE1 only. Sets the multiplier used for the kill rating in computer player target evaluation.
+strategic-number,81,sn-target-evaluation-ally-proximity,AoE1,0,0,absent,AoE1 only. Sets the multiplier used for the ally proximity (number of allies in range) rating in computer player target evaluation.
+strategic-number,82,sn-target-evaluation-rof,AoE1,0,0,absent,AoE1 only. Sets the multiplier used for the rate of fire rating in computer player target evaluation.
+strategic-number,83,sn-target-evaluation-randomness,AoE1,0,0,absent,AoE1 only. Sets the multiplier used for the randomness factor in computer player target evaluation.
+strategic-number,84,sn-number-wall-gates,AoE1,0,0,absent,AoE1 only. Sets the number of gates that must be left in the wall around a computer player's town. Must be >= 0.
+strategic-number,85,sn-size-wall-gates,AoE1,0,0,absent,AoE1 only. Sets the size (in tiles) of the gates in the wall around a computer player's town. Must be >= 0.
+strategic-number,88,sn-tactical-update-frequency,AoE1,0,0,absent,AoE1 only. Sets the number of seconds that pass between each tactical AI update. Must be >= 0.
+strategic-number,89,sn-target-evaluation-attack-attempts,AoE1,0,0,absent,AoE1 only. Sets the multiplier used for the attack attempts rating in computer player target evaluation.
+strategic-number,90,sn-target-evaluation-range,AoE1,0,0,absent,AoE1 only. Sets the multiplier used for the range rating in computer player target evaluation.
+strategic-number,91,sn-percent-unit-health-retreat,AoE1,0,0,absent,AoE1 only. Sets the percentage of hit points that a unit can lose (relative to what it started the attack with) before retreating. Must be >= 1 and <= 100.
+strategic-number,92,sn-defend-overlap-distance,AoE1,0,0,absent,AoE1 only. Sets the amount of influence that a defend group has. Defend groups will be assigned so that their circles of influence do not overlap.
+strategic-number,95,sn-scale-percent-health-retreat,AoE1,0,0,absent,AoE1 only. The scaling factor for the percent health retreat. Added to sn-percent-health-retreat when the tactical AI does its scaling. Must be >= -100 and <= 100.
+strategic-number,96,sn-scale-percent-death-retreat,AoE1,0,0,absent,AoE1 only. The scaling factor for the percent health retreat. Added to sn-percent-death-retreat when the tactical AI does its scaling. Must be >= -100 and <= 100.
+strategic-number,97,sn-scale-percent-unit-health-retreat,AoE1,0,0,absent,AoE1 only. The scaling factor for the percent health retreat. Added to sn-percent-unit-health-retreat when the tactical AI does its scaling. Must be >= -100 and <= 100.
+strategic-number,101,sn-build-frequency,AoE1,0,0,absent,AoE1 only. Sets the number of tactical AI updates that pass between each training or research attempt.
+strategic-number,102,sn-attack-separation-time-randomness,AoE1,0,0,absent,AoE1 only. The amount of randomness incorporated into the attack separation time. Must be >= 0 and < sn-attack-separation-time.
+strategic-number,105,sn-save-scenario-information,AoE1,0,0,absent,AoE1 only. Controls whether the learning information is saved at the end of the scenario for a given computer player. Must be 0 (to turn off) or 1 (to turn on).
+strategic-number,113,sn-skip-ages,AoE1,0,0,absent,AoE1 only. Undocumented. Might not have worked in AoE1 either.
+strategic-number,114,sn-number-build-attempts-before-skip,AoE1,0,0,absent,AoE1 only. The maximum number of build attempts a build plan can go through before being put into skip mode.
+strategic-number,115,sn-max-skips-per-attempt,AoE1,0,0,absent,AoE1 only. The maximum number of unbuilt items that can be skipped during any build plan processing before giving up (for being too far ahead of the current position in the plan).
+strategic-number,116,sn-training-rebuilds,AoE1,0,0,absent,AoE1 only. Undocumented. Might not have worked in AoE1 either.
+strategic-number,121,sn-defend-important-group-leaders,AoE1,0,0,absent,AoE1 only. Controls whether or not important attack group leaders are defended by the other group units. A value of 1 has the members defend the leader. A value of 0 does not.
+strategic-number,122,sn-target-evaluation-continent,AoE1,0,0,absent,AoE1 only. Sets the additive value used for the targets on the same continent as the attack group commander. Must be > 0 to influence the computer player toward attacking the units on the same continent or 0 for no special influence.
+strategic-number,123,sn-target-evaluation-siege-weapon,AoE1,0,0,absent,AoE1 only. Sets the additive value used for influencing siege weapons to attack stationary targets (and influencing non-siege weapons not to attack those stationary targets). Must be > 0 to influence the computer player to use siege weapons to attack stationary targets or 0 for no special influence.
+strategic-number,124,sn-tribute-amount,AoE1,0,0,absent,"AoE1 only. Sets the required amount of gold that must be tributed to the computer player. If this is 0, no computer player tributing is monitored for the special system (thus, the normal tribute system is in effect). When this value is > 0, the computer player will expect some gold in tribute."
+strategic-number,125,sn-tribute-chat-frequency,AoE1,0,0,absent,AoE1 only. Sets the frequency (in seconds) of the computer player's chat messages asking for tribute. Must be >= 0.
+strategic-number,126,sn-tribute-chat-randomness,AoE1,0,0,absent,AoE1 only. Sets the randomness (in seconds) of the computer player's chat messages asking for tribute. Must be >= 0 and < sn-tribute-chat-frequency.
+strategic-number,127,sn-tribute-timeout,AoE1,0,0,absent,AoE1 only. Sets the amount of time (in seconds) within which the tribute must take place. Must be >= 0.
+strategic-number,128,sn-tribute-player,AoE1,0,0,absent,AoE1 only. Sets the player ID# of the player the computer player will target for the tribute request. Must be a valid player number for the game.
+strategic-number,129,sn-tribute-success-outcome,AoE1,0,0,absent,"AoE1 only. Controls what happens when the tribute request is fulfilled within the allotted time. If set to 0, nothing happens. If set to 1, the computer player will ally when the tribute amount is paid."
+strategic-number,130,sn-tribute-failure-outcome,AoE1,0,0,absent,"AoE1 only. Controls what happens when the tribute request is not fulfilled within the allotted time. If set to 0, nothing happens. If set to 1, the computer player will go to war when the tribute amount is not paid."
+strategic-number,132,sn-tribute-persistence,AoE1,0,0,absent,"AoE1 only. Controls whether or not the interactive tribute system operates once or forever. A value of 1 makes it last the entire game (i.e. the computer player will continue to demand sn-tribute-amount of gold for the entire game, at intervals roughly equivalent to sn-tribute-chat-frequency from the outcome evaluation). A value of 0 makes the interactive tribute occur one time."
+strategic-number,133,sn-tribute-revoke-on-attack,AoE1,0,0,absent,"AoE1 only. Controls whether or not the computer player rescinds the favorable tribute outcome when the sn-tribute-player attacks the computer player. A value of 1 has the computer player rescind, a value of 0 does not."
+strategic-number,137,sn-town-wall-pattern,AoE1,0,0,absent,AoE1 only. Undocumented. Might have not worked in AoE1 either.
+strategic-number,142,sn-intelligent-gathering,AoE1,0,0,absent,AoE1 only. Controls whether or not the intelligent gathering system is enabled.
+strategic-number,144,sn-target-evaluation-boat,AoE1,0,0,absent,"AoE1 only. Sets the additive value used for influencing land units to attack or not attack boats. Must be > 0 to influence land units to attack boats, 0 for no special influence, and less than 0 for aversion."
+strategic-number,145,sn-number-enemy-objects-required,AoE1,0,0,absent,AoE1 only. The count of the number of enemy objects the computer player must see before dropping the number of civilian explorers down to the minimum level.
+strategic-number,146,sn-number-max-skip-cycles,AoE1,0,0,absent,AoE1 only. Undocumented. Might not work in AoE1 either.
+strategic-number,147,sn-most-needed-resource-look-ahead,AoE1,0,0,absent,AoE1 only. The number of build list objects the computer player will use to look ahead to tabulate the resources required. Only used for the dynamic gathering percentages. Must be >= 0.
+strategic-number,150,sn-max-storage-pits,AoE1,0,0,absent,AoE1 only. The maximum number of storage pits a computer player can build in one game. Must be >= 0.
+strategic-number,151,sn-max-granaries,AoE1,0,0,absent,AoE1 only. The maximum number of granaries a computer player can build in one game. Must be >= 0.
+strategic-number,152,sn-house-overage,AoE1,0,0,absent,AoE1 only. The number of Houses that a computer player will autobuild over the amount needed to support 50 units. Must be >= 0.
+strategic-number,153,unknown-sn-153,AoE1,0,0,absent,AoE1 only. Unused.
+strategic-number,154,unknown-sn-154,AoE1,0,0,absent,AoE1 only. Unused.
+strategic-number,155,sn-build-plan-divisions,AoE1,0,0,absent,AoE1 only. The number of divisions a computer player will place in its build list (used to calculate gathering percentages). Must be >= 1.
+strategic-number,160,sn-max-build-plan-gatherer-percentage,AoE1,0,0,absent,AoE1 only. The maximum percentage of gatherers that a computer player will task based on the pregame requirements of the build plan.
+strategic-number,161,sn-required-first-building,AoE1,0,0,absent,AoE1 only. Controls what building a computer player must place first. 0: No restriction. 1: Either a Storage Pit or a granary. 2: A Storage Pit. 3: A Granary. 4: Both a Storage Pit and a Granary. Exceptions consist of a Town Center and sn-maximum-houses-before-dropsites.
+strategic-number,162,sn-use-player-attacking,AoE1,0,0,absent,AoE1 only. Undocumented. Might not have worked in AoE1 either.
+strategic-number,169,sn-required-forest-tiles,AoE1,0,0,absent,AoE1 only. The minimum number of forest tiles that a computer player must uncover before placing its first lumber camp.
+strategic-number,170,sn-minimum-food,AoE1,0,0,absent,AoE1 only. The minimum amount of food a computer player likes to keep on hand. Must be >= 0.
+strategic-number,171,sn-minimum-wood,AoE1,0,0,absent,AoE1 only. The minimum amount of wood a computer player likes to keep on hand. Must be >= 0.
+strategic-number,172,sn-minimum-stone,AoE1,0,0,absent,AoE1 only. The minimum amount of stone a computer player likes to keep on hand. Must be >= 0.
+strategic-number,173,sn-minimum-gold,AoE1,0,0,absent,AoE1 only. The minimum amount of gold a computer player likes to keep on hand. Must be >= 0.
+strategic-number,174,sn-maximum-houses-before-dropsites,AoE1,0,0,absent,AoE1 only. The maximum number of Houses that can be built before a dropsite is built. Must be >= 0.
+strategic-number,175,sn-specific-build-item-to-build,AoE1,0,0,absent,AoE1 only. A specific build item that should be inserted into the computer player's list. Must be a valid building ID.
+strategic-number,176,sn-specific-build-item-time,AoE1,0,0,absent,AoE1 only. The time (in minutes) that the sn-specific-build-item-to-build should be inserted into. Must be >= 0.
+strategic-number,177,sn-unskippable-item-type,AoE1,0,0,absent,AoE1 only. Allows the computer player to not skip a particular item type during building. Must be a valid building ID.
+strategic-number,178,sn-attack-diplomacy-impact,AoE1,0,0,absent,AoE1 only. The impact (positive or negative) that a computer player injects into his diplomacy system when attacked.
+strategic-number,180,sn-auto-build-houses,AoE1,0,0,absent,AoE1 only. Controls whether the computer player can decide to build its houses by itself. Must be 0 or 1.
+strategic-number,181,sn-upgrade-to-tool-age-asap,AoE1,0,0,absent,AoE1 only. Controls whether or not the computer player will abandon all to upgrade to the Tool Age as soon as it becomes available for research. Must be 0 or 1.
+strategic-number,182,sn-upgrade-to-bronze-age-asap,AoE1,0,0,absent,AoE1 only. Controls whether or not the computer player will abandon all to upgrade to the Bronze Age as soon as it becomes available for research. Must be 0 or 1.
+strategic-number,183,sn-upgrade-to-iron-age-asap,AoE1,0,0,absent,AoE1 only. Controls whether or not the computer player will abandon all to upgrade to the Iron Age as soon as it becomes available for research. Must be 0 or 1.
+strategic-number,184,sn-target-evaluation-time-kill-ratio,AoE1,0,0,absent,AoE1 only. The amount of influence the time to kill a target has in deciding what to attack.
+strategic-number,185,sn-target-evaluation-in-progress,AoE1,0,0,absent,AoE1 only. The amount of influence of continuing to attack a target already under attack.
+strategic-number,186,sn-coop-demand-tribute-interval,AoE1,0,0,absent,AoE1 only. Controls how often the computer player may demand tribute from his computer player allies (in seconds). Must be >= 0.
+strategic-number,187,sn-coop-demand-tribute-maximum,AoE1,0,0,absent,AoE1 only. Controls the maximum amount a computer player may demand from his computer player allies at any one time. Must be >= 1.
+strategic-number,189,sn-aggressiveness,AoE1,0,0,absent,AoE1 only. Unused.
+strategic-number,190,sn-maximum-food,AoE1,0,0,absent,AoE1 only. Controls the maximum amount of food the computer player likes to have on hand. Must be >= 0.
+strategic-number,191,sn-maximum-wood,AoE1,0,0,absent,AoE1 only. Controls the maximum amount of wood the computer player likes to have on hand. Must be >= 0.
+strategic-number,192,sn-maximum-stone,AoE1,0,0,absent,AoE1 only. Controls the maximum amount of stone the computer player likes to have on hand. Must be >= 0.
+strategic-number,193,sn-maximum-gold,AoE1,0,0,absent,AoE1 only. Controls the maximum amount of gold the computer player likes to have on hand. Must be >= 0.
+strategic-number,198,sn-percentage-explore-exterminators,AoE1,0,0,absent,AoE1 only. Determines how many of the computer player's soldier explore groups are set as extermination groups. Must be >= 0 and <= 100.
+strategic-number,199,sn-annoyingness,AoE1,0,0,absent,AoE1 only. Unused.
+strategic-number,200,sn-deception,AoE1,0,0,absent,AoE1 only. Unused.
+strategic-number,201,sn-track-player-history,AoE1,0,0,absent,Doesn't work. Decides whether or not a human player's tendencies are tracked or not.
+strategic-number,202,sn-minimum-dropsite-buffer,AoE1,0,0,absent,AoE1 only. Controls how far away a computer player will keep dropsites in relation to enemy town centers.
+strategic-number,205,sn-auto-build-dropsites,AoE1,0,0,absent,AoE1 only. Controls whether or not the computer player decides how and when to build storage pits and granaries. Must be 0 or 1.
+strategic-number,206,sn-auto-build-farms,AoE1,0,0,absent,AoE1 only. Controls whether or not the computer player can use extra wood to build Farms once all of the build list buildings are constructed. Must be 0 or 1.
+strategic-number,207,sn-auto-build-towers,AoE1,0,0,absent,AoE1 only. Controls whether or not the computer player can use extra stone to build towers. Must be 0 or 1.
+strategic-number,208,sn-auto-build-docks,AoE1,0,0,absent,AoE1 only. Controls whether or not the computer player decides how and when to build Docks. Must be 0 or 1.
+strategic-number,209,sn-auto-build-fishing-boats,AoE1,0,0,absent,AoE1 only. Controls whether or not the computer player decides how and when to build fishing boats. Must be 0 or 1.
+strategic-number,210,sn-auto-build-transports,AoE1,0,0,absent,AoE1 only. Controls whether or not the computer player decides how and when to build transports. Must be 0 or 1.
+strategic-number,211,sn-auto-build-siege-weapons,AoE1,0,0,absent,AoE1 only. Unused.
+strategic-number,212,sn-desired-number-docks,AoE1,0,0,absent,AoE1 only. How many Docks the computer player wants in a given game. Must be >= 0.
+strategic-number,213,sn-desired-number-fishing-boats,AoE1,0,0,absent,AoE1 only. How many fishing boats the computer player wants in a given game. Must be >= 0.
+strategic-number,214,sn-desired-number-transports,AoE1,0,0,absent,AoE1 only. How many transports the computer player wants in a given game. Must be >= 0.
+strategic-number,215,sn-allow-diplomacy-change-on-ally-attack,AoE1,0,0,absent,AoE1 only. Controls whether or not the computer player can change his alliance when attacked by an ally. Must be 0 or 1.
+strategic-number,216,sn-minimum-amount-for-trading,AoE1,0,0,absent,AoE1 only. Controls how much of a resource a computer player must have before using it for trading.
+strategic-number,217,sn-allow-diplomacy-change-on-tribute,AoE1,0,0,absent,AoE1 only. Controls whether or not the computer player will allow his diplomacy to change when he receives tribute from a player. Must be 0 or 1.
+strategic-number,220,sn-max-farms,AoE1,0,0,absent,AoE1 only. Caps the number of Farms a computer player will build. Must be >= 0.
+strategic-number,221,sn-hits-before-alliance-change,AoE1,0,0,absent,AoE1 only. Sets the number of times a computer player will allow his units to be hit by an ally before allowing his diplomacy to be changed.
+strategic-number,222,sn-max-towers,AoE1,0,0,absent,"AoE1 only. Caps the number of towers a computer player will build. Must be >= 0. Starts at 0, changed to 10 after some time has elapsed."
+strategic-number,223,sn-auto-build-warships,AoE1,0,0,absent,AoE1 only. Determines if the computer player is allowed to decide how and when to build warships. Must be 0 or 1.
+strategic-number,224,sn-desired-number-warships,AoE1,0,0,absent,AoE1 only. How many warships the computer player wants in a given game. Must be >= 0.
+strategic-number,287,sn-livestock-defend-priority,UP,0,0,absent,Set to 1 to allow sheep into the targetable sighted objects list.
