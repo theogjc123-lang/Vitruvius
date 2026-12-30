@@ -1,0 +1,257 @@
+/* Orbis: a round land map for Definitive Edition.
+   Made by scripts/make_round_map.py. Change that file, not this one. */
+
+#const OUTSIDE 47  /* black terrain */
+
+<PLAYER_SETUP>
+random_placement
+
+/* The ring pieces must overlap. Percent steps are wider on the largest map, so its pieces are larger. */
+if LUDIKRIS_MAP
+  #const RING_BASE 9
+else
+  #const RING_BASE 5
+endif
+
+<LAND_GENERATION>
+base_terrain GRASS
+
+/* 1. The dam: every point on the circle is written out, and all pieces touch. */
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 97 50 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 97 52 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 97 54 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 97 56 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 96 57 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 96 59 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 96 61 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 95 63 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 95 65 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 94 66 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 93 68 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 93 70 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 92 71 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 91 73 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 90 75 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 89 76 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 88 78 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 87 79 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 86 81 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 85 82 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 83 83 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 82 85 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 81 86 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 79 87 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 78 88 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 76 89 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 75 90 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 73 91 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 71 92 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 70 93 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 68 93 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 66 94 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 65 95 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 63 95 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 61 96 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 59 96 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 57 96 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 56 97 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 54 97 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 52 97 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 50 97 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 48 97 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 46 97 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 44 97 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 43 96 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 41 96 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 39 96 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 37 95 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 35 95 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 34 94 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 32 93 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 30 93 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 29 92 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 27 91 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 25 90 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 24 89 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 22 88 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 21 87 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 19 86 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 18 85 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 17 83 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 15 82 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 14 81 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 13 79 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 12 78 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 11 76 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 10 75 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 9 73 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 8 71 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 7 70 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 7 68 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 6 66 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 5 65 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 5 63 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 4 61 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 4 59 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 4 57 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 3 56 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 3 54 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 3 52 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 3 50 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 3 48 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 3 46 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 3 44 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 4 43 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 4 41 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 4 39 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 5 37 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 5 35 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 6 34 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 7 32 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 7 30 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 8 29 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 9 27 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 10 25 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 11 24 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 12 22 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 13 21 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 14 19 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 15 18 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 17 17 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 18 15 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 19 14 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 21 13 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 22 12 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 24 11 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 25 10 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 27 9 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 29 8 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 30 7 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 32 7 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 34 6 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 35 5 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 37 5 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 39 4 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 41 4 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 43 4 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 44 3 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 46 3 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 48 3 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 50 3 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 52 3 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 54 3 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 56 3 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 57 4 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 59 4 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 61 4 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 63 5 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 65 5 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 66 6 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 68 7 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 70 7 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 71 8 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 73 9 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 75 10 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 76 11 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 78 12 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 79 13 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 81 14 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 82 15 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 83 17 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 85 18 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 86 19 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 87 21 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 88 22 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 89 24 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 90 25 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 91 27 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 92 29 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 93 30 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 93 32 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 94 34 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 95 35 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 95 37 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 96 39 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 96 41 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 96 43 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 97 44 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 97 46 }
+create_land { terrain_type OUTSIDE base_size RING_BASE number_of_tiles 1 clumping_factor 40 land_position 97 48 }
+
+/* 2. The flood: each corner asks for the whole map, but cannot cross the dam. */
+create_land { terrain_type OUTSIDE base_size 1 land_percent 100 land_position 1 1 }
+create_land { terrain_type OUTSIDE base_size 1 land_percent 100 land_position 1 98 }
+create_land { terrain_type OUTSIDE base_size 1 land_percent 100 land_position 98 98 }
+create_land { terrain_type OUTSIDE base_size 1 land_percent 100 land_position 98 1 }
+
+/* 3. Players stand well inside the circle. */
+create_player_lands {
+  terrain_type GRASS
+  base_size 9
+  number_of_tiles 300
+  circle_radius 32 0
+}
+
+<TERRAIN_GENERATION>
+create_terrain FOREST {
+  base_terrain GRASS
+  land_percent 9
+  number_of_clumps 14
+  set_scale_by_groups
+  spacing_to_other_terrain_types 3
+  set_avoid_player_start_areas
+}
+
+<OBJECTS_GENERATION>
+create_object TOWN_CENTER {
+  set_place_for_every_player
+  max_distance_to_players 0
+}
+create_object VILLAGER {
+  set_place_for_every_player
+  min_distance_to_players 6
+  max_distance_to_players 7
+}
+create_object SCOUT {
+  set_place_for_every_player
+  min_distance_to_players 8
+  max_distance_to_players 9
+}
+create_object SHEEP {
+  number_of_objects 4
+  set_place_for_every_player
+  set_gaia_object_only
+  min_distance_to_players 7
+  max_distance_to_players 9
+}
+create_object FORAGE {
+  number_of_objects 6
+  set_tight_grouping
+  set_place_for_every_player
+  set_gaia_object_only
+  min_distance_to_players 10
+  max_distance_to_players 12
+}
+create_object GOLD {
+  number_of_objects 7
+  set_tight_grouping
+  set_place_for_every_player
+  set_gaia_object_only
+  min_distance_to_players 12
+  max_distance_to_players 15
+}
+create_object STONE {
+  number_of_objects 5
+  set_tight_grouping
+  set_place_for_every_player
+  set_gaia_object_only
+  min_distance_to_players 14
+  max_distance_to_players 17
+}
+create_object RELIC {
+  number_of_objects 5
+  set_gaia_object_only
+  terrain_to_place_on GRASS
+  min_distance_to_players 25
+  temp_min_distance_group_placement 20
+}
