@@ -38,7 +38,8 @@ def commands():
         if r['requires']: a += f" Requires: {r['requires']}."
         ctx = f" in <{r['section']}>" if count[n] > 1 else ''
         add('rms_command', src, pick([f'How do I use `{n}`{ctx} in a random map script?', f'Where does `{n}`{ctx} belong in an .rms file, and what does it take?',
-                                      f'Explain the syntax of `{n}`{ctx} for map scripting.'], i), a)
+                                      f'Explain the syntax of `{n}`{ctx} for map scripting.', f'how does {n}{ctx} work', f'where do i put {n}{ctx}?? the game ignores it',
+                                      f'whats {n}{ctx} and how many numbers does it need', f"Someone's map uses `{n}`{ctx}. What does it expect, and where does it go?"], i), a)
 
 
 def strategic_numbers():
@@ -50,7 +51,9 @@ def strategic_numbers():
         if re.fullmatch(r'-?\d+', r['min']) and re.fullmatch(r'-?\d+', r['max']): a += f" Allowed range: {r['min']} to {r['max']}."
         if r['effective'] == '0': a += ' The reference marks it as having no effect, so setting it in Definitive Edition should change nothing.'
         add('ai_strategic_number', 'knowledge/ai/strategic_numbers.csv',
-            pick([f"What does `{r['name']}` do in an AI script?", f"Explain the strategic number `{r['name']}`.", f"In a .per file, what is `{r['name']}` for?"], i), a)
+            pick([f"What does `{r['name']}` do in an AI script?", f"Explain the strategic number `{r['name']}`.", f"In a .per file, what is `{r['name']}` for?",
+                  f"whats {r['name']} do", f"found {r['name']} in someones ai file, what is it?", f"should i touch {r['name']} or leave it alone, what does it even do",
+                  f"I keep seeing `{r['name']}` in AI scripts. Could you tell me what it controls?"], i), a)
 
 
 def ai_commands():
@@ -60,7 +63,9 @@ def ai_commands():
         a = r['summary'] + (' Parameters, in order: ' + ', '.join(f'`{x}`' for x in p) + '.' if p else ' It takes no parameters.')
         a += f" Type: {r['type']}. Introduced in: {r['version']}."
         add('ai_command', 'knowledge/ai/commands.csv',
-            pick([f"What does `{r['command']}` do in a .per file?", f"How is the AI command `{r['command']}` used?"], i), a)
+            pick([f"What does `{r['command']}` do in a .per file?", f"How is the AI command `{r['command']}` used?",
+                  f"what does {r['command']} do", f"how do i use {r['command']} in my ai", f"{r['command']}?", f"Can you explain `{r['command']}` to me? Writing my first AI.",
+                  f"whats the order of the things after {r['command']}"], i), a)
 
 
 def ids(path, thing, kind, limit):
@@ -86,7 +91,9 @@ def ids(path, thing, kind, limit):
             a = f"Definitive Edition has {len(g)} {thing} entries called {name}, so choose by purpose: " + '; '.join(
                 f"{r['id']}" + (f" ({', '.join(x for x in (r['building'], r['civilization'], r['notes']) if x)})" if r['building'] or r['civilization'] or r['notes'] else '') for r in g) + '.'
         a += ' IDs differ between game versions, so check again for older ones.'
-        add(kind, path, pick([f'What is the {thing} ID of {name} in Definitive Edition?', f'I need the DE {thing} ID for {name}.'], i), a)
+        add(kind, path, pick([f'What is the {thing} ID of {name} in Definitive Edition?', f'I need the DE {thing} ID for {name}.',
+                       f'{name.lower()} {thing} id?', f'whats the {thing} id for {name.lower()} in de', f"Quick one: {name}, {thing} ID, DE?", f"hey can u tell me the number for {name.lower()} ({thing}, DE)",
+                       f"What number do I type for {name} in DE? The {thing} one, please."], i), a)
 
 
 def version_traps():
@@ -145,7 +152,8 @@ def writing():
     words = {'GOLD': 'gold mines', 'STONE': 'stone mines', 'FORAGE': 'forage bushes'}
     for i, (o, n, lo, hi) in enumerate((o, n, lo, lo + 5) for o in words for n in (4, 5, 7) for lo in (10, 16)):
         add('write_block', src, pick([f'Give every player a group of {n} {words[o]}, {lo} to {hi} tiles from the town center.',
-            f'Write the RMS for {n} {words[o]} per player between {lo} and {hi} tiles away.'], i),
+            f'Write the RMS for {n} {words[o]} per player between {lo} and {hi} tiles away.', f'need {n} {words[o]} for each player, like {lo}-{hi} tiles from their tc',
+            f'how do i give everyone {n} {words[o]}? not too close, {lo} to {hi} tiles'], i),
             script('<OBJECTS_GENERATION>\n' + res(o, n, lo, hi)) + f'\n`set_gaia_object_only` keeps the {words[o]} neutral, and `set_place_for_every_player` repeats the group for each player.')
     grounds = [('GRASS', 'grassy', 'PINE_FOREST', 'pine'), ('DESERT', 'desert', 'PALM_DESERT', 'palm'), ('DIRT', 'dry', 'FOREST', 'oak')]
     for g, look, f, tree in grounds:
@@ -162,7 +170,9 @@ def writing():
                 s += (f'<TERRAIN_GENERATION>\ncreate_terrain {f} {{\n  base_terrain {g}\n  land_percent 10\n  number_of_clumps 12\n  set_scale_by_groups\n  spacing_to_other_terrain_types 4\n  set_avoid_player_start_areas 11\n}}\n\n'
                       + START + res('FORAGE', 6, 10, 14) + res('GOLD', 7, 11, 16) + res('STONE', 5, 13, 19)
                       + 'create_object SHEEP {\n  number_of_objects 4\n  set_loose_grouping\n  set_gaia_object_only\n  set_place_for_every_player\n  min_distance_to_players 7\n  max_distance_to_players 9\n}\ncreate_object RELIC {\n  number_of_objects 5\n  min_distance_to_players 22\n  temp_min_distance_group_placement 18\n}\n')
-                add('write_map', src, f"Make me {want}{', plus hills' if hills else ''}. Definitive Edition.", ' '.join(x for x in (OPENERS[shape][hills], why) if x) + '\n' + script(s) + '\n' + UNTESTED + CLOSERS[(grounds.index((g, look, f, tree)) * 2 + shape + 5 * hills) % len(CLOSERS)])
+                add('write_map', src, pick([f"Make me {want}{', plus hills' if hills else ''}. Definitive Edition.",
+                    f"can u make {want}{' and hills' if hills else ''}? for DE", f"Me and some friends want to play {want}{', with hills' if hills else ''}. We're on DE. Could you write it?",
+                    f"i want {want}{' with hills too' if hills else ''} (DE)", f"Hello! Would you write {want}{', with a few hills' if hills else ''}, for Definitive Edition? Thank you!"], len(OUT)), ' '.join(x for x in (OPENERS[shape][hills], why) if x) + '\n' + script(s) + '\n' + UNTESTED + CLOSERS[(grounds.index((g, look, f, tree)) * 2 + shape + 5 * hills) % len(CLOSERS)])
 
 
 def fixing():
@@ -187,7 +197,7 @@ def fixing():
             m = re.search(r'(min_distance_to_players|land_percent) (\d+)', good)
             w = why or (f'The commands were under the wrong heading. They belong in `{sec}`.' if level == 'misplaced'
                         else f'`{m[1]}` was missing its number. I used {m[2]}; change it if you had another value in mind.')
-            add('fix_script', src, pick(['What is wrong with this script?', 'My map script misbehaves. Please fix it.', 'Find the mistake:'], i) + f'\n```\n{bad.strip()}\n```', w + '\n' + script(good))
+            add('fix_script', src, pick(['What is wrong with this script?', 'My map script misbehaves. Please fix it.', 'Find the mistake:', 'why wont this work', 'help, the map is broken and i cant see why', 'Been staring at this for an hour. What did I do wrong?'], i + len(OUT)) + f'\n```\n{bad.strip()}\n```', w + '\n' + script(good))
 
 
 commands(); strategic_numbers(); ai_commands()

@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-import map_lessons_1, map_lessons_2  # noqa: E402
+import map_lessons_1, map_lessons_2, map_requests  # noqa: E402
 
 LONG = 100_000
 MODES = [("REGICIDE", "Regicide"), ("KING_OT_HILL", "King of the Hill"), ("KING_OF_THE_HILL", "King of the Hill"),
@@ -114,10 +114,12 @@ CLOSINGS = [
 
 
 def build(source):
+    livelier = dict(line.split(" | ", 1) for line in map_requests.REQUESTS.strip().splitlines())
     rows, sources = {"maps_v1": [], "maps_long_v1": []}, []
     for module in (map_lessons_1, map_lessons_2):
         for line in module.LESSONS.strip().splitlines():
             name, request, intro = line.split(" | ")
+            request = livelier.pop(name, request)
             path = Path(source) / module.FOLDER / name
             text = read_map(path)
             assert "```" not in text, name
@@ -135,6 +137,7 @@ def build(source):
                                               {"role": "model", "parts": [{"text": answer}]}]})
             sources.append([target, len(rows[target]), f"{module.FOLDER}/{name}", who, len(text),
                             hashlib.sha256(text.strip("\n").encode()).hexdigest()])
+    assert not livelier, livelier
     return rows, sources
 
 

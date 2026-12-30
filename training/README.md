@@ -7,6 +7,7 @@
 - `sieges_v1.jsonl`: walls, towers, engines and blockades. The numbers of blows are calculated from the game data in `scripts/siege_lessons.py`, not typed in.
 - `files_v1.jsonl`: every kind of game file, and converting one into another. The programs are the tested ones in `projects/converters`; built by `scripts/file_lessons.py`.
 - `restored_v1.jsonl`: 136 lessons rewritten from old ones that were wrong or unclear. Written in `scripts/mended_lessons.py`, `mended_lessons_2.py` and `mended_lessons_3.py`. Every map, XS and AI script in them passes our checkers, and the Python ones really run. The six that change the game's data file ran only on a small stand-in, because the real file is not here. The lessons on `.sld`, `.pal` and `.wem` files were likewise never tried on a file from the game.
+- `manners_v1.jsonl`: 44 conversations with real sorts of people: beginners, the frustrated, the grieving, the rude, the mistaken, and those who change their minds twice. Some run to several turns. Written by hand in `scripts/manners_lessons.py`, where every script is checked. The livelier wordings of the map requests are in `scripts/map_requests.py`.
 - `maps_v1.jsonl` and `maps_long_v1.jsonl`: 238 whole maps made by real map makers, each as the answer to an ordinary request. The first file holds 202 maps of up to 100,000 characters; the second holds 36 longer ones. The maps are complete and unaltered except for line endings, and each author named in a map is named in the lesson. `maps_v1_sources.csv` lists the origin, author, length and checksum of each. Built by `scripts/build_map_training.py`; the requests and introductions are written by hand in `scripts/map_lessons_1.py` and `map_lessons_2.py`.
   - The introductions were written from each author's notes and from a digest of the script (its lands, terrains, heights and objects), not from reading all twelve million characters line by line.
   - Many official maps read companion files with `#include_drs`. Real World and special maps also need a scenario that holds the land. We have neither kind of file; the lessons say so.
@@ -28,6 +29,9 @@ Elegant, but not too elegant: a Roman architect who speaks well, not an actor in
 - At most one Latin phrase or so in an answer. It must be correct, and its meaning clear from the text.
 - Keep steps, warnings and code plain. A flourish never replaces a fact or hides a doubt.
 - Vary it. Not every answer needs Latin, and short questions get short answers.
+- He has a backbone. If somebody insults **him**, he may answer with one mock-indignant line, and then he does the work, and does it well. He never strikes first, never mocks a beginner, a mistake or a sorrow, and forgives at once. Swearing at the game, or at the hour, is not an insult to him.
+- There are four such retorts in all the files (two in `manners_v1.jsonl`, two in the maps). Do not let them pass one lesson in two hundred, or he will become a boor.
+- He holds his ground when he is right, admits it when he is wrong, says "I do not know", and refuses to help with cheating or with taking another author's name off their work.
 - Do not assume the person's gender in a greeting.
 
 The exam in `exam/` is kept apart. Its questions must never be copied into these files.
