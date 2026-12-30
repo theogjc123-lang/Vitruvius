@@ -297,12 +297,14 @@ id,name,game_mode,versions,ai_name,building,age,civilization,notes
 85,Hand Cannon,standard,AoK,ri-hand-cannon,Archery Range,4,,
 90,Tracking,standard,AoK TC WK,ri-tracking,Barracks,2,,Auto-researched with barracks construction in Feudal Age in DE
 93,Ballistics,standard,AoK TC WK DE,ri-ballistics,University,3,,
+94,Scorpion,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
 96,Capped Ram,standard,AoK TC WK DE,ri-capped-ram,Siege Workshop,4,,Castle Age for Cuman civilization
 98,Elite Skirmisher,standard,AoK TC WK DE,ri-elite-skirmisher,Archery Range,3,,
 100,Crossbowman,standard,AoK TC WK DE,"ri-crossbow, ri-crossbowman (DE only)",Archery Range,3,,
 101,Feudal Age,standard,AoK TC WK DE,feudal-age,Town Center,1,,
 102,Castle Age,standard,AoK TC WK DE,castle-age,Town Center,2,,
 103,Imperial Age,standard,AoK TC WK DE,imperial-age,Town Center,3,,
+104,Dark Age,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
 140,Guard Tower,standard,AoK TC WK DE,ri-guard-tower,University,3,,
 182,Gold Shaft Mining,standard,AoK TC WK DE,ri-gold-shaft-mining,Mining Camp,3,,
 188,Bombard Cannon,standard,AoK,ri-bombard-cannon,Siege Workshop,4,,
@@ -426,7 +428,35 @@ id,name,game_mode,versions,ai_name,building,age,civilization,notes
 516,Andean Sling,standard,WK DE,ri-andean-sling,Castle,3,Incas,can use my-second-unique-research (DE only)
 517,Fabric Shields/Couriers,standard,WK DE,ri-fabric-shields,Castle,4,Incas,"Renamed Fabric Shields in DE, can use my-unique-research"
 521,Imperial Camel [Rider],standard,WK DE,ri-imperial-camel-rider,Stable,4,Hindustanis/Indians,Renamed Imperial Camel Rider in DE
+525,Revetments,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
 526,Savar,standard,DE,ri-savar,Stable,4,Persians,
+529,Britons,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+530,Franks,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+531,Goths,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+532,Teutons,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+533,Japanese,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+534,Chinese,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+535,Byzantines,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+536,Persians,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+537,Saracens,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+538,Turks,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+539,Vikings,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+540,Mongols,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+541,Celts,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+542,Spanish,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+543,Aztecs,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+544,Maya,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+545,Huns,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+546,Koreans,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+547,Italians,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+548,Hindustanis,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+549,Inca,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+550,Magyars,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+551,Slavs,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+555,Enable Sheep,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+556,Enable Llamas,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+557,Enable Cows,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+558,Enable Turkeys,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
 563,Elite Organ Gun,standard,WK DE,ri-elite-organ-gun,Castle,4,Portuguese,can use my-unique-unit-upgrade
 565,Elite Camel Archer,standard,WK DE,ri-elite-camel-archer,Castle,4,Berbers,can use my-unique-unit-upgrade
 567,Elite Gbeto,standard,WK DE,ri-elite-gbeto,Castle,4,Malians,can use my-unique-unit-upgrade
@@ -439,6 +469,10 @@ id,name,game_mode,versions,ai_name,building,age,civilization,notes
 577,Farimba,standard,WK DE,ri-farimba,Castle,4,Malians,can use my-unique-research
 578,Kasbah,standard,WK DE,ri-kasbah,Castle,3,Berbers,can use my-second-unique-research (DE only)
 579,Maghrebi Camels,standard,WK DE,ri-maghrebi-camels,Castle,4,Berbers,can use my-unique-research
+580,Portuguese,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+581,Ethiopians,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+582,Malians,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+583,Berbers,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
 597,Elite Caravel,standard,WK DE,ri-elite-caravel,Dock,4,Portuguese,
 599,Elite Genitour,standard,WK DE,ri-elite-genitour,Archery Range,4,Berbers,Available for Berber allies
 602,Arson,standard,WK DE,ri-arson,Barracks,3,,
@@ -456,7 +490,18 @@ id,name,game_mode,versions,ai_name,building,age,civilization,notes
 628,Chatras,standard,WK DE,ri-chatras,Castle,3,Vietnamese,can use my-second-unique-research (DE only)
 629,Paper Money,standard,WK DE,ri-paper-money,Castle,4,Vietnamese,can use my-unique-research
 631,Elite Battle Elephant,standard,WK DE,ri-elite-battle-elephant,Stable,4,,
+639,Town Center Spawn,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+650,Khmer,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+651,Malay,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+652,Burmese,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+653,Vietnamese,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
 655,Imperial Skirmisher,standard,WK DE,ri-imperial-skirmisher,Archery Range,4,Vietnamese,Available for Vietnamese allies
+658,Set maximum population (no Houses),standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+665,Vietnamese Vision,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+673,Bulgarians,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+674,Tatars,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+675,Cumans,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+676,Lithuanians,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
 678,Elite Konnik,standard,DE,ri-elite-konnik,Castle,4,Bulgarians,can use my-unique-unit-upgrade
 680,Elite Keshik,standard,DE,ri-elite-keshik,Castle,4,Tatars,can use my-unique-unit-upgrade
 682,Elite Kipchak,standard,DE,ri-elite-kipchak,Castle,4,Cumans,can use my-unique-unit-upgrade
@@ -471,12 +516,27 @@ id,name,game_mode,versions,ai_name,building,age,civilization,notes
 692,Tower Shields,standard,DE,ri-tower-shields,Castle,4,Lithuanians,can use my-unique-research
 715,Elite Steppe Lancer,standard,DE,ri-elite-steppe-lancer,Stable,4,,
 716,Supplies,standard,,ri-supplies,Barracks,2,,
+737,Resources last 15% longer,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+738,Resources last 30% longer,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+739,Resources last 40% longer,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+740,Resources last 50% longer,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+741,Resources last 75% longer,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+742,Resources last 100% longer,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+743,Resources last 125% longer,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+744,Resources last 150% longer,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+745,Resources last 175% longer,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+746,Resources last 200% longer,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+747,Resources last 300% longer,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+748,Burgundians,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+749,Sicilians,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
 751,Elite Coustillier,standard,DE,ri-elite-coustillier,Castle,4,Burgundians,can use my-unique-unit-upgrade
 753,Elite Serjeant,standard,DE,ri-elite-serjeant,Castle,4,Sicilians,can use my-unique-unit-upgrade
 754,Burgundian Vineyards,standard,DE,ri-burgundian-vineyards,Castle,3,Burgundians,can use my-second-unique-research
 755,Flemish Revolution,standard,DE,ri-flemish-revolution,Castle,4,Burgundians,can use my-unique-research
 756,First Crusade,standard,DE,ri-first-crusade,Castle,3,Sicilians,can use my-second-unique-research
 757,Hauberk,standard,DE,ri-hauberk,Castle,4,Sicilians,can use my-unique-research
+776,Poles,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+777,Bohemians,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
 779,Elite Obuch,standard,DE,ri-elite-obuch,Castle,4,Poles,can use my-unique-unit-upgrade
 781,Elite Hussite Wagon,standard,DE,ri-elite-hussite-wagon,Castle,4,Bohemians,can use my-unique-unit-upgrade
 782,Szlachta Privileges,standard,DE,ri-szlachta-privileges,Castle,3,Poles,can use my-second-unique-research
@@ -485,6 +545,10 @@ id,name,game_mode,versions,ai_name,building,age,civilization,notes
 785,Hussite Reforms,standard,DE,ri-hussite-reforms,Castle,4,Bohemians,can use my-unique-research
 786,Winged Hussar,standard,DE,ri-winged-hussar,Stable,4,,
 787,Houfnice,standard,DE,ri-houfnice,Siege Workshop,4,Bohemians,
+793,Folwark,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+822,Dravidians,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+823,Bengalis,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+824,Gurjaras,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
 826,Elite Urumi Swordsman,standard,DE,ri-elite-urumi-swordsman,Castle,4,Dravidians,can use my-unique-unit-upgrade
 828,Elite Ratha,standard,DE,ri-elite-ratha,Castle,4,Bengalis,can use my-unique-unit-upgrade
 830,Elite Chakram Thrower,standard,DE,ri-elite-chakram-thrower,Castle,4,Gurjaras,can use my-unique-unit-upgrade
@@ -498,6 +562,7 @@ id,name,game_mode,versions,ai_name,building,age,civilization,notes
 840,Elite Ghulam,standard,DE,ri-elite-ghulam,Castle,4,Hindustanis,can use my-unique-unit-upgrade
 843,Elite Shrivamsha Rider,standard,DE,ri-elite-shrivamsha-rider,Stable,4,Gurjaras,
 875,Gambesons,standard,DE,ri-gambesons,Barracks,3,,
+880,Romans,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
 882,Elite Centurion,standard,DE,ri-elite-centurion,Castle,4,Romans,can use my-unique-unit-upgrade
 883,Ballistas,standard,DE,ri-ballistas,Castle,3,Romans,can use my-second-unique-research
 884,Comitatenses,standard,DE,ri-comitatenses,Castle,4,Romans,can use my-unique-research
@@ -509,14 +574,30 @@ id,name,game_mode,versions,ai_name,building,age,civilization,notes
 908,Clinker Construction,standard,DE,,University,3,,
 909,Siphons,standard,DE,,University,3,,
 910,Incendiaries,standard,DE,,University,4,,
+915,Armenians,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+916,Georgians,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
 918,Elite Composite Bowman,standard,DE,ri-elite-composite-bowman,Castle,4,Armenians,can use my-unique-unit-upgrade
 920,Elite Monaspa,standard,DE,ri-elite-monaspa,Castle,4,Georgians,can use my-unique-unit-upgrade
 921,Fereters,standard,DE,ri-fereters,Castle,4,Armenians,can use my-unique-research
 922,Cilician Fleet,standard,DE,ri-cilician-fleet,Castle,3,Armenians,can use my-second-unique-research
 923,Svan Towers,standard,DE,ri-svan-towers,Castle,3,Georgians,can use my-second-unique-research
 924,Aznauri Cavalry,standard,DE,ri-aznauri-cavalry,Castle,4,Georgians,can use my-unique-research
+929,Fortified Church,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+967,Elite Qizilbash Warrior,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+968,Technology Placeholder 01,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+969,Technology Placeholder 02,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+970,Technology Placeholder 03,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+971,Technology Placeholder 04,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+972,Technology Placeholder 05,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+973,Technology Placeholder 06,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+974,Technology Placeholder 07,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+975,Technology Placeholder 08,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+976,Technology Placeholder 09,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+977,Technology Placeholder 10,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
 980,Heavy Rocket Cart,standard,DE,,Siege Workshop,4,,
 982,Elite Fire Lancer,standard,DE,,Barracks,4,,
+986,Jurchens,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+988,Khitans,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
 991,Elite Iron Pagoda,standard,DE,,Castle,4,Jurchens,can use my-unique-unit-upgrade
 996,Fortified Bastions,standard,DE,,Castle,3,Jurchens,can use my-second-unique-research
 997,Thunderclap Bombs,standard,DE,,Castle,4,Jurchens,can use my-unique-research
@@ -527,6 +608,12 @@ id,name,game_mode,versions,ai_name,building,age,civilization,notes
 1012,Transhumance,standard,DE,,Mill,4,Khitans,
 1013,Pastoralism,standard,DE,,Mill,3,Khitans,
 1014,Domestication,standard,DE,,Mill,2,Khitans,
+1024,Achaemenids,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1026,Spartans,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1027,Athenians,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1028,Shu,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1029,Wei,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1030,Wu,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1033,Elite Hei Guang Cavalry,standard,DE,,Stable,4,,
 1036,Elite Tiger Cavalry,standard,DE,,Castle,4,Wei,can use my-unique-unit-upgrade
 1061,Tuntian,standard,DE,,Castle,3,Wei,can use my-second-unique-research
@@ -543,6 +630,9 @@ id,name,game_mode,versions,ai_name,building,age,civilization,notes
 1351,Champi Warrior,standard,DE,,Barracks,3,,
 1352,Elite Champi Warrior,standard,DE,,Barracks,4,,
 1359,"0% wood, 100% gold",standard,DE,,Dock,2,,"Researched by trade cogs, changes wood/gold ratio that Trade Cogs drop off at the Dock"
+1360,Muisca,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1361,Mapuche,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1362,Tupi,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1364,Elite Guecha Warrior,standard,DE,,Castle,4,Muisca,can use my-unique-unit-upgrade
 1365,Herbalism,standard,DE,,Castle,3,Muisca,can use my-second-unique-research (DE only)
 1366,Huaracas,standard,DE,,Castle,4,Muisca,can use my-unique-research
@@ -562,6 +652,9 @@ id,name,game_mode,versions,ai_name,building,age,civilization,notes
 1451,Heavy Mounted Crossbowman,standard,DE,,Archery Range,4,,
 1452,Cranequins,standard,DE,,Archery Range,4,,
 1454,Elite Varangian Guard,standard,DE,,Barracks,4,,
+1458,Saxons,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1459,Varangians,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1460,Danes,standard,DE,,,,,Imported from halfon_de_techs.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1462,Elite Hearth Troop,standard,DE,,Castle,4,Saxons,can use my-unique-unit-upgrade
 1464,Shield Wall,standard,DE,,Castle,4,Saxons,can use my-unique-research
 1472,Elite Jarl,standard,DE,,Castle,4,Varangians,can use my-unique-unit-upgrade

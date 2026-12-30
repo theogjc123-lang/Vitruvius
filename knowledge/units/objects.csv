@@ -423,6 +423,8 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 1372,Scythe Chariot,return_of_rome,,elite-steppe-lancer,cavalry-class (912),Stable,4,,Requires Wheel
 1574,Nuke Trooper,return_of_rome,,,archery-cannon-class (944),Other,1,,
 1577,Laser Trooper,return_of_rome,,,archery-cannon-class (944),Other,1,,
+0,Moveable Map Revealer A,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1,Imperial Legionary,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 4,Archer,standard,AoK TC WK DE,archer,archery-class (900),Archery Range,2,,
 5,Hand Cannoneer,standard,AoK TC WK DE,hand-cannoneer,archery-cannon-class (944),Archery Range,4,,Requires Chemistry (and Hand Cannon tech for AoK)
 6,Elite Skirmisher,standard,AoK TC WK DE,elite-skirmisher,archery-class (900),Archery Range,3,,Mapuche can train from the settlement with the action-train option of up-target-point
@@ -443,6 +445,7 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 30,Monastery (Feudal Age),standard,AoK TC WK DE,,building-class (903),Buildings,3,,"In DE, dead unit is 1421. The Feudal Age tech upgrades the monastery to this unit, but it's not available unit Castle Age."
 31,"Monastery (Castle Age, Upgraded)",standard,AoK TC WK DE,,building-class (903),Buildings,3,,"In DE, dead unit is 1421. The Castle Age tech upgrades the monastery to this unit."
 32,Monastery (Imperial Age),standard,AoK TC WK DE,,building-class (903),Buildings,4,,"In DE, dead unit is 1421"
+33,Fortress,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 35,Battering Ram,standard,AoK TC WK DE,battering-ram,siege-weapon-class (913),Siege Workshop,3,,
 36,Bombard Cannon,standard,AoK TC WK DE,bombard-cannon,siege-weapon-class (913),Siege Workshop,4,,Requires Chemistry (and Bombard Cannon tech for AoK)
 38,Knight,standard,AoK TC WK DE,knight,cavalry-class (912),Stable,3,,
@@ -461,6 +464,7 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 56,Fisherman (Male),standard,AoK TC WK DE,,villager-class (904),Town Center,1,,Can be counted with villager-fisherman
 57,Fisherman (Female),standard,AoK TC WK DE,,villager-class (904),Town Center,1,,Can be counted with villager-fisherman
 59,Forage Bush,standard,AoK TC WK DE,,forage-class (907),Gaia,1,,
+61,Dolphin,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 63,Fortified Gate (Ascending Closed),standard,AoK TC WK DE,,gate-class (939),Buildings,3,,"In DE, dead unit is 1504"
 64,Gate (Ascending Closed),standard,AoK TC WK DE,gate-ascending-closed,gate-class (939),Buildings,2,,"In DE, dead unit is 1500"
 65,Deer,standard,AoK TC WK DE,,prey-animal-class (909),Gaia,1,,
@@ -474,6 +478,7 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 73,Chu Ko Nu,standard,AoK TC WK DE,chu-ko-nu,archery-class (900),Castle,3,Chinese,Kipchaks also use projectile 510
 74,Militia,standard,AoK TC WK DE,"militiaman, militia (DE only)",infantry-class (906),Barracks,1,,
 75,Man-at-Arms,standard,AoK TC WK DE,man-at-arms,infantry-class (906),Barracks,2,,
+76,Heavy Swordsman,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 77,Long Swordsman,standard,AoK TC WK DE,long-swordsman,infantry-class (906),Barracks,3,,
 78,Gate (Ascending Open),standard,AoK TC WK DE,gate-ascending-open,gate-class (939),Buildings,2,,"In DE, dead unit is 1500"
 79,Watch Tower,standard,AoK TC WK DE,watch-tower,tower-class (952),Buildings,2,,"watch-tower-line doesn't work except in DE, in DE dead unit is 1436"
@@ -492,6 +497,7 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 92,Fortified Gate (Descending Endpieces),standard,AoK TC WK DE,,gate-class (939),Buildings,3,,Each gate has two endpieces that are adjacent to the main gate object.
 93,Spearman,standard,AoK TC WK DE,spearman,infantry-class (906),Barracks,2,,Mapuche can train from the settlement with the action-train option of up-target-point
 95,Gate (Descending Endpieces),standard,AoK TC WK DE,,gate-class (939),Buildings,2,,Each gate has two endpieces that are adjacent to the main gate object.
+96,Hawk,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 101,Stable (Feudal Age),standard,AoK TC WK DE,stable,building-class (903),Buildings,2,,"In DE, dead unit is 1417"
 102,Stone Mine,standard,AoK TC WK DE,,stone-mine-class (908),Gaia,1,,
 103,Blacksmith (Feudal Age),standard,AoK TC WK DE,blacksmith,building-class (903),Buildings,2,,"In DE, dead unit is 1419"
@@ -499,17 +505,20 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 106,Organ Gun,standard,WK,organ-gun,siege-weapon-class (913),Castle,3,Portuguese,
 106,Leif Erikson,standard,DE,,warship-class (922),Heroes,1,,Harbors also use projectiles 512 and 524
 109,Town Center (Dark Age),standard,AoK TC WK DE,town-center,building-class (903),Buildings,1,,"For TC foundations use town-center-foundation (ID 621), In DE dead unit is 1408"
+110,Trade Workshop,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 112,Revealer,standard,AoK TC WK DE,,flag-class (930),Other,1,,This object is a small area of the map that is revealed wherever ranged units are attacking the player
 114,Elite Organ Gun,standard,WK,elite-organ-gun,siege-weapon-class (913),Castle,4,Portuguese,
 116,Market (Castle Age),standard,AoK TC WK DE,,building-class (903),Buildings,3,,"In DE, dead unit is 1423"
 117,Stone Wall,standard,AoK TC WK DE,stone-wall,wall-class (927),Buildings,2,,"In DE, dead unit is 1508"
 118,Builder (Male),standard,AoK TC WK DE,,villager-class (904),Town Center,1,,Can be counted with villager-builder
+119,Fortified Palisade Wall,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 120,Forager (Male),standard,AoK TC WK DE,,villager-class (904),Town Center,1,,Can be counted with villager-forager
 122,Hunter (Male),standard,AoK TC WK DE,,villager-class (904),Town Center,1,,Can be counted with villager-hunter
 123,Lumberjack (Male),standard,AoK TC WK DE,,villager-class (904),Town Center,1,,Can be counted with villager-wood
 124,Stone Miner (Male),standard,AoK TC WK DE,,villager-class (904),Town Center,1,,Can be counted with villager-stone
 125,Monk,standard,AoK TC WK DE,monk,monastery-class (918),Monastery,3,,Can be counted with monk-set
 126,Wolf (Grey),standard,AoK TC WK DE,,predator-animal-class (910),Gaia,1,,
+127,Moveable Map Revealer B,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 128,Trade Cart (Empty),standard,AoK TC WK DE,trade-cart,trade-cart-class (919),Market,2,,"trade-cart is defined as ID 128, but it also counts full trade carts (ID 204)"
 129,Mill (Feudal Age),standard,AoK TC WK DE,,building-class (903),Buildings,2,,"In DE, dead unit is 1404"
 130,Mill (Castle Age),standard,AoK TC WK DE,,building-class (903),Buildings,3,,"In DE, dead unit is 1404"
@@ -519,9 +528,18 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 137,Market (Imperial Age),standard,AoK TC WK DE,,building-class (903),Buildings,4,,"In DE, dead unit is 1424"
 141,Town Center (Castle Age),standard,AoK TC WK DE,,building-class (903),Buildings,3,,"For TC foundations use town-center-foundation (ID 621), In DE dead unit is 1432"
 142,Town Center (Imperial Age),standard,AoK TC WK DE,,building-class (903),Buildings,4,,"For TC foundations use town-center-foundation (ID 621), In DE dead unit is 1433"
+143,Rubble 1 x 1,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+144,Rubble 2 x 2,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+145,Rubble 3 x 3,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+146,Rubble 4 x 4,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+147,Rubble 6 x 6,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+148,Rubble 8 x 8,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+150,Siege Workshop,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 153,Stable (Imperial Age),standard,AoK TC WK DE,,building-class (903),Buildings,4,,"In DE, dead unit is 1418"
 155,Fortified Wall,standard,AoK TC WK DE,fortified-wall,wall-class (927),Buildings,3,,"In DE, dead unit is 1509"
 156,Repairer (Male),standard,AoK TC WK DE,,villager-class (904),Town Center,1,,Can be counted with villager-repairer
+158,Outlaw,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+159,Relic Cart,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 160,Richard the Lionheart,standard,AoK TC WK DE,,cavalry-class (912),Heroes,1,,
 161,The Black Prince,standard,AoK TC WK DE,,cavalry-class (912),Heroes,1,,
 163,Friar Tuck,standard,AoK TC WK DE,,monastery-class (918),Heroes,1,,
@@ -539,9 +557,14 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 175,Gawain,standard,AoK TC WK DE,,cavalry-class (912),Heroes,1,,
 176,Mordred,standard,AoK TC WK DE,,cavalry-class (912),Heroes,1,,
 177,Archbishop,standard,AoK TC WK DE,,monastery-class (918),Heroes,1,,
+179,Trade Workshop,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 183,Elite Caravel,standard,WK,elite-caravel,warship-class (922),Dock,4,Portuguese,
 184,Condottiero (Placeholder),standard,WK,,infantry-class (906),Barracks,4,Italians,"WK only, used only for can-train and train rules"
 185,Slinger,standard,WK DE,slinger,archery-class (900),Archery Range,3,,
+188,Flamethrower,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+190,Fire Tower,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+191,House,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+192,House,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 193,Vlad Dracula,standard,WK DE,,cavalry-class (912),Heroes,1,,"In DE, dead unit is 1617"
 195,Kitabatake,standard,AoK TC WK DE,,infantry-class (906),Heroes,1,,
 196,Minamoto,standard,AoK TC WK DE,,infantry-class (906),Heroes,1,,
@@ -549,6 +572,7 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 198,El Cid,standard,AoK TC WK DE,,infantry-class (906),Heroes,1,,
 199,Fish Trap,standard,AoK TC WK DE,fish-trap,farm-class (949),Buildings,2,,
 200,Robin Hood,standard,AoK TC WK DE,,archery-class (900),Heroes,1,,
+201,Tree,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 202,Wolf (Rabid),standard,AoK TC WK DE,,predator-animal-class (910),Gaia,1,,
 203,Camel Archer,standard,WK,camel-archer,cavalry-archer-class (936),Castle,3,Berbers,
 203,Vasco da Gama,standard,DE,,warship-class (922),Heroes,1,,
@@ -568,42 +592,96 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 223,Alaric the Goth,standard,DE,,cavalry-class (912),Heroes,1,,
 230,Elite Genitour,standard,WK,elite-genitour,cavalry-archer-class (936),Archery Range,4,Berbers,"In WK, must use ID 732 for can-train and train commands"
 230,King Bela IV,standard,DE,,king-class (959),Heroes,1,,
+231,Aqueduct,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 232,Woad Raider,standard,AoK TC WK DE,woad-raider,infantry-class (906),Castle,3,Celts,
 234,Guard Tower,standard,AoK TC WK DE,guard-tower,tower-class (952),Buildings,3,,"watch-tower-line doesn't work except in DE, In DE, dead unit is 1437"
 235,Keep,standard,AoK TC WK DE,keep,tower-class (952),Buildings,4,,"watch-tower-line doesn't work except in DE, In DE, dead unit is 1438"
 236,Bombard Tower,standard,AoK TC WK DE,bombard-tower,tower-class (952),Buildings,4,,"Requires Chemistry, in DE dead unit is 1439"
 239,War Elephant,standard,AoK TC WK DE,war-elephant,cavalry-class (912),Castle,3,Persians,
+241,Cracks,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+248,Pile of Stone,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 250,Longboat,standard,AoK TC WK DE,longboat,warship-class (922),Dock,3,Vikings,Harbors also use projectiles 512 and 525
+251,Amphitheatre,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+252,Pile of Gold,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+253,Empty,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+254,Empty,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+255,Empty,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+256,Empty,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+257,Empty,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+258,Empty,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 259,Farmer (Male),standard,AoK TC WK DE,,villager-class (904),Town Center,1,,Can be counted with villager-farmer
 260,Gbeto,standard,WK,gbeto,infantry-class (906),Castle,3,Malians,
+261,Empty,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+262,Pile of Food,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+263,Colosseum,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 274,Flare,standard,AoK TC WK DE,flare,miscellaneous-class (911),Other,1,,Placed on map when flare is sent.
+275,Imperial Centurion,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 276,Wonder,standard,AoK TC WK DE,wonder,building-class (903),Buildings,4,,"In DE, dead unit is 1445"
+278,Dead Fish Trap,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 279,Scorpion,standard,AoK TC WK DE,scorpion,scorpion-class (955),Siege Workshop,3,,
 280,Mangonel,standard,AoK TC WK DE,mangonel,siege-weapon-class (913),Siege Workshop,3,,
 281,Throwing Axeman,standard,AoK TC WK DE,throwing-axeman,infantry-class (906),Castle,3,Franks,
 282,Mameluke,standard,AoK TC WK DE,mameluke,cavalry-class (912),Castle,3,Saracens,
 283,Cavalier,standard,AoK TC WK DE,cavalier,cavalry-class (912),Stable,4,,
+284,Tree TD,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 285,Relic,standard,AoK TC WK DE,,relic-class (942),Gaia,1,,
 286,Monk with Relic,standard,AoK TC WK DE,monk-with-relic,monk-with-relic-class (943),Monastery,3,,Monks change to this unit ID when carrying relics
 291,Samurai,standard,AoK TC WK DE,samurai,infantry-class (906),Castle,3,Japanese,
 293,Villager (Female),standard,AoK TC WK DE,,villager-class (904),Town Center,1,,"Can be counted with villager-base, which will only include attacking villagers or villagers never assigned to a task"
+299,Bandit,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+301,"Grass Patch, Green",standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 302,Bush A,standard,DE,,tree-class (915),Gaia,1,,
+303,Seagulls,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+304,Bonfire,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 305,Llama A (Brown),standard,WK DE,,livestock-class (958),Gaia,1,,
+306,Black Tile,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 307,Cuauhtemoc,standard,WK DE,,infantry-class (906),Heroes,1,,"In DE, dead unit is 1117"
+310,Mountain 1,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+311,Mountain 2,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 329,Camel [Rider],standard,AoK TC WK DE,"camel, camel-rider (DE only)",cavalry-class (912),Stable,3,,
 330,Heavy Camel [Rider],standard,AoK TC WK DE,"heavy-camel, heavy-camel-rider (DE only)",cavalry-class (912),Stable,3,,
 331,Trebuchet (Packed),standard,AoK TC WK DE,trebuchet,packed-trebuchet-class (951),Castle,4,,
+332,Flare,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+333,Deer,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+334,Flowers 1,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+335,Flowers 2,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+336,Flowers 3,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+337,Flowers 4,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+338,Path 4,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+339,Path 1,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+340,Path 2,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+341,Path 3,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+345,Ruins,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+347,Test String,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 348,Bamboo Forest Tree,standard,AoK TC WK DE,,tree-class (915),Gaia,1,,
 349,Oak Forest Tree,standard,AoK TC WK DE,,tree-class (915),Gaia,1,,
 350,Pine Forest Tree,standard,AoK TC WK DE,,tree-class (915),Gaia,1,,
 351,Palm Forest Tree,standard,AoK TC WK DE,,tree-class (915),Gaia,1,,
 354,Forager (Female),standard,AoK TC WK DE,,villager-class (904),Town Center,1,,Can be counted with villager-forager
+357,Dead Farm,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 358,Pikeman,standard,AoK TC WK DE,pikeman,infantry-class (906),Barracks,3,,Mapuche can train from the settlement with the action-train option of up-target-point
 359,Halberdier,standard,TC WK DE,halberdier,infantry-class (906),Barracks,4,,Mapuche can train from the settlement with the action-train option of up-target-point
+361,Norse Warrior,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+370,City Wall,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+389,Sea Rocks 1,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+396,Sea Rocks 2,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+399,Tree A,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+400,Tree B,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+401,Tree C,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+402,Tree D,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+403,Tree E,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+404,Tree F,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+405,Tree G,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+406,Tree H,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+407,Tree I,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+408,Tree J,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+409,Tree K,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+410,Tree L,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 411,Forest Tree,standard,AoK TC WK DE,,tree-class (915),Gaia,1,,
 412,Elephant,standard,WK,,predator-animal-class (910),Gaia,1,,
 413,Snow Pine Tree,standard,TC WK DE,,tree-class (915),Gaia,1,,
 414,Jungle Tree,standard,TC WK DE,,tree-class (915),Gaia,1,,
+415,Stump,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 418,Elite Gbeto,standard,WK,elite-gbeto,infantry-class (906),Castle,4,Malians,
 418,Henry the Lion,standard,DE,,cavalry-class (912),Heroes,1,,
 420,Cannon Galleon,standard,AoK TC WK DE,cannon-galleon,warship-class (922),Dock,4,,Requires Chemistry
@@ -622,6 +700,8 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 440,Petard,standard,TC WK DE,petard,petard-class (935),Castle,3,,
 441,Hussar,standard,TC WK DE,hussar,scout-cavalry-class (947),Stable,4,,Starting hussars in scenarios are cavalry-class
 442,Galleon,standard,AoK TC WK DE,galleon,warship-class (922),Dock,4,,War wagons also use projectiles 373 and 471
+444,Town Center (Packed),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+445,Poenari Castle,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 448,Scout Cavalry,standard,AoK TC WK DE,scout-cavalry,scout-cavalry-class (947),Stable,2,,
 450,Great Fish (Marlin),standard,AoK TC WK DE,,ocean-fish-class (905),Gaia,1,,Marlin leaps from right to left
 451,Great Fish (Marlin),standard,AoK TC WK DE,,ocean-fish-class (905),Gaia,1,,Marlin leaps from left to right
@@ -636,19 +716,23 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 464,House (Castle Age),standard,AoK TC WK DE,,building-class (903),Buildings,3,,"In DE, dead unit is 1435"
 465,House (Imperial Age),standard,AoK TC WK DE,,building-class (903),Buildings,4,,"In DE, dead unit is 1435"
 467,Fire Ship (WK),standard,WK,,warship-class (922),Dock,3,,
+472,Loot,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 473,Two-Handed Swordsman,standard,AoK TC WK DE,two-handed-swordsman,infantry-class (906),Barracks,4,,
 474,Heavy Cavalry Archer,standard,AoK TC WK DE,heavy-cavalry-archer,cavalry-archer-class (936),Archery Range,4,,
 481,"Town Center (Annex 1, Castle Age)",standard,AoK TC WK DE,,building-class (903),Buildings,3,,"This is the graphics of the main part of the TC. This graphic is stacked on top of the main TC object. It is located offset of the main TC object by (1, -1), i.e. one tile north."
 482,"Town Center (Annex 2, Castle Age)",standard,AoK TC WK DE,,building-class (903),Buildings,3,,"This is the graphics of the pillers supporting the left and right sides of the TC. The graphics are stacked on top of the main TC object. It is located offset of the main TC object by (-1, 0), i.e. 1 tile SW."
 483,"Town Center (Annex 3, Castle Age)",standard,AoK TC WK DE,,building-class (903),Buildings,3,,"This is the graphics of the left and right sides of the TC. The graphics are stacked on top of the main TC object. It is located offset of the main TC object by (-1, 1), i.e. 1 tile south."
+484,Town Center,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 486,Bear (Brown),standard,WK DE,,predator-animal-class (910),Gaia,1,,
 487,Gate (Ascending Foundation),standard,AoK TC WK DE,"gate, / gate-ascending",gate-class (939),Buildings,2,,"In DE, dead unit is 1406"
 488,Fortified Gate (Ascending Foundation),standard,AoK TC WK DE,,gate-class (939),Buildings,3,,"In DE, dead unit is 1407"
 490,Gate (Descending Foundation),standard,AoK TC WK DE,gate-descending,gate-class (939),Buildings,2,,"In DE, dead unit is 1408"
 491,Fortified Gate (Descending Foundation),standard,AoK TC WK DE,,gate-class (939),Buildings,3,,"In DE, dead unit is 1409"
 492,Arbalest,standard,AoK TC WK DE,"arbalest, arbalester (DE only)",archery-class (900),Archery Range,4,,Renamed Arbalester in DE
+493,Heavy Crossbowman,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 494,Siege Tower,standard,WK,,siege-weapon-class (913),Siege Workshop,3,,cmdid 12 is cmdid-siege-tower. cmdid-siege-tower must be defined in your AI script before it can be used.
 498,Barracks (Feudal Age),standard,AoK TC WK DE,,building-class (903),Buildings,2,,"In DE, dead unit is 1413"
+499,Torch A,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 527,Demolition Raft,standard,WK,demo-raft,warship-class (922),Dock,2,,"In WK, the Demolition Raft has the same ID as the AoC Demolition Ship, and it's defined as ""demolition-ship"""
 527,Demolition Ship (non-WK),standard,AoK TC DE,demolition-ship,warship-class (922),Dock,3,,
 528,Heavy Demolition Ship,standard,AoK TC WK DE,heavy-demolition-ship,warship-class (922),Dock,4,,
@@ -682,6 +766,7 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 569,Paladin,standard,AoK TC WK DE,paladin,cavalry-class (912),Stable,4,,
 579,Gold Miner (Male),standard,AoK TC WK DE,,villager-class (904),Town Center,1,,Can be counted with villager-gold
 581,Gold Miner (Female),standard,AoK TC WK DE,,villager-class (904),Town Center,1,,Can be counted with villager-gold
+583,Genitour,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 584,Mining Camp (Dark Age),standard,AoK TC WK DE,mining-camp,building-class (903),Buildings,1,,"In DE, dead unit is 1410"
 585,Mining Camp (Feudal Age),standard,AoK TC WK DE,,building-class (903),Buildings,2,,"In DE, dead unit is 1410"
 586,Mining Camp (Castle Age),standard,AoK TC WK DE,,building-class (903),Buildings,3,,"In DE, dead unit is 1410"
@@ -690,17 +775,33 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 590,Shepherd (Female),standard,AoK TC WK DE,,villager-class (904),Town Center,1,,Can be counted with villager-shepherd
 592,Shepherd (Male),standard,AoK TC WK DE,,villager-class (904),Town Center,1,,Can be counted with villager-shepherd
 594,Sheep,standard,AoK TC WK DE,,livestock-class (958),Gaia,1,,ID 595 is the dead sheep after all food has been gathered. Slaughtered sheep that still have food remain as ID 594.
+596,Elite Genitour,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+597,Town Center,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 598,Outpost,standard,AoK TC WK DE,outpost,building-class (903),Buildings,1,,"In DE, dead unit is 1405"
+599,Cathedral,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+600,Flag A,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+601,Flag B,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+602,Flag C,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+603,Flag D,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+604,Flag E,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+605,Bridge A--Top,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+606,Bridge A--Middle,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+607,Bridge A--Bottom,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+608,Bridge B--Top,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+609,Bridge B--Middle,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+610,Bridge B--Bottom,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 611,"Town Center (Annex 1, Imperial Age)",standard,AoK TC WK DE,,building-class (903),Buildings,4,,"This is the graphics of the main part of the TC. This graphic is stacked on top of the main TC object. It is located offset of the main TC object by (1, -1), i.e. one tile north."
 612,"Town Center (Annex 2, Castle Age)",standard,AoK TC WK DE,,building-class (903),Buildings,1,,"This is the graphics of the pillers supporting the left and right sides of the TC. The graphics are stacked on top of the main TC object. It is located offset of the main TC object by (-1, 0), i.e. 1 tile SW."
 613,"Town Center (Annex 3, Imperial Age)",standard,AoK TC WK DE,,building-class (903),Buildings,4,,"This is the graphics of the left and right sides of the TC. The graphics are stacked on top of the main TC object. It is located offset of the main TC object by (-1, 1), i.e. 1 tile south."
 614,"Town Center (Annex 1, Feudal Age)",standard,AoK TC WK DE,,building-class (903),Buildings,2,,"This is the graphics of the main part of the TC. This graphic is stacked on top of the main TC object. It is located offset of the main TC object by (1, -1), i.e. one tile north."
 615,"Town Center (Annex 2, Feudal Age)",standard,AoK TC WK DE,,building-class (903),Buildings,2,,"This is the graphics of the pillers supporting the left and right sides of the TC. The graphics are stacked on top of the main TC object. It is located offset of the main TC object by (-1, 0), i.e. 1 tile SW."
 616,"Town Center (Annex 3, Feudal Age)",standard,AoK TC WK DE,,building-class (903),Buildings,2,,"This is the graphics of the left and right sides of the TC. The graphics are stacked on top of the main TC object. It is located offset of the main TC object by (-1, 1), i.e. 1 tile south."
+617,Town Center,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 618,"Town Center (Annex 1, Dark Age)",standard,AoK TC WK DE,,building-class (903),Buildings,1,,"This is the graphics of the main part of the TC. This graphic is stacked on top of the main TC object. It is located offset of the main TC object by (1, -1), i.e. one tile north."
 619,"Town Center (Annex 2, Dark Age)",standard,AoK TC WK DE,,building-class (903),Buildings,1,,"This is the graphics of the pillers supporting the left and right sides of the TC. The graphics are stacked on top of the main TC object. It is located offset of the main TC object by (-1, 0), i.e. 1 tile SW."
 620,"Town Center (Annex 3, Dark Age)",standard,AoK TC WK DE,,building-class (903),Buildings,1,,"This is the graphics of the left and right sides of the TC. The graphics are stacked on top of the main TC object. It is located offset of the main TC object by (-1, 1), i.e. 1 tile south."
 621,Town Center (Foundation),standard,AoK TC WK DE,town-center-foundation,building-class (903),Buildings,1,,"In DE, dead unit is 1408"
+623,Rock 1,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 624,Pavilion A,standard,AoK TC WK DE,,building-class (903),Buildings,1,,"In DE, dead unit is 1476"
 625,Pavilion C,standard,AoK TC WK DE,,building-class (903),Buildings,1,,"In DE, dead unit is 1478"
 626,Pavilion B,standard,AoK TC WK DE,,building-class (903),Buildings,1,,"In DE, dead unit is 1477"
@@ -708,6 +809,7 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 632,Frankish Paladin,standard,AoK TC WK DE,,cavalry-class (912),Heroes,1,,
 634,Sieur de Metz,standard,AoK TC WK DE,,cavalry-class (912),Heroes,1,,
 636,Sieur Bertrand,standard,AoK TC WK DE,,cavalry-class (912),Heroes,1,,
+637,Temple of Heaven,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 638,Duke D'Alençon,standard,AoK TC WK DE,,cavalry-class (912),Heroes,1,,
 639,Penguin,standard,WK DE,,infantry-class (906),Other,1,,Hey scripter!
 640,La Hire,standard,AoK TC WK DE,,infantry-class (906),Heroes,1,,Wishes to kill something
@@ -718,6 +820,7 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 650,Jean Bureau,standard,AoK TC WK DE,,siege-weapon-class (913),Heroes,1,,
 652,Sir John Fastolf,standard,AoK TC WK DE,,cavalry-class (912),Heroes,1,,
 653,Demolition Ship (WK),standard,WK,,warship-class (922),Dock,3,,
+655,Mosque,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 659,Gate (Horizontal Closed),standard,AoK TC WK DE,gate-horizontal-closed,gate-class (939),Buildings,2,,"In DE, dead unit is 1502"
 660,Fortified Gate (Horizontal Closed),standard,AoK TC WK DE,,gate-class (939),Buildings,3,,"In DE, dead unit is 1506"
 661,Gate (Horizontal Open),standard,AoK TC WK DE,gate-horizontal-open,gate-class (939),Buildings,2,,"In DE, dead unit is 1502"
@@ -741,9 +844,13 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 684,The Accursed Tower,standard,AoK TC WK DE,,tower-class (952),Buildings,1,,"In DE, dead unit is 1494"
 685,The Tower of Flies,standard,AoK TC WK DE,,tower-class (952),Buildings,1,,"In DE, dead unit is 1495"
 686,Archer of the Eyes,standard,AoK TC WK DE,,archery-class (900),Heroes,1,,
+688,Piece of the True Cross,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+689,Pyramid,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+690,Dome of the Rock,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 691,Elite Cannon Galleon,standard,AoK TC WK DE,elite-cannon-galleon,warship-class (922),Dock,4,,Requires Chemistry
 692,Berserk,standard,AoK TC WK DE,berserk,infantry-class (906),Castle,3,Vikings,
 694,Elite Berserk,standard,AoK TC WK DE,elite-berserk,infantry-class (906),Castle,4,Vikings,
+696,Great Pyramid,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 698,Subotai,standard,AoK TC WK DE,,cavalry-archer-class (936),Heroes,1,,"In DE, dead unit is 1618"
 700,Hunting Wolf,standard,AoK TC WK DE,,infantry-class (906),Heroes,1,,
 701,Onager (WK),standard,WK,,siege-weapon-class (913),Siege Workshop,4,,
@@ -753,6 +860,9 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 705,Cow (Black and White),standard,WK DE,,livestock-class (958),Gaia,1,,
 706,Saboteur,standard,AoK TC WK DE,,petard-class (935),Heroes,1,,
 707,Ornlu the Wolf,standard,AoK TC WK DE,,predator-animal-class (910),Heroes,1,,
+709,Cactus,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+710,Skeleton,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+711,Rugs,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 712,Yurt A,standard,AoK TC WK DE,,building-class (903),Buildings,1,,"In DE, dead unit is 1447"
 713,Yurt B,standard,AoK TC WK DE,,building-class (903),Buildings,1,,"In DE, dead unit is 1448"
 714,Yurt C,standard,AoK TC WK DE,,building-class (903),Buildings,1,,"In DE, dead unit is 1449"
@@ -761,14 +871,28 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 717,Yurt F,standard,AoK TC WK DE,,building-class (903),Buildings,1,,"In DE, dead unit is 1452"
 718,Yurt G,standard,AoK TC WK DE,,building-class (903),Buildings,1,,"In DE, dead unit is 1453"
 719,Yurt H,standard,AoK TC WK DE,,building-class (903),Buildings,1,,"in DE, dead unit is 1454"
+720,Nine Bands,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+721,Shipwreck A,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+722,Shipwreck B,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+723,Crater,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 725,Jaguar Warrior,standard,TC WK DE,"jaguar-man, jaguar-warrior (DE only)",infantry-class (906),Castle,3,Aztecs,
 726,Elite Jaguar Warrior,standard,TC WK DE,"elite-jaguar-man, elite-jaguar-warrior (DE only)",infantry-class (906),Castle,4,Aztecs,
+728,"Ice, Navigable",standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 729,God's Own Sling (Packed),standard,AoK TC WK DE,,packed-trebuchet-class (951),Heroes,1,,
 730,Bad Neighbor (Packed),standard,AoK TC WK DE,,packed-trebuchet-class (951),Heroes,1,,
 731,Genghis Khan,standard,AoK TC WK DE,,cavalry-archer-class (936),Heroes,1,,
 732,Genitour (Placeholder),standard,WK,,cavalry-archer-class (936),Archery Range,3,,No longer required for DE. Used only in WK for can-train and train rules.
 733,Emperor in a Barrel,standard,AoK TC WK DE,,king-class (959),Heroes,1,,
 734,Feitoria,standard,WK,feitoria,building-class (903),Buildings,4,Portuguese,"In DE, dead unit is 1446"
+737,Bamboo Stump,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+738,Bridge A--Cracked,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+739,Bridge A--Broken Top,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+740,Bridge A--Broken Bottom,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+741,Bridge B--Cracked,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+742,Bridge B--Broken Top,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+743,Bridge B--Broken Bottom,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+744,Mountain 3,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+745,Mountain 4,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 748,Cobra Car,standard,AoK TC WK DE,,siege-weapon-class (913),Other,1,,
 749,Cusi Yupanqui,standard,DE,,infantry-class (906),Heroes,1,,
 751,Eagle Scout (non-TC)/ / Eagle Warrior (TC),standard,TC WK DE,eagle-warrior,infantry-class (906),Barracks,2/3,,"Available in Castle Age in TC, renamed Eagle Scout in DE and moved to Feudal Age"
@@ -776,6 +900,7 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 753,Eagle Warrior,standard,WK DE,heavy-eagle-warrior,infantry-class (906),Barracks,3,,This is not the same as the base eagle warrior in The Conquerors.
 755,Tarkan,standard,TC WK DE,tarkan,cavalry-class (912),Castle,3,Huns,Can be counted with tarkan-set
 757,Elite Tarkan,standard,TC WK DE,elite-tarkan,cavalry-class (912),Castle,4,Huns,Can be counted with tarkan-set
+758,Burned Building A,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 759,Huskarl (Barracks),standard,TC WK DE,,infantry-class (906),Barracks,3,Goths,Can be counted with huskarl-set. Only used to train the huskarl line from the barracks.
 760,Ballista Elephant,standard,WK,ballista-elephant,cavalry-class (912),Castle,3,Khmer,
 761,Elite Huskarl (Barracks),standard,TC WK DE,,infantry-class (906),Barracks,4,Goths,Can be counted with huskarl-set. Use ID 759 to train the huskarl line from the barracks.
@@ -788,11 +913,14 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 774,Battle Elephant,standard,WK,battle-elephant,cavalry-class (912),Stable,3,,
 775,Missionary,standard,TC WK DE,missionary,monastery-class (918),Monastery,3,Spanish,
 777,Attila the Hun,standard,TC WK DE,,cavalry-class (912),Heroes,1,,"In DE, dead unit is 1619"
+778,Canoe,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 779,Bleda the Hun,standard,TC WK DE,,cavalry-class (912),Heroes,1,,"In DE, dead unit is 1371"
 781,Pope Leo I,standard,TC WK DE,,monastery-class (918),Heroes,1,,
 782,Elite Rattan Archer,standard,WK,elite-rattan-archer,archery-class (900),Castle,4,Vietnamese,
 783,Scythian Wild Woman,standard,TC WK DE,,infantry-class (906),Heroes,1,,
 784,Rattan Archer,standard,WK,rattan-archer,archery-class (900),Castle,3,Vietnamese,
+785,Sea Tower,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+788,Sea Wall,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 789,Palisade Gate (Ascending Closed),standard,WK DE,,gate-class (939),Buildings,1,,"In DE, dead unit is 1440"
 790,Palisade Gate (Ascending Open),standard,WK DE,,gate-class (939),Buildings,1,,"In DE, dead unit is 1440"
 791,Palisade Gate (Ascending Endpieces),standard,WK DE,,gate-class (939),Buildings,1,,Each gate has two endpieces that are adjacent to the main gate object.
@@ -809,12 +937,24 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 802,Palisade Gate (Vertical Open),standard,WK DE,,gate-class (939),Buildings,1,,"In DE, dead unit is 1444"
 803,Palisade Gate (Vertical Endpieces),standard,WK DE,,gate-class (939),Buildings,1,,Each gate has two endpieces that are adjacent to the main gate object.
 804,Palisade Gate (Vertical Foundation),standard,WK DE,,gate-class (939),Buildings,1,,"In DE, dead unit is 1406"
+805,Dock,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+806,Dock,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+807,Dock,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+808,Dock,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+809,Stump,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+810,Iron Boar,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 811,Elite Arambai,standard,WK,elite-arambai,cavalry-cannon-class (923),Castle,4,Burmese,
 812,Jaguar,standard,TC WK DE,,predator-animal-class (910),Gaia,1,,
 814,Horse A,standard,TC WK DE,,controlled-animal-class (961),Other,1,,Can be controlled.
+816,Macaw,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+818,Plant,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+819,Sign,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+820,Grave,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+821,Head,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 822,Javelina,standard,TC WK DE,,predator-animal-class (910),Gaia,1,,
 823,Arambai,standard,WK,arambai,cavalry-cannon-class (923),Castle,3,Burmese,
 824,El Cid Campeador,standard,TC WK DE,,cavalry-class (912),Heroes,1,,
+825,Amazon Warrior,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 826,Monument,standard,TC WK DE,,monument-class (901),Buildings,1,,
 827,War Wagon,standard,TC WK DE,war-wagon,cavalry-archer-class (936),Castle,3,Koreans,Galleons also use projectiles 373 and 471
 829,Elite War Wagon,standard,TC WK DE,elite-war-wagon,cavalry-archer-class (936),Castle,4,Koreans,Galleons also use projectiles 373 and 472
@@ -826,19 +966,35 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 836,Karambit Warrior,standard,WK,karambit-warrior,infantry-class (906),Castle,3,Malay,
 837,Map Revealer,standard,TC WK DE,,flag-class (930),Other,1,,"Scenario Editor object, basically an invisible flag that provides LOS"
 838,King Sancho,standard,TC WK DE,,king-class (959),Heroes,1,,"In DE, dead unit is 435"
+839,Rock (Stone),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 840,King Alfonso,standard,TC WK DE,,king-class (959),Heroes,1,,"In DE, dead unit is 497"
+841,Rock (Gold),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 842,Imam,standard,TC WK DE,,monastery-class (918),Heroes,1,,"In DE, dead unit is 1326"
 844,Admiral Yi Sun-shin,standard,TC WK DE,,warship-class (922),Heroes,1,,
 845,Nobunaga,standard,TC WK DE,,infantry-class (906),Heroes,1,,
+846,Donkey,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 847,Henry V,standard,TC WK DE,,cavalry-class (912),Heroes,1,,
 849,William the Conqueror,standard,TC WK DE,,cavalry-class (912),Heroes,1,,
+850,Amazon Archer,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+851,ES Flag,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 852,Scythian Scout,standard,TC WK DE,,cavalry-class (912),Heroes,1,,
+854,Torch A (Convertable),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+855,Old Stone Head,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+856,Roman Ruins,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+857,Hay Stack,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+858,Broken Cart,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+859,Flower Bed,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 860,Furious the Monkey Boy,standard,TC WK DE,,predator-animal-class (910),Other,1,,"In DE, dead unit is 861"
 861,Caravel,standard,WK,caravel,warship-class (922),Dock,3,Portuguese,
+862,Stormy Dog,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+863,Rubble 1 x 1,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+864,Rubble 2 x 2,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+865,Rubble 3 x 3,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 866,Genoese Crossbowman,standard,WK DE,genoese-crossbowman,archery-class (900),Castle,3,Italians,
 868,Elite Genoese Crossbowman,standard,WK DE,elite-genoese-crossbowman,archery-class (900),Castle,4,Italians,
 869,Magyar Huszar,standard,WK DE,magyar-huszar,cavalry-class (912),Castle,3,Magyars,
 871,Elite Magyar Huszar,standard,WK DE,elite-magyar-huszar,cavalry-class (912),Castle,4,Magyars,
+872,Quimper Cathedral,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 873,Elephant Archer,standard,DE,elephant-archer,cavalry-archer-class (936),Archery Range,3,,Was Indians unique unit in HD/WK
 873,Elephant Archer,standard,WK,elephant-archer,cavalry-archer-class (936),Castle,3,Indians,Moved to archery range in DE
 875,Elite Elephant Archer,standard,DE,elite-elephant-archer,cavalry-archer-class (936),Archery Range,4,,Was Indians unique unit in HD/WK
@@ -849,18 +1005,48 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 881,Elite Kamayuk,standard,WK DE,elite-kamayuk,infantry-class (906),Castle,4,Incas,
 882,Condottiero,standard,WK DE,condottiero,infantry-class (906),Barracks,4,Italians,"In WK, must use ID 184 for can-train and train commands"
 884,Wild Camel,standard,WK DE,,prey-animal-class (909),Gaia,1,,Cannot be hunted.
+885,Siege Tower,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 886,Tarkan (Stable),standard,WK DE,stable-tarkan,cavalry-class (912),Stable,3,Huns,"Can be counted with tarkan-set. In DE, only used to train tarkans from stables."
 887,Elite Tarkan (Stable),standard,WK DE,stable-elite-tarkan,cavalry-class (912),Stable,4,Huns,"Can be counted with tarkan-set. In DE, use stable-tarkan to train the tarkan line from stables."
 891,Elite Ballista Elephant,standard,WK,elite-ballista-elephant,cavalry-class (912),Castle,4,Khmer,
+892,Heavy Pikeman,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+894,Eastern Swordsman,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+896,Waterfall (Overlay),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 897,Camel,standard,WK DE,,controlled-animal-class (961),Other,1,,Can be controlled.
+899,Arch of Constantine,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+901,Flag F,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+902,Smoke,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+904,Wooden Bridge A--Top,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+905,Wooden Bridge A--Middle,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+906,Wooden Bridge A--Bottom,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+907,Wooden Bridge B--Top,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+908,Wooden Bridge B--Middle,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+909,Wooden Bridge B--Bottom,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+910,Impaled Corpse,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+914,Quarry,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+915,Lumber,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+916,Goods,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+917,Vulture,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+918,Rock 2,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+922,Monk with Relic,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+923,Queen,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 925,Sanyogita,standard,WK,,king-class (959),Heroes,1,,
 926,Prithvi,standard,WK,,archery-class (900),Heroes,1,,
 927,Chand Bardai,standard,WK,,monastery-class (918),Heroes,1,,
 929,Saladin,standard,WK,,cavalry-class (912),Heroes,1,,
 930,Khosrau,standard,WK,,cavalry-archer-class (936),Heroes,1,,
 931,Jarl,standard,WK,,cavalry-class (912),Heroes,1,,
+932,Sogdian Cataphract,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+933,Barrels,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 934,Alfred the Alpaca,standard,WK,,cavalry-class (912),Other,1,,
+936,Elephant,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+938,Dragon Ship,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+939,Flame 1,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+940,Flame 2,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+941,Flame 3,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+942,Flame 4,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 943,Osman,standard,WK,,cavalry-archer-class (936),Heroes,1,,
+944,Relic Cart,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1001,Organ Gun,standard,DE,organ-gun,siege-weapon-class (913),Castle,3,Portuguese,
 1003,Elite Organ Gun,standard,DE,elite-organ-gun,siege-weapon-class (913),Castle,4,Portuguese,
 1004,Caravel,standard,DE,caravel,warship-class (922),Dock,3,Portuguese,
@@ -875,9 +1061,13 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 1018,Elite Shotel Warrior,standard,DE,"elite-shotel, elite-shotel-warrior",infantry-class (906),Castle,4,Ethiopians,
 1019,Zebra,standard,WK DE,,prey-animal-class (909),Gaia,1,,
 1021,Feitoria,standard,DE,feitoria,building-class (903),Buildings,4,Portuguese,"In DE, dead unit is 1446"
+1023,Priest,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1025,Monk with Relic,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1026,Ostrich,standard,WK DE,,prey-animal-class (909),Gaia,1,,
+1028,Stork,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1029,Lion,standard,WK DE,,predator-animal-class (910),Gaia,1,,
 1031,Crocodile,standard,WK DE,,predator-animal-class (910),Gaia,1,,
+1033,"Grass Patch, Dry",standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1034,Musa ibn Nusayr,standard,WK DE,,cavalry-archer-class (936),Heroes,1,,
 1035,Sundjata,standard,WK DE,,cavalry-class (912),Heroes,1,,"In DE, dead unit is 1395"
 1036,Tariq ibn Ziyad,standard,WK DE,,cavalry-archer-class (936),Heroes,1,,"In DE, dead unit is 1616"
@@ -885,12 +1075,24 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 1038,Tristan,standard,WK DE,,cavalry-class (912),Heroes,1,,
 1039,Princess Yodit,standard,WK DE,,king-class (959),Heroes,1,,"In DE, dead unit is 1328"
 1040,Henry II,standard,WK DE,,infantry-class (906),Heroes,1,,
+1041,Mountain 5,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1042,Mountain 6,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1043,Mountain 7,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1044,Mountain 8,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1045,Snow Mountain 1,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1046,Snow Mountain 2,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1047,Snow Mountain 3,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1048,Rock Formation 1,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1049,Rock Formation 2,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1050,Rock Formation 3,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1051,Dragon Tree,standard,WK DE,,tree-class (915),Gaia,1,,
 1052,Baobab Tree,standard,WK DE,,tree-class (915),Gaia,1,,"In DE, dead unit is 1634"
 1053,Bush B,standard,DE,,tree-class (915),Gaia,1,,
 1054,Bush C,standard,DE,,tree-class (915),Gaia,1,,
+1056,Falcon,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1059,Fruit Bush,standard,WK DE,,forage-class (907),Gaia,1,,
 1060,Goat,standard,WK DE,,livestock-class (958),Gaia,1,,
+1062,Fence,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1063,Acacia Tree,standard,WK DE,,tree-class (915),Gaia,1,,
 1064,Yekuno Amlak,standard,WK DE,,infantry-class (906),Heroes,1,,
 1066,Yodit,standard,WK DE,,infantry-class (906),Heroes,1,,"In DE, dead unit is 1625"
@@ -907,6 +1109,28 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 1077,Little John,standard,WK DE,,infantry-class (906),Heroes,1,,
 1078,Zawisza the Black,standard,WK DE,,cavalry-class (912),Heroes,1,,
 1080,Sumanguru,standard,WK DE,,cavalry-class (912),Heroes,1,,"In DE, dead unit is 1621"
+1081,Storage,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1082,Hut A,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1083,Hut B,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1084,Hut C,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1085,Hut D,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1086,Hut E,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1087,Hut F,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1088,Hut G,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1089,Granary,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1090,Barricade A,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1091,Animal Skeleton,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1092,Stelae A,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1093,Stelae B,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1094,Stelae C,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1095,Gallow,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1096,Palace,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1097,Tent A,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1098,Tent B,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1099,Tent C,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1100,Tent D,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1101,Tent E,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1102,Fortified Tower,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1103,Fire Galley,standard,DE,fire-galley,warship-class (922),Dock,2,,"In WK, the Fire Galley has the same ID as the AoC Fire Ship, and it's defined as ""fire-ship""."
 1104,Demolition Raft,standard,DE,demo-raft,warship-class (922),Dock,2,,"In WK, the Demolition Raft has the same ID as the AoC Demolition Ship, and it's defined as ""demolition-ship"""
 1105,Siege Tower,standard,DE,,siege-weapon-class (913),Siege Workshop,3,,cmdid 12 is cmdid-siege-tower. cmdid-siege-tower must be defined in your AI script before it can be used.
@@ -928,7 +1152,14 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 1141,Box Turtles,standard,WK DE,,shore-fish-class (933),Gaia,1,,
 1142,Water Buffalo,standard,WK DE,,livestock-class (958),Gaia,1,,
 1144,Mangrove Tree,standard,WK DE,,tree-class (915),Gaia,1,,
+1145,Ninja,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1146,Rainforest Tree,standard,WK DE,,tree-class (915),Gaia,1,,
+1148,Rock (Beach),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1149,Rock (Jungle),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1150,Flag G,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1151,Flag H,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1152,Flag I,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1153,Flag J,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1155,Imperial Skirmisher,standard,DE,imperial-skirmisher,archery-class (900),Archery Range,4,Vietnamese,Mapuche can train from the settlement with the action-train option of up-target-point
 1157,Gajah Mada,standard,WK DE,,infantry-class (906),Heroes,1,,
 1158,Jayanegara,standard,WK DE,,king-class (959),Heroes,1,,"In DE, dead unit is 732"
@@ -939,7 +1170,15 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 1164,Jayaviravarman,standard,WK DE,,infantry-class (906),Heroes,1,,
 1165,Bayinnaung,standard,WK DE,,cavalry-class (912),Heroes,1,,"In DE, dead unit is 1637"
 1166,Tabinshwehti,standard,WK DE,,cavalry-archer-class (936),Heroes,1,,
+1171,Buddha Statue A,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1172,Buddha Statue B,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1173,Buddha Statue C,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1174,Buddha Statue D,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1175,Fern Patch,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1176,Trowulan Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1177,Vases,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1178,Le Loi,standard,WK DE,,infantry-class (906),Heroes,1,,"In DE, dead unit is 1623"
+1179,Le Lai,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1180,Le Lai,standard,WK DE,,infantry-class (906),Heroes,1,,"In DE, dead unit is 1224"
 1181,Le Trien,standard,WK DE,,infantry-class (906),Heroes,1,,
 1182,Luu Nhan Chu,standard,WK DE,,archery-class (900),Heroes,1,,
@@ -948,7 +1187,35 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 1185,Wang Tong,standard,WK DE,,cavalry-class (912),Heroes,1,,"In DE, dead unit is 1225"
 1186,Envoy,standard,WK DE,,cavalry-class (912),Heroes,1,,"In DE, dead unit is 1636"
 1187,Rice Farm,standard,WK DE,,farm-class (949),Buildings,1,,Farms built on mangrove shallows become rice farms
+1188,Dead Rice Farm,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1189,Harbor,standard,WK DE,,building-class (903),Buildings,3,Malay,Longboats also use projectiles 512 and 524
+1191,Stupa,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1192,Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1196,Army Tent A,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1197,Army Tent B,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1198,Army Tent C,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1199,Army Tent D,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1200,Army Tent E,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1201,Pagoda A,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1202,Pagoda B,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1203,Pagoda C,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1204,Bridge C--Top,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1205,Bridge C--Middle,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1206,Bridge C--Bottom,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1207,Bridge D--Top,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1208,Bridge D--Middle,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1209,Bridge D--Bottom,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1210,Bridge C--Cracked,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1211,Bridge C--Broken Top,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1212,Bridge C--Broken Bottom,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1213,Bridge D--Cracked,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1214,Bridge D--Broken Top,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1215,Bridge D--Broken Bottom,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1216,Sanchi Stupa,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1217,Gol Gumbaz,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1218,Barricade B,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1219,Barricade C,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1220,Barricade D,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1222,Sharkatzor,standard,WK DE,,siege-weapon-class (913),Other,1,,"In DE, projectile unit is 1595"
 1225,Konnik,standard,DE,konnik,cavalry-class (912),Castle,3,Bulgarians,Can be counted with konnik-set
 1227,Elite Konnik,standard,DE,elite-konnik,cavalry-class (912),Castle,4,Bulgarians,Can be counted with konnik-set
@@ -966,6 +1233,7 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 1247,Wild Bactrian Camel,standard,DE,,prey-animal-class (909),Gaia,1,,Cannot be hunted or controlled.
 1248,Oak Tree (Autumn),standard,DE,,tree-class (915),Gaia,1,,
 1249,Oak Tree (Autumn Snow),standard,DE,,tree-class (915),Gaia,1,,
+1250,Tree (Dead),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1251,Krepost,standard,DE,krepost,building-class (903),Buildings,3,Bulgarians,
 1252,Konnik (Dismounted),standard,DE,foot-konnik,infantry-class (906),Castle,3,Bulgarians,Can be counted with konnik-set
 1253,Elite Konnik (Dismounted),standard,DE,elite-foot-konnik,infantry-class (906),Castle,4,Bulgarians,Can be counted with konnik-set
@@ -976,14 +1244,26 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 1260,Elite Kipchak (Mercenary),standard,DE,mercenary-kipchak,cavalry-archer-class (936),Castle,4,,"Can be counted with kipchak-set, Chu Ko Nus also use projectile 510"
 1262,Tokhtamysh Khan,standard,DE,,cavalry-class (912),Heroes,1,,
 1263,Flaming Camel,standard,DE,flaming-camel,petard-class (935),Castle,4,Tatars,
+1264,Shrine,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1265,Ivaylo,standard,DE,,cavalry-class (912),Heroes,1,,
 1266,Tsar Konstantin,standard,DE,,cavalry-class (912),Heroes,1,,
 1267,Kotyan Khan,standard,DE,,cavalry-class (912),Heroes,1,,
 1268,Cuman Chief,standard,DE,,cavalry-class (912),Heroes,1,,
 1269,Girgen Khan,standard,DE,,cavalry-archer-class (936),Heroes,1,,
+1270,Dismantled Cart,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1271,Ox Cart,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1273,Ox Wagon,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1275,Khan,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1276,Urus Khan,standard,DE,,cavalry-archer-class (936),Heroes,1,,
+1279,Statue (Civilization),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1281,Vytautas the Great,standard,DE,,cavalry-class (912),Heroes,1,,
+1282,Flag K,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1283,Flag L,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1284,Flag M,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1285,FE Flag,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1290,Ivaylo,standard,DE,,infantry-class (906),Heroes,1,,
+1291,Invisible Object A,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1292,Queen,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1293,Sanyogita,standard,DE,,king-class (959),Heroes,1,,
 1294,Prithvi,standard,DE,,archery-class (900),Heroes,1,,
 1295,Chand Bardai,standard,DE,,monastery-class (918),Heroes,1,,
@@ -995,24 +1275,144 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 1301,Elephant,standard,DE,,predator-animal-class (910),Gaia,1,,
 1302,Dragon Ship,standard,DE,,warship-class (922),Dock,4,Chinese,
 1303,Osman,standard,DE,,cavalry-archer-class (936),Heroes,1,,
+1304,Relic Cart,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1305,Vulture,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1307,Flag F,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1308,Smoke,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1309,Wooden Bridge A--Top,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1310,Wooden Bridge A--Middle,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1311,Wooden Bridge A--Bottom,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1312,Wooden Bridge B--Top,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1313,Wooden Bridge B--Middle,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1314,Wooden Bridge B--Bottom,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1315,Impaled Corpse,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1319,Quarry,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1320,Lumber,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1321,Goods,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1322,Statue (Column),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1323,Rock 2,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1327,Monk with Relic,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1330,Barrels,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1333,Flame 1,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1334,Flame 2,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1335,Flame 3,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1336,Flame 4,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1338,Cart,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1343,Statue (Left),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1345,Statue (Right),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1347,Cypress Tree,standard,DE,,tree-class (915),Gaia,1,,
 1348,Italian Pine Tree,standard,DE,,tree-class (915),Gaia,1,,
 1349,Olive Tree,standard,DE,,tree-class (915),Gaia,1,,
 1350,Reeds,standard,DE,,tree-class (915),Gaia,1,,
+1351,Plant (Jungle),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1352,Plant (Underbrush Tropical),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1353,Plant (Underbrush),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1354,Plant (Rainforest),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1355,Plant (Underbrush Rainforest),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1356,Horse B,standard,DE,,controlled-animal-class (961),Other,1,,Can be controlled.
+1358,"Grass, Green",standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1359,"Grass, Dry",standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1360,"Plant (Bush, Green)",standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1361,"Plant (Bush, Dry)",standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1362,"Plant (Shrub, Green)",standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1363,"Plant (Shrub, Dry)",standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1364,Plant (Weeds),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1365,Plant (Dead),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1366,Plant (Flowers),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1367,Sankore Madrasah,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1368,Tower of London,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1369,Dormition Cathedral,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1370,Steppe Lancer,standard,DE,steppe-lancer,cavalry-class (912),Stable,3,,
 1372,Elite Steppe Lancer,standard,DE,elite-steppe-lancer,cavalry-class (912),Stable,4,,
+1374,Iroquois Warrior,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1376,Torch B,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1377,Torch B (Convertable),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1378,Rock Church,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1379,Sea Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1380,Sea Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1381,Sea Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1382,Sea Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1383,Sea Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1384,Sea Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1385,Sea Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1386,Sea Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1387,Sea Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1388,Sea Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1389,Sea Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1390,Sea Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1391,Sea Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1392,Sea Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1393,Sea Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1394,Sea Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1396,Chain,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1397,Chain,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1398,Chain,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1399,Chain,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1400,Priest with Relic,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1497,Rubble 4 x 4,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1498,Rubble 8 x 8,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1536,Bamboo Stump,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1537,Baobab Stump,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1538,Lush Bamboo Stump,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1539,Felled Tree,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1540,Felled Tree (Bamboo),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1541,Felled Tree (Baobab),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1542,Felled Tree (Lush Bamboo),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1549,Forage Bush (Gurjaras),standard,DE,,forage-class (907),Gaia,1,Gurjaras,Free forage bushes at start for Gurjaras
+1550,Bridge E--Top,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1551,Bridge E--Middle,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1552,Bridge E--Bottom,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1553,Bridge F--Top,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1554,Bridge F--Middle,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1555,Bridge F--Bottom,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1556,Bridge E--Cracked,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1557,Bridge E--Broken Top,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1558,Bridge E--Broken Bottom,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1559,Bridge F--Cracked,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1560,Bridge F--Broken Top,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1561,Bridge F--Broken Bottom,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1562,Torii Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1563,Nubian Pyramid,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1564,Target A,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1565,Target B,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1566,Temple Ruin,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1567,Well,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1568,Mounted Samurai,standard,DE,,cavalry-class (912),Heroes,1,,
 1570,Xolotl Warrior,standard,DE,,cavalry-class (912),Stable,3,,
+1572,Merchant,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1574,Sosso Guard,standard,DE,,infantry-class (906),Heroes,1,,
 1577,Photon Man,standard,DE,,archery-cannon-class (944),Other,1,,
+1579,City Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1580,City Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1581,City Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1582,City Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1583,City Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1584,City Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1585,City Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1586,City Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1587,City Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1588,City Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1589,City Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1590,City Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1591,City Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1592,City Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1593,City Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1594,City Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1596,Cow (Black),standard,DE,,livestock-class (958),Gaia,1,,
 1598,Cow (Brown & White),standard,DE,,livestock-class (958),Gaia,1,,
 1600,Cow (Brown),standard,DE,,livestock-class (958),Gaia,1,,
 1602,Horse C,standard,DE,,controlled-animal-class (961),Other,1,,Can be controlled.
 1604,Horse D,standard,DE,,controlled-animal-class (961),Other,1,,Can be controlled.
 1606,Horse E,standard,DE,,controlled-animal-class (961),Other,1,,Can be controlled.
+1608,Butterflies,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1609,Butterflies,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1610,Butterflies,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1622,Aachen Cathedral,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1631,The Middlebrook,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1634,Baobab Stump,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1635,Waterfall (Background),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1646,Market,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1647,Trade Workshop,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1655,Coustillier,standard,DE,coustillier,cavalry-class (912),Castle,3,Burgundians,
 1657,Elite Coustillier,standard,DE,elite-coustillier,cavalry-class (912),Castle,4,Burgundians,
 1658,Serjeant,standard,DE,serjeant,infantry-class (906),Castle,2,Sicilians,Can be counted with serjeant-set
@@ -1031,6 +1431,7 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 1683,Llywelyn ap Gruffydd,standard,DE,,infantry-class (906),Heroes,1,,
 1685,Dafydd ap Gruffydd,standard,DE,,infantry-class (906),Heroes,1,,
 1687,Bernard d'Armagnac,standard,DE,,cavalry-class (912),Heroes,1,,
+1689,Flare A (Permanent),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1690,Warwolf Trebuchet,standard,DE,,unpacked-trebuchet-class (954),Heroes,1,,
 1691,Warwolf Trebuchet (Packed),standard,DE,,packed-trebuchet-class (951),Heroes,1,,
 1692,Jacqueline of Hainaut,standard,DE,,king-class (959),Heroes,1,,
@@ -1043,6 +1444,7 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 1707,Winged Hussar,standard,DE,winged-hussar,scout-cavalry-class (947),Stable,4,,Starting winged hussars in scenarios are cavalry-class
 1709,Houfnice,standard,DE,houfnice,siege-weapon-class (913),Siege Workshop,4,Bohemians,Dawn of the Dukes only. Requires Chemistry.
 1711,Folwark (Feudal Age),standard,DE,,building-class (903),Buildings,2,Poles,Use 'mill' to build and count folwarks
+1712,Pagan Shrine,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1713,Jan Zizka,standard,DE,,cavalry-class (912),Heroes,1,,
 1715,Jadwiga,standard,DE,,monastery-class (918),Heroes,1,,
 1717,Birch Tree,standard,DE,,tree-class (915),Gaia,1,,
@@ -1082,6 +1484,14 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 1769,Qutlugh,standard,DE,,cavalry-archer-class (936),Heroes,1,,
 1771,Ibrahim Lodi,standard,DE,,cavalry-archer-class (936),Heroes,1,,
 1772,Shaybani Khan,standard,DE,,cavalry-archer-class (936),Heroes,1,,
+1773,Minaret of Jam,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1774,Map Revealer Medium,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1775,Map Revealer Giant,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1776,Blocker,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1777,Indian Statues,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1778,Rekha-Deul Temple,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1784,Indian Ruins,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1785,Flare B (Permanent),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1786,Spearman (Donjon),standard,DE,,infantry-class (906),Donjon,2,Sicilians,Only used to train spearmen from the donjon
 1787,Pikeman (Donjon),standard,DE,,infantry-class (906),Donjon,3,Sicilians,Use donjon-spearman (1786) to train the spearman line from the donjon.
 1788,Halberdier (Donjon),standard,DE,,infantry-class (906),Donjon,4,Sicilians,Use donjon-spearman (1786) to train the spearman line from the donjon.
@@ -1095,7 +1505,9 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 1803,Monaspa,standard,DE,monaspa,cavalry-class (912),Castle,3,Georgians,
 1805,Elite Monaspa,standard,DE,elite-monaspa,cavalry-class (912),Castle,4,Georgians,
 1806,Fortified Church,standard,DE,,building-class (903),Buildings,3,,Use 'monastery' to build and count fortified churches
+1807,Svan Tower,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1808,Mule Cart,standard,DE,mule-cart,building-class (903),Buildings,1,,
+1810,Villager,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1811,Warrior Priest,standard,DE,warrior-priest,infantry-class (906),Monastery,3,Armenians,
 1813,Savar,standard,DE,savar,cavalry-class (912),Stable,4,Persians,
 1815,Shah Ismail,standard,DE,,cavalry-class (912),Heroes,1,,
@@ -1111,13 +1523,34 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 1828,Mleh,standard,DE,,infantry-class (906),Heroes,1,,
 1829,Elite Qizilbash Warrior,standard,DE,,cavalry-class (912),Castle,1,,"Untrainable, scenario unit only"
 1831,Warrior Priest with Relic,standard,DE,,monk-with-relic-class (943),Monastery,3,,Warrior Monks change to this unit ID when carrying relics
+1832,Yurt I,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1833,Yurt J,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1834,Yurt K,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1835,Yurt L,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1836,Chapel,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1837,Castle Ruins,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1838,Church Ruins,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1839,Bridge Piece AB--End A,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1840,Bridge Piece AB--End B,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1841,Bridge Piece AB--End C,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1842,Bridge Piece AB--Middle,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1843,Bridge Piece AB--Broken A,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1844,Bridge Piece AB--Broken B,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1845,Bridge Piece AB--Broken C,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1846,Bridge Piece AB--Cracked,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1847,Bridge Piece AB--Rails,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1869,Hunnic Horse,standard,DE,,controlled-animal-class (961),Other,1,,Can be controlled.
+1870,Chief's Yurt,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1885,Broken Fence A,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1886,Broken Fence B,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1889,Pasture,standard,DE,,farm-class (949),Buildings,1,Khitans,Use 1889 to build pastures; Use 1897 to find land pastures with DUC; Use 1893 to find pastures on wetlands with DUC
 1891,Herder (Female),standard,DE,,villager-class (904),Town Center,1,Khitans,Doesn't seem to have a villager-herder counting option
 1892,Herder (Male),standard,DE,,villager-class (904),Town Center,1,Khitans,Doesn't seem to have a villager-herder counting option
 1893,Pasture (Mangrove),standard,DE,,farm-class (949),Buildings,1,Khitans,Use 1889 to build pastures; Use 1897 to find land pastures with DUC; Use 1893 to find pastures on wetlands with DUC
+1894,Dead Pasture,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1896,Argali,standard,DE,,prey-animal-class (909),Gaia,1,,
 1897,Pasture (Land),standard,DE,,farm-class (949),Buildings,1,Khitans,Use 1889 to build pastures; Use 1897 to find land pastures with DUC; Use 1893 to find pastures on wetlands with DUC
+1898,Dead Pasture,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1899,Argali (Pasture),standard,DE,,farm-class (949),Gaia,1,,Generated on Khitan pastures
 1900,Ibex (Pasture),standard,DE,,farm-class (949),Gaia,1,,Generated on Khitan pastures
 1901,Fire Lancer,standard,DE,,infantry-class (906),Barracks,3,,
@@ -1131,7 +1564,10 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 1922,Elite Liao Dao,standard,DE,elite-liao-dao,infantry-class (906),Castle,4,Khitans,
 1923,Mounted Trebuchet,standard,DE,,cavalry-class (912),Siege Workshop,4,Khitans,
 1924,Walrus,standard,DE,,predator-animal-class (910),Gaia,1,,
+1940,Pagan Priest,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1941,Pagan Priest with Relic,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1942,Traction Trebuchet,standard,DE,,siege-weapon-class (913),Siege Workshop,4,,
+1943,Weapon Stacks B,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1944,Hei Guang Cavalry,standard,DE,hei-guang-cavalry,cavalry-class (912),Stable,3,,
 1946,Heavy Hei Guang Cavalry,standard,DE,heavy-hei-guang-cavalry,cavalry-class (912),Stable,4,,
 1948,Lou Chuan,standard,DE,,warship-class (922),Dock,4,,
@@ -1140,6 +1576,7 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 1952,Xianbei Raider,standard,DE,,cavalry-archer-class (936),Archery Range,3,,
 1954,Cao Cao,standard,DE,,cavalry-class (912),Castle,4,Wei,AIs can train more than one Cao Cao
 1955,Fox (Red),standard,DE,,fox-class (965),Gaia,1,,Can be hunted for 35 gold.
+1956,Dummy Target,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1958,Fox (Arctic),standard,DE,,fox-class (965),Gaia,1,,Can be hunted for 35 gold.
 1959,White Feather Guard,standard,DE,,infantry-class (906),Castle,3,Shu,
 1961,Elite Hearth Troop,standard,DE,,infantry-class (906),Castle,4,Saxons,
@@ -1148,18 +1585,99 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 1963,Llama B (White),standard,DE,,livestock-class (958),Gaia,1,,
 1965,Wolf (Arctic),standard,DE,,predator-animal-class (910),Gaia,1,,
 1966,Liu Bei,standard,DE,,infantry-class (906),Castle,4,Shu,AIs can train more than one Liu Bei
+1967,Rock (Mossy),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1968,Fire Archer,standard,DE,fire-archer,archery-class (900),Castle,3,Wu,
 1970,Elite Fire Archer,standard,DE,elite-fire-archer,archery-class (900),Castle,4,Wu,
+1973,Nessie,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1974,Jian Swordsman (Healthy),standard,DE,,infantry-class (906),Barracks,3,Wu,Changes to 1976 when <= 45 HP. Changes back to 1974 when healthy.
 1976,Jian Swordsman (Injured),standard,DE,,infantry-class (906),Barracks,3,Wu,Changes to this unit when <= 45 HP
 1978,Sun Jian,standard,DE,,cavalry-class (912),Castle,4,Wu,AIs can train more than one Sun Jian
+1979,Stonehenge,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1980,War Chariot (Barrage),standard,DE,,cavalry-class (912),Siege Workshop,3,Shu,
+1981,Kelp Seaweeds,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 1984,Lush Bamboo Tree,standard,DE,,tree-class (915),Gaia,1,,
+1985,Lush Bamboo Stump,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1986,Paper Lantern,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1987,Chinese Ruins,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1988,Emperor in a Litter,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1989,Paifang Gate (Small),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1990,Paifang Gate (Large),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1991,Fountain,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1992,Bridge Piece CD--End A,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1993,Bridge Piece CD--End B,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1994,Bridge Piece CD--End C,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1995,Bridge Piece CD--Middle A,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1996,Bridge Piece CD--Middle B,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1997,Bridge Piece CD--Middle C,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1998,Bridge Piece CD--Broken A,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+1999,Bridge Piece CD--Broken B,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2000,Bridge Piece CD--Broken C,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2001,Bridge Piece CD--Cracked,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2002,Bridge Piece CD--Rails A,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2003,Bridge Piece CD--Rails B,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2004,Bridge Piece CD--Rails C,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2005,Pagoda D,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2006,Pagoda E,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2007,Garden Pavilion,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2008,Rock (Pillar),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2009,Rock (Limestone),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2010,Flag N,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2011,Flag O,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2012,Flag P,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2013,Flag Ritual A,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2014,Flag Ritual B,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2015,Flag Ritual C,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 2016,Asian Pine Tree,standard,DE,,tree-class (915),Gaia,1,,
 2017,Peach Blossom Tree,standard,DE,,tree-class (915),Gaia,1,,
+2018,Asian Carts,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2019,Weapon Stacks A,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2020,Garden Bridge,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2021,Siege Props,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2022,Asian Lanterns,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2023,Burned Building B,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2024,Asian Market Stalls,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 2025,Willow Tree,standard,DE,,tree-class (915),Gaia,1,,
+2026,Red Crown Crane,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 2027,Asian Maple Tree (Green),standard,DE,,tree-class (915),Gaia,1,,
 2028,Asian Maple Tree (Autumn),standard,DE,,tree-class (915),Gaia,1,,
+2029,Fallen Leaves (Peach Blossom),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2030,Fallen Leaves (Maple),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2031,"Fallen Leaves (Maple, Autumn)",standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2032,Lü Bu,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2033,Yurt M,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2034,Guan Yu,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2035,Burned Building E,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2036,Zhuge Liang,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2037,Wooden Bridge Piece--End A,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2038,Zhang Fei,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2039,Wooden Bridge Piece--End B,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2040,Sun Ce,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2041,Wooden Bridge Piece--End C,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2042,Sun Quan,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2043,Wooden Bridge Piece--Middle,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2044,Zhou Yu,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2045,Dong Zhuo,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2046,Yuan Shao,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2047,Yu Ji,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2048,White Tiger Yan,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2049,Liu Biao,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2050,Zhang Jue,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2051,Zhao Yun,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2052,Cao Cao (Campaign),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2053,Liu Bei (Campaign),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2054,Sun Jian (Campaign),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2058,Huabiao Totem,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2059,Que Tower,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2060,Hall of Heroes,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2061,Lü Bu,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2063,Sun Quan,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2064,Guan Yu,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2065,Sun Jian,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2066,Liu Bei,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2067,Kongming Lantern,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2068,Kongming Lantern,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2081,Wooden Bridge Piece--Rails,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2082,Panda Rock,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 2083,Chicken A (Brown),standard,DE,,livestock-class (958),Gaia,1,,
 2084,Wild Chicken A (Brown),standard,DE,,prey-animal-class (909),Gaia,1,,Cannot be pushed. Carries 75 food.
 2085,Chicken B (White),standard,DE,,livestock-class (958),Gaia,1,,
@@ -1174,31 +1692,56 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 2094,Wild Horse D (Andalusian),standard,DE,,prey-animal-class (909),Gaia,1,,Cannot be hunted.
 2095,Monkey,standard,DE,,prey-animal-class (909),Gaia,1,,Cannot be hunted.
 2095,Wild Horse E (Skewbald),standard,DE,,prey-animal-class (909),Gaia,1,,Cannot be hunted.
+2096,Monkey,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 2097,Penguin,standard,DE,,prey-animal-class (909),Gaia,1,,Cannot be hunted.
 2098,Hare A (Brown),standard,DE,,prey-animal-class (909),Gaia,1,,Cannot be pushed. Carries 75 food.
 2099,Hare B (Gray),standard,DE,,prey-animal-class (909),Gaia,1,,Cannot be pushed. Carries 75 food.
 2100,Hare C (Arctic),standard,DE,,prey-animal-class (909),Gaia,1,,Cannot be pushed. Carries 75 food.
+2120,Dock,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2121,Dock,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2122,Dock,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2144,Dock,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2145,Dock,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2146,Dock,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2170,Oysters,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 2171,Oystering Ship,standard,DE,,fishing-ship-class (921),Dock,1,,
+2173,Dock,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 2333,Oyster Gatherer (Male),standard,DE,,villager-class (904),Town Center,1,,Doesn't seem to have a villager-oyster-gatherer counting option
 2334,Oyster Gatherer (Female),standard,DE,,villager-class (904),Town Center,1,,Doesn't seem to have a villager-oyster-gatherer counting option
 2340,Mouflon,standard,DE,,prey-animal-class (909),Gaia,1,,
+2418,Castle,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2435,Blocker,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 2550,Champi Scout,standard,DE,,infantry-class (906),Barracks,1,,
+2551,Invisible Object B,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 2552,Champi Warrior,standard,DE,,infantry-class (906),Barracks,3,,
+2553,Invisible Object C,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 2554,Elite Champi Warrior,standard,DE,,infantry-class (906),Barracks,4,,
+2555,Invisible Object D,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 2556,Settlement (Dark Age),standard,DE,,building-class (903),Buildings,1,,
 2557,Missionary with Relic,standard,DE,,monk-with-relic-class (943),Monastery,3,,Missionaries change to this unit ID when carrying relics
 2558,Settlement (Feudal Age),standard,DE,,building-class (903),Buildings,2,,
+2559,Longhouse A,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 2560,Settlement (Castle Age),standard,DE,,building-class (903),Buildings,1,,
+2561,Longhouse B,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 2562,Guecha Warrior,standard,DE,,archery-class (900),Castle,3,Muisca,
+2563,Invisible Object E,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 2564,Elite Guecha Warrior,standard,DE,,archery-class (900),Castle,4,Muisca,
 2566,Kona,standard,DE,,cavalry-class (912),Castle,3,Mapuche,
+2567,Tree (Oak Green),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 2568,Elite Kona,standard,DE,,cavalry-class (912),Castle,4,Mapuche,
 2569,Bolas Rider,standard,DE,,cavalry-archer-class (936),Archery Range,3,Mapuche,
+2570,Tree (Monkey Puzzle),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 2571,Elite Bolas Rider,standard,DE,,cavalry-archer-class (936),Archery Range,4,Mapuche,
+2576,Torch C,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2577,Flotsam,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2578,Raven,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 2579,Blackwood Archer,standard,DE,,archery-class (900),Castle,3,Tupi,
+2580,Tree (Brazilwood),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 2581,Elite Blackwood Archer,standard,DE,,archery-class (900),Castle,4,Tupi,
 2582,Ibirapema Warrior,standard,DE,,infantry-class (906),Barracks,3,Tupi,
+2583,Tree (Wax Palm),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 2584,Elite Ibirapema Warrior,standard,DE,,infantry-class (906),Barracks,4,Tupi,
+2585,Howler Monkey,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 2586,Temple Guard,standard,DE,,infantry-class (906),Barracks,3,Muisca,Can also be trained at the monastery with the action-train option of up-target-point
 2587,Elite Temple Guard,standard,DE,,infantry-class (906),Barracks,4,Muisca,Can also be trained at the monastery with the action-train option of up-target-point
 2588,Champi Runner,standard,DE,,infantry-class (906),Barracks,2,,
@@ -1206,34 +1749,109 @@ id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
 2590,Capybara,standard,DE,,livestock-class (958),Gaia,1,,
 2591,Guanaco,standard,DE,,prey-animal-class (909),Gaia,1,,
 2592,Snake,standard,DE,,predator-animal-class (910),Gaia,1,,
+2593,Condor,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 2594,Caiman,standard,DE,,predator-animal-class (910),Gaia,1,,
 2595,Black Panther,standard,DE,,predator-animal-class (910),Gaia,1,,
+2596,Flamingo,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 2597,Rhea,standard,DE,,prey-animal-class (909),Gaia,1,,
+2598,Small Waterfall,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 2599,Papaya Tree,standard,DE,,forage-class (907),Gaia,1,,
+2600,Wooden Fort,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2601,Flag Q,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2602,Flag R,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2603,Flag S,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2604,Flag T,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2605,Flag U,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2606,Burned Building C,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2607,Gunpowder Keg,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2611,Andean Ruins,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 2612,War Dog,standard,DE,,infantry-class (906),Barracks,1,,Must be enabled manually by a trigger
 2613,Elite War Dog,standard,DE,,infantry-class (906),Barracks,4,,Elite upgrade must be enabled manually by a trigger
 2614,Alpaca,standard,DE,,controlled-animal-class (961),Other,1,,Can be controlled.
+2615,Wild Alpaca,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2616,Invisible Spawner A,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2617,Invisible Spawner B,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2618,Invisible Spawner C,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2619,Invisible Spawner D,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2620,Invisible Spawner E,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2621,Invisible Spawner F,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 2625,Whale,standard,DE,,oyster-class (963),Gaia,1,,Holds 1000 gold
 2626,Hulk,standard,DE,,warship-class (922),Dock,2,,
 2627,War Hulk,standard,DE,,warship-class (922),Dock,3,,
 2628,Carrack,standard,DE,,warship-class (922),Dock,4,,
 2630,Whaling Ship,standard,DE,,fishing-ship-class (921),Dock,1,,
 2633,Catapult Galleon,standard,DE,,warship-class (922),Dock,4,,
+2635,Treasure Chest,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2637,Lautaro,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2638,Galvarino,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2639,Guacolda,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2640,Pacanchique,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2641,Arariboia,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2642,Arariboia,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2643,Cunhambebe,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2644,Scaffolding (Walkable),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2645,Invisible Spawner G,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2646,Invisible Spawner H,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2647,Invisible Spawner I,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2648,Invisible Spawner J,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 2650,Pineapple Bush,standard,DE,,forage-class (907),Gaia,1,,
+2678,Fort Wall,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2679,Fort Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2680,Fort Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2681,Fort Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2682,Fort Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2683,Fort Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2684,Fort Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2685,Fort Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2686,Fort Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2687,Fort Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2688,Fort Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2689,Fort Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2690,Fort Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2691,Fort Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2692,Fort Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2693,Fort Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2694,Fort Gate,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 2700,Mounted Crossbowman,standard,DE,,cavalry-archer-class (936),Archery Range,3,,
 2701,Heavy Mounted Crossbowman,standard,DE,,cavalry-archer-class (936),Archery Range,4,,
 2703,Varangian Guard,standard,DE,,infantry-class (906),Barracks,3,,
 2704,Elite Varangian Guard,standard,DE,,infantry-class (906),Barracks,4,,
 2705,Hearth Troop,standard,DE,,infantry-class (906),Castle,3,Saxons,
+2706,Elite Hearth Troop,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 2708,Jarl,standard,DE,,cavalry-class (912),Castle,3,Varangians,
+2709,Elite Jarl,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 2710,Oysters,standard,DE,,oyster-class (963),Gaia,1,,Holds 450 gold
 2711,Jomsviking,standard,DE,,infantry-class (906),Castle,3,Danes,
 2712,Elite Jomsviking,standard,DE,,infantry-class (906),Castle,4,Danes,
+2714,Repairer,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2715,Repairer,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 2720,Elite Jarl,standard,DE,,cavalry-class (912),Castle,4,Varangians,
+2721,Harald,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2722,Ulf Ospaksson,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2723,Halldor Snorrason,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2724,Tostig Godwinson,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2725,Finn Arnason,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2726,Kalf Arnason,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2727,Einar Paunch-Shaker,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2728,Dreki,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2729,Legendary Item,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2730,Wheeled Ship,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 2731,Spruce Tree,standard,DE,,tree-class (915),Gaia,1,,
 2732,Spruce Snow Tree,standard,DE,,tree-class (915),Gaia,1,,
 2733,Bush D,standard,DE,,tree-class (915),Gaia,1,,
+2734,Rock (Snow),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 2735,Seal,standard,DE,,prey-animal-class (909),Gaia,1,,
 2736,Lynx,standard,DE,,predator-animal-class (910),Gaia,1,,
 2737,Elk,standard,DE,,predator-animal-class (910),Gaia,1,,
+2738,Runestones,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
 2739,Pheasant,standard,DE,,prey-animal-class (909),Gaia,1,,Cannot be pushed. Carries 75 food.
+2740,Driftwood (Ground),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2741,Driftwood (Water),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2742,Flaming Bird,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2743,Plant (Heather),standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2744,Burned Building D,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2745,Army Tent F,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2746,Shipwreck C,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2747,Norse Column,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2748,Wooden Road,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.
+2749,Norse Banner,standard,DE,,,,,,Imported from halfon_de_units.csv. No airef row. Filed as standard because halfon does not give a game mode.

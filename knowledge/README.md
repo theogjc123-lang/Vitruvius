@@ -6,7 +6,7 @@ Built by `scripts/build_id_dictionary.py`, then `scripts/build_userpatch_tables.
 |---|---|
 | `units/objects.csv` | Units, buildings, animals, resources, heroes |
 | `units/halfon_de.json` | Unit and technology dump from SiegeEngineers/halfon, October 2026, MIT (`halfon_de.LICENSE`). Not a `dat-to-json` export and the file names no build. 2,693 units and 1,510 technologies. The older copy bundled with adex is left where adex expects it |
-| `units/halfon_de_units.csv` | The same units in a table: id, both names, `rms_const`, class, cost, hit points |
+| `units/halfon_de_units.csv` | The same units in a table: id, both names, `rms_const`, class, cost, hit points. `scripts/import_halfon_csv.py` copies ids that airef does not already list into `objects.csv`, `technologies/technologies.csv` and `rms/object_constants.csv` |
 | `units/halfon_de_techs.csv` | The same technologies |
 | `units/conquerors_2000_unit_ids.csv` | The Conquerors unit list of December 2000, including projectiles, dead bodies and scenery |
 | `technologies/technologies.csv` | Technologies |
