@@ -1,4 +1,4 @@
-"""Build training/files_v1.jsonl, and the Plataea line of training/projects_v1.jsonl.
+"""Build training/files_v1.jsonl, and the Plataea and Seven Hills lines of training/projects_v1.jsonl.
 Usage: python scripts/file_lessons.py
 {{name.py}} is replaced by the tested program of that name in projects/converters.
 """
@@ -65,6 +65,38 @@ Run `python build.py`; it stops if the XS checker finds a fault. Then play it, w
 If the storm is too easy, lower `NOISE_SECONDS` in `plataea.xs` and build again. *Alea iacta est*, but the dice are yours to weigh.'''
 
 
+def seven_hills():
+    folder = ROOT / 'projects/seven_hills'
+    question = ('Vitruvius, make me a random map mod for Definitive Edition: the seven hills of Rome, where holding a hill earns you gold. '
+                'I want everything needed to install it.')
+    answer = '''Salve! You ask me to build upon my own doorstep, and I can hardly refuse. Seven hills, one city, and a purse for whoever stands on top.
+
+## The plan
+You install one folder, a mod. It holds the map, its script and an icon.
+
+1. `source/Seven Hills of Rome.rms`: the land, forests and starting objects.
+2. `source/seven_hills.xs`: decides who holds each hill, and pays them.
+3. `build.py`: keeps the list of hills, writes it into both files, draws the icon and packs the mod.
+4. `README.md`: how to install, change and test it.
+
+**How they connect**
+- The map loads the script with `#includeXS seven_hills.xs`. The name has no spaces, because quotation marks do not work there.
+- A random map has no scenario variables. So the script finds the hills by position: the same percentages the map uses, turned into tiles.
+- Those positions must agree, so they are written once, in `build.py`. The marks `@HILLS@` and `@FLAGS@` show where they go.
+- `land_id` ties each flag to its hill.
+
+**How a hill is won:** the script examines one player each second, to spare the game. When all have been seen, a hill with only one player's soldiers passes to them. It stays theirs until a rival stands there alone.
+'''
+    for name, kind in (('source/Seven Hills of Rome.rms', 'rms'), ('source/seven_hills.xs', 'xs'), ('build.py', 'python'), ('README.md', 'markdown')):
+        text = (folder / name).read_text(encoding='utf-8').replace('![The hills](map.png)\n\n', '')
+        answer += f'\n## `{name}`\n````{kind}\n{text.rstrip()}\n````\n'
+    return question, answer + '''
+## Before you march
+Put the two source files in a folder named `source`, run `python build.py`, and copy the finished folder into your local mods. Then start a game and look for the opening message. If it does not appear, the script was not loaded, and nothing else is worth testing yet.
+
+I have not played this map. If gold flows too freely, lower `GOLD_PER_MINUTE` and build again. *Roma uno die non est condita*: Rome was not built in a day.'''
+
+
 def line(q, a):
     return json.dumps({'contents': [{'role': 'user', 'parts': [{'text': q}]}, {'role': 'model', 'parts': [{'text': a}]}]}, ensure_ascii=False)
 
@@ -72,6 +104,6 @@ def line(q, a):
 if __name__ == '__main__':
     (ROOT / 'training/files_v1.jsonl').write_text('\n'.join(line(q, fill(a)) for q, a in EXERCISES) + '\n', encoding='utf-8')
     path = ROOT / 'training/projects_v1.jsonl'
-    others = [l for l in path.read_text(encoding='utf-8').splitlines() if 'escape from Plataea' not in l]
-    path.write_text('\n'.join(others + [line(*plataea())]) + '\n', encoding='utf-8')
-    print(len(EXERCISES), 'file exercises;', len(others) + 1, 'project exercises')
+    others = [l for l in path.read_text(encoding='utf-8').splitlines() if 'escape from Plataea' not in l and 'seven hills of Rome' not in l]
+    path.write_text('\n'.join(others + [line(*plataea()), line(*seven_hills())]) + '\n', encoding='utf-8')
+    print(len(EXERCISES), 'file exercises;', len(others) + 2, 'project exercises')

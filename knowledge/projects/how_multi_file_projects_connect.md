@@ -24,3 +24,13 @@ Tetris players must copy `tetris.xs` by hand. AoE2ScenarioParser 0.9.9 can put b
 
 ## Example
 `projects/hold_the_forum` applies this. `scripts/check_project.py` tests each link.
+
+## A random map with a script, packed as a mod
+Learned from the map guide, a published mod in `rms/` and the AI scripters' notes on XS. Example: `projects/seven_hills`.
+- The folder mirrors the game: `resources/_common/random-map-scripts` for the map and its icon, `resources/_common/xs` for the script. `info.json` sits at the top.
+- `#includeXS name.xs` loads the script. No quotation marks, so no spaces in the name. The file is sent to other players, but is not stored in recorded games.
+- `xsTriggerVariable` and `xsSetTriggerVariable` work only in custom scenarios.
+- `xsGetPlayerUnitIds` makes a new array each time unless given one to reuse. Two sources disagree on the order of its first two values. We follow the XS library list: player first, then object or class.
+- In the zip for the mods website, `resources` must be at the top, not inside a folder with the mod's name.
+
+**Better than matching numbers by hand:** keep shared values in one list and let the build program write them into every file.
