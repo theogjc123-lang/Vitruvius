@@ -1,0 +1,43 @@
+; Every number the other files share. Change them here and nowhere else.
+
+; Goals: the memory of the AI.
+(defconst gl-state 1)
+(defconst gl-enemy 2)           ; the player he watches
+(defconst gl-mine 3)            ; soldiers on his side
+(defconst gl-theirs 4)          ; soldiers on theirs
+(defconst gl-needed 5)          ; how many he wants before a real battle
+
+; Goals that level.per fills in from the difficulty setting.
+(defconst gl-gentle 6)          ; gentle-on or gentle-off
+(defconst gl-first-raid 7)      ; game seconds
+(defconst gl-raid-gap 8)        ; seconds from the end of one raid to the next
+(defconst gl-strike-percent 9)  ; soldiers he wants for every hundred of yours before a real battle
+(defconst gl-most-soldiers 10)
+(defconst gl-most-hands 11)     ; villagers, whatever the age
+(defconst gl-hands 12)          ; villagers he has now
+(defconst gentle-on 1)
+(defconst gentle-off 0)
+
+; The values gl-state can hold.
+(defconst state-watch 1)        ; at home, growing
+(defconst state-raid 2)         ; a small party is out, and will soon run
+(defconst state-strike 3)       ; the whole army is out
+(defconst state-warned 4)       ; a gentle Fabius has said that he is coming
+
+; Timers.
+(defconst t-raid 1)
+(defconst t-home 2)
+(defconst t-again 3)
+
+; His temper.
+(defconst fair-warning 60)      ; seconds between a gentle Fabius's warning and his raid
+(defconst raid-length 75)       ; seconds before the raiders turn back
+(defconst raid-minimum 8)       ; soldiers he must own before he sends anyone
+(defconst raid-share 30)        ; percent of them who go
+(defconst strike-minimum 30)    ; he never gives battle with fewer than this
+(defconst strike-again 120)     ; seconds between orders while he presses
+(defconst mercy 200)            ; the number a player types in the chat to send him home
+
+; Villagers before the Castle Age.
+(defconst hands-dark 24)
+(defconst hands-feudal 38)

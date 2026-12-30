@@ -1,0 +1,101 @@
+; Soldiers. He never stops raising them; he only chooses when to use them.
+; level.per says how many he may own.
+
+(defrule
+	(current-age >= feudal-age)
+	(unit-type-count-total scout-cavalry-line < 6)
+	(up-compare-goal gl-mine g:< gl-most-soldiers)
+	(can-train scout-cavalry-line)
+=>
+	(train scout-cavalry-line)
+)
+(defrule
+	(current-age >= feudal-age)
+	(unit-type-count-total skirmisher-line < 8)
+	(up-compare-goal gl-mine g:< gl-most-soldiers)
+	(can-train skirmisher-line)
+=>
+	(train skirmisher-line)
+)
+(defrule
+	(current-age >= feudal-age)
+	(unit-type-count-total spearman-line < 8)
+	(up-compare-goal gl-mine g:< gl-most-soldiers)
+	(can-train spearman-line)
+=>
+	(train spearman-line)
+)
+
+; From the Castle Age he gathers for the great day.
+(defrule
+	(current-age >= castle-age)
+	(unit-type-count-total knight-line < 20)
+	(up-compare-goal gl-mine g:< gl-most-soldiers)
+	(can-train knight-line)
+=>
+	(train knight-line)
+)
+(defrule
+	(current-age >= castle-age)
+	(unit-type-count-total skirmisher-line < 20)
+	(up-compare-goal gl-mine g:< gl-most-soldiers)
+	(can-train skirmisher-line)
+=>
+	(train skirmisher-line)
+)
+(defrule
+	(current-age >= castle-age)
+	(unit-type-count-total spearman-line < 20)
+	(up-compare-goal gl-mine g:< gl-most-soldiers)
+	(can-train spearman-line)
+=>
+	(train spearman-line)
+)
+(defrule
+	(current-age >= castle-age)
+	(unit-type-count-total battering-ram-line < 4)
+	(up-compare-goal gl-mine g:< gl-most-soldiers)
+	(can-train battering-ram-line)
+=>
+	(train battering-ram-line)
+)
+(defrule
+	(current-age >= castle-age)
+	(unit-type-count-total my-unique-unit-line < 15)
+	(up-compare-goal gl-mine g:< gl-most-soldiers)
+	(can-train my-unique-unit-line)
+=>
+	(train my-unique-unit-line)
+)
+
+; Better arms
+(defrule
+	(current-age >= feudal-age)
+	(can-research ri-fletching)
+=>
+	(research ri-fletching)
+)
+(defrule
+	(current-age >= feudal-age)
+	(can-research ri-scale-mail)
+=>
+	(research ri-scale-mail)
+)
+(defrule
+	(current-age >= feudal-age)
+	(can-research ri-forging)
+=>
+	(research ri-forging)
+)
+(defrule
+	(current-age >= castle-age)
+	(can-research ri-bloodlines)
+=>
+	(research ri-bloodlines)
+)
+(defrule
+	(current-age >= castle-age)
+	(can-research ri-pikeman)
+=>
+	(research ri-pikeman)
+)

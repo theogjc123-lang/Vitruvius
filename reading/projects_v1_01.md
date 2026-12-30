@@ -1,4 +1,4 @@
-# Projects of several files, page 1 of 1
+# Projects of several files, page 1 of 2
 
 ### 1
 
@@ -1010,4 +1010,291 @@ If the chieftain is too cheap, raise `price` in `Tribes.per` and `PRICE` in `bui
 
 ---
 
-[Back to the list](README.md)
+### 7
+
+> **They ask:** hey can you do me a map with a big volcano in the middle? vesuvius. all the good gold should be up there so people HAVE to go. its for DE, we're usually 4 to 6 friends. nothing scripted please, just a map, i want to try it tonight
+
+**Vitruvius:** A mountain with gold on its shoulders, and friends below who all want it. That is less a map than a temptation, and I approve.
+
+## The plan
+You asked for a map and nothing more, so there is one map script, and a small program that packs it.
+
+1. `source/Vesuvius.rms`: the plain, the mountain, the homes and the treasure.
+2. `build.py`: holds the size of the mountain, draws the icon and packs the mod.
+3. `README.md`: how to install, play and change it.
+
+**How the mountain is made**
+- One land of 11 by 11 tiles in the exact middle, raised 7 levels with `base_elevation`. The ground around it makes the slopes by itself, about one tile for every level.
+- `base_elevation` only works if the script has an `<ELEVATION_GENERATION>` section. Ours is empty, but it must be there.
+- The ash and the dry grass are laid by height, with `height_limits`, so they follow the slopes. The woods may grow only at height 0. No tree will block the climb.
+- The crater is square on purpose. The map guide warns that a circular base, when raised, has a fault: the whole square rises anyway.
+
+**Why they will climb:** each home has 7 gold mines, which is a beginning, not an army. The mountain has 24, and two of the five relics.
+
+## `source/Vesuvius.rms`
+> *[Map of 3,902 characters, whole in the lesson itself.]*
+
+## `build.py`
+````python
+"""Build the mod folder and its zip: out/Vesuvius/ and out/Vesuvius.zip
+
+Setup:  pip install pillow
+Run:    python build.py
+"""
+import json, shutil, zipfile
+from pathlib import Path
+
+from PIL import Image, ImageDraw
+
+HERE = Path(__file__).resolve().parent
+NAME, OUT = "Vesuvius", HERE / "out"
+
+CRATER, HEIGHT = 5, 7        # half the width of the crater in tiles, and how high it stands
+SLOPE_ENDS = CRATER + HEIGHT  # the slope spreads one tile for every level
+MARKS = {"@CRATER@": CRATER, "@HEIGHT@": HEIGHT}
+
+
+def fill(source):
+    text = (HERE / "source" / source).read_text(encoding="utf-8")
+    for mark, value in MARKS.items():
+        text = text.replace(mark, str(value))
+    if "@" in text: raise SystemExit(f"{source} has a mark that build.py does not know")
+    return text
+
+
+def icon(size=256, tiles=168):
+    """The map seen from above, in the game's diamond shape, with clear corners."""
+    big = size * 4
+    picture = Image.new("RGBA", (big, big), (0, 0, 0, 0))
+    draw, half = ImageDraw.Draw(picture), big / 2
+    draw.polygon([(0, half), (half, 0), (big, half), (half, big)], fill="#6f8f3a", outline="#3d4f22", width=20)
+    for reach, colour in ((SLOPE_ENDS, "#8a9c3f"), (SLOPE_ENDS - 2, "#6b6560"), (CRATER, "#4a4542"), (2, "#d2502a")):
+        r = big * reach * 2 / tiles
+        draw.polygon([(half - r, half), (half, half - r), (half + r, half), (half, half + r)], fill=colour)
+    return picture.resize((size, size), Image.LANCZOS)
+
+
+def main():
+    mod = OUT / NAME
+    if mod.exists(): shutil.rmtree(mod)
+    maps = mod / "resources/_common/random-map-scripts"
+    maps.mkdir(parents=True)
+    (maps / f"{NAME}.rms").write_text(fill(f"{NAME}.rms"), encoding="utf-8")
+    icon().save(maps / f"{NAME}.png")
+    flat = Image.new("RGB", (256, 256), "#f4eddc"); flat.paste(icon(), mask=icon()); flat.save(mod / "thumbnail.jpg")
+    info = {"Author": "Vitruvius", "CacheStatus": 0, "Description": "One great mountain, and the best gold on its slopes.", "Title": NAME}
+    (mod / "info.json").write_text(json.dumps(info), encoding="utf-8")
+    # In the zip, the folders must sit at the top, not inside a folder with the mod's name.
+    with zipfile.ZipFile(OUT / f"{NAME}.zip", "w", zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(p for p in mod.rglob("*") if p.is_file()):
+            z.writestr(zipfile.ZipInfo(f.relative_to(mod).as_posix(), (2000, 1, 1, 0, 0, 0)), f.read_bytes(), zipfile.ZIP_DEFLATED)
+    print("Built", NAME)
+
+
+if __name__ == "__main__":
+    main()
+````
+
+## `README.md`
+````markdown
+# Vesuvius
+
+A random map for Age of Empires II: Definitive Edition, for 2 to 8 players. One great mountain in the middle, with two relics and the best gold on its slopes.
+
+**Status: built and checked by program. Not yet played in the game.**
+
+## Install
+Copy the folder `out/Vesuvius` into your local mods folder:
+`C:\Users\<you>\Games\Age of Empires 2 DE\<your number>\mods\local\`
+Or upload `out/Vesuvius.zip` to the official mods website. When you set up a game, look for **Vesuvius** among the custom maps.
+
+## Play
+| Where | What |
+|---|---|
+| Your home | 7 gold mines, 4 stone mines, sheep, berries, boar and deer |
+| The mountain | 24 gold mines in four groups, 10 stone mines, 2 relics |
+| Elsewhere | Woods on the plain, 3 more relics |
+
+The crater is 7 levels high. Soldiers above strike harder than soldiers below, so whoever holds the mountain is not easily moved.
+
+## Files
+| File | Job |
+|---|---|
+| `source/Vesuvius.rms` | The land, the mountain and the starting objects |
+| `build.py` | Holds the size of the mountain, draws the icon, packs the mod |
+| `out/` | The finished mod and its zip |
+
+Change the files in `source` or `build.py`, never those in `out`, then run `python build.py` (it needs `pip install pillow`).
+
+## Good to know
+- The mountain has the same size on every map. On Tiny it fills the middle; on Giant it is a landmark.
+
+## Watch for these when you first play it
+1. Is the mountain square? Its base is, and the slopes may soften it.
+2. Can villagers reach the gold on the slopes from below, and build a mining camp near it?
+3. Is there room for towns on the smallest map?
+
+Check with `python -m unittest tests/test_vesuvius.py`.
+````
+
+## Before you call your friends
+Put the map script in a folder named `source`, run `python build.py`, and copy `out/Vesuvius` into your local mods. Load it once by yourself first, since I have checked it by program and not in the game. See whether villagers can walk up to the gold from every side.
+
+Six friends should choose the Normal size. If the climb decides the game too early, lower `HEIGHT` in `build.py` from 7 to 5.
+
+> **They ask:** we played it!! ok now can you make it actually erupt 😂 it should warn everyone first so they can run, and hurt the ones who stay, but dont straight up kill them or Andrew will never stop complaining
+
+**Vitruvius:** Andrew shall have his warning, in writing, forty-five seconds in advance. After that he has only himself to blame. Here is the whole mod again, now with a temper.
+
+## What has changed
+1. `source/vesuvius.xs` is new. It warns, erupts, burns and falls asleep again.
+2. `source/Vesuvius.rms` has one new line that matters, `#includeXS vesuvius.xs`. The land you played on is the same.
+3. `build.py` now writes the reach of the ash into the script, and packs the script beside the map.
+4. `README.md` has the times of the eruptions.
+
+**What will happen:** the first eruption comes at ten minutes and lasts one minute. Everyone within 14 tiles of the crater loses 8 hit points every 5 seconds, but never the last one. A villager who stays will survive with a single hit point, and will then meet your archers. Afterwards the mountain sleeps for 7 to 11 minutes, and nobody knows how long.
+
+**Three traps we step around**
+- The size of the mountain is needed by the map and by the script. It is written once, in `build.py`. Make the mountain higher, and the ash reaches farther by itself.
+- When the script looks for units again and again in the same list, old numbers may stay at its end, and somebody would burn twice. So the list is wiped before every search.
+- In XS, a whole number divided by 2.0 stays a whole number. The middle of the map is therefore turned into a decimal first, and only then halved.
+
+## `source/Vesuvius.rms`
+> *[Map of 3,969 characters, whole in the lesson itself.]*
+
+## `source/vesuvius.xs`
+> *[File of 4,330 characters, whole in the lesson itself.]*
+
+## `build.py`
+````python
+"""Build the mod folder and its zip: out/Vesuvius/ and out/Vesuvius.zip
+
+Setup:  pip install pillow
+Run:    python build.py
+"""
+import json, shutil, zipfile
+from pathlib import Path
+
+from PIL import Image, ImageDraw
+
+HERE = Path(__file__).resolve().parent
+NAME, OUT = "Vesuvius", HERE / "out"
+
+CRATER, HEIGHT = 5, 7        # half the width of the crater in tiles, and how high it stands
+SLOPE_ENDS = CRATER + HEIGHT  # the slope spreads one tile for every level
+ASH_REACH = SLOPE_ENDS + 2    # the ash falls a little beyond the foot of the mountain
+MARKS = {"@CRATER@": CRATER, "@HEIGHT@": HEIGHT, "@ASH_REACH@": ASH_REACH}
+
+
+def fill(source):
+    text = (HERE / "source" / source).read_text(encoding="utf-8")
+    for mark, value in MARKS.items():
+        text = text.replace(mark, str(value))
+    if "@" in text: raise SystemExit(f"{source} has a mark that build.py does not know")
+    return text
+
+
+def icon(size=256, tiles=168):
+    """The map seen from above, in the game's diamond shape, with clear corners."""
+    big = size * 4
+    picture = Image.new("RGBA", (big, big), (0, 0, 0, 0))
+    draw, half = ImageDraw.Draw(picture), big / 2
+    draw.polygon([(0, half), (half, 0), (big, half), (half, big)], fill="#6f8f3a", outline="#3d4f22", width=20)
+    for reach, colour in ((SLOPE_ENDS, "#8a9c3f"), (SLOPE_ENDS - 2, "#6b6560"), (CRATER, "#4a4542"), (2, "#d2502a")):
+        r = big * reach * 2 / tiles
+        draw.polygon([(half - r, half), (half, half - r), (half + r, half), (half, half + r)], fill=colour)
+    return picture.resize((size, size), Image.LANCZOS)
+
+
+def main():
+    mod = OUT / NAME
+    if mod.exists(): shutil.rmtree(mod)
+    maps, xs = mod / "resources/_common/random-map-scripts", mod / "resources/_common/xs"
+    maps.mkdir(parents=True); xs.mkdir(parents=True)
+    (maps / f"{NAME}.rms").write_text(fill(f"{NAME}.rms"), encoding="utf-8")
+    (xs / "vesuvius.xs").write_text(fill("vesuvius.xs"), encoding="utf-8")
+    icon().save(maps / f"{NAME}.png")
+    flat = Image.new("RGB", (256, 256), "#f4eddc"); flat.paste(icon(), mask=icon()); flat.save(mod / "thumbnail.jpg")
+    info = {"Author": "Vitruvius", "CacheStatus": 0, "Description": "One great mountain, and the best gold on its slopes. It erupts.", "Title": NAME}
+    (mod / "info.json").write_text(json.dumps(info), encoding="utf-8")
+    # In the zip, the folders must sit at the top, not inside a folder with the mod's name.
+    with zipfile.ZipFile(OUT / f"{NAME}.zip", "w", zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(p for p in mod.rglob("*") if p.is_file()):
+            z.writestr(zipfile.ZipInfo(f.relative_to(mod).as_posix(), (2000, 1, 1, 0, 0, 0)), f.read_bytes(), zipfile.ZIP_DEFLATED)
+    print("Built", NAME)
+
+
+if __name__ == "__main__":
+    main()
+````
+
+## `README.md`
+````markdown
+# Vesuvius
+
+A random map for Age of Empires II: Definitive Edition, for 2 to 8 players. One great mountain in the middle, with two relics and the best gold on its slopes. Now and then it erupts.
+
+**Status: built and checked by program. The eruption was tested outside the game. Not yet played in the game.**
+
+## Install
+Copy the folder `out/Vesuvius` into your local mods folder:
+`C:\Users\<you>\Games\Age of Empires 2 DE\<your number>\mods\local\`
+Or upload `out/Vesuvius.zip` to the official mods website. When you set up a game, look for **Vesuvius** among the custom maps.
+
+## Play
+| Where | What |
+|---|---|
+| Your home | 7 gold mines, 4 stone mines, sheep, berries, boar and deer |
+| The mountain | 24 gold mines in four groups, 10 stone mines, 2 relics |
+| Elsewhere | Woods on the plain, 3 more relics |
+
+The crater is 7 levels high. Soldiers above strike harder than soldiers below, so whoever holds the mountain is not easily moved.
+
+**The eruptions**
+
+| Time | What happens |
+|---|---|
+| 9:15 | Vesuvius mutters. You have 45 seconds |
+| 10:00 | The ash falls for one minute |
+| Afterwards | 7 to 11 minutes of peace, never the same |
+
+Everyone who walks or rides within 14 tiles of the crater loses 8 hit points every 5 seconds. The ash never takes the last hit point: it does not kill, but it leaves a villager so weak that a single arrow will. Buildings, sheep and wild animals are spared.
+
+## Files
+| File | Job |
+|---|---|
+| `source/Vesuvius.rms` | The land, the mountain and the starting objects |
+| `source/vesuvius.xs` | The warning, the eruption and the burning ash |
+| `build.py` | Holds the size of the mountain, draws the icon, packs the mod |
+| `out/` | The finished mod and its zip |
+
+Change the files in `source` or `build.py`, never those in `out`, then run `python build.py` (it needs `pip install pillow`).
+
+## Good to know
+- The mountain has the same size on every map. On Tiny it fills the middle; on Giant it is a landmark.
+- The script counts one tile of slope for every level, as the map guide describes. The ash reaches two tiles beyond that.
+- Computer players do not understand the warning. They will burn, and return, and burn.
+- The map guide warns that XS files are not stored inside recorded games, so replays may need the mod installed.
+
+## Watch for these when you first play it
+1. Is the mountain square? Its base is, and the slopes may soften it.
+2. Can villagers reach the gold on the slopes from below, and build a mining camp near it?
+3. Is there room for towns on the smallest map?
+4. Does the warning appear at 9:15? If not, the script was not loaded.
+5. Is 45 seconds enough to come down?
+
+Check with `python -m unittest tests/test_vesuvius.py`.
+
+The folder `first_version` holds the map as it was before it learned to erupt.
+````
+
+## Before the first eruption
+Replace your files with these, run `python build.py` again, and copy the new `out/Vesuvius` over the old one. Everybody who plays needs the new version. Wait for 9:15 on the clock: if the mountain does not mutter, the script was not loaded.
+
+I have rehearsed the burning outside the game, second by second, but have not seen it in play. If your friends grow too bold, raise `BURN`; if they never dare to climb, raise `WARNING`.
+
+When Pliny the Elder sailed towards this very mountain, his helmsman begged him to turn back. *Fortes fortuna iuvat*, he said: fortune favours the brave. It did not, that day. Do tell Andrew.
+
+---
+
+[Next page](projects_v1_02.md)

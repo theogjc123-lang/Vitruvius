@@ -9,7 +9,7 @@ ANSWERS = [t['parts'][0]['text'] for talk in TALKS for t in talk if t['role'] ==
 
 class FromLessons(unittest.TestCase):
     def test_every_answer_builds(self):
-        self.assertEqual(len(ANSWERS), 7)
+        self.assertEqual(len(ANSWERS), 13)
         for answer in ANSWERS:
             files = re.findall(r'^## `([^`]+)`\n````\w+\n(.*?)\n````$', answer, re.S | re.M)
             with self.subTest(files[0][0]), tempfile.TemporaryDirectory() as d:

@@ -51,3 +51,13 @@ Example: `projects/camp_on_the_rhine`.
 
 ## XS lists
 `xsGetPlayerUnitIds` may leave old numbers at the end of a reused list. If you count things, wipe the list first, or some may be counted twice.
+
+## Whole numbers and decimals in XS
+The first number decides. `xsGetMapWidth() / 2.0` is a whole number, because the width is one. Put the width into a `float` first, then divide. Found by the XS checker in `projects/vesuvius` and `projects/circus_maximus`, where every rival would have run at speed 1 or 2.
+`class` and `group` cannot be used as names in XS.
+
+## One scenario, several rounds
+Example: `projects/circus_maximus`. A trigger that must answer more than once loops, and sets its variable back to 0 in the same moment. Between rounds the script resets its own memory, and one trigger resets the ground.
+
+## Difficulty in an AI
+Example: `projects/fabius`. The game counts backwards: easiest 4, easy (Standard) 3, moderate 2, hard 1, hardest 0, extreme -1. So "easy or gentler" is `(difficulty >= easy)`. Let one file read the difficulty and set goals; the others read only the goals. The operator `c:/` rounds to the nearest whole number; `c:z/` cuts the rest off.

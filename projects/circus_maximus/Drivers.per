@@ -1,0 +1,15 @@
+; Drivers: keeps the computer players from giving orders of their own,
+; so that a chariot obeys only the scenario, which sends it from one turn to the next.
+; build.py puts this text inside the scenario, for the Reds, the Greens and the Whites.
+
+(defrule
+	(true)
+=>
+	(set-strategic-number sn-percent-attack-soldiers 0)
+	(set-strategic-number sn-number-attack-groups 0)
+	(set-strategic-number sn-number-explore-groups 0)
+	(set-strategic-number sn-total-number-explorers 0)
+	(set-strategic-number sn-task-ungrouped-soldiers 0)
+	(set-strategic-number sn-gather-defense-units 0)
+	(disable-self)
+)

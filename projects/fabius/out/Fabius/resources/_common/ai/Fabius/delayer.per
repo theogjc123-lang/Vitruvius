@@ -1,0 +1,163 @@
+; When to wait, when to sting, when to strike. The only file that changes gl-state.
+; watch -> raid -> watch, or watch -> strike -> watch. A gentle Fabius goes watch -> warned -> raid -> watch.
+
+(defrule
+	(true)
+=>
+	(set-strategic-number sn-do-not-scale-for-difficulty-level 1)
+	(set-goal gl-state state-watch)
+	(set-strategic-number sn-number-attack-groups 0)
+	(set-strategic-number sn-percent-enemy-sighted-response 100)
+	(set-strategic-number sn-enemy-sighted-response-distance 30)
+	(set-strategic-number sn-gather-defense-units 1)
+	(up-set-timer c: t-raid g: gl-first-raid)
+	(chat-to-all "Take your time. I shall certainly take mine.")
+	(disable-self)
+)
+
+; Look at both armies in every pass. He chooses an enemy only while he waits.
+(defrule
+	(true)
+=>
+	(up-get-fact military-population 0 gl-mine)
+	(up-find-player enemy find-closest gl-enemy)
+)
+(defrule
+	(goal gl-state state-watch)
+	(up-compare-goal gl-enemy >= 1)
+	(up-compare-goal gl-enemy <= 8)
+=>
+	(up-modify-sn sn-target-player-number g:= gl-enemy)
+)
+(defrule
+	(player-in-game target-player)
+=>
+	(up-get-target-fact military-population 0 gl-theirs)
+	(up-modify-goal gl-needed g:= gl-theirs)
+	(up-modify-goal gl-needed g:* gl-strike-percent)
+	(up-modify-goal gl-needed c:/ 100)
+)
+
+; The great day: he is clearly the stronger, and nobody is at his gate.
+(defrule
+	(goal gl-state state-watch)
+	(current-age >= castle-age)
+	(player-in-game target-player)
+	(up-compare-goal gl-mine >= strike-minimum)
+	(up-compare-goal gl-mine g:>= gl-needed)
+	(not (town-under-attack))
+=>
+	(set-goal gl-state state-strike)
+	(set-strategic-number sn-percent-attack-soldiers 90)
+	(attack-now)
+	(enable-timer t-again strike-again)
+	(chat-to-all "I have waited long enough. Now!")
+)
+(defrule
+	(goal gl-state state-strike)
+	(timer-triggered t-again)
+	(player-in-game target-player)
+	(not (town-under-attack))
+=>
+	(attack-now)
+	(enable-timer t-again strike-again)
+)
+; The moment the numbers turn, he goes home and waits again.
+(defrule
+	(goal gl-state state-strike)
+	(or
+		(up-compare-goal gl-mine g:< gl-theirs)
+		(not (player-in-game target-player))
+	)
+=>
+	(set-goal gl-state state-watch)
+	(disable-timer t-again)
+	(up-reset-attack-now)
+	(up-retreat-now)
+	(up-set-timer c: t-raid g: gl-raid-gap)
+	(chat-to-all "Another day, then.")
+)
+
+; A gentle Fabius says that he is coming, and what to do about it.
+(defrule
+	(goal gl-gentle gentle-on)
+	(goal gl-state state-watch)
+	(timer-triggered t-raid)
+	(up-compare-goal gl-mine >= raid-minimum)
+	(player-in-game target-player)
+	(not (town-under-attack))
+=>
+	(set-goal gl-state state-warned)
+	(enable-timer t-raid fair-warning)
+	(chat-to-all "My riders leave in one minute. Put spearmen beside your villagers!")
+)
+
+; The sting: a few soldiers go out ...
+(defrule
+	(or
+		(goal gl-state state-warned)
+		(and
+			(goal gl-gentle gentle-off)
+			(goal gl-state state-watch)
+		)
+	)
+	(timer-triggered t-raid)
+	(up-compare-goal gl-mine >= raid-minimum)
+	(player-in-game target-player)
+	(not (town-under-attack))
+=>
+	(set-goal gl-state state-raid)
+	(set-strategic-number sn-percent-attack-soldiers raid-share)
+	(attack-now)
+	(enable-timer t-home raid-length)
+)
+; ... and run before you can bring your army.
+(defrule
+	(goal gl-state state-raid)
+	(or
+		(timer-triggered t-home)
+		(or
+			(town-under-attack)
+			(not (player-in-game target-player))
+		)
+	)
+=>
+	(set-goal gl-state state-watch)
+	(disable-timer t-home)
+	(up-reset-attack-now)
+	(up-retreat-now)
+	(up-set-timer c: t-raid g: gl-raid-gap)
+)
+
+; Mercy: an enemy types the number in the chat. A gentle Fabius goes home and starts his long wait again.
+(defrule
+	(taunt-detected any-enemy mercy)
+	(goal gl-gentle gentle-on)
+=>
+	(acknowledge-taunt this-any-enemy mercy)
+	(set-goal gl-state state-watch)
+	(disable-timer t-home)
+	(up-reset-attack-now)
+	(up-retreat-now)
+	(up-set-timer c: t-raid g: gl-raid-gap)
+	(chat-to-all "As you wish. Build in peace, and tell me when you are strong.")
+)
+(defrule
+	(taunt-detected any-enemy mercy)
+	(goal gl-gentle gentle-off)
+=>
+	(acknowledge-taunt this-any-enemy mercy)
+	(chat-to-all "Rome did not ask Hannibal for a rest.")
+)
+
+; With no home and no hands left, he yields.
+(defrule
+	(building-type-count-total town-center == 0)
+	(civilian-population == 0)
+	(military-population <= 2)
+	(game-time > 60)
+=>
+	(chat-to-all "You did not wait. Well played.")
+	(resign)
+	(disable-self)
+)

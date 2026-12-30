@@ -1,0 +1,172 @@
+/* Vesuvius, for Definitive Edition.
+   One great mountain in the middle, with the best gold on its slopes.
+   build.py fills in the size of the mountain. */
+
+<PLAYER_SETUP>
+random_placement
+
+/* A grey gravel that the game knows by number only */
+#const ASH 70
+
+<LAND_GENERATION>
+base_terrain GRASS
+
+/* The crater. Its height makes the slopes: they spread one tile for every level. */
+create_land {
+  terrain_type ASH
+  land_position 50 50
+  base_size @CRATER@
+  number_of_tiles 0
+  base_elevation @HEIGHT@
+  land_id 20
+}
+create_player_lands {
+  terrain_type GRASS
+  base_size 8
+  number_of_tiles 160
+  circle_radius 38 0
+}
+
+<ELEVATION_GENERATION>
+/* Empty, but it must be here for base_elevation to work. */
+
+<TERRAIN_GENERATION>
+/* The mountain first: ash high up, dry grass at its foot. */
+create_terrain ASH {
+  base_terrain GRASS
+  land_percent 100
+  number_of_clumps 9320
+  height_limits 3 @HEIGHT@
+}
+create_terrain GRASS3 {
+  base_terrain GRASS
+  land_percent 100
+  number_of_clumps 9320
+  height_limits 1 2
+}
+/* Then the woods, on level ground only */
+create_terrain FOREST {
+  base_terrain GRASS
+  land_percent 11
+  number_of_clumps 15
+  set_scale_by_groups
+  spacing_to_other_terrain_types 4
+  set_avoid_player_start_areas 12
+  height_limits 0 0
+}
+
+<OBJECTS_GENERATION>
+create_object TOWN_CENTER {
+  set_place_for_every_player
+  max_distance_to_players 0
+}
+create_object VILLAGER {
+  set_place_for_every_player
+  min_distance_to_players 6
+  max_distance_to_players 7
+}
+create_object SCOUT {
+  set_place_for_every_player
+  min_distance_to_players 8
+  max_distance_to_players 9
+}
+
+/* The treasure of the mountain, placed before anything else can take the room */
+create_object RELIC {
+  number_of_objects 2
+  place_on_specific_land_id 20
+  set_gaia_object_only
+  max_distance_to_players 4
+}
+create_object GOLD {
+  number_of_objects 6
+  number_of_groups 4
+  set_tight_grouping
+  place_on_specific_land_id 20
+  set_gaia_object_only
+  min_distance_to_players 5
+  max_distance_to_players 10
+  temp_min_distance_group_placement 6
+}
+create_object STONE {
+  number_of_objects 5
+  number_of_groups 2
+  set_tight_grouping
+  place_on_specific_land_id 20
+  set_gaia_object_only
+  min_distance_to_players 5
+  max_distance_to_players 10
+  temp_min_distance_group_placement 6
+}
+
+/* Home: enough to begin, not enough to finish */
+create_object SHEEP {
+  number_of_objects 4
+  set_place_for_every_player
+  set_gaia_object_only
+  min_distance_to_players 7
+  max_distance_to_players 9
+}
+create_object SHEEP {
+  number_of_objects 2
+  number_of_groups 2
+  set_tight_grouping
+  set_place_for_every_player
+  set_gaia_object_only
+  min_distance_to_players 15
+  max_distance_to_players 22
+}
+create_object FORAGE {
+  number_of_objects 6
+  set_tight_grouping
+  set_place_for_every_player
+  set_gaia_object_only
+  min_distance_to_players 10
+  max_distance_to_players 12
+}
+create_object BOAR {
+  number_of_objects 1
+  number_of_groups 2
+  set_place_for_every_player
+  set_gaia_object_only
+  min_distance_to_players 14
+  max_distance_to_players 19
+}
+create_object DEER {
+  number_of_objects 4
+  set_loose_grouping
+  set_place_for_every_player
+  set_gaia_object_only
+  min_distance_to_players 15
+  max_distance_to_players 23
+}
+create_object GOLD {
+  number_of_objects 7
+  set_tight_grouping
+  set_place_for_every_player
+  set_gaia_object_only
+  min_distance_to_players 11
+  max_distance_to_players 14
+}
+create_object STONE {
+  number_of_objects 4
+  set_tight_grouping
+  set_place_for_every_player
+  set_gaia_object_only
+  min_distance_to_players 13
+  max_distance_to_players 17
+}
+create_object OAKTREE {
+  number_of_objects 5
+  set_place_for_every_player
+  set_gaia_object_only
+  min_distance_to_players 8
+  max_distance_to_players 11
+}
+/* Three relics for those who fear the mountain */
+create_object RELIC {
+  number_of_objects 3
+  set_gaia_object_only
+  min_distance_to_players 24
+  temp_min_distance_group_placement 25
+}

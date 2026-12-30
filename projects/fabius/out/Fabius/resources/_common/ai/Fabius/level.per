@@ -1,0 +1,40 @@
+; How hard he plays. The only file that asks for the difficulty.
+; Beware: the game counts difficulty backwards. Easiest is 4, easy (Standard) 3, moderate 2, hard 1, hardest 0.
+; So "easy or gentler" is written >= easy, and "hard or worse" is written <= hard.
+
+; Easiest and Standard: a teacher. With 14 soldiers he can never reach strike-minimum, so there is no great battle.
+(defrule
+	(difficulty >= easy)
+=>
+	(set-goal gl-gentle gentle-on)
+	(set-goal gl-first-raid 900)
+	(set-goal gl-raid-gap 600)
+	(set-goal gl-strike-percent 300)
+	(set-goal gl-most-soldiers 14)
+	(set-goal gl-most-hands 30)
+	(disable-self)
+)
+; Moderate: he raids less often, and wants two soldiers to your one.
+(defrule
+	(difficulty == moderate)
+=>
+	(set-goal gl-gentle gentle-off)
+	(set-goal gl-first-raid 720)
+	(set-goal gl-raid-gap 420)
+	(set-goal gl-strike-percent 200)
+	(set-goal gl-most-soldiers 60)
+	(set-goal gl-most-hands 55)
+	(disable-self)
+)
+; Hard, Hardest and Extreme: Fabius as he was.
+(defrule
+	(difficulty <= hard)
+=>
+	(set-goal gl-gentle gentle-off)
+	(set-goal gl-first-raid 540)
+	(set-goal gl-raid-gap 240)
+	(set-goal gl-strike-percent 150)
+	(set-goal gl-most-soldiers 200)
+	(set-goal gl-most-hands 90)
+	(disable-self)
+)

@@ -1,0 +1,33 @@
+; Every number the other files share. Change them here and nowhere else.
+
+; Goals: the memory of the AI.
+(defconst gl-state 1)
+(defconst gl-enemy 2)           ; the player he watches
+(defconst gl-mine 3)            ; soldiers on his side
+(defconst gl-theirs 4)          ; soldiers on theirs
+(defconst gl-needed 5)          ; how many he wants before a real battle
+
+; The values gl-state can hold.
+(defconst state-watch 1)        ; at home, growing
+(defconst state-raid 2)         ; a small party is out, and will soon run
+(defconst state-strike 3)       ; the whole army is out
+
+; Timers.
+(defconst t-raid 1)
+(defconst t-home 2)
+(defconst t-again 3)
+
+; His temper.
+(defconst first-raid 540)       ; game seconds
+(defconst raid-gap 240)         ; seconds from the end of one raid to the next
+(defconst raid-length 75)       ; seconds before the raiders turn back
+(defconst raid-minimum 8)       ; soldiers he must own before he sends anyone
+(defconst raid-share 30)        ; percent of them who go
+(defconst strike-percent 150)   ; he fights when he has three soldiers to your two
+(defconst strike-minimum 30)    ; and never with fewer than this
+(defconst strike-again 120)     ; seconds between orders while he presses
+
+; Villagers in each age.
+(defconst hands-dark 24)
+(defconst hands-feudal 38)
+(defconst hands-castle 90)
