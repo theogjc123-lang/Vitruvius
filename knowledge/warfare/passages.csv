@@ -5,13 +5,13 @@ midstream,Sun Tzu,The Art of War,9.4,Lionel Giles,66706,"It will be best to let 
 birds,Sun Tzu,The Art of War,9.22,Lionel Giles,66706,The rising of birds in their flight is the sign of an ambuscade.,Ground gives warning to those who watch it.
 heights,Sun Tzu,The Art of War,10.10,Lionel Giles,66706,"if you are beforehand with your adversary, you should occupy the raised and sunny spots, and there wait for him to come up.","Take the height first, then wait."
 halfway,Sun Tzu,The Art of War,10.29,Lionel Giles,66706,"but are unaware that the nature of the ground makes fighting impracticable, we have still gone only halfway towards victory.",Knowing both armies is not enough without knowing the ground.
-javelins,Caesar,Gallic War,1.25,W. A. McDevitte,10657,"His soldiers, hurling their javelins from the higher ground, easily broke the enemy's phalanx.",Height favours missiles against a dense formation.
-hedges,Caesar,Gallic War,2.17,W. A. McDevitte,10657,"had made these hedges present a fortification like a wall, through which it was not only impossible to enter, but even to penetrate with the eye.",Hedges stop both movement and sight.
-nervii,Caesar,Gallic War,2.19,W. A. McDevitte,10657,"the Nervii ran down to the river with such incredible speed that they seemed to be in the woods, the river, and close upon us almost at the same time.",Woods hide an army; a slope gives it speed.
-valley,Caesar,Gallic War,5.32,W. A. McDevitte,10657,"when the greater part of the line of march had descended into a considerable valley, they suddenly presented themselves on either side of that valley,",A column in a valley can be struck from both sides.
-marsh,Caesar,Gallic War,7.19,W. A. McDevitte,10657,"they would overpower them from the higher ground while sticking in it,",A marsh below a hill multiplies the strength of the hill.
-gergovia,Caesar,Gallic War,7.52,W. A. McDevitte,10657,"he had given up a certain victory, lest even a trifling loss should occur in the contest owing to the disadvantage of position.","A wise commander refuses bad ground, even when he might win."
-alesia,Caesar,Gallic War,7.85,W. A. McDevitte,10657,"The least elevation of ground, added to a declivity, exercises a momentous influence.",Even a small slope matters.
+javelins,Caesar,Gallic War,1.25,W. A. MacDevitt,10657,"His soldiers, hurling their javelins from the higher ground, easily broke the enemy's phalanx.",Height favours missiles against a dense formation.
+hedges,Caesar,Gallic War,2.17,W. A. MacDevitt,10657,"had made these hedges present a fortification like a wall, through which it was not only impossible to enter, but even to penetrate with the eye.",Hedges stop both movement and sight.
+nervii,Caesar,Gallic War,2.19,W. A. MacDevitt,10657,"the Nervii ran down to the river with such incredible speed that they seemed to be in the woods, the river, and close upon us almost at the same time.",Woods hide an army; a slope gives it speed.
+valley,Caesar,Gallic War,5.32,W. A. MacDevitt,10657,"when the greater part of the line of march had descended into a considerable valley, they suddenly presented themselves on either side of that valley,",A column in a valley can be struck from both sides.
+marsh,Caesar,Gallic War,7.19,W. A. MacDevitt,10657,"they would overpower them from the higher ground while sticking in it,",A marsh below a hill multiplies the strength of the hill.
+gergovia,Caesar,Gallic War,7.52,W. A. MacDevitt,10657,"he had given up a certain victory, lest even a trifling loss should occur in the contest owing to the disadvantage of position.","A wise commander refuses bad ground, even when he might win."
+alesia,Caesar,Gallic War,7.85,W. A. MacDevitt,10657,"The least elevation of ground, added to a declivity, exercises a momentous influence.",Even a small slope matters.
 mist,Polybius,Histories,3.84,E. S. Shuckburgh,44125,"the mist was so thick, and the enemy were charging down from the upper ground at so many points at once,","Height, surprise and poor sight work together."
 defile,Polybius,Histories,3.83,E. S. Shuckburgh,44125,a low valley enclosed on both sides by long lines of lofty hills.,Trasimene: a valley shut at both ends is a trap.
 phalanx,Polybius,Histories,18.31,E. S. Shuckburgh,44126,"it is indispensable to have a country flat, bare, and without such impediments as ditches, cavities, depressions, steep banks, or beds of rivers:",The phalanx needs perfect ground; rough ground breaks it.
@@ -21,3 +21,28 @@ fire,Thucydides,Peloponnesian War,4.30,Richard Crawley,7142,"Demosthenes was now
 towers,Vitruvius,Ten Books on Architecture,1.5.2,M. H. Morgan,20239,"The towers must be projected beyond the line of wall, so that an enemy wishing to approach the wall to carry it by assault may be exposed to the fire of missiles on his open flank from the towers on his right and left.",Towers should cover each other and the wall.
 bowshot,Vitruvius,Ten Books on Architecture,1.5.4,M. H. Morgan,20239,"The towers should be set at intervals of not more than a bowshot apart,",Space towers by the range of the weapon.
 site,Vitruvius,Ten Books on Architecture,1.4.1,M. H. Morgan,20239,"Such a site will be high, neither misty nor frosty, and in a climate neither hot nor cold, but temperate; further, without marshes in the neighbourhood.","Choose high, dry, healthy ground."
+avoid,Sun Tzu,The Art of War,3.4,Lionel Giles,66706,"The rule is, not to besiege walled cities if it can possibly be avoided.","A siege is the last choice, not the first."
+ants,Sun Tzu,The Art of War,3.5,Lionel Giles,66706,"one-third of his men are slain, while the town still remains untaken.",An impatient assault can cost an army and gain nothing.
+nosiege,Sun Tzu,The Art of War,3.6,Lionel Giles,66706,he captures their cities without laying siege to them;,The best siege is the one made unnecessary.
+mock,Caesar,Gallic War,2.30,W. A. MacDevitt,10657,For what purpose was so vast a machine constructed at so great a distance?,Defenders laughed at a tower until it moved.
+moving,Caesar,Gallic War,2.31,W. A. MacDevitt,10657,"startled by the new and unaccustomed sight, they sent ambassadors to Caesar",An engine can win by fear alone.
+countermine,Caesar,Gallic War,7.22,W. A. MacDevitt,10657,"by splicing the upright timbers of their own towers, they equalled the height of ours, as fast as the mound had daily raised them,",A good defence grows as the attack grows.
+murus,Caesar,Gallic War,7.23,W. A. MacDevitt,10657,"the stone protects it from fire, and the wood from the battering ram,",Two materials can cover each other's weakness.
+mound,Caesar,Gallic War,7.24,W. A. MacDevitt,10657,in twenty-five days raised a mound three hundred and thirty feet broad and eighty feet high.,Labour is a siege weapon.
+corn,Caesar,Gallic War,7.71,W. A. MacDevitt,10657,"he had barely corn for thirty days, but could hold out a little longer by economy.",Hunger sets the clock of a siege.
+fewer,Caesar,Gallic War,7.73,W. A. MacDevitt,10657,in order that the fortifications might be defensible by a small number of soldiers.,Obstacles free men for other work.
+lily,Caesar,Gallic War,7.73,W. A. MacDevitt,10657,They called this a lily from its resemblance to that flower.,Soldiers name even their traps.
+outer,Caesar,Gallic War,7.74,W. A. MacDevitt,10657,"fortifications of the same kind in every respect, and separate from these,",A besieger may need a wall against the relief army.
+crescent,Thucydides,Peloponnesian War,2.76,Richard Crawley,7142,built a new one in the form of a crescent running in towards the town;,A second wall turns a breach into a trap.
+beams,Thucydides,Peloponnesian War,2.76,Richard Crawley,7142,snapped off the nose of the battering ram.,Simple weights can defeat a costly engine.
+bricks,Thucydides,Peloponnesian War,3.20,Richard Crawley,7142,"Ladders were made to match the height of the enemy's wall, which they measured by the layers of bricks,",Patient observation replaces a measuring rod.
+storm,Thucydides,Peloponnesian War,3.22,Richard Crawley,7142,"they waited for a stormy night of wind and rain and without any moon,",Weather can be an ally.
+genius,Polybius,Histories,8.5,E. S. Shuckburgh,44125,the genius of one man is more effective than any numbers whatever.,Skill in defence can outweigh numbers.
+ranges,Polybius,Histories,8.7,E. S. Shuckburgh,44125,Archimedes had constructed catapults to suit every range;,"Overlap long, middle and short range."
+nostorm,Polybius,Histories,8.9,E. S. Shuckburgh,44125,they never again ventured to attempt a storm.,A strong defence forces a blockade.
+vessels,Polybius,Histories,21.28,E. S. Shuckburgh,44126,they listened for the noise of the digging outside.,Mines can be found by sound.
+gates,Vitruvius,Ten Books on Architecture,1.5.2,M. H. Morgan,20239,"the right hand side of the assailants, unprotected by their shields, will be next the wall.",Bend the road to the gate.
+round,Vitruvius,Ten Books on Architecture,1.5.5,M. H. Morgan,20239,"Square towers are sooner shattered by military engines, for the battering rams pound their angles to pieces;",Round towers resist rams better.
+ramorigin,Vitruvius,Ten Books on Architecture,10.13.1,M. H. Morgan,20239,"they took a beam, and, raising it with their hands, and driving the end of it repeatedly against the top of the wall,",The ram began as a beam in men's hands.
+swamp,Vitruvius,Ten Books on Architecture,10.16.7,M. H. Morgan,20239,"came to a stop in the swamp made by the moisture, and could not be moved forwards, nor later even backwards.",Spoil the ground and you spoil the engine.
+wiseplans,Vitruvius,Ten Books on Architecture,10.16.8,M. H. Morgan,20239,"in works of defence, not merely machines, but, most of all, wise plans must be prepared.",Plans outrank machines.

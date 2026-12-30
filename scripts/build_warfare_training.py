@@ -1,4 +1,4 @@
-"""Build training/erudition_v1.jsonl and knowledge/warfare/passages.csv.
+"""Build training/erudition_v1.jsonl, training/sieges_v1.jsonl and knowledge/warfare/passages.csv.
 Usage: python scripts/build_warfare_training.py [FOLDER_OF_SOURCE_TEXTS]
 Quotations live once, in PASSAGES. Exercises name them as {id}, so a quotation cannot drift.
 Given the folder of source texts, every quotation is first checked word for word against its book.
@@ -7,9 +7,10 @@ import csv, json, re, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
+import siege_lessons
 BOOKS = {  # key: author, work, translator, Project Gutenberg number
     'suntzu': ('Sun Tzu', 'The Art of War', 'Lionel Giles', 66706),
-    'caesar': ('Caesar', 'Gallic War', 'W. A. McDevitte', 10657),
+    'caesar': ('Caesar', 'Gallic War', 'W. A. MacDevitt', 10657),
     'vitruvius': ('Vitruvius', 'Ten Books on Architecture', 'M. H. Morgan', 20239),
     'polybius1': ('Polybius', 'Histories', 'E. S. Shuckburgh', 44125),
     'polybius2': ('Polybius', 'Histories', 'E. S. Shuckburgh', 44126),
@@ -130,7 +131,7 @@ EXERCISES = [  # question, answer
  ('Two equal armies meet on a slope in AoE2 DE. How much does the hill matter?', 'A great deal. The upper army deals 1.25 times its damage and the lower only 0.75, so blow for blow the hill gives an advantage of five to three.\n\nSun Tzu reached the same counsel without a calculator: {uphill}\n\nIf you hold the bottom, do not trade blows there. Draw them down, go around, or fight elsewhere.'),
  ('Who has the best hill bonus in AoE2 DE?', 'For attack, the Tatars: 1.5 times damage from higher ground, where others have 1.25. For defence, the Georgians: they take 15% less damage while on the higher ground.'),
  ('What did Caesar say about high ground?', 'Salve! He speaks of it as a man who paid for the lesson. Three moments from the *Gallic War*:\n\n- **Against the Helvetii (1.25):** {javelins}\n- **Before Avaricum (7.19):** he would not storm a hill ringed by marsh, because the Gauls meant to wait until the Romans were stuck: {marsh}\n- **At Alesia (7.85):** {alesia}\n\nThe thread through all three is that ground fights for whoever chose it first.'),
- ('What does Sun Tzu say about fighting on hills?', 'His rule is short: {uphill}\n\nOn steep heights he adds that {heights}\n\nTake the hill before the battle, then let the enemy do the climbing.'),
+ ('What does Sun Tzu say about fighting on hills?', 'His rule is short: {uphill} Elsewhere he observes that {highground} and sunny places to dark ones.\n\nOn steep heights he adds that {heights}\n\nTake the hill before the battle, then let the enemy do the climbing.'),
  ('Did Sun Tzu say "Keep your friends close, and your enemies closer"?', 'It is often credited to him, but the line does not appear in Lionel Giles\'s translation of *The Art of War*. If you want a true line for your scenario, try this one, on the value of scouting: {birds}'),
  ('Is knowing yourself and the enemy enough, according to Sun Tzu?', 'Not quite. He asks for a third thing, the ground. A general may know that both armies are ready to fight, {halfway}\n\nIn the game the lesson is the same: scout the map as carefully as you scout your opponent.'),
  ('Why did the Macedonian phalanx lose to the Roman legion?', 'Polybius, who studied both, blames the ground more than the men. Face to face on a level field he thought the phalanx irresistible, but to use it, {phalanx}\n\nSuch fields are rare, and an enemy may simply decline to fight there. The legion could fight in smaller bodies, on broken ground, and strike where the phalanx had come apart.\n\nA scenario can teach this well: give the phalanx an open plain, then make the objective lie beyond a stream and a ditch.'),
@@ -152,18 +153,23 @@ EXERCISES = [  # question, answer
  ('What does real high ground do that AoE2 leaves out?', 'The game makes height a multiplier: 1.25 times damage downward, 0.75 upward. Real slopes did more:\n\n- **Fatigue:** the climber arrives tired.\n- **Sight:** the man above sees more. At Alesia, Caesar chose a spot from which he could watch every quarter and send help.\n- **Speed:** a charge gathers pace downhill, as the Nervii showed.\n- **Order:** a slope pulls a dense formation apart.\n\nYou can suggest these with design. Put a watch post on the summit, place woods or a stream on the approach, and give the defender time to arrive first.'),
 ]
 
+assert not PASSAGES.keys() & siege_lessons.PASSAGES.keys()
+PASSAGES |= siege_lessons.PASSAGES
+
 
 def quote(pid):
-    return f'"{PASSAGES[pid][2].rstrip(",:")}"'
+    return f'"{PASSAGES[pid][2].rstrip(",:;")}"'
 
 
-def build(texts=None):
-    if texts:
-        for pid, (book, place, words, _) in PASSAGES.items():
-            if re.sub(r'\s+', ' ', words) not in re.sub(r'\s+', ' ', (Path(texts) / f'{book}.txt').read_text()): sys.exit(f'not in the source: {pid}')
-        print(len(PASSAGES), 'quotations match their sources word for word')
+def check_quotations(texts):
+    for pid, (book, place, words, _) in PASSAGES.items():
+        if re.sub(r'\s+', ' ', words) not in re.sub(r'\s+', ' ', (Path(texts) / f'{book}.txt').read_text(encoding='utf-8')): sys.exit(f'not in the source: {pid}')
+    print(len(PASSAGES), 'quotations match their sources word for word')
+
+
+def build(exercises):
     rows = []
-    for q, a in EXERCISES:
+    for q, a in exercises:
         cited = []
         def put(m):
             if m[1] not in PASSAGES: return m[0]
@@ -171,6 +177,7 @@ def build(texts=None):
             ends_sentence = re.match(r'\n|$| [A-Z]', m.string[m.end():])
             return q[:-1] + '."' if ends_sentence and q[-2] not in '.!?' else q
         a = re.sub(r'\{(\w+)\}', put, a)
+        a = re.sub(r'\[\[(\w+)>(\w+)\]\]', lambda m: str(siege_lessons.blows(m[1], m[2])), a)
         if cited:
             seen = dict.fromkeys((PASSAGES[c][0], PASSAGES[c][1]) for c in cited)
             a += '\n\nSources: ' + '; '.join(f'{BOOKS[b][0]}, *{BOOKS[b][1]}* {p} (tr. {BOOKS[b][2]})' for b, p in seen) + '.'
@@ -179,10 +186,12 @@ def build(texts=None):
 
 
 if __name__ == '__main__':
-    rows = build(sys.argv[1] if len(sys.argv) > 1 else None)
-    with open(ROOT / 'training/erudition_v1.jsonl', 'w', encoding='utf-8') as f:
-        for q, a in rows: f.write(json.dumps({'contents': [{'role': 'user', 'parts': [{'text': q}]}, {'role': 'model', 'parts': [{'text': a}]}]}, ensure_ascii=False) + '\n')
+    if len(sys.argv) > 1: check_quotations(sys.argv[1])
+    for name, exercises in (('erudition_v1', EXERCISES), ('sieges_v1', siege_lessons.EXERCISES)):
+        rows = build(exercises)
+        with open(ROOT / f'training/{name}.jsonl', 'w', encoding='utf-8') as f:
+            for q, a in rows: f.write(json.dumps({'contents': [{'role': 'user', 'parts': [{'text': q}]}, {'role': 'model', 'parts': [{'text': a}]}]}, ensure_ascii=False) + '\n')
+        print(len(rows), 'exercises in', name)
     with open(ROOT / 'knowledge/warfare/passages.csv', 'w', newline='', encoding='utf-8') as f:
         w = csv.writer(f, lineterminator='\n'); w.writerow(['id', 'author', 'work', 'place', 'translator', 'gutenberg_ebook', 'quotation', 'lesson'])
         for pid, (b, p, words, lesson) in PASSAGES.items(): w.writerow([pid, *BOOKS[b][:2], p, *BOOKS[b][2:], words, lesson])
-    print(len(rows), 'exercises')

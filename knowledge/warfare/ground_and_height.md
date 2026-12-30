@@ -27,5 +27,7 @@ A community wiki says the bonus is the same for a small height difference as for
 - The game turns height into a multiplier. Real slopes also brought fatigue, wider sight and faster charges.
 - A thick wood in the game is a wall. A real wood could be entered, slowly and out of order.
 
+Place numbers for Thucydides are the standard chapter numbers. The edition we use does not print them, so check them before citing formally.
+
 ## Still to add
-Vegetius, Frontinus and Josephus on sieges. They are not in the mirror we can reach.
+Vegetius and Frontinus. They are not in the mirror we can reach.
