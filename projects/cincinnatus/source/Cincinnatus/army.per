@@ -1,0 +1,103 @@
+; The guard in peace, the levy in war.
+
+; Peace: a few spearmen and skirmishers, and no more
+(defrule
+	(goal gl-state state-plough)
+	(current-age >= feudal-age)
+	(unit-type-count-total spearman-line < guard-size)
+	(can-train spearman-line)
+=>
+	(train spearman-line)
+)
+(defrule
+	(goal gl-state state-plough)
+	(current-age >= feudal-age)
+	(unit-type-count-total skirmisher-line < guard-size)
+	(can-train skirmisher-line)
+=>
+	(train skirmisher-line)
+)
+
+; War: whatever the barracks and ranges can raise
+(defrule
+	(goal gl-state state-sword)
+	(unit-type-count-total militiaman-line < 16)
+	(can-train militiaman-line)
+=>
+	(train militiaman-line)
+)
+(defrule
+	(goal gl-state state-sword)
+	(unit-type-count-total spearman-line < 12)
+	(can-train spearman-line)
+=>
+	(train spearman-line)
+)
+(defrule
+	(goal gl-state state-sword)
+	(unit-type-count-total skirmisher-line < 10)
+	(can-train skirmisher-line)
+=>
+	(train skirmisher-line)
+)
+(defrule
+	(goal gl-state state-sword)
+	(unit-type-count-total battering-ram-line < 3)
+	(can-train battering-ram-line)
+=>
+	(train battering-ram-line)
+)
+(defrule
+	(goal gl-state state-sword)
+	(unit-type-count-total my-unique-unit-line < 12)
+	(can-train my-unique-unit-line)
+=>
+	(train my-unique-unit-line)
+)
+
+; Better arms. In peace he waits until the barn is full.
+(defrule
+	(or
+		(goal gl-state state-sword)
+		(food-amount > 1200)
+	)
+	(can-research ri-man-at-arms)
+=>
+	(research ri-man-at-arms)
+)
+(defrule
+	(or
+		(goal gl-state state-sword)
+		(food-amount > 1200)
+	)
+	(can-research ri-long-swordsman)
+=>
+	(research ri-long-swordsman)
+)
+(defrule
+	(or
+		(goal gl-state state-sword)
+		(food-amount > 1200)
+	)
+	(can-research ri-pikeman)
+=>
+	(research ri-pikeman)
+)
+(defrule
+	(or
+		(goal gl-state state-sword)
+		(food-amount > 1200)
+	)
+	(can-research ri-scale-mail)
+=>
+	(research ri-scale-mail)
+)
+(defrule
+	(or
+		(goal gl-state state-sword)
+		(food-amount > 1200)
+	)
+	(can-research ri-forging)
+=>
+	(research ri-forging)
+)

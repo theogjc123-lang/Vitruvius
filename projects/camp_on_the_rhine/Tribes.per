@@ -1,0 +1,63 @@
+; Tribes: they sleep by day, fight by night, and go home at sunrise. One of their chieftains can be bought.
+; The scenario sends event 1 at sunset and event 2 at sunrise (the AI Script Goal effect).
+; Triggers cannot easily see a tribute, but an AI can. So this file watches for the gold and sends signal 1;
+; the scenario answers with event 3, and then the signal is lowered, ready for the next bribe.
+; build.py puts this text inside the scenario.
+
+(defconst sunset 1)
+(defconst sunrise 2)
+(defconst bribe-noted 3)
+(defconst bribe 1)              ; the signal
+(defconst price 200)            ; gold
+
+(defrule
+	(true)
+=>
+	(set-strategic-number sn-percent-attack-soldiers 0)
+	(set-strategic-number sn-number-attack-groups 0)
+	(set-strategic-number sn-number-explore-groups 0)
+	(set-strategic-number sn-total-number-explorers 0)
+	(set-strategic-number sn-cap-civilian-explorers 0)
+	(set-strategic-number sn-task-ungrouped-soldiers 0)
+	(set-strategic-number sn-maximum-town-size 12)
+	(set-strategic-number sn-enemy-sighted-response-distance 15)
+	(disable-self)
+)
+
+; Every soldier still at home goes out with the raid. The bands that the scenario
+; brings in later get their marching orders from the scenario itself.
+; An event stays "detected" until it is acknowledged. Without that line,
+; the second sunset would never be noticed.
+(defrule
+	(event-detected trigger sunset)
+=>
+	(acknowledge-event trigger sunset)
+	(set-strategic-number sn-percent-attack-soldiers 100)
+	(attack-now)
+	(chat-to-enemies "The fires are low, Roman. We can see you, and you cannot see us.")
+)
+
+; Whoever is left alive goes back to the village, and will come again.
+(defrule
+	(event-detected trigger sunrise)
+=>
+	(acknowledge-event trigger sunrise)
+	(set-strategic-number sn-percent-attack-soldiers 0)
+	(up-reset-attack-now)
+	(up-retreat-now)
+)
+
+; Player 1 sends gold with the ordinary tribute button.
+(defrule
+	(players-tribute-memory 1 gold >= price)
+=>
+	(clear-tribute-memory 1 gold)
+	(up-set-signal c: bribe c: 1)
+	(chat-to-enemies "Gold speaks every language. My half of the men will sleep tonight.")
+)
+(defrule
+	(event-detected trigger bribe-noted)
+=>
+	(acknowledge-event trigger bribe-noted)
+	(up-set-signal c: bribe c: 0)
+)

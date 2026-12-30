@@ -1,0 +1,30 @@
+; Every number the other files share. Change them here and nowhere else.
+
+; Goals: the memory of the AI.
+(defconst gl-state 1)
+(defconst gl-threat-time 2)
+(defconst gl-threat-player 3)
+(defconst gl-threat-source 4)
+(defconst gl-threat-target 5)
+
+; The values gl-state can hold.
+(defconst state-plough 1)      ; peace: farm, build, keep a small guard
+(defconst state-called 2)      ; somebody struck: decide whether they are an enemy
+(defconst state-sword 3)       ; war against that one player
+
+; Timers.
+(defconst t-march 1)
+(defconst t-term 2)
+
+; His temper.
+(defconst raiders 3)           ; fewer enemies than this in town is a scout, not a raid
+(defconst guard-size 6)        ; soldiers of each kind in peace
+(defconst levy-size 14)        ; soldiers needed before he marches
+(defconst first-march 60)      ; seconds from the call to the first march
+(defconst next-march 180)      ; seconds between marches
+(defconst term-length 960)     ; the war lasts sixteen minutes, one for each day in Livy
+
+; The size of his household in each age.
+(defconst hands-dark 24)
+(defconst hands-feudal 36)
+(defconst hands-castle 70)

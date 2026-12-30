@@ -301,4 +301,713 @@ I have not played this map. If gold flows too freely, lower `GOLD_PER_MINUTE` an
 
 ---
 
+### 4
+
+> **They ask:** can you write me a computer opponent with an actual personality? i'm thinking cincinnatus. minds his own farm, never starts anything, but if somebody raids him he goes after THAT person and then goes back to farming like nothing happened. and please split it into several files, my last AI was one giant scroll and i couldn't find anything in it
+
+**Vitruvius:** Cincinnatus! You could not have named a better neighbour. The senators found him at his plough, he saved them, and he was back in his field on the sixteenth day. Let us give the computer his temper, and you a set of files in which everything has its own shelf.
+
+## The plan
+You install one folder, a mod. Inside it the game sees a single AI, but the rules live in six files.
+
+1. `source/Cincinnatus.per`: the door. It only loads the other five, in order.
+2. `source/Cincinnatus/names.per`: every shared number, with a name. This is where you change his character.
+3. `source/Cincinnatus/dictator.per`: war and peace.
+4. `source/Cincinnatus/economy.per`: who gathers what, the ages, the tools.
+5. `source/Cincinnatus/town.per`: houses, farms, camps and workshops.
+6. `source/Cincinnatus/army.per`: a small guard in peace, a levy in war.
+7. `build.py`: checks that the files agree, then packs the mod.
+8. `README.md`: how to install, change and test him.
+
+**How they connect**
+- `(load "Cincinnatus/names")` pulls in a file from the folder beside the first one, without `.per`. Names must be loaded first, since a name has to exist before a rule uses it.
+- One goal, `gl-state`, holds the whole of his mood: plough, called or sword. Only `dictator.per` changes it. The others merely read it, so a fault in his temper can be in one place only.
+- An empty file, `Cincinnatus.ai`, puts him in the game's list. `build.py` makes it.
+
+**Three traps we step around**
+- `town-under-attack` is also true when a wolf bites a villager. So he waits until he sees at least three enemy units in town as well.
+- The last blow may have come from an ally's stray arrow. So he pauses in the state "called", asks whether that player is truly an enemy, and only then draws the sword.
+- `attack-now` should not be repeated every second, because each order makes the whole army look for its road again. He marches at most once in three minutes.
+
+## `source/Cincinnatus.per`
+````per
+; Cincinnatus: a computer opponent who farms in peace and fights only when struck.
+; The game lists this file by its name. It does nothing but load the others, in this order.
+; Names come first, because a name must exist before a rule uses it.
+
+(load "Cincinnatus/names")
+(load "Cincinnatus/dictator")
+(load "Cincinnatus/economy")
+(load "Cincinnatus/town")
+(load "Cincinnatus/army")
+````
+
+## `source/Cincinnatus/names.per`
+````per
+; Every number the other files share. Change them here and nowhere else.
+
+; Goals: the memory of the AI.
+(defconst gl-state 1)
+(defconst gl-threat-time 2)
+(defconst gl-threat-player 3)
+(defconst gl-threat-source 4)
+(defconst gl-threat-target 5)
+
+; The values gl-state can hold.
+(defconst state-plough 1)      ; peace: farm, build, keep a small guard
+(defconst state-called 2)      ; somebody struck: decide whether they are an enemy
+(defconst state-sword 3)       ; war against that one player
+
+; Timers.
+(defconst t-march 1)
+(defconst t-term 2)
+
+; His temper.
+(defconst raiders 3)           ; fewer enemies than this in town is a scout, not a raid
+(defconst guard-size 6)        ; soldiers of each kind in peace
+(defconst levy-size 14)        ; soldiers needed before he marches
+(defconst first-march 60)      ; seconds from the call to the first march
+(defconst next-march 180)      ; seconds between marches
+(defconst term-length 960)     ; the war lasts sixteen minutes, one for each day in Livy
+
+; The size of his household in each age.
+(defconst hands-dark 24)
+(defconst hands-feudal 36)
+(defconst hands-castle 70)
+````
+
+## `source/Cincinnatus/dictator.per`
+> *[File of 3,034 characters, whole in the lesson itself.]*
+
+## `source/Cincinnatus/economy.per`
+> *[File of 3,615 characters, whole in the lesson itself.]*
+
+## `source/Cincinnatus/town.per`
+> *[File of 3,331 characters, whole in the lesson itself.]*
+
+## `source/Cincinnatus/army.per`
+````per
+; The guard in peace, the levy in war.
+
+; Peace: a few spearmen and skirmishers, and no more
+(defrule
+	(goal gl-state state-plough)
+	(current-age >= feudal-age)
+	(unit-type-count-total spearman-line < guard-size)
+	(can-train spearman-line)
+=>
+	(train spearman-line)
+)
+(defrule
+	(goal gl-state state-plough)
+	(current-age >= feudal-age)
+	(unit-type-count-total skirmisher-line < guard-size)
+	(can-train skirmisher-line)
+=>
+	(train skirmisher-line)
+)
+
+; War: whatever the barracks and ranges can raise
+(defrule
+	(goal gl-state state-sword)
+	(unit-type-count-total militiaman-line < 16)
+	(can-train militiaman-line)
+=>
+	(train militiaman-line)
+)
+(defrule
+	(goal gl-state state-sword)
+	(unit-type-count-total spearman-line < 12)
+	(can-train spearman-line)
+=>
+	(train spearman-line)
+)
+(defrule
+	(goal gl-state state-sword)
+	(unit-type-count-total skirmisher-line < 10)
+	(can-train skirmisher-line)
+=>
+	(train skirmisher-line)
+)
+(defrule
+	(goal gl-state state-sword)
+	(unit-type-count-total battering-ram-line < 3)
+	(can-train battering-ram-line)
+=>
+	(train battering-ram-line)
+)
+(defrule
+	(goal gl-state state-sword)
+	(unit-type-count-total my-unique-unit-line < 12)
+	(can-train my-unique-unit-line)
+=>
+	(train my-unique-unit-line)
+)
+
+; Better arms. In peace he waits until the barn is full.
+(defrule
+	(or
+		(goal gl-state state-sword)
+		(food-amount > 1200)
+	)
+	(can-research ri-man-at-arms)
+=>
+	(research ri-man-at-arms)
+)
+(defrule
+	(or
+		(goal gl-state state-sword)
+		(food-amount > 1200)
+	)
+	(can-research ri-long-swordsman)
+=>
+	(research ri-long-swordsman)
+)
+(defrule
+	(or
+		(goal gl-state state-sword)
+		(food-amount > 1200)
+	)
+	(can-research ri-pikeman)
+=>
+	(research ri-pikeman)
+)
+(defrule
+	(or
+		(goal gl-state state-sword)
+		(food-amount > 1200)
+	)
+	(can-research ri-scale-mail)
+=>
+	(research ri-scale-mail)
+)
+(defrule
+	(or
+		(goal gl-state state-sword)
+		(food-amount > 1200)
+	)
+	(can-research ri-forging)
+=>
+	(research ri-forging)
+)
+````
+
+## `build.py`
+> *[File of 3,597 characters, whole in the lesson itself.]*
+
+## `README.md`
+````markdown
+# Cincinnatus
+
+A computer opponent for Age of Empires II: Definitive Edition. He farms. He builds. He asks to be left alone. Strike him, and he fights you, and only you, for sixteen minutes; then he lays down his power and goes back to his plough. Strike him again, and he comes again.
+
+**Status: checked by program, and his rules were rehearsed against a pretend world. Not yet played in the game.**
+
+## Install
+Copy the folder `out/Cincinnatus` into your local mods folder:
+`C:\Users\<you>\Games\Age of Empires 2 DE\<your number>\mods\local\`
+Turn the mod on in the game, then choose **Cincinnatus** as the AI of a computer player.
+
+## Files
+| File | Job |
+|---|---|
+| `source/Cincinnatus.per` | The door: loads the others in the right order |
+| `source/Cincinnatus/names.per` | Every shared number, with a name |
+| `source/Cincinnatus/dictator.per` | War and peace |
+| `source/Cincinnatus/economy.per` | Who works at what, new ages, better tools |
+| `source/Cincinnatus/town.per` | Houses, farms, camps, workshops |
+| `source/Cincinnatus/army.per` | The guard in peace, the levy in war |
+| `build.py` | Checks that the files agree, then packs the mod |
+
+Change the files in `source`, never those in `out`, then run `python build.py`.
+
+## His temper
+| He sees | He does |
+|---|---|
+| A wolf, or one scout | Nothing. His guard deals with it |
+| Three or more enemy units in town, and a blow struck | War against the player who struck last |
+| 14 soldiers and a quiet town | Marches, at most once in three minutes |
+| Sixteen minutes gone, or that enemy defeated | Calls the army home |
+| An ally's taunt 31 ("Attack an enemy now!") in peace | Declines politely |
+
+The numbers are in `names.per`. Lower `raiders` for a touchier man; raise `term-length` for a longer grudge.
+
+## Good to know
+- He never starts a war. Alone against a player who ignores him, he only grows. Such a player can still win by a Wonder or relics, so agree on the victory you want.
+- An enemy who shoots from outside his town (24 tiles) does not wake him.
+- He plays by the rules: no extra resources, no hidden sight.
+- He was written for land maps. He builds no ships.
+- The sixteen minutes recall Livy, who says Cincinnatus gave up the dictatorship on the sixteenth day.
+
+## Watch for these when you first play him
+1. Does he say "I ask for four acres and a quiet road"? If not, his files were not found.
+2. Does he reach the Castle Age while at peace?
+3. Does he ignore your scout, and answer a real raid?
+4. Does his army truly turn round at the end of the term?
+
+From the main folder, `python -m unittest tests/test_cincinnatus.py` runs the rehearsal.
+````
+
+## Before you invite him over
+Keep the folders exactly as they are named above, run `python build.py`, and copy `out/Cincinnatus` into your local mods. If he greets you with "I ask for four acres and a quiet road", all his files were found.
+
+His rules have been rehearsed outside the game: he ignored the wolf, the scout and the ally, marched only with fourteen men, and went home at the end of his term. How good a farmer he is, only a real game can tell. If he reaches the Castle Age too late, look first at the gatherer shares in `economy.per`.
+
+And do test the raid yourself, with four horsemen. *Cave agricolam*: beware of the farmer.
+
+---
+
+### 5
+
+> **They ask:** Salvete! I'd like a random map of Egypt where the Nile actually floods every so often and it's GOOD for you, farms near the river should earn extra. Maybe some years are better than others? Give me the whole mod please, map + script + whatever else it needs. DE
+
+**Vitruvius:** Salve! The Nile is the one flood a farmer prays for, and old Pliny has already written your rules. At twelve cubits, he says, Egypt goes hungry; at thirteen she is hungry still; fourteen brings good cheer, fifteen security, and sixteen delight. We shall let the river draw one of the five each year, and announce it a minute early, so that everyone may hurry to sow.
+
+## The plan
+You install one folder, a mod.
+
+1. `source/Gift of the Nile.rms`: the desert, the river, the green banks, three fords and the starting objects.
+2. `source/nile.xs`: reads the height of the water, counts the riverside farms and pays the food.
+3. `build.py`: holds the widths and the players' places, writes them into both files, draws the icon and packs the mod.
+4. `README.md`: how to install, play, change and test it.
+
+**How the river is made:** not from land, but from a connection. Two tiny lands lie at the south and north corners, and the path between them is painted three times, each time narrower: green, then beach, then water. The order matters, since each layer is painted upon the one before.
+
+**How the files connect**
+- The map loads the script with `#includeXS nile.xs`. The name has no spaces, because quotation marks do not work there.
+- The script must know where the river is. It runs from corner to corner, so in the middle of the water x + y equals the width of the map, on every map size. The distance of a farm is then a simple sum.
+- The width of the black land is needed by both. It is written once, in `build.py`, and the mark `@BLACK_LAND@` shows where it goes.
+
+**What it does to the game:** your town stands about 27 tiles from the river, but only farms within 12 are paid. The richest fields are therefore the hardest to defend, and that, I think, is where the fighting will be.
+
+## `source/Gift of the Nile.rms`
+> *[Map of 4,312 characters, whole in the lesson itself.]*
+
+## `source/nile.xs`
+> *[File of 3,941 characters, whole in the lesson itself.]*
+
+## `build.py`
+> *[File of 5,390 characters, whole in the lesson itself.]*
+
+## `README.md`
+````markdown
+# Gift of the Nile
+
+A random map for Age of Empires II: Definitive Edition, for 2 to 8 players. One river, two green banks, and desert on both sides. Every five minutes the river floods and pays food for each farm on the black land beside it. How much depends on the height of the water, which is read out a minute before.
+
+**Status: built and checked by program. The flood was tested outside the game. Not yet played in the game.**
+
+## Install
+Copy the folder `out/Gift of the Nile` into your local mods folder:
+`C:\Users\<you>\Games\Age of Empires 2 DE\<your number>\mods\local\`
+Or upload `out/Gift of the Nile.zip` to the official mods website.
+
+## Play
+| Cubits | Pliny's word | Each riverside farm gives |
+|---|---|---|
+| 12 | Hunger | nothing |
+| 13 | Still hungry | 8 food |
+| 14 | Good cheer | 20 |
+| 15 | Security | 30 |
+| 16 | Delight | 45 |
+
+- The first flood comes at 8:00, then one every 5 minutes. All five heights are equally likely.
+- Farms within 12 tiles of the middle of the river count. Your town stands farther back, so the best fields are the hardest to guard.
+- Three fords cross the water. Crocodiles live on the beaches.
+- **Seats matter:** seats 1, 3, 5 and 7 have the west bank, the others the east. Give allies seats on the same side.
+- Usual map sizes: Tiny for 2, Medium for 4, Normal for 6, Large for 8. On a larger map the river lies farther from home.
+
+## Files
+| File | Job |
+|---|---|
+| `source/Gift of the Nile.rms` | The land, the river and the starting objects |
+| `source/nile.xs` | Reads the height, counts the farms, pays the food |
+| `build.py` | Holds the widths and places; writes them into both; draws the icon; packs the mod |
+| `out/` | The finished mod and its zip |
+
+Change the files in `source` or `build.py`, never those in `out`, then run `python build.py` (it needs `pip install pillow`).
+
+## Good to know
+- The heights are Pliny the Elder's (Natural History 5.58). The amounts of food are ours, for play.
+- Pastures and fish traps are not farms, so they are not paid.
+- A farm still being built may already count.
+- Computer players do not know about the flood.
+- The map guide warns that XS files are not stored inside recorded games, so replays may need the mod installed.
+
+## Watch for these when you first play it
+1. Does the opening message appear? If not, the script was not loaded.
+2. How wide is the green land? The map paints it with a brush of radius 12; if that brush is square, the green will reach about 17 tiles, and its outer strip will not be paid. Then raise `BLACK_LAND` in the script only.
+3. Is each ford truly open for soldiers on foot?
+4. Do all players see the same height at the same moment?
+5. Is 45 food too much late in the game, with thirty farms?
+
+Check with `python -m unittest tests/test_gift_of_the_nile.py`.
+````
+
+## Before you sow
+Put the two source files in a folder named `source`, run `python build.py`, and copy `out/Gift of the Nile` into your local mods. If the message about the gift of the river does not appear at the start, the script was not loaded.
+
+I have tested the payments outside the game, but have not seen the river with my own eyes. Look at the width of the green land first; the README tells you what to do if it is broader than the paid strip. If food becomes too plentiful, lower the numbers in `foodPerFarm`.
+
+*Aegyptus donum fluminis*, as Herodotus nearly said. He wrote it in Greek, of course: Egypt is the gift of the river.
+
+---
+
+### 6
+
+> **They ask:** Vitruvius I need a scenario for DE. I'm a roman commander with a camp on the wrong side of the Rhine, by day its quiet and I build, and at night the tribes come out of the woods. 5 nights. should get properly dark. worse every night
+
+**Vitruvius:** Ave, commander. Five nights, a palisade, and a forest that listens. Let us build it so that the darkness itself gives the orders.
+
+## The plan
+You install one file. The finished scenario carries the script and the AI inside it.
+
+1. `camp.xs`: the clock. It decides when the sun sets, how many bands come, and from where.
+2. `Tribes.per`: sends the village out at sunset and calls the survivors home at sunrise.
+3. `build.py`: makes the forest, the camp and the triggers, and joins the other two to them.
+4. `README.md`: how to play, change and rebuild it.
+
+**How they connect**
+- The script and the triggers speak through six scenario variables. Their numbers must match in `build.py` and `camp.xs`.
+- When the script sets `SUNSET` to 1, a trigger answers: it darkens the sky, warns you, tells the AI, and sets `SUNSET` back to 0. `SUNRISE` and `RAID` work the same way, like a flag that is raised and then lowered.
+- The AI hears of it through an **AI Script Goal** effect: 1 for sunset, 2 for sunrise. It must acknowledge each one, or it would never notice the second night.
+
+**Worse every night:** two bands of four on the first night, and one band more each night after. On the fourth and fifth nights they come from changing sides. By night their village stands nearly empty, should you be feeling bold.
+
+## `camp.xs`
+````xs
+// Camp on the Rhine: the clock, the raids and the supply boat.
+// build.py puts this text inside the scenario, so players install one file only.
+// The numbers below must match VARIABLES in build.py (check_project.py compares them).
+
+const int VAR_NIGHT = 0;          // which night it is, 1 to 5; 0 before the first
+const int VAR_SECONDS = 1;        // until the next sunset or sunrise
+const int VAR_SUNSET = 2;         // set to 1 here, set back to 0 by the trigger that answers it
+const int VAR_SUNRISE = 3;
+const int VAR_RAID = 4;           // 1 from the north, 2 from the east, 3 from the south; 0 when answered
+const int VAR_WON = 5;
+
+const int NIGHTS = 5;
+const int FIRST_DAY = 180;        // seconds to dig in
+const int DAY = 150;
+const int DARKNESS = 150;
+const int FIRST_BAND = 10;        // after sunset
+const int BAND_GAP = 20;          // between one band and the next
+const int TWO_SIDES_FROM = 4;     // from this night on, the bands come from changing sides
+
+const float BOAT_FOOD = 200.0;    // what the supply boat lands at every sunrise
+const float BOAT_WOOD = 100.0;
+const float BOAT_GOLD = 100.0;
+
+bool isNight = false;
+int secondsLeft = FIRST_DAY;
+int night = 0;
+int side = 0;
+int bandsLeft = 0;
+int secondsToBand = 0;
+
+void give(int resource = -1, float amount = 0.0) {
+    xsSetPlayerAttribute(1, resource, xsPlayerAttribute(1, resource) + amount);
+}
+
+void sunset() {
+    isNight = true;
+    secondsLeft = DARKNESS;
+    night = night + 1;
+    bandsLeft = night + 1;                    // two bands on the first night, six on the last
+    secondsToBand = FIRST_BAND;
+    side = xsGetRandomNumberLH(1, 4);         // 1, 2 or 3: the upper limit is never drawn
+    xsSetTriggerVariable(VAR_NIGHT, night);
+    xsSetTriggerVariable(VAR_SUNSET, 1);
+}
+
+void sunrise() {
+    isNight = false;
+    secondsLeft = DAY;
+    xsSetTriggerVariable(VAR_SUNRISE, 1);
+    if (night >= NIGHTS) {
+        xsSetTriggerVariable(VAR_WON, 1);
+    } else {
+        give(cAttributeFood, BOAT_FOOD);
+        give(cAttributeWood, BOAT_WOOD);
+        give(cAttributeGold, BOAT_GOLD);
+    }
+}
+
+void sendBands() {
+    if (bandsLeft > 0) {
+        secondsToBand = secondsToBand - 1;
+        if (secondsToBand <= 0) {
+            xsSetTriggerVariable(VAR_RAID, side);
+            bandsLeft = bandsLeft - 1;
+            secondsToBand = BAND_GAP;
+            if (night >= TWO_SIDES_FROM) {
+                side = side + 1;
+                if (side > 3) {
+                    side = 1;
+                }
+            }
+        }
+    }
+}
+
+// Called once every game second by the "Tick" trigger.
+void campTick() {
+    secondsLeft = secondsLeft - 1;
+    if (isNight) {
+        sendBands();
+        if (secondsLeft <= 0) {
+            sunrise();
+        }
+    } else {
+        if (secondsLeft <= 0) {
+            sunset();
+        }
+    }
+    xsSetTriggerVariable(VAR_SECONDS, secondsLeft);
+}
+````
+
+## `Tribes.per`
+````per
+; Tribes: they sleep by day, fight by night, and go home at sunrise.
+; The scenario sends event 1 at sunset and event 2 at sunrise (the AI Script Goal effect).
+; build.py puts this text inside the scenario.
+
+(defconst sunset 1)
+(defconst sunrise 2)
+
+(defrule
+	(true)
+=>
+	(set-strategic-number sn-percent-attack-soldiers 0)
+	(set-strategic-number sn-number-attack-groups 0)
+	(set-strategic-number sn-number-explore-groups 0)
+	(set-strategic-number sn-total-number-explorers 0)
+	(set-strategic-number sn-cap-civilian-explorers 0)
+	(set-strategic-number sn-task-ungrouped-soldiers 0)
+	(set-strategic-number sn-maximum-town-size 12)
+	(set-strategic-number sn-enemy-sighted-response-distance 15)
+	(disable-self)
+)
+
+; Every soldier still at home goes out with the raid. The bands that the scenario
+; brings in later get their marching orders from the scenario itself.
+; An event stays "detected" until it is acknowledged. Without that line,
+; the second sunset would never be noticed.
+(defrule
+	(event-detected trigger sunset)
+=>
+	(acknowledge-event trigger sunset)
+	(set-strategic-number sn-percent-attack-soldiers 100)
+	(attack-now)
+	(chat-to-enemies "The fires are low, Roman. We can see you, and you cannot see us.")
+)
+
+; Whoever is left alive goes back to the village, and will come again.
+(defrule
+	(event-detected trigger sunrise)
+=>
+	(acknowledge-event trigger sunrise)
+	(set-strategic-number sn-percent-attack-soldiers 0)
+	(up-reset-attack-now)
+	(up-retreat-now)
+)
+````
+
+## `build.py`
+> *[File of 10,674 characters, whole in the lesson itself.]*
+
+## `README.md`
+````markdown
+# Camp on the Rhine
+
+A single-player scenario for Age of Empires II: Definitive Edition. You command a Roman camp on the wrong bank of the Rhine. By day the forest is silent. By night the tribes come. Hold the headquarters until the fifth sunrise, or end it early by burning theirs.
+
+**Status: built and checked by program. The clock, the raids and the orders to the AI were rehearsed outside the game. Not yet played in the game.**
+
+## Play
+Copy `out/Camp on the Rhine.aoe2scenario` into your game's scenario folder. The script and the computer player's AI are inside it, so there is nothing else to install.
+
+| Night | Bands of four | They come from |
+|---|---|---|
+| 1 | 2 | one side |
+| 2 | 3 | one side |
+| 3 | 4 | one side |
+| 4 | 5 | changing sides |
+| 5 | 6 | changing sides |
+
+The first sunset comes after 3 minutes. After that, a day and a night last two and a half minutes each. A supply boat lands 200 food, 100 wood and 100 gold at every sunrise.
+
+## Files
+| File | Job |
+|---|---|
+| `build.py` | Makes the map, players, triggers and the finished scenario |
+| `camp.xs` | The clock, the raids and the supply boat |
+| `Tribes.per` | Sends the village out at sunset and calls it home at sunrise |
+| `out/` | The finished scenario |
+
+## Change and rebuild
+`pip install AoE2ScenarioParser==0.9.9`, then `python build.py`. On Linux, the XS checker inside that package may first need permission to run (`chmod +x`).
+`camp.xs` and `build.py` share six variable numbers, and `Tribes.per` and `build.py` share two event numbers; change them in both. Check with `python scripts/check_project.py projects/camp_on_the_rhine/first_version` and `python -m unittest tests/test_camp_on_the_rhine.py`.
+
+## Watch for these when you first play it
+1. Do the bands keep marching to the camp, or does the AI call them elsewhere?
+2. Do the raiders truly turn round at sunrise?
+3. Is the night dark, but not too dark to play?
+4. Can six swordsmen, three archers and three towers hold the first night?
+````
+
+## Before the first sunset
+Run `python build.py`; it stops if the XS checker finds a fault. Then play the first two nights and watch the four things at the end of the README. I have rehearsed the clock and the orders outside the game, but not the fighting.
+
+If the nights are too hard, raise `BAND_GAP` in `camp.xs`, so that the bands arrive farther apart.
+
+> **They ask:** ok this is brilliant. two more things!! 1) i want to be able to bribe one of the chieftains, just send him gold and he stays home that night, and 2) some way to scout which side theyre coming from. can you give me the files again with that in
+
+**Vitruvius:** Now it becomes a proper Roman campaign: one eye on the forest and one hand in the purse. Here are all four files again, complete, with both wishes granted.
+
+## What has changed
+**The bribe.** Send 200 gold to the Tribes with the ordinary tribute button. One chieftain keeps his half of the men at home for that night.
+- `Tribes.per` watches for the gold, since triggers cannot easily see a tribute but an AI can. It raises signal 1.
+- `build.py` has a new trigger that sees the signal, sets the variable `BOUGHT`, and answers the AI with event 3. The AI then lowers its signal, ready for another day. The camp also has a market now, for without one nobody can send tribute.
+- `camp.xs` halves the bands at sunset and spends the bribe.
+
+**The watch hill.** Keep one man between the four flags, north-west of the camp.
+- `build.py` raises the hill, looks whether anybody stands there, and shouts the warning.
+- `camp.xs` now chooses the side 25 seconds before sunset instead of at sunset, or there would be nothing to see.
+
+**One trap, avoided.** The AI needs a moment to lower its signal. If the bribe trigger simply looped, and the sun set in that very moment, one payment could buy two nights. So the trigger fires once, and is made ready again only when the signal is down.
+
+There are now nine shared variables. Everything else is as you liked it.
+
+## `camp.xs`
+> *[File of 3,750 characters, whole in the lesson itself.]*
+
+## `Tribes.per`
+````per
+; Tribes: they sleep by day, fight by night, and go home at sunrise. One of their chieftains can be bought.
+; The scenario sends event 1 at sunset and event 2 at sunrise (the AI Script Goal effect).
+; Triggers cannot easily see a tribute, but an AI can. So this file watches for the gold and sends signal 1;
+; the scenario answers with event 3, and then the signal is lowered, ready for the next bribe.
+; build.py puts this text inside the scenario.
+
+(defconst sunset 1)
+(defconst sunrise 2)
+(defconst bribe-noted 3)
+(defconst bribe 1)              ; the signal
+(defconst price 200)            ; gold
+
+(defrule
+	(true)
+=>
+	(set-strategic-number sn-percent-attack-soldiers 0)
+	(set-strategic-number sn-number-attack-groups 0)
+	(set-strategic-number sn-number-explore-groups 0)
+	(set-strategic-number sn-total-number-explorers 0)
+	(set-strategic-number sn-cap-civilian-explorers 0)
+	(set-strategic-number sn-task-ungrouped-soldiers 0)
+	(set-strategic-number sn-maximum-town-size 12)
+	(set-strategic-number sn-enemy-sighted-response-distance 15)
+	(disable-self)
+)
+
+; Every soldier still at home goes out with the raid. The bands that the scenario
+; brings in later get their marching orders from the scenario itself.
+; An event stays "detected" until it is acknowledged. Without that line,
+; the second sunset would never be noticed.
+(defrule
+	(event-detected trigger sunset)
+=>
+	(acknowledge-event trigger sunset)
+	(set-strategic-number sn-percent-attack-soldiers 100)
+	(attack-now)
+	(chat-to-enemies "The fires are low, Roman. We can see you, and you cannot see us.")
+)
+
+; Whoever is left alive goes back to the village, and will come again.
+(defrule
+	(event-detected trigger sunrise)
+=>
+	(acknowledge-event trigger sunrise)
+	(set-strategic-number sn-percent-attack-soldiers 0)
+	(up-reset-attack-now)
+	(up-retreat-now)
+)
+
+; Player 1 sends gold with the ordinary tribute button.
+(defrule
+	(players-tribute-memory 1 gold >= price)
+=>
+	(clear-tribute-memory 1 gold)
+	(up-set-signal c: bribe c: 1)
+	(chat-to-enemies "Gold speaks every language. My half of the men will sleep tonight.")
+)
+(defrule
+	(event-detected trigger bribe-noted)
+=>
+	(acknowledge-event trigger bribe-noted)
+	(up-set-signal c: bribe c: 0)
+)
+````
+
+## `build.py`
+> *[File of 12,694 characters, whole in the lesson itself.]*
+
+## `README.md`
+````markdown
+# Camp on the Rhine
+
+A single-player scenario for Age of Empires II: Definitive Edition. You command a Roman camp on the wrong bank of the Rhine. By day the forest is silent. By night the tribes come. Hold the headquarters until the fifth sunrise, or end it early by burning theirs.
+
+**Status: built and checked by program. The clock, the raids, the bribe and the watch were rehearsed outside the game. Not yet played in the game.**
+
+## Play
+Copy `out/Camp on the Rhine.aoe2scenario` into your game's scenario folder. The script and the computer player's AI are inside it, so there is nothing else to install.
+
+| Night | Bands of four | They come from |
+|---|---|---|
+| 1 | 2 | one side |
+| 2 | 3 | one side |
+| 3 | 4 | one side |
+| 4 | 5 | changing sides |
+| 5 | 6 | changing sides |
+
+The first sunset comes after 3 minutes. After that, a day and a night last two and a half minutes each. A supply boat lands 200 food, 100 wood and 100 gold at every sunrise.
+
+**The bribe.** Send 200 gold to the Tribes with the ordinary tribute button, before dark. One chieftain keeps his half of the men at home that night; if the number is odd, the larger half stays. A second payment on the same day buys nothing more. Gold sent after dark counts for the next night.
+
+**The watch hill.** Keep a man between the four flags, north-west of the camp. Twenty-five seconds before sunset he calls out where the tribes are gathering.
+
+## Files
+| File | Job |
+|---|---|
+| `build.py` | Makes the map, players, triggers and the finished scenario |
+| `camp.xs` | The clock, the watch, the bribe, the raids and the supply boat |
+| `Tribes.per` | Sends the village out at sunset and calls it home at sunrise, and takes the bribe |
+| `out/` | The finished scenario |
+
+## Change and rebuild
+`pip install AoE2ScenarioParser==0.9.9`, then `python build.py`. On Linux, the XS checker inside that package may first need permission to run (`chmod +x`).
+`camp.xs` and `build.py` share nine variable numbers, and `Tribes.per` and `build.py` share three event numbers and one signal; change them in both. Check with `python scripts/check_project.py projects/camp_on_the_rhine` and `python -m unittest tests/test_camp_on_the_rhine.py`.
+
+## Watch for these when you first play it
+1. Do the bands keep marching to the camp, or does the AI call them elsewhere?
+2. Do the raiders truly turn round at sunrise?
+3. Is the night dark, but not too dark to play?
+4. Can six swordsmen, three archers and three towers hold the first night?
+5. Does the tribute button reach an enemy? You need the market in the camp for it.
+
+This is a single-player scenario. In a multiplayer game the AI Signal condition does not work; use `fe-set-signal` in the AI and the Multiplayer AI Signal condition instead.
+
+The folder `first_version` holds the scenario as it was before the bribe and the watch hill were added.
+````
+
+## Before you pay anyone
+Replace all four files and run `python build.py` again. Then try three things: pay in the afternoon, pay after dark (it should count for the next night), and leave the hill empty at sunset to hear the silence.
+
+If the chieftain is too cheap, raise `price` in `Tribes.per` and `PRICE` in `build.py`. The first is what he asks; the second is only what the screen says. *Pecunia non olet*, as Vespasian is said to have remarked: money does not smell.
+
+---
+
 [Back to the list](README.md)

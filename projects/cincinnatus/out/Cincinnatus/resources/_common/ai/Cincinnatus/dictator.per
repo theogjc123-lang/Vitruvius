@@ -1,0 +1,112 @@
+; War and peace. The only file that changes gl-state.
+; plough -> called -> sword -> plough
+
+(defrule
+	(true)
+=>
+	(set-goal gl-state state-plough)
+	(set-strategic-number sn-number-attack-groups 0)
+	(set-strategic-number sn-percent-enemy-sighted-response 100)
+	(set-strategic-number sn-enemy-sighted-response-distance 30)
+	(set-strategic-number sn-gather-defense-units 1)
+	(chat-to-all "I ask for four acres and a quiet road.")
+	(disable-self)
+)
+
+; Who struck last? The game remembers the time, the player, the attacker and the victim.
+(defrule
+	(true)
+=>
+	(up-get-threat-data gl-threat-time gl-threat-player gl-threat-source gl-threat-target)
+)
+
+; A wolf also counts as an attack on the town, and so does a lone scout.
+; So he also wants to see several enemies, and a real player behind the blow.
+(defrule
+	(goal gl-state state-plough)
+	(town-under-attack)
+	(up-enemy-units-in-town >= raiders)
+	(up-compare-goal gl-threat-player >= 1)
+	(up-compare-goal gl-threat-player <= 8)
+=>
+	(up-modify-sn sn-focus-player-number g:= gl-threat-player)
+	(set-goal gl-state state-called)
+)
+
+(defrule
+	(goal gl-state state-called)
+	(player-in-game focus-player)
+	(stance-toward focus-player enemy)
+=>
+	(set-goal gl-state state-sword)
+	(up-modify-sn sn-target-player-number g:= gl-threat-player)
+	(set-strategic-number sn-percent-attack-soldiers 90)
+	(enable-timer t-march first-march)
+	(enable-timer t-term term-length)
+	(chat-to-all "You have called me from my plough. This will not take long.")
+)
+
+; Not an enemy after all: an ally's stray arrow, perhaps.
+(defrule
+	(goal gl-state state-called)
+=>
+	(set-goal gl-state state-plough)
+)
+
+; March, but never while the town is being struck, and never with too few.
+(defrule
+	(goal gl-state state-sword)
+	(timer-triggered t-march)
+	(military-population >= levy-size)
+	(player-in-game target-player)
+	(not (town-under-attack))
+=>
+	(attack-now)
+	(enable-timer t-march next-march)
+)
+
+; He lays down his power when the term is over, or when the enemy has fallen.
+(defrule
+	(goal gl-state state-sword)
+	(or
+		(timer-triggered t-term)
+		(not (player-in-game target-player))
+	)
+	(not (town-under-attack))
+=>
+	(set-goal gl-state state-plough)
+	(set-strategic-number sn-percent-attack-soldiers 0)
+	(disable-timer t-march)
+	(disable-timer t-term)
+	(up-reset-attack-now)
+	(up-retreat-now)
+	(chat-to-all "It is finished. I am going home to my field.")
+)
+
+; An ally who shouts "Attack an enemy now!" (taunt 31) gets an answer, not an army.
+(defrule
+	(taunt-detected any-ally 31)
+	(goal gl-state state-plough)
+=>
+	(acknowledge-taunt this-any-ally 31)
+	(chat-to-allies "Let them come to my gate first.")
+)
+(defrule
+	(taunt-detected any-ally 31)
+	(goal gl-state state-sword)
+=>
+	(acknowledge-taunt this-any-ally 31)
+	(chat-to-allies "I am already on the road.")
+)
+
+; With no home and no hands left, he yields.
+(defrule
+	(building-type-count-total town-center == 0)
+	(civilian-population == 0)
+	(military-population <= 2)
+	(game-time > 60)
+=>
+	(chat-to-all "The field is yours. Tend it well.")
+	(resign)
+	(disable-self)
+)

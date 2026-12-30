@@ -34,3 +34,20 @@ Learned from the map guide, a published mod in `rms/` and the AI scripters' note
 - In the zip for the mods website, `resources` must be at the top, not inside a folder with the mod's name.
 
 **Better than matching numbers by hand:** keep shared values in one list and let the build program write them into every file.
+
+## An AI in several files
+Learned from the AI scripters' reference. Example: `projects/cincinnatus`.
+- `(load "Folder/file")` pulls in another `.per`; no path beyond the AI folder, and no `.per` at the end. It stands between rules, never inside one.
+- A `defconst` must be read before a rule uses its name, so load the names first.
+- Let one file alone change the goal that holds the AI's state. The others only read it.
+- The reference reports that `load-random` may not work in Definitive Edition, and that `include` for XS must come after every `load`.
+
+## A question and an answer between a scenario and an AI
+Example: `projects/camp_on_the_rhine`.
+- Scenario to AI: the AI Script Goal effect, then `event-detected`. It stays true until `acknowledge-event`.
+- AI to scenario: `up-set-signal`, then the AI Signal condition. It stays up until the AI lowers it.
+- The two do not think at the same moment. A looping trigger can therefore see one signal several times. Let it fire once, and make it ready again when the signal is down.
+- AI Signal works only in single player; for several players, use `fe-set-signal` and Multiplayer AI Signal.
+
+## XS lists
+`xsGetPlayerUnitIds` may leave old numbers at the end of a reused list. If you count things, wipe the list first, or some may be counted twice.

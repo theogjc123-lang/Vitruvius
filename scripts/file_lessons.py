@@ -1,4 +1,4 @@
-"""Build training/files_v1.jsonl, and the Plataea and Seven Hills lines of training/projects_v1.jsonl.
+"""Build training/files_v1.jsonl. The Plataea and Seven Hills lessons here are used by project_lessons.py.
 Usage: python scripts/file_lessons.py
 {{name.py}} is replaced by the tested program of that name in projects/converters.
 """
@@ -105,7 +105,4 @@ def line(q, a):
 
 if __name__ == '__main__':
     (ROOT / 'training/files_v1.jsonl').write_text('\n'.join(line(q, fill(a)) for q, a in EXERCISES) + '\n', encoding='utf-8')
-    path = ROOT / 'training/projects_v1.jsonl'
-    others = [l for l in path.read_text(encoding='utf-8').splitlines() if 'escape from Plataea' not in l and 'seven hills of Rome' not in l]
-    path.write_text('\n'.join(others + [line(*plataea()), line(*seven_hills())]) + '\n', encoding='utf-8')
-    print(len(EXERCISES), 'file exercises;', len(others) + 2, 'project exercises')
+    print(len(EXERCISES), 'file exercises')

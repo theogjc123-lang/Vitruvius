@@ -50,7 +50,8 @@ class Converters(unittest.TestCase):
         saved = (ROOT / 'training/files_v1.jsonl').read_text(encoding='utf-8').splitlines()
         self.assertEqual(saved, [file_lessons.line(q, file_lessons.fill(a)) for q, a in file_lessons.EXERCISES])
         projects = (ROOT / 'training/projects_v1.jsonl').read_text(encoding='utf-8').splitlines()
-        self.assertEqual(projects[1:], [file_lessons.line(*file_lessons.plataea()), file_lessons.line(*file_lessons.seven_hills())])
+        import project_lessons
+        self.assertEqual(projects[1:], project_lessons.lessons())
 
 
 if __name__ == '__main__': unittest.main()
