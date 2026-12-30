@@ -129,6 +129,14 @@ if REGICIDE
   }
 endif
 '''
+# The voice rules are in training/README.md: one flourish, plain steps, no doubt hidden. Order: open, lake, islands, team islands, coast; flat, then hilly.
+OPENERS = [
+    ('Salve! Open ground, then, where a commander has nowhere to hide. Here is the complete script.', 'Salve! Open ground, with hills for those wise enough to take them first. Here is the complete script.'),
+    ('A lake at the heart of the map: every road must bend around it. Here is the complete script.', 'Water in the middle and high ground about it, a natural amphitheatre. Here is the complete script.'),
+    ('To each player an island, and to the bold a fleet. Here is the complete script.', 'Islands with hills, so that each shore has its watchtower. Here is the complete script.'),
+    ('Allies on common soil, with the sea as their wall. Here is the complete script.', 'Allies on common soil, with hills behind them and the sea before. Here is the complete script.'),
+    ('One continent with the sea all around, much as we Romans liked to picture the world. Here is the complete script.', 'One continent, ringed by sea and roughened by hills. Here is the complete script.')]
+CLOSERS = [' *Vale!*', '', ' Measure twice, build once.', '', ' *Festina lente*: make haste slowly.', '', '']
 UNTESTED = 'This has passed a structure check only. Generate it in the scenario editor before relying on it.'
 
 
@@ -147,14 +155,14 @@ def writing():
             f'a {look} islands map, one island per player, with {tree} woods': ('WATER', f'create_player_lands {{\n  terrain_type {g}\n  land_percent 50\n  base_size 9\n  other_zone_avoidance_distance 9\n}}\n', 'Each player land has its own zone by default, so `other_zone_avoidance_distance 9` keeps the islands apart.'),
             f'a {look} team islands map with {tree} woods': ('WATER', f'create_player_lands {{\n  terrain_type {g}\n  land_percent 60\n  base_size 9\n  set_zone_by_team\n  other_zone_avoidance_distance 10\n}}\n', '`set_zone_by_team` lets allied lands join, while other teams stay 10 tiles away.'),
             f'a {look} coastal map with one shared continent, sea around it and {tree} woods': ('WATER', f'create_player_lands {{\n  terrain_type {g}\n  land_percent 65\n  base_size 9\n  zone 1\n  left_border 8\n  right_border 8\n  top_border 8\n  bottom_border 8\n}}\n', 'All lands share zone 1, so they may join, and the borders leave sea at the edges.')}
-        for want, (b, land, why) in shapes.items():
+        for shape, (want, (b, land, why)) in enumerate(shapes.items()):
             for hills in (False, True):
                 s = f'<PLAYER_SETUP>\nrandom_placement\n\n<LAND_GENERATION>\nbase_terrain {b}\n{land}\n'
                 if hills: s += f'<ELEVATION_GENERATION>\ncreate_elevation 4 {{\n  base_terrain {g}\n  number_of_tiles 800\n  number_of_clumps 10\n  set_scale_by_groups\n  enable_balanced_elevation\n}}\n\n'
                 s += (f'<TERRAIN_GENERATION>\ncreate_terrain {f} {{\n  base_terrain {g}\n  land_percent 10\n  number_of_clumps 12\n  set_scale_by_groups\n  spacing_to_other_terrain_types 4\n  set_avoid_player_start_areas 11\n}}\n\n'
                       + START + res('FORAGE', 6, 10, 14) + res('GOLD', 7, 11, 16) + res('STONE', 5, 13, 19)
                       + 'create_object SHEEP {\n  number_of_objects 4\n  set_loose_grouping\n  set_gaia_object_only\n  set_place_for_every_player\n  min_distance_to_players 7\n  max_distance_to_players 9\n}\ncreate_object RELIC {\n  number_of_objects 5\n  min_distance_to_players 22\n  temp_min_distance_group_placement 18\n}\n')
-                add('write_map', src, f"Make me {want}{', plus hills' if hills else ''}. Definitive Edition.", ' '.join(x for x in ('Here is a complete script.', why) if x) + '\n' + script(s) + '\n' + UNTESTED)
+                add('write_map', src, f"Make me {want}{', plus hills' if hills else ''}. Definitive Edition.", ' '.join(x for x in (OPENERS[shape][hills], why) if x) + '\n' + script(s) + '\n' + UNTESTED + CLOSERS[(grounds.index((g, look, f, tree)) * 2 + shape + 5 * hills) % len(CLOSERS)])
 
 
 def fixing():
