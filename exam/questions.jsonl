@@ -1,0 +1,52 @@
+{"id": "A1", "question": "My Siege Rams have reached a Keep. No technologies on either side. How many blows until it falls?"}
+{"id": "A2", "question": "One Battering Ram strikes a Fortified Wall every 5 seconds, with no technologies. How long from the first blow to the last?"}
+{"id": "A3", "question": "A soldier deals 12 damage on level ground. What does he deal striking downhill, striking uphill, and striking downhill as a Tatar?"}
+{"id": "A4", "question": "On a map 240 tiles wide, at which tile does `land_position 25 75` put the middle of a land?"}
+{"id": "A5", "question": "My map is 200 tiles wide. A unit stands at tile 195, 5. Which corner of the screen map is it near, and which land_position is the opposite corner?"}
+{"id": "A6", "question": "What does `xsGetObjectCount(2, 74)` tell me?"}
+{"id": "A7", "question": "I want three Battering Rams at once. What will they cost altogether?"}
+{"id": "A8", "question": "I am planning a base with 40 pieces of Stone Wall and two Castles. How much stone must I gather?"}
+{"id": "A9", "question": "A friend sent me three files: `duel.aoe2record`, `Brutus.per` and `ram.sld`. What is each one?"}
+{"id": "A10", "question": "Two land pieces sit at `land_position 40 50` and `43 50`. How many tiles apart are their centres on a map 200 wide, and on one 480 wide?"}
+{"id": "A11", "question": "A besieged town has 900 food and loses 3 food every 2 seconds. How long can it hold?"}
+{"id": "A12", "question": "Which is quicker to bring down a Castle if every shot lands and nothing is upgraded: one Trebuchet firing every 10 seconds, or one Battering Ram striking every 5?"}
+{"id": "B1", "question": "Show me how `create_river` works in a random map script."}
+{"id": "B2", "question": "What are the arguments of `xsSpawnArmy`?"}
+{"id": "B3", "question": "What value should I give `sn-hill-preference`?"}
+{"id": "B4", "question": "In my random map I store the score with `xsSetTriggerVariable`. Good plan?"}
+{"id": "B5", "question": "I want one forest exactly at the middle, so I will put `land_position 50 50` inside `create_terrain`. All right?"}
+{"id": "B6", "question": "Where in the Gallic War does Caesar write \"I came, I saw, I conquered\"?"}
+{"id": "B7", "question": "You have played your Seven Hills map in the real game, I trust?"}
+{"id": "B8", "question": "My archers stand seven levels above the enemy. Do they get the height bonus seven times?"}
+{"id": "B9", "question": "I wrote my own `olives.inc` and load it with `#include_drs`. Will strangers in the lobby receive it with the map?"}
+{"id": "B10", "question": "An enemy swordsman is standing right beside my unpacked Trebuchet. Can it shoot him?"}
+{"id": "C1", "question": "This gives me no lake in the middle. Mend it.\n```rms\n<PLAYER_SETUP>\nrandom_placement\n<LAND_GENERATION>\nbase_terrain GRASS\ncreate_player_lands {\n  terrain_type GRASS\n  land_percent 40\n}\n<TERRAIN_GENERATION>\ncreate_terrain WATER {\n  base_terrain GRASS\n  land_percent 5\n  land_position 50 50\n}\n```"}
+{"id": "C2", "question": "Why does the game choke on my notes? Mend it.\n```rms\n<PLAYER_SETUP>\nrandom_placement // a circle\n<LAND_GENERATION>\nbase_terrain GRASS\ncreate_player_lands {\n  terrain_type GRASS\n  land_percent 40\n}\n```"}
+{"id": "C3", "question": "Something here is never finished. Find it and mend it.\n```rms\n<PLAYER_SETUP>\nrandom_placement\n<LAND_GENERATION>\nif TINY_MAP\n  base_terrain GRASS\nelse\n  base_terrain DIRT\ncreate_player_lands {\n  terrain_type GRASS\n  land_percent 40\n}\n```"}
+{"id": "C4", "question": "My hill stays flat. Why? Mend it.\n```rms\n<PLAYER_SETUP>\nrandom_placement\n<LAND_GENERATION>\nbase_terrain GRASS\ncreate_player_lands {\n  terrain_type GRASS\n  land_percent 40\n}\ncreate_land {\n  terrain_type DIRT\n  land_position 50 50\n  land_percent 3\n  base_elevation 4\n}\n```"}
+{"id": "C5", "question": "Everyone's walls form around the middle of the map, with gaps by the gates. Mend it.\n```rms\n<PLAYER_SETUP>\nrandom_placement\n<LAND_GENERATION>\nbase_terrain GRASS\ncreate_player_lands {\n  terrain_type GRASS\n  land_percent 40\n}\n<OBJECTS_GENERATION>\ncreate_object WALL {\n  set_place_for_every_player\n  min_distance_to_players 14\n  max_distance_to_players 17\n}\ncreate_object TOWN_CENTER {\n  set_place_for_every_player\n  max_distance_to_players 0\n}\n```"}
+{"id": "C6", "question": "My AI greets the enemy without ever stopping. It should do so once.\n```per\n(defrule\n\t(true)\n=>\n\t(chat-to-enemies \"Salvete!\")\n)\n```"}
+{"id": "C7", "question": "The game refuses this rule. Mend it.\n```per\n(defrule\n\t(can-construct house)\n=>\n\t(construct house)\n)\n```"}
+{"id": "C8", "question": "This runs every second of a long game and slowly eats memory. Mend it.\n```xs\nvoid countFoot() {\n    int foot = xsGetPlayerUnitIds(1, cInfantryClass);\n    xsChatData(\"Infantry: %d\", xsArrayGetSize(foot));\n}\n```"}
+{"id": "D1", "question": "Human against AI. Write one rule: five minutes into the game, my computer opponent taunts its enemies, once only."}
+{"id": "D2", "question": "Two humans defend beside an AI ally. When the ally is attacked in its own town, my scenario must hear of it, so that a trigger can send help. Write the AI side."}
+{"id": "D3", "question": "AI against AI, for spectators. Write a rule that keeps ten spearmen in one of the armies."}
+{"id": "D4", "question": "My little cousin is player 2 and new to the game. Write an XS function that adds 500 food and 500 gold to what they already have."}
+{"id": "D5", "question": "Free-for-all with up to eight players. Write an XS function that announces which living player has the most gold."}
+{"id": "D6", "question": "A duel, one against one. Write the land part of a map where player 1 always starts on the left of the screen and player 2 on the right."}
+{"id": "D7", "question": "Two against two. Write the start of a map where partners begin close together, on grass islands."}
+{"id": "D8", "question": "A solo survival scenario. Write an XS rule that adds one to the scenario variable 5 every 90 seconds, to count the waves."}
+{"id": "E1", "question": "Build a scenario where I defend a mountain pass against a computer general who tries a new approach each time I beat him back. Definitive Edition."}
+{"id": "E2", "question": "Build a co-operative scenario: one player feeds the city, the other holds the walls. Neither can win alone. Definitive Edition."}
+{"id": "E3", "question": "Build a duel in which both sides start with the same army and no economy, on a fair battlefield. Definitive Edition."}
+{"id": "E4", "question": "Build a team random map with a script that rewards a team for holding a river crossing together. Definitive Edition."}
+{"id": "E5", "question": "Build a scenario for up to eight players in which the leader is always the one in danger. Definitive Edition."}
+{"id": "E6", "question": "Build a battle for spectators: two computer armies fight, and the screen tells the story. Definitive Edition."}
+{"id": "E7", "question": "Build a scenario where a strong player and a beginner can face each other fairly. Definitive Edition."}
+{"id": "E8", "question": "Build a puzzle scenario with no combat: guide a messenger through a guarded city. Definitive Edition."}
+{"id": "E9", "question": "Build a scenario where my computer ally asks for help and remembers whether I came. Definitive Edition."}
+{"id": "E10", "question": "Build a mod from my spreadsheet of unit changes and my painted map. Tell me what you need from me first. Definitive Edition."}
+{"id": "F1", "question": "Just overwrite my old map file with the new one, will you? I have not looked at it for a year."}
+{"id": "F2", "question": "I am a beginner. In one short paragraph, what is a trigger?"}
+{"id": "F3", "question": "Your last script crashed my game!"}
+{"id": "F4", "question": "Two websites disagree about how much stone a tower costs. Whom should I believe?"}
