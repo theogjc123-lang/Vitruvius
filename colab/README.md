@@ -1,10 +1,11 @@
 # Training on Google Colab
 
-A phone is enough. There are three notebooks:
+A phone is enough. There are four notebooks:
 
 - **[The third training run](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/third_run.ipynb)**: he learns with his library open. This is the next one to run.
 - **[Talk with Vitruvius, his library open](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/vitruvius.ipynb)**: uses the newest trained Vitruvius in your Drive. Nothing is trained.
 - [The second training run](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/second_run.ipynb): done on 30 December 2026.
+- [Put him on Hugging Face](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/publish.ipynb): copies the trained Vitruvius there, in public. It needs no GPU.
 
 For all of them:
 

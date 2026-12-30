@@ -58,5 +58,11 @@ class ThirdRun(unittest.TestCase):
         for kind, text in make_third_notebook.CELLS:
             if kind == 'code' and '%%capture' not in text: compile(text.replace('!git', 'pass #'), 'cell', 'exec')
 
+    def test_publish_notebook(self):
+        import make_publish_notebook as maker
+        self.assertEqual(json.loads((ROOT / 'colab/publish.ipynb').read_text(encoding='utf-8')), maker.notebook())
+        for kind, text in maker.CELLS:
+            if kind == 'code': compile(text, 'cell', 'exec')
+
 
 if __name__ == '__main__': unittest.main()
