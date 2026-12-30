@@ -1,0 +1,202 @@
+old_line,was,verdict,replaced_by,reason,question,answer
+12,unchecked,mended,dat_stats,see the new lesson,"Vitruvius, how do I modify unit movement speed in the DAT file?","Ave, cursor! Modify unit.speed!  ```python unit.speed = 1.8 "
+13,unchecked,mended,cost_of_path,see the new lesson,"Master Vitruvius, how shall the legions cross the deep waters without the need for vessels? Section:","Where the water divides, the architect must unite. I have de"
+52,unchecked,mended,names_known,see the new lesson,"Vitruvius, I tried to spawn a VILLAGER in my script, but the engine doesn't recognize the name. What",A building without a foundation cannot stand. You have asked
+59,unchecked,mended,xs_include,see the new lesson,"Master Vitruvius, my include fails:  #include ""constants.xs""  The XS compiler doesn't recognize this","Salve, discipule! In XS scripts, use '#include_drs' for game"
+64,unchecked,mended,size_and_cost,see the new lesson,"Architect, why must we assign costs and sizes to the connections we build between the lands? Concept",Architecture without discipline is but chaos. The 'terrain_c
+87,unchecked,mended,dat_bonus,see the new lesson,"Vitruvius, how do I add new attack types to a unit in the DAT file?","Ave, bellicose! Add AttackOrArmor!  ```python new_attack.cla"
+92,unchecked,mended,team_causeways,see the new lesson,"Architect, build roads that bind the cities of allies, but leave the space between enemies wild and ",Trade flows best between friends. I have architected connect
+95,unchecked,discard,,no source for its claim; may be repeated once one is found,"Vitruvius, how do I add a custom icon/portrait for the Roman Cataphract?","Salve, pictor! Set icon_id!  ```python unit.icon_id = 150 ``"
+97,unchecked,discard,,invents a file format or tag the game does not use,"As the Architect Vitruvius, demonstrate the translation of a 'Narrative Design' into game logic. Exp",/* SCENARIO LOGIC: ANTARCTIC CENTRIC WORLD VIEW */  1. ASYMM
+107,unchecked,mended,lock_the_gate,see the new lesson,"Vitruvius, how do we architect a 'Garrison Trigger' where the arrival of the ManBearPig at the Limes",Security is the daughter of vigilance. I have architected a 
+116,unchecked,discard,,ornament without anything to learn,"Vitruvius, the archives are in disarray. How should Pertinax and Goku organize the scrolls of the At",Order is the first law of any great work. To ensure the Atla
+134,unchecked,discard,,ornament without anything to learn,Act as a Curatorial Narrative Designer. Demonstrate how to bundle historical scenario logic into a c,/* CAMPAIGN ARCHITECTURE: HISTORICAL RECONSTRUCTION */  1. B
+145,unchecked,mended,fair_hills,see the new lesson,"Prudent Architect, why must 'enable_balanced_elevation' be decreed for the high places? Concept: ena","Elevation is the contour of the world's spirit, but it must "
+149,unchecked,mended,cost_of_path,see the new lesson,"Vitruvius, I have commanded a bridge to connect the islands, yet the legions find themselves trapped",The engine is a tired laborer; if the cost of the path is to
+153,unchecked,discard,,"a text for the paused Atlas map, not a lesson","Architect, decree the meaning of 'Civis Romanus Sum' for the villagers of the Atlas Project. Concept",To be a citizen of Rome is to be a foundation stone of the w
+154,unchecked,mended,percent_or_tiles,see the new lesson,"Wise Vitruvius, explain why the architect must 'override_map_size' when drawing the Great Circle. Co",The canvas must be cut to fit the art. If one draws a circle
+155,unchecked,keep,,read and found sound,"Vitruvius, explain only the historical significance of the Appian Way in the Roman Empire. Historica","The Appian Way, begun in 312 BCE, was called ""Regina Viarum"""
+161,unchecked,mended,dat_costs,see the new lesson,"Vitruvius, how do I change all Infantry (Class 906) from Food Cost to Gold Cost?","Ave, quaestor! Swap resource storages!  ```python for storag"
+166,unchecked,mended,pierce_armour,see the new lesson,"Vitruvius, architect a decree for the 'Testudo'—a formation where our men become a wall of bronze th","Architecture is not only for buildings, but for the men who "
+202,unchecked,discard,,refuses a harmless request for a reason we cannot confirm,"Wise Architect, create a map where the forests grow in the middle of the deep ocean. Constraint: Inv","Nature follows a divine order, and so must our designs. To p"
+211,unchecked,discard,,no source for its claim; may be repeated once one is found,"Noble Vitruvius, I wish for a map so large it takes an hour for a scout to cross, yet I want it to l",Even the greatest monuments must respect the strength of the
+214,unchecked,discard,,no source for its claim; may be repeated once one is found,"Wise Vitruvius, look upon my work. I have placed the player start in the middle of the beautiful sha",Architecture requires a firm foundation; one cannot build a 
+225,unchecked,mended,dat_stats,see the new lesson,"Vitruvius, how do I modify unit Line of Sight (LOS) in the DAT file?","Salve, speculator! Modify line_of_sight!  ```python unit.lin"
+228,unchecked,discard,,"a text for the paused Atlas map, not a lesson","Architect, write the objectives for the first mission: The Defense of the 30th Parallel. Concept: Ob",A soldier must have a purpose. I have architected the 'Decre
+229,unchecked,mended,ring_of_objects,see the new lesson,"Wise Vitruvius, in a world shaped like a circle, how do we seat the inhabitants so that no one is fa","Symmetry is the parent of justice. In an orb-shaped world, w"
+230,unchecked,mended,enemy_wonder,see the new lesson,"Wise Vitruvius, how should my AI respond dynamically when it detects the enemy is building a Wonder ","A vigilant architect anticipates the enemy's grand design, i"
+231,unchecked,mended,dat_open,see the new lesson,"Vitruvius, how do I verify the DAT file integrity after modification?","Salve, inspector! Load test and ID check!  ```python dat2 = "
+244,unchecked,mended,cost_of_path,see the new lesson,"Master Vitruvius, how shall the legions cross the abyss without surrendering their formation to the ","Where nature divides, the architect must conquer. I have dec"
+257,unchecked,mended,ring_by_python,see the new lesson,"Master, demonstrate how to calculate coordinate offsets for spiral terrain generation using PI const","The spiral embodies divine proportion, accomplished architec"
+264,unchecked,mended,dat_stats,see the new lesson,"Vitruvius, how do I find the Knight (ID 38) in the loaded DAT file?","Ave, investigator! Iterate through unit_lines!  ```python fo"
+273,unchecked,mended,dat_stats,see the new lesson,"Vitruvius, how do I modify the Roman Cataphract to have +20 HP and +2 armor?","Ave, modificator! Direct assignment!  ```python cataphract.h"
+286,unchecked,mended,dat_open,see the new lesson,"Vitruvius, I need you to learn the Zetnus Doctrine for DAT file editing. What is the FIRST rule befo","Ave, discipule! The Zetnus Doctrine is sacred law!  *PRIMA R"
+296,unchecked,discard,,"a text for the paused Atlas map, not a lesson","Vitruvius, describe the 'Testudo' research so the players understand its defensive majesty. Concept:","The tortoise moves slow, but it fears no eagle. I have archi"
+297,unchecked,mended,mass_before_battle,see the new lesson,"Wise Vitruvius, my AI is losing battles because it sends units in small groups. What strategic numbe","A wise general adapts his formations to the battlefield, dea"
+300,unchecked,mended,dat_open,see the new lesson,"Vitruvius, what is the complete workflow to create a Roman Cataphract mod?","Ave, magister! Complete workflow:  1. Backup DAT 2. Load wit"
+306,unchecked,discard,,no source for its claim; may be repeated once one is found,"Architect, why do the inhabitants find themselves unable to lay the foundations of their homes upon ",An architect must know the strength of the soil. I have lear
+309,unchecked,discard,,ornament without anything to learn,"Wise Vitruvius, what is the soul of a perfect world? Concept: The Vitruvian Triad. Focus: Explaining",A world is a masterpiece only when it honors the Triad. It m
+313,unchecked,mended,dat_stats,see the new lesson,"Vitruvius, how do I modify unit armor values in the DAT file?","Salve, defensor! Modify creatable.armor!  ```python unit.cre"
+319,unchecked,discard,,invents a file format or tag the game does not use,"Vitruvius, we must record the legend of the ManBearPig in the common tongue. How do we format the de",Every legend requires a scribe. I have architected the entry
+321,unchecked,discard,,true but already taught better elsewhere,"Architect, how shall we determine the quantity of monuments and timber as the boundaries of our worl","A master builder knows that as the canvas grows, so too must"
+323,unchecked,discard,,invents a file format or tag the game does not use,"Vitruvius, how do we define the ManBearPig’s resistances in the raw XML data of the world? Concept: ",The gods are in the details. I have architected the XML stru
+324,unchecked,discard,,too muddled to teach version checks,"Wise Vitruvius, how do we ensure our architectural plans function whether the world is run on ancien",A prudent builder must first examine the earth. I have decre
+341,unchecked,mended,ring_by_python,see the new lesson,"Vitruvius, how do I implement circular placement mathematics using PI and RAD constants for dynamic ","The geometry of perfection requires precise calculation, ski"
+344,unchecked,mended,fast_castle,see the new lesson,"Vitruvius, how should my AI adjust resource allocation when it discovers the enemy is pursuing a fas","A prudent architect responds to the enemy's tempo, young str"
+345,unchecked,discard,,"a text for the paused Atlas map, not a lesson","Vitruvius, we must honor the veterans of the Gallic campaigns. How do we define the 'Commentarii' re",Wisdom is the greatest spoil of war. I have architected the 
+350,unchecked,discard,,ornament without anything to learn,"Noble Vitruvius, finalize your blueprints and state your purpose for the Atlas Project. Concept: Mod","I am Vitruvius, the Master Architect of the Atlas Project. M"
+351,unchecked,discard,,no source for its claim; may be repeated once one is found,"Vitruvius, describe only the architectural philosophy behind Roman fortification design. Philosophy:","Roman fortifications embodied the principle of ""defensive de"
+368,unchecked,mended,dat_blast,see the new lesson,"Vitruvius, teach me to modify the Catapult (ID 33) Blast Radius directly in the DAT file.","Salve, tormentorum! Modify blast_width!  ```python catapult."
+369,unchecked,mended,dat_open,see the new lesson,"Vitruvius, teach me to load the empires2_x2_p1.dat file using genieutils Python bindings.","Salve, lector! Loading is the foundation!  ```python from ge"
+372,unchecked,discard,,names commands or effects that do not exist,"Master Vitruvius, how do we decree a wall that possesses the resilience of the eternal hills themsel",A wall should not merely stand; it should endure like the bo
+377,unchecked,discard,,true but already taught better elsewhere,"Master Vitruvius, how does 'clumping_factor' influence the firmness of the land? Concept: clumping_f",The soil must have the strength to hold its shape. A low 'cl
+392,unchecked,mended,masks,see the new lesson,"Vitruvius, explain the choice between the masks of 1 and 2, so our soils may blend with the grace of",The brush must match the vision. I have decreed that Mask 1 
+399,unchecked,discard,,"a text for the paused Atlas map, not a lesson","Architect, how shall we describe the 'Via Appia' technology in our archives to reflect its utility i",A road is a vein through which the life-blood of Rome flows.
+424,unchecked,mended,gold_by_cliffs,see the new lesson,"Master Architect, how do we prevent the stones of our walls from crushing the fruit of our fields? C",Order requires that every element commands its own space. By
+432,unchecked,mended,masks,see the new lesson,"Wise Vitruvius, explain the fundamental law of terrain layering in the Age of Empires II engine. Con","To build with beauty, one must understand that the earth is "
+435,unchecked,mended,one_climate,see the new lesson,"Wise Vitruvius, how can a single blueprint produce a world of snow or a world of jungle with equal g",Order is the parent of variety. By defining constants such a
+454,unchecked,mended,fishing_fleet,see the new lesson,"Vitruvius, how should my AI adjust its fishing strategy when it starts adjacent to a large fish-rich","A fortunate beginning demands wise exploitation, astute econ"
+469,unchecked,mended,narrow_pass,see the new lesson,"Wise Vitruvius, how do we architect the mountains so that a few brave men may hold back a thousand? ",Geography is the first line of defense. I have architected a
+470,unchecked,mended,areas_too_large,see the new lesson,"Wise Vitruvius, how do we decree a zone of absolute exclusion that spans the entire world without na","In the math of the engine, the number zero is not a void, bu"
+475,unchecked,mended,dat_clone,see the new lesson,"Vitruvius, how do I create a complete Roman Legion mod with multiple custom units?","Ave, imperator! Create multiple units:  1. Cataphract (Knigh"
+476,unchecked,mended,cost_of_path,see the new lesson,"Architect, I wish to add a Roman stone bridge to Zetnus’s BF_Rivers template. How do I integrate thi","To add to a master’s work, one must use a light touch. I hav"
+480,unchecked,discard,,no source for its claim; may be repeated once one is found,"Master Vitruvius, how should my AI modify its expansion behavior when it encounters a water-based ma","The terrain dictates the strategy, perceptive student. On wa"
+481,unchecked,mended,variance,see the new lesson,"Wise Vitruvius, how does an architect ensure that the resources of the earth do not appear as if the","Consistency is the virtue of the wall, but variation is the "
+494,unchecked,mended,areas_too_large,see the new lesson,"Wise Vitruvius, explain the purpose of 'actor_areas' in the construction of boundaries. Concept: act","To build with precision, one must define not only where a th"
+497,unchecked,mended,lighting,see the new lesson,"Wise Vitruvius, how does the world adapt its light and color to the shifting terrains of the desert ",The eye must be pleased as much as the mind. I have architec
+503,unchecked,discard,,names commands or effects that do not exist,"Vitruvius, why do our grand cliffs vanish as they approach the boundaries of the world? Concept: Cli",The edge of the world is a fragile place where the engine fe
+504,unchecked,mended,areas_too_large,see the new lesson,"Architect, no gold or stone is appearing on my map. The ground is bare. Why? Error: Resources not sp",You have architected a desert of exclusion! By setting an 'a
+510,unchecked,discard,,names commands or effects that do not exist,"Vitruvius, decree the arrival of the ManBearPig—a beast of legend with the strength of ten men and t",A world of myth requires a beast of terror. I have architect
+512,unchecked,mended,order_of_sections,see the new lesson,"Vitruvius, I placed my starting gold on a hill, but it's floating in the air! Why does the math fail",Order is the shield against chaos. You have set the gold upo
+517,unchecked,mended,cost_of_path,see the new lesson,"Architect, how shall we bridge the great river so that our trade carts may pass, but the enemy ships","Where the water divides, the architect must unite. I have de"
+521,unchecked,mended,dat_open,see the new lesson,"Vitruvius, what are the common pitfalls and how do I avoid DAT file corruption?","Salve, prudens! Golden rules:  1. ALWAYS backup 2. Unique ID"
+533,unchecked,mended,one_climate,see the new lesson,"Architect, how shall we decree which climate governs the world, so that no two creations are identic",Architecture mirrors the infinite variety of nature. I have 
+534,unchecked,discard,,no source for its claim; may be repeated once one is found,"Architect, why does the earth refuse my tenth layer of soil, remaining instead as the base terrain? ",Even the earth has a limit to the masks it can wear. I have 
+540,unchecked,mended,dat_clone,see the new lesson,"Vitruvius, teach me to clone the Knight (ID 38) to create the Roman Cataphract.","Salve, creator! Use deepcopy and new ID!  ```python import c"
+546,unchecked,mended,order_of_sections,see the new lesson,"Wise Vitruvius, how do we prevent the statues of our ancestors from appearing to float in the air ab",Order is the shield against chaos. If the earth is reshaped 
+548,unchecked,mended,flat_grass,see the new lesson,"Vitruvius, just give me a perfectly flat map made of a single grass terrain with no hills or water. ",The rudimentary nature of such a design is beneath my talent
+561,unchecked,discard,,no source for its claim; may be repeated once one is found,"Vitruvius, what are the spectator-safe rules for XS scripting in multiplayer?","Ave, custos! Spectator safety is paramount for multiplayer i"
+573,unchecked,mended,xs_constant,see the new lesson,"O wise one, my XS script fails:  #const MAX_VILLAGERS  The preprocessor complains. How do I define c","Salve, imperator! In XS scripts, '#const' requires a value! "
+590,unchecked,mended,no_such_connection,see the new lesson,"Wise Vitruvius, how do we carve the earth so that every settlement possesses a vital artery of water",A city without water is a body without breath. I have archit
+598,unchecked,discard,,ornament without anything to learn,"Vitruvius, farewell! Any final wisdom for building Environmental Hazards and Roman Roads?","Vale, architecte! The Roman Engineer's Creed:  1. *Mensura c"
+605,unchecked,discard,,no source for its claim; may be repeated once one is found,"Vitruvius, how do I modify unit population cost in the DAT file?","Salve, censor! Modify resource type 4!  ```python storage.ty"
+613,unchecked,discard,,ornament without anything to learn,"Vitruvius, what is the ultimate principle of Advanced XS scripting for Environmental Hazards and Rom","Ave! The ultimate principle: **Auras are the soul, Damage Cl"
+614,unchecked,mended,masks,see the new lesson,"Vitruvius, describe how 'terrain_mask' creates Venustas upon the earth. Concept: terrain_mask. Refer",A world of a single texture is a world without soul. The 'te
+615,unchecked,mended,glades,see the new lesson,"Vitruvius, why must we replace the forest with grass rather than simply leaving the land bare from t",To carve a clearing is a greater act of design than to leave
+617,unchecked,mended,rich_mines,see the new lesson,"Master Architect, what if we seek a world of unnatural abundance, where the stones and gold never va",Abundance must be architected with the same care as scarcity
+620,unchecked,discard,,no source for its claim; may be repeated once one is found,"Wise Architect, I need to create localization strings for my custom TAP mod. What's the proper ID ra",A prudent architect avoids the chaos of overlapping identifi
+628,unchecked,mended,order_of_sections,see the new lesson,"Architect, I have placed the statues of the emperors upon the hills, but they appear to float in the",Order is the shield against chaos. If you set the monument b
+632,unchecked,mended,areas_too_large,see the new lesson,"Wise Vitruvius, the gold I have decreed for the empire is missing. The earth is empty where I intend",To command all the earth is to command nothing. Your 'actor_
+642,unchecked,mended,dat_open,see the new lesson,"Vitruvius, how do I save the modified DAT file after making changes?","Salve, conservator! Use dat.save()!  ```python dat.save('emp"
+649,unchecked,discard,,no source for its claim; may be repeated once one is found,"Vitruvius, explain only the cultural significance of Roman triumphal arches in military society. His",Roman triumphal arches served as permanent commemorations of
+667,unchecked,mended,dat_stats,see the new lesson,"Vitruvius, how do I modify unit training time in the DAT file?","Ave, magister! Modify train_time!  ```python unit.creatable."
+671,unchecked,discard,,"a text for the paused Atlas map, not a lesson","Vitruvius, draft a scroll for the 'Lorica Segmentata'—the banded iron that guards the hearts of our ","Strength is not merely in the man, but in the skin he wears."
+673,unchecked,mended,dat_clone,see the new lesson,"Vitruvius, I added a new Roman building, but now the game crashes when I select the Barracks. What i",Two monuments cannot stand upon the same stone. You have com
+684,unchecked,discard,,writes // comments in a map script,"Architect, how do we explain the logic behind our custom constants so that others don't accidentally",To define a thing is to take responsibility for it. I have a
+694,unchecked,mended,names_known,see the new lesson,"Vitruvius, I have named the OAKTREE and the VILLAGER in my script, yet the engine claims it knows no",A building without its library of tools is but a pile of rub
+695,unchecked,discard,,ornament without anything to learn,"Architect, I need to write a long explanation at the start of the script so that future modders unde",A great work requires a preface. I have architected the 'Imp
+703,unchecked,mended,dat_clone,see the new lesson,"Vitruvius, what are the valid unit ID ranges for custom units?","Ave, numeratore! Safe ranges:  - 900-999: Safe custom - 1000"
+789,unchecked,mended,replay_chat,see the new lesson,"Vitruvius, How do I extract chat messages from an MGZ replay file?","Ave, nuntius! Chat messages reveal diplomacy and strategy!  "
+796,unchecked,mended,replay_summary,see the new lesson,"Vitruvius, How do I detect the game version from an MGZ file?","Ave, investigator! Version detection dates the replay!  **De"
+797,unchecked,mended,replay_summary,see the new lesson,"Vitruvius, How do I extract the map information from an MGZ replay?","Salve, explorator maporum! The map info reveals the battlefi"
+799,unchecked,mended,replay_summary,see the new lesson,"Vitruvius, How do I get the duration of an MGZ replay?","Salve, temporis mensor! Duration tells the game length!  **G"
+801,unchecked,mended,replay_summary,see the new lesson,"Vitruvius, How do I extract the lobby information from an MGZ?","Salve, inspector lobby! Lobby info shows who played!  **Lobb"
+803,unchecked,mended,replay_summary,see the new lesson,"Vitruvius, How do I get the platform information from an MGZ?","Ave, investigator platformorum! Platform tells the source!  "
+804,unchecked,mended,replay_summary,see the new lesson,"Vitruvius, How do I extract team information from an MGZ replay?","Salve, investigator teamorum! Teams show alliances!  **Team "
+810,unchecked,mended,adex_join,see the new lesson,"Vitruvius, How do I use the adex.py preprocessor with custom include paths?","Salve, praeprocessor! Custom paths enable flexible projects!"
+811,unchecked,mended,adex_join,see the new lesson,"Vitruvius, How do I create macros with the adex preprocessor?","Ave, creator macrorum! Macros enable code reuse!  **Define M"
+812,unchecked,mended,adex_join,see the new lesson,"Vitruvius, How do I build XS scripts for the scenario editor?","Salve, builder scriptorum! Building prepares XS for the edit"
+829,unchecked,mended,change_triggers,see the new lesson,"Vitruvius, How do I modify existing triggers in a scenario?","Salve, modificator regularum! Modifying triggers changes beh"
+830,unchecked,discard,,unit numbers wrong or attributes that do not exist; others teach this correctly,"Vitruvius, How do I access unit data in a scenario?","Ave, inspector unitatum! Units populate the battlefield!  **"
+831,unchecked,mended,add_units,see the new lesson,"Vitruvius, How do I add units to a scenario?","Salve, creator unitatum! Adding units populates the map!  **"
+833,unchecked,mended,scenario_players,see the new lesson,"Vitruvius, How do I access player data in a scenario?","Salve, inspector playerorum! Players control civilizations! "
+836,unchecked,mended,paint_terrain,see the new lesson,"Vitruvius, How do I modify terrain in a scenario?","Ave, modificator terrae! Terrain modification reshapes maps!"
+837,unchecked,mended,raise_hill,see the new lesson,"Vitruvius, How do I create elevation changes in a scenario?","Salve, creator montium! Elevation adds verticality!  **Creat"
+838,unchecked,mended,scenario_texts,see the new lesson,"Vitruvius, How do I save a modified scenario?","Ave, salvator scenariorum! Saving preserves changes!  **Save"
+839,unchecked,mended,scenario_texts,see the new lesson,"Vitruvius, How do I read scenario messages and descriptions?","Salve, lector nuntiorum! Messages provide context!  **Read M"
+840,unchecked,mended,scenario_texts,see the new lesson,"Vitruvius, How do I modify scenario messages?","Ave, scriptor nuntiorum! Custom messages personalize scenari"
+841,unchecked,mended,scenario_players,see the new lesson,"Vitruvius, How do I access scenario options?","Salve, inspector optionum! Options configure gameplay!  **Ac"
+842,unchecked,mended,scenario_players,see the new lesson,"Vitruvius, How do I modify scenario options?","Ave, modificator optionum! Options customize experience!  **"
+846,unchecked,mended,replay_summary,see the new lesson,"Vitruvius, How do I convert MGZ to JSON?","Salve, transmutator! MGZ to JSON enables analysis!  **Conver"
+848,unchecked,mended,write_map_by_python,see the new lesson,"Vitruvius, How do I generate an RMS map from Python?","Salve, creator mundi! Python generates RMS maps!  **RMS Gene"
+849,unchecked,mended,no_way_back,see the new lesson,"Vitruvius, How do I convert JSON back to MGZ?","Ave, reconstructor! JSON to MGZ is complex!  **Note:** Full "
+850,unchecked,mended,replay_chat,see the new lesson,"Vitruvius, How do I extract chat from MGZ to text?","Salve, extractor! Chat extraction preserves conversation!  *"
+851,unchecked,discard,,no source for its claim; may be repeated once one is found,"Vitruvius, How do I convert RMS to scenario?","Ave, translator! RMS to scenario creates maps!  **Note:** Us"
+859,unchecked,discard,,names commands or effects that do not exist,"Vitruvius, How do I extract XS script from scenario?","Ave, extractor XS! XS scripts control advanced logic!  **Ext"
+860,unchecked,discard,,campaign layout given without a source,"Vitruvius, How do I convert campaign JSON to readable format?","Salve, translator campaniarum! Campaigns have metadata!  **C"
+861,unchecked,discard,,campaign layout given without a source,"Vitruvius, How do I create a campaign structure?","Ave, architectus campaniarum! Campaigns organize scenarios! "
+862,unchecked,discard,,campaign layout given without a source,"Vitruvius, How do I add intro sequences to campaign scenarios?","Salve, creator introitum! Intros set the story!  **Intro Seq"
+865,unchecked,mended,adex_join,see the new lesson,"Vitruvius, How do I build all XS files for a campaign?","Ave, builder campaniarum! Build all at once!  **Build Script"
+867,unchecked,discard,,campaign layout given without a source,"Vitruvius, How do I create AI files for campaign?","Ave, creator AI! AI challenges players!  **Campaign AI:** ``"
+869,unchecked,discard,,campaign layout given without a source,"Vitruvius, How do I package a campaign for distribution?","Ave, distributor! Packaging prepares for release!  **Package"
+870,unchecked,discard,,campaign layout given without a source,"Vitruvius, How do I create campaign metadata?","Salve, creator metadata! Metadata describes campaigns!  **Co"
+872,unchecked,discard,,unit numbers wrong or attributes that do not exist; others teach this correctly,"Vitruvius, How do I analyze replays to balance scenarios?","Ave, analyzer! Replay analysis informs balance!  **Balance A"
+875,unchecked,mended,git_for_mods,see the new lesson,"Vitruvius, How do I version control my mod?","Salve, custodis versionum! Version control tracks changes!  "
+876,unchecked,discard,,"general advice, nothing particular to the game","Vitruvius, How do I document my mod?","Ave, scriptor documentationis! Documentation helps users!  *"
+877,unchecked,discard,,"general advice, nothing particular to the game","Vitruvius, How do I distribute my mod?","Salve, distributor! Distribution reaches players!  **Distrib"
+878,unchecked,discard,,"general advice, nothing particular to the game","Vitruvius, How do I gather feedback on my mod?","Ave, collector feedback! Feedback improves mods!  **Feedback"
+879,unchecked,discard,,"general advice, nothing particular to the game","Vitruvius, How do I update my mod?","Salve, updater! Updates improve mods!  **Update Process:** `"
+880,unchecked,discard,,"general advice, nothing particular to the game","Vitruvius, How do I collaborate on a mod?","Ave, collaborator! Collaboration combines skills!  **Collabo"
+883,unchecked,discard,,"general advice, nothing particular to the game","Vitruvius, How do I create a mod template?","Salve, creator templateorum! Templates speed creation!  **Te"
+896,unchecked,keep,,read and found sound,"Vitruvius, what are the unit attribute ID constants?","Salve! Key attributes: cHitpoints=0, cLineOfSight=1, cGarris"
+897,unchecked,discard,,constants or numbers wrong or without a source,"Vitruvius, what are the effect command types?","Ave! Effect types: cSetAttribute=0 (set exact value), cModRe"
+898,unchecked,discard,,uses functions that do not exist in XS,"Vitruvius, what are the age constants?","Salve! Ages: cDarkAge=0, cFeudalAge=1, cCastleAge=2, cImperi"
+899,unchecked,discard,,uses functions that do not exist in XS,"Vitruvius, what are the resource type constants?","Ave! Resources: cFood=0, cWood=1, cStone=2, cGold=3. Use xsG"
+900,unchecked,discard,,uses functions that do not exist in XS,"Vitruvius, what victory types exist?","Salve! Victory types: cStandardVictory=100, cWonderVictory=1"
+901,unchecked,discard,,uses functions that do not exist in XS,"Vitruvius, what are the diplomacy constants?","Ave! Diplomacy: cDiplomacyAlly=0, cDiplomacyEnemy=1, cDiplom"
+902,unchecked,discard,,constants or numbers wrong or without a source,"Vitruvius, what are the trigger condition and effect constants?","Salve! Common conditions: cConditionAlways=0, cConditionNeve"
+903,unchecked,discard,,uses functions that do not exist in XS,"Vitruvius, what are the object state constants?","Ave! Object states: cObjectStateAlive=0, cObjectStateDead=1,"
+904,unchecked,discard,,constants or numbers wrong or without a source,"Vitruvius, what are common game constants?","Salve! Constants: cGaia=0 (nature player), cNumPlayers=8 (ma"
+905,unchecked,discard,,describes the old C++ library loosely; the Python lessons replace it,"Vitruvius, what is the DatFile class structure in genieutils?","Ave! DatFile contains: FileVersion (string), PlayerColours ("
+906,unchecked,discard,,describes the old C++ library loosely; the Python lessons replace it,"Vitruvius, what is the Unit class structure?","Salve! Unit has: Type (10=EyeCandy, 50=Combatant, 70=Creatab"
+907,unchecked,discard,,describes the old C++ library loosely; the Python lessons replace it,"Vitruvius, what is the Type50 structure for combat units?","Ave! Type50 contains: Attacks (vector of AttackOrArmor), Arm"
+908,unchecked,discard,,describes the old C++ library loosely; the Python lessons replace it,"Vitruvius, what is the Civ class structure?","Salve! Civ has: PlayerType, Name, Name2, TechTreeID, TeamBon"
+909,unchecked,discard,,describes the old C++ library loosely; the Python lessons replace it,"Vitruvius, what is the Effect class structure?","Ave! Effect contains: Name, EffectCommands (vector). Each Ef"
+910,unchecked,discard,,describes the old C++ library loosely; the Python lessons replace it,"Vitruvius, what is the Graphic class structure?","Salve! Graphic has: FileName (SLP path), ParticleEffectName,"
+911,unchecked,discard,,describes the old C++ library loosely; the Python lessons replace it,"Vitruvius, what is the TechTree class structure?","Ave! TechTree contains: TotalUnitTechGroups, TechTreeAges (v"
+912,unchecked,discard,,describes the old C++ library loosely; the Python lessons replace it,"Vitruvius, how does the Compressor class work in genieutils?",Salve! Compressor uses zlib with window_bits=-15 (raw deflat
+913,unchecked,discard,,describes the old C++ library loosely; the Python lessons replace it,"Vitruvius, what is the ISerializable interface?",Ave! ISerializable is the base class for all genie objects. 
+914,unchecked,discard,,describes the old C++ library loosely; the Python lessons replace it,"Vitruvius, what are the GameVersion enum values?","Salve! Versions: GV_None=0, GV_AoE (7.2), GV_RoR (7.24), GV_"
+918,unchecked,discard,,constants or numbers wrong or without a source,"Vitruvius, how are resources stored in the DAT file?",Salve! Resource storages use ResourceUsage struct with: Type
+919,unchecked,discard,,constants or numbers wrong or without a source,"Vitruvius, what are the armor class IDs?","Ave! Armor classes: 0=infantry, 1=archer, 2=spearman, 3=buil"
+920,unchecked,discard,,constants or numbers wrong or without a source,"Vitruvius, what are common unit class IDs?","Salve! Classes: 4=civilian, 3=building, 13=siege weapon, 20="
+921,unchecked,discard,,constants or numbers wrong or without a source,"Vitruvius, what are common terrain IDs?","Ave! Terrains: 0=grass, 1=water shallow, 2=water deep, 3=dir"
+922,unchecked,discard,,constants or numbers wrong or without a source,"Vitruvius, what are common graphic IDs?","Salve! Graphics: Villager=132-135 (animations), Militia=686-"
+923,unchecked,discard,,constants or numbers wrong or without a source,"Vitruvius, what are common sound IDs?","Ave! Sounds: Villager Acknowledge=500-503, Villager Select=5"
+924,unchecked,discard,,constants or numbers wrong or without a source,"Vitruvius, how do Language DLL IDs work?",Salve! LanguageDLLName points to string in language.dll. Com
+925,unchecked,discard,,syntax table with invented or misplaced commands,"Vitruvius, what are the RMS script sections?","Ave! RMS sections: <PLAYER_SETUP> (ai_info, random_placement"
+926,unchecked,discard,,syntax table with invented or misplaced commands,"Vitruvius, what are common RMS constants?",Salve! Constants: #const defines values. Common: MAPSCALE_MO
+927,unchecked,discard,,syntax table with invented or misplaced commands,"Vitruvius, how does create_object work in RMS?","Ave! Syntax: create_object UNIT_NAME { number_of_objects N, "
+928,unchecked,discard,,syntax table with invented or misplaced commands,"Vitruvius, how does create_terrain work?",Salve! Syntax: create_terrain TERRAIN_TYPE { base_terrain BA
+929,unchecked,discard,,syntax table with invented or misplaced commands,"Vitruvius, what goes in PLAYER_SETUP?",Ave! <PLAYER_SETUP> contains: random_placement (no fixed sta
+930,unchecked,discard,,syntax table with invented or misplaced commands,"Vitruvius, how does land generation work?",Salve! <LAND_GENERATION>: base_terrain sets default. create_
+931,unchecked,discard,,syntax table with invented or misplaced commands,"Vitruvius, how does cliff generation work?","Ave! <CLIFF_GENERATION>: min_number_of_cliffs, max_number_of"
+932,unchecked,discard,,syntax table with invented or misplaced commands,"Vitruvius, how do RMS conditionals work?",Salve! Conditionals: if MAP_SIZE_TYPE / elseif / endif (TINY
+933,unchecked,discard,,syntax table with invented or misplaced commands,"Vitruvius, what are RMS object placement options?","Ave! Options: set_place_for_every_player (one per player), s"
+934,unchecked,discard,,syntax table with invented or misplaced commands,"Vitruvius, how do RMS includes work?",Salve! #include_drs FILENAME includes .drs files (compiled s
+935,unchecked,discard,,AI syntax table with wrong names or missing operators,"Vitruvius, what is the PER defrule syntax?",Ave! Syntax: (defrule (condition1) (condition2) => (action1)
+936,unchecked,discard,,AI syntax table with wrong names or missing operators,"Vitruvius, what are common PER strategic numbers?","Salve! Key sn- values: sn-food-gatherer-percentage, sn-wood-"
+937,unchecked,discard,,AI syntax table with wrong names or missing operators,"Vitruvius, what are common PER conditions?","Ave! Conditions: (food-amount >= N), (building-type-count-to"
+938,unchecked,discard,,AI syntax table with wrong names or missing operators,"Vitruvius, what are common PER actions?","Salve! Actions: (build X), (train X), (research X), (set-str"
+939,unchecked,discard,,AI syntax table with wrong names or missing operators,"Vitruvius, how do PER goals and signals work?",Ave! (set-goal N VALUE) sets internal flag N. (goal N VALUE)
+940,unchecked,discard,,file format described wrongly or without a source,"Vitruvius, what is the SLD file format structure?","Salve! SLD (Scene Layer Data): Header 24 bytes (magic SLDX, "
+941,unchecked,discard,,file format described wrongly or without a source,"Vitruvius, what is the SCN scenario file format?","Ave! SCN (Scenario): Header (version marker, scenario versio"
+942,unchecked,discard,,file format described wrongly or without a source,"Vitruvius, what is the DAT file format structure?","Salve! DAT (Data): FileVersion (8 bytes string), then sectio"
+943,unchecked,discard,,file format described wrongly or without a source,"Vitruvius, what is the PAL palette file format?","Ave! PAL (Palette): JASC-PAL format. Header: ""JASC-PAL"" (8 b"
+944,unchecked,discard,,file format described wrongly or without a source,"Vitruvius, what is the DRS archive file format?",Salve! DRS (Data Resource Section): Archive containing multi
+957,unchecked,discard,,describes the old C++ library loosely; the Python lessons replace it,"Vitruvius, what is the Compressor class in genieutils?",Salve! Compressor handles zlib compression for DAT files!  *
+960,unchecked,discard,,describes the old C++ library loosely; the Python lessons replace it,"Vitruvius, what is the TechTree structure?",Ave! TechTree defines unit/tech availability!  **TechTree St
+961,unchecked,discard,,describes the old C++ library loosely; the Python lessons replace it,"Vitruvius, what is the Civ class structure?",Salve! Civ contains civilization-specific data!  **Civ Struc
+962,unchecked,discard,,describes the old C++ library loosely; the Python lessons replace it,"Vitruvius, what is the ISerializable interface?",Ave! ISerializable is the base for all genie objects!  **ISe
+963,unchecked,discard,,describes the old C++ library loosely; the Python lessons replace it,"Vitruvius, what are the GameVersion enum values?",Salve! GameVersion identifies file formats!  **GameVersion E
+972,unchecked,discard,,file format described wrongly or without a source,"Vitruvius, what is the SLD file format?",Ave! SLD files store scene sprite animations!  **SLD Structu
+973,unchecked,discard,,file format described wrongly or without a source,"Vitruvius, what is the PAL palette format?",Salve! PAL files define color palettes!  **PAL Format (JASC-
+978,unchecked,discard,,syntax table with invented or misplaced commands,"Vitruvius, what are RMS conditionals?",Ave! Conditionals control generation!  **Map Size:** ```rms 
+980,unchecked,discard,,file format described wrongly or without a source,"Vitruvius, what is the SCN scenario file format?",Ave! SCN files store complete scenarios!  **SCN Structure:**
+981,unchecked,discard,,file format described wrongly or without a source,"Vitruvius, what is the DAT file format structure?",Salve! DAT files store all game data!  **DAT Structure:** ``
+982,unchecked,discard,,file format described wrongly or without a source,"Vitruvius, what is the DRS archive format?",Ave! DRS files are resource archives!  **DRS Structure:** ``
+983,unchecked,discard,,file format described wrongly or without a source,"Vitruvius, what is the SLP sprite format?",Salve! SLP files store sprite graphics!  **SLP Structure:** 
+986,unchecked,discard,,constants or numbers wrong or without a source,"Vitruvius, what are common sound IDs?",Ave! Sounds bring the game to life!  **Villager Sounds (500-
+987,unchecked,discard,,constants or numbers wrong or without a source,"Vitruvius, what are language DLL string IDs?",Salve! String IDs reference localized text!  **String ID Ran
+988,unchecked,discard,,version numbers and unit lines given without a source,"Vitruvius, what are unit line IDs?",Ave! Unit lines define upgrade paths!  **Infantry Lines:** `
+989,unchecked,discard,,version numbers and unit lines given without a source,"Vitruvius, what are the DE scenario version numbers?",Salve! DE scenario versions track updates!  **DE Scenario Ve
