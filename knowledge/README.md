@@ -1,12 +1,16 @@
 # Vitruvius knowledge tables
 
-Built by `scripts/build_id_dictionary.py`. Do not edit the CSV files by hand; change the script and rebuild.
+Built by `scripts/build_id_dictionary.py`, then `scripts/build_userpatch_tables.py`. Do not edit the CSV files by hand; change the script and rebuild.
 
 | Table | Contents |
 |---|---|
 | `units/objects.csv` | Units, buildings, animals, resources, heroes |
+| `units/conquerors_2000_unit_ids.csv` | The Conquerors unit list of December 2000, including projectiles, dead bodies and scenery |
 | `technologies/technologies.csv` | Technologies |
 | `rms/object_constants.csv` | Names usable with `create_object`, with a trust status |
+| `rms/userpatch_commands.csv` | 13 map-script commands documented by UserPatch, with ranges and examples |
+| `rms/userpatch_constants.csv` | Constants published with UserPatch |
+| `rms/custom_real_world_maps.md` | How a map such as Italy gets its shape |
 | `terrain/terrains.csv` | Terrain numbers and names |
 | `ai/*.csv` | AI (`.per`) commands, parameters and their values, strategic numbers, load-if symbols, unit lines, known bugs |
 
@@ -23,7 +27,7 @@ Built by `scripts/build_id_dictionary.py`. Do not edit the CSV files by hand; ch
 - `two_sources_agree`: adex and airef give the same object for this ID.
 - `single_source`: only adex has it.
 - `check_name`: the sources word it differently, or the name does not fit the object.
-- `terrain_not_object`, `class_not_object`: adex files it under objects, but the number belongs to a terrain or a class. **Do not use with `create_object`.**
+- `terrain_not_object`, `class_not_object`: adex files it under objects, but the number belongs to a terrain or a class. **Do not use with `create_object`.** Class names are valid elsewhere, such as in `effect_amount`.
 
 These statuses confirm which object an ID is. The spelling of the RMS name itself comes from adex alone; the game's `random_map.def` is still missing.
 
@@ -36,15 +40,17 @@ These statuses confirm which object an ID is. The spelling of the RMS name itsel
 | `EAGLE_WARRIOR` | 751 | 753 | 751 is called Eagle Scout in DE. For the DE Eagle Warrior use 753 |
 | `TARKAN` | 755 | 886 | Both valid: Castle and Stable versions |
 | `ELITE_TARKAN` | 757 | 887 | Both valid: Castle and Stable versions |
-| `GENITOUR` | 583 | 1010 | airef lists 1010 for DE. adex names both Genitour |
-| `ELITE_GENITOUR` | 596 | 1012 | airef lists 1012 for DE. adex names both Elite Genitour |
-| `NINE_BANDS` | 720 | 750 | Unconfirmed. adex says 720; airef has neither |
+| `GENITOUR` | 583 | 1010 | 583 in The Conquerors, 1010 in DE |
+| `ELITE_GENITOUR` | 596 | 1012 | 596 in The Conquerors, 1012 in DE |
+| `NINE_BANDS` | 720 | 750 | 720. 750 is the dead body of a Jaguar Warrior |
 
 ## Sources
 
 All are community references, not publications of the game's makers.
 
 - **airef**, the AoE2 AI Scripting Encyclopedia, https://airef.github.io, from https://github.com/airef/airef.github.io at commit `2ebcdc2` (3 December 2026). No licence file was found. Only facts and one-line summaries are copied here; the full explanations and guides are on the site. `known_bugs.csv` does carry its descriptions in full.
+- **The Conquerors Unit ID List** by CAT, 3 December 2000, https://userpatch.aiscripters.net/unit.ids.html. Its author allows it to be reproduced and published. Seven of its rows have no single ID and are left out: mostly mangonel stones (369/656, 468/658) and Town Center parts (618 to 620). Of 268 IDs it shares with airef, 262 have the same class.
+- **UserPatch 1.5** reference documents (28 February 2019), https://userpatch.aiscripters.net. The installer was not run or copied.
 - **adex** ID tables, `Tools/adex-master/res/halfon-data/halfon-de.json` (MIT).
 - **Updated New RMS Guide v1.7.0** (2015), for classic terrain names.
 - **AoE2ScenarioParser** terrain list (GPL v3), for DE terrain names.

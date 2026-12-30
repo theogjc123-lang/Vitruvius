@@ -1,0 +1,76 @@
+command,section,used_inside,parameters,description,note,example
+ai_info_map_type,PLAYER_SETUP,,"MapName: ARABIA, ARCHIPELAGO, ARENA, BALTIC, BLACK_FOREST, COASTAL, CONTINENTAL, CRATER_LAKE, FORTRESS, GHOST_LAKE, GOLD_RUSH, HIGHLAND, ISLANDS, MEDITERRANEAN, MIGRATION, MONGOLIA, NOMAD, OASIS, RIVERS, SALT_MARSH, SCANDANAVIA, TEAM_ISLANDS, YUCATAN, CUSTOM; IsNomad: 0 or 1; IsMichi: 0 or 1; IsStandard: 0 or 1",Set the map type and various characteristics for AIs.,,"<PLAYER_SETUP>
+	random_placement
+	ai_info_map_type COASTAL 0 0 1"
+resource_delta,OBJECTS_GENERATION,create_object,Delta: -32768 to 32767,Modify the resources of a specific instance of an object.,,"<OBJECTS_GENERATION>
+	create_object GOLD
+	{
+		number_of_objects 7
+		resource_delta -100
+	}"
+nomad_resources,PLAYER_SETUP,,,Modify starting resources to match the built-in nomad map.,"This means that the cost of a town center (275W, 100S) is added to the stockpile. When enabled, the UP-NOMAD-RESOURCES #load symbol will be defined for AIs.","<PLAYER_SETUP>
+	random_placement
+	nomad_resources"
+base_elevation,LAND_GENERATION,"create_player_lands, create_land",Elevation: 1 to 7,Modify the base elevation for player and standard lands.,<ELEVATION_GENERATION> must exist if used.,"<LAND_GENERATION>
+	create_land
+	{
+		terrain_type PALM_DESERT
+		number_of_tiles 128
+		base_elevation 2
+	}
+
+<ELEVATION_GENERATION>"
+assign_to,LAND_GENERATION,create_land,"AssignTarget: AT_PLAYER, AT_COLOR, or AT_TEAM; Number: a valid number for the assign type; Mode: 0 or -1; Flags: 0 to 3","Set a land to a player number, color, or team.","This command is intended to assist with direct_placement. You can set Number to 1-8 for AT_PLAYER or AT_COLOR. For AT_TEAM, Number can be set to 0-4 to target the land to any on the specified team (0 is unteamed), negate it to target any outside the team, or -10 for anyone. For AT_TEAM, set Mode to 0 for random selection or -1 for ordered selection. For the Flags parameter, please combine the following: 1: reset players who have already been assigned before starting, 2: do not remember assigning this player.","<PLAYER_SETUP>
+	direct_placement /*replaces random_placement*/
+
+<LAND_GENERATION>
+	create_land
+	{
+		terrain_type GRASS
+		number_of_tiles 128
+		land_position 50 50
+		assign_to AT_TEAM 1 0 0
+	}"
+grouped_by_team,PLAYER_SETUP,,,Position team members in close proximity on the map.,"This command and ""random_placement"" are mutually exclusive. The ""base_size"" specified in ""create_player_lands"" determines the distance between players on a team. When enabled, the UP-GROUPED-BY-TEAM #load symbol will be defined for AIs.","<PLAYER_SETUP>
+	grouped_by_team /*replaces random_placement*/"
+direct_placement,PLAYER_SETUP,,,Position players directly using assign_to_player and land_position.,"If you set this flag, you can use assign_to_player and land_position inside the create_land command to directly position players on the map. If this is used, !P will be appended to the map name in the Objectives window.","<PLAYER_SETUP>
+	direct_placement
+
+<LAND_GENERATION>
+	base_terrain FOREST
+
+	create_land
+	{
+		terrain_type DESERT
+		land_percent 3
+		land_position 50 50
+		assign_to_player 1
+	}"
+guard_state,PLAYER_SETUP,,"TypeId: a valid object type name; ResourceAmount: a valid resource name; ResourceDelta: -32768 to 32767; GuardFlags: 0, 1, 2, 3, 6, 7",Set the guard state properties for the game.,"Add the following flags together to create the GuardFlags value: 1 for guard-flag-victory, 2 for guard-flag-resource, 4 for guard-flag-inverse. For example, to set guard-flag-victory and guard-flag-resource, the GuardFlags value would be 3 (1 + 2). If guard-flag-resource is set in GuardFlags, then ResourceDelta/100 will slowly be added to ResourceAmount as long as TypeId objects remain. If both guard-flag-resource and guard-flag-inverse are set, then the resources will be added only when there are no TypeId objects left. If the guard-flag-victory condition is set, the player will be defeated if no TypeId objects remain. TypeId will follow base unit upgrades. If you wish to enable the guard state for villagers, please use VILLAGER_CLASS instead of VILLAGER. If this is used, !G will be appended to the map name in the Objectives window, along with the guard state details.","<PLAYER_SETUP>
+	random_placement
+	guard_state VILLAGER_CLASS AMOUNT_GOLD 10 3"
+terrain_state,PLAYER_SETUP,,ModeId: a valid mode id; Param1: -32768 to 32767; Param2: -32768 to 32767; Value: -32768 to 32767,Set various terrain properties for the game.,"You can enable shallow terrain construction by adding flag 1 to Value with ModeId 0. When enabled, resources like trees, gold, stone, and forage can exist on shallow terrain, as well. Internally, this changes the accessibility of terrain id 4 (shallows) from 0.0 to 1.0 for terrain restrictions 4, 8, 10, and 11. Add flag 2 for thinner shallow/beach blending, which changes the blend priority for shallows (4) to 111. Add flag 4 for alternate ice blending, which changes the blend type for ice (26) to 4.","<PLAYER_SETUP>
+	random_placement
+	terrain_state 0 0 0 1"
+weather_type,PLAYER_SETUP,,"Style: -4 to 4; LiveColor: a color palette index from 0 to 255; FogColor: a color palette index from 0 to 255; WaterDirection: -1, 0, 1",Change the weather and lighting for a map.,,"<PLAYER_SETUP>
+	random_placement
+	weather_type -3 0 0 0"
+effect_amount,PLAYER_SETUP,,Effect: a valid Effect const; ItemName: a named object const or resource const; Type: -32768 to 32767; Value: a valid number,Apply a research-style effect with an integer value for all players.,"You may need to use #const to define additional item names. When modifying objects, you may need to target ALL hidden variations, one-by-one, as well. Please consider in-game object upgrades, so that an upgrade will not push a unit's max hitpoints over 32768 or the object will be destroyed. If you disable an object with this command, in-game techs/ages (unless disabled) may re-enable them. The civ tech tree may also override changes. If this is used, !C will be appended to the map name in the Objectives window.","#const SET_ATTRIBUTE 0
+#const ATTR_HITPOINTS 0
+
+<PLAYER_SETUP>
+	random_placement
+	effect_amount SET_ATTRIBUTE CASTLE ATTR_HITPOINTS 1000"
+effect_percent,PLAYER_SETUP,,Effect: a valid Effect const; ItemName: a named object const or resource const; Type: -32768 to 32767; Percent: a valid number (will be divided by 100 with precision),Apply a research-style effect with a percentage for all players.,"This command is identical to effect_amount, except the value is divided by 100 to provide decimal precision. You may need to use #const to define additional item names. When modifying objects, you may need to target ALL hidden variations, one-by-one, as well. Please consider in-game object upgrades, so that an upgrade will not push a unit's max hitpoints over 32768 or the object will be destroyed. If you disable an object with this command, in-game techs/ages (unless disabled) may re-enable them. The civ tech tree may also override changes. If this is used, !C will be appended to the map name in the Objectives window.","#const ADD_ATTRIBUTE 4
+#const ATTR_SPEED 5
+#const VILLAGER_CLASS 904
+
+<PLAYER_SETUP>
+	random_placement
+	effect_percent ADD_ATTRIBUTE VILLAGER_CLASS ATTR_SPEED 30 /* 0.3 = 30/100 */"
+"rnd(Min,Max)",ANYWHERE,,,Randomize numeric parameters in a script.,"This will convert into a value between Min and Max (inclusive) and can replace any numeric parameter. No spaces are permitted within the rnd command. Please ensure that Max is greater than Min. To ensure compatibility, you can check for the UP_AVAILABLE and UP_EXTENSION rms symbols.","<OBJECTS_GENERATION>
+	create_object GOLD
+	{
+		number_of_objects 7
+		resource_delta rnd(-200,300)
+	}"

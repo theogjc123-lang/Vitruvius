@@ -14,6 +14,7 @@ Labels: **Verified** = read or counted in the files. **Inferred** = likely, but 
 1. **`real_world_italy.rms` does not contain the shape of Italy.** (Verified) It has only TERRAIN, OBJECTS and ELEVATION sections. None of the 29 `real_world_*` or 21 `special_map_*` scripts has a `<LAND_GENERATION>` section.
    - `Reference/aoeres-master/aoc-00.07.26.0809/gamedata_x1.rm` lists `real_world_italy.rms` (55005) beside `real_world_italy.scx` (56005).
    - Inferred: the game takes the coastline from that scenario file and the script then decorates it. The index is for *The Conquerors*; the same arrangement in Definitive Edition is still to be confirmed. The `.scx` is not in this repository.
+   - Update, 30 December 2026: the UserPatch notes confirm this design for custom maps in *The Conquerors*. See `knowledge/rms/custom_real_world_maps.md`.
 2. **The `.inc` files cannot be recovered from this repository.** (Verified) It has two commits and no file was ever deleted in them.
 3. **The old training file should not be used as it is.** See section 5.
 4. **Part of the lost constant dictionary survives.** `Tools/adex-master/res/halfon-data/halfon-de.json` links 558 RMS object names to numeric IDs. See section 4.
@@ -68,7 +69,7 @@ Italy needs `F_WaterMasking.inc` and `GeneratingObjects.inc`. Its `GNR_...` line
 
 Not resolved: `DLC_DIRT4`, `MARLIN1`, `MARLIN2`. The other terrain names are in the 2015 RMS guide.
 
-The 558 names were compared with `#const` lines in the scripts: 177 name/ID pairs agree and 8 differ (`ELITE_HUSKARL`, `GENITOUR`, `ELITE_GENITOUR`, `ROCK`, `NINE_BANDS`, `EAGLE_WARRIOR`, `TARKAN`, `ELITE_TARKAN`). Those 8 need an official ruling.
+The 558 names were compared with `#const` lines in the scripts: 177 name/ID pairs agree and 8 differ (`ELITE_HUSKARL`, `GENITOUR`, `ELITE_GENITOUR`, `ROCK`, `NINE_BANDS`, `EAGLE_WARRIOR`, `TARKAN`, `ELITE_TARKAN`). All 8 are now explained in `knowledge/README.md`.
 
 ## 5. Training data
 

@@ -1,0 +1,514 @@
+id,name,ai_name,group,line,count_as_gaia,remarks,airef_tc_name
+293,Female Idle Villager,,904 | Villager Group,83 | villager | Villager,,,Villager (Female)
+592,Male Shepherd,,904 | Villager Group,83 | villager | Villager,,,Shepherd (Male)
+590,Female Shepherd,,904 | Villager Group,83 | villager | Villager,,,Shepherd (Female)
+120,Male Forager,,904 | Villager Group,83 | villager | Villager,,,Forager (Male)
+354,Female Forager,,904 | Villager Group,83 | villager | Villager,,,Forager (Female)
+122,Male Hunter,,904 | Villager Group,83 | villager | Villager,,,Hunter (Male)
+216,Female Hunter,,904 | Villager Group,83 | villager | Villager,,,Hunter (Female)
+56,Male Fisherman,,904 | Villager Group,83 | villager | Villager,,,Fisherman (Male)
+57,Female Fisherman,,904 | Villager Group,83 | villager | Villager,,,Fisherman (Female)
+259,Male Farmer,,904 | Villager Group,83 | villager | Villager,,,Farmer (Male)
+214,Female Farmer,,904 | Villager Group,83 | villager | Villager,,,Farmer (Female)
+123,Male Lumberjack,,904 | Villager Group,83 | villager | Villager,,,Lumberjack (Male)
+218,Female Lumberjack,,904 | Villager Group,83 | villager | Villager,,,Lumberjack (Female)
+579,Male Gold Miner,,904 | Villager Group,83 | villager | Villager,,,Gold Miner (Male)
+581,Female Gold Miner,,904 | Villager Group,83 | villager | Villager,,,Gold Miner (Female)
+124,Male Stone Miner,,904 | Villager Group,83 | villager | Villager,,,Stone Miner (Male)
+220,Female Stone Miner,,904 | Villager Group,83 | villager | Villager,,,Stone Miner (Female)
+118,Male Builder,,904 | Villager Group,83 | villager | Villager,,,Builder (Male)
+212,Female Builder,,904 | Villager Group,83 | villager | Villager,,,Builder (Female)
+156,Male Repairer,,904 | Villager Group,83 | villager | Villager,,,Repairer (Male)
+222,Female Repairer,,904 | Villager Group,83 | villager | Villager,,,Repairer (Female)
+128,Trade Cart(Load Empty),trade-cart,919 | Trade Cart Group,,,Don't change to 204,Trade Cart (Empty)
+204,Trade Cart(Load Full),,919 | Trade Cart Group,,,Different from 128,Trade Cart (Full)
+733,Emperor in a Barrel,,919 | Trade Cart Group,,,,Emperor in a Barrel
+13,Fishing Ship,fishing-ship,921 | Fishing Ship Group,,,,Fishing Ship
+17,Trade Cog,trade-cog,902 | Trade Cog Group,,,,Trade Cog
+545,Transport Ship,transport-ship,920 | Tranceport Ship Group,,,,Transport Ship
+539,Galley,galley,922 | Battle Ship Group,-292 | galley-line | Galley Line,,,Galley
+21,War Galley,war-galley,922 | Battle Ship Group,-292 | galley-line | Galley Line,,,War Galley
+442,Galleon,galleon,922 | Battle Ship Group,-292 | galley-line | Galley Line,,,Galleon
+527,Demolition Ship,demolition-ship,922 | Battle Ship Group,-294 | demolition-ship-line | Demolition Ship Line,,,Demolition Ship (non-WK)
+528,Heavy Demolition Ship,heavy-demolition-ship,922 | Battle Ship Group,-294 | demolition-ship-line | Demolition Ship Line,,,Heavy Demolition Ship
+529,Fire Ship,fire-ship,922 | Battle Ship Group,-293 | fire-ship-line | Fire Ship,,,Fire Ship (non-WK)
+532,Fast Fire Ship,fast-fire-ship,922 | Battle Ship Group,-293 | fire-ship-line | Fire Ship,,,Fast Fire Ship
+420,Cannon Galleon,cannon-galleon,922 | Battle Ship Group,-285 | cannon-galleon-line | Cannon Galleon Line,,,Cannon Galleon
+691,Elite Cannon Galleon,elite-cannon-galleon,922 | Battle Ship Group,-285 | cannon-galleon-line | Cannon Galleon Line,,,Elite Cannon Galleon
+250,Longboat,longboat,922 | Battle Ship Group,-284 | longboat-line | Longboat Line,,,Longboat
+533,Elite Longboat,elite-longboat,922 | Battle Ship Group,-284 | longboat-line | Longboat Line,,,Elite Longboat
+831,Turtle Ship,turtle-ship,922 | Battle Ship Group,-283 | turtle-ship-line | Turtle Ship Line,,,Turtle Ship
+832,Elite Turtle Ship,elite-turtle-ship,922 | Battle Ship Group,-283 | turtle-ship-line | Turtle Ship Line,,,Elite Turtle Ship
+844,Admiral Yi Sun-shin,,922 | Battle Ship Group,,,,Admiral Yi Sun-shin
+706,Saboteur,,922 | Battle Ship Group,,,,Saboteur
+125,Monk,monk,918 | Monk Group,,,,Monk
+775,Missionary,missionary,918 | Monk Group,,,,Missionary
+177,Archbishop,,918 | Monk Group,,,,Archbishop
+163,Friar Tuck,,918 | Monk Group,,,,Friar Tuck
+842,Imam,,918 | Monk Group,,,,Imam
+781,Pope Leo I,,918 | Monk Group,,,,Pope Leo I
+286,Monk with Relic,,943 | Monk with Relic Group,,,,Monk with Relic
+74,Militia,militiaman,906 | Infantry Group,-296 | militiaman-line | Militia Line,,,Militia
+75,Man-at-arms,man-at-arms,906 | Infantry Group,-296 | militiaman-line | Militia Line,,,Man-at-Arms
+77,Long Swordman,long-swordsman,906 | Infantry Group,-296 | militiaman-line | Militia Line,,,Long Swordsman
+473,Two-Handed Swordman,two-handed-swordsman,906 | Infantry Group,-296 | militiaman-line | Militia Line,,,Two-Handed Swordsman
+567,Champion,champion,906 | Infantry Group,-296 | militiaman-line | Militia Line,,,Champion
+93,Spearman,spearman,906 | Infantry Group,-295 | spearman-line | Spearman Line,,,Spearman
+358,Pikeman,pikeman,906 | Infantry Group,-295 | spearman-line | Spearman Line,,,Pikeman
+359,Halberdier,halberdier,906 | Infantry Group,-295 | spearman-line | Spearman Line,,,Halberdier
+41,(Castle)Huskarl,huskarl,906 | Infantry Group,-279 | huskarl-line | (Castle)Huskarl Line,,,Huskarl
+555,(Castle)Elite Huskarl,elite-huskarl,906 | Infantry Group,-279 | huskarl-line | (Castle)Huskarl Line,,,Elite Huskarl
+692,Berserk,berserk,906 | Infantry Group,-282 | berserk-line | Berserk Line,,,Berserk
+694,Elite Berserk,elite-berserk,906 | Infantry Group,-282 | berserk-line | Berserk Line,,,Elite Berserk
+751,Eagle Warrior,eagle-warrior,906 | Infantry Group,-267 | eagle-warrior-line | Eagle Warrior Line,,,Eagle Scout (non-TC)/ / Eagle Warrior (TC)
+752,Elite Eagle Warrior,elite-eagle-warrior,906 | Infantry Group,-267 | eagle-warrior-line | Eagle Warrior Line,,,Elite Eagle Warrior
+725,Jaguar Warrior,jaguar-man,906 | Infantry Group,-268 | jaguar-man-line | Jaguar Warrior Line,,,Jaguar Warrior
+726,Elite Jaguar Warrior,elite-jaguar-man,906 | Infantry Group,-268 | jaguar-man-line | Jaguar Warrior Line,,,Elite Jaguar Warrior
+291,Samurai,samurai,906 | Infantry Group,-274 | samurai-line | Samurai Line,,,Samurai
+560,Elite Samurai,elite-samurai,906 | Infantry Group,-274 | samurai-line | Samurai Line,,,Elite Samurai
+25,Teutonic Knight,teutonic-knight,906 | Infantry Group,-273 | teutonic-knight-line | Teutonic Knight Line,,,Teutonic Knight
+554,Elite Teutonic Knight,elite-teutonic-knight,906 | Infantry Group,-273 | teutonic-knight-line | Teutonic Knight Line,,,Elite Teutonic Knight
+281,Throwing Axeman,throwing-axeman,906 | Infantry Group,-272 | throwing-axeman-line | Throwing Axeman Line,,,Throwing Axeman
+531,Elite Throwing Axeman,elite-throwing-axeman,906 | Infantry Group,-272 | throwing-axeman-line | Throwing Axeman Line,,,Elite Throwing Axeman
+232,Woad Raider,woad-raider,906 | Infantry Group,-269 | woad-raider-line | Woad Raider Line,,,Woad Raider
+534,Elite Woad Raider,elite-woad-raider,906 | Infantry Group,-269 | woad-raider-line | Woad Raider Line,,,Elite Woad Raider
+759,(Barracks)Huskarl,,906 | Infantry Group,,,,Huskarl (Barracks)
+761,(Barracks)Elite Huskarl,,906 | Infantry Group,,,,Elite Huskarl (Barracks)
+169,Aethelfirth,,906 | Infantry Group,,,,Aethelfirth
+165,Charlemagne,,906 | Infantry Group,,,,Charlemagne
+424,Charles Martel,,906 | Infantry Group,,,,Charles Martel
+198,El Cid,,906 | Infantry Group,,,,El Cid
+171,Erik the Red,,906 | Infantry Group,,,,Erik the Red
+426,Harald Hardraade,,906 | Infantry Group,,,,Harald Hardraade
+428,Hrolf the Ganger,,906 | Infantry Group,,,,Hrolf the Ganger
+430,Joan the Maid,,906 | Infantry Group,,,,Joan the Maid
+173,King Arthur,,906 | Infantry Group,,,,King Arthur
+195,Kitabatake,,906 | Infantry Group,,,,Kitabatake
+640,La Hire,,906 | Infantry Group,,,,La Hire
+196,Minamoto,,906 | Infantry Group,,,,Minamoto
+845,Nobunaga,,906 | Infantry Group,,,,Nobunaga
+783,Saythan Wild Woman,,906 | Infantry Group,,,,Scythian Wild Woman
+164,Sheriff of Nottingham,,906 | Infantry Group,,,,Sheriff of Nottingham
+170,Siegfried,,906 | Infantry Group,,,,Siegfried
+168,Theodoric the Goth,,906 | Infantry Group,,,,Theodoric the Goth
+432,William Wallace,,906 | Infantry Group,,,,William Wallace
+4,Archer,archer,900 | Archer Group,-299 | archer-line | Archer Line,,,Archer
+24,Crossbowman,crossbowman,900 | Archer Group,-299 | archer-line | Archer Line,,,Crossbowman
+492,Arbalest,arbalest,900 | Archer Group,-299 | archer-line | Archer Line,,,Arbalest
+7,Skirmisher,skirmisher,900 | Archer Group,-297 | skirmisher-line | Skirmisher Line,,,Skirmisher
+6,Elite Skirmisher,elite-skirmisher,900 | Archer Group,-297 | skirmisher-line | Skirmisher Line,,,Elite Skirmisher
+73,Chu Ko Nu,chu-ko-nu,900 | Archer Group,-280 | chu-ko-nu-line | Chu Ko Nu Line,,,Chu Ko Nu
+559,Elite Chu Ko Nu,elite-chu-ko-nu,900 | Archer Group,-280 | chu-ko-nu-line | Chu Ko Nu Line,,,Elite Chu Ko Nu
+8,Longbowman,longbowman,900 | Archer Group,-277 | longbowman-line | Longbowman Line,,,Longbowman
+530,Elite Longbowman,elite-longbowman,900 | Archer Group,-277 | longbowman-line | Longbowman Line,,,Elite Longbowman
+763,Plumed Archer,plumed-archer,900 | Archer Group,-266 | plumed-archer-line | Plumed Archer Line,,,Plumed Archer
+765,Elite Plumed Archer,elite-plumed-archer,900 | Archer Group,-266 | plumed-archer-line | Plumed Archer Line,,,Elite Plumed Archer
+686,Archers of the Eyes,,900 | Archer Group,,,,Archer of the Eyes
+642,Lord de Graville,,900 | Archer Group,,,,Lord de Graville
+200,Robin Hood,,900 | Archer Group,,,,Robin Hood
+39,Cavalry Archer,cavalry-archer,936 | Cavalry Archer Group,-298 | cavalry-archer-line | Cavalry Archer Line,,,Cavalry Archer
+474,Heavy Cavalry Archer,heavy-cavalry-archer,936 | Cavalry Archer Group,-298 | cavalry-archer-line | Cavalry Archer Line,,,Heavy Cavalry Archer
+11,Mangudai,mangudai,936 | Cavalry Archer Group,-275 | mangudai-line | Mangudai Line,,,Mangudai
+561,Elite Mangudai,elite-mangudai,936 | Cavalry Archer Group,-275 | mangudai-line | Mangudai Line,,,Elite Mangudai
+827,War Wagon,war-wagon,936 | Cavalry Archer Group,-270 | war-wagon-line | War Wagon Line,,,War Wagon
+829,Elite War Wagon,elite-war-wagon,936 | Cavalry Archer Group,-270 | war-wagon-line | War Wagon Line,,,Elite War Wagon
+731,Genghis Khan,,936 | Cavalry Archer Group,,,,Genghis Khan
+698,Subotai,,936 | Cavalry Archer Group,,,,Subotai
+172,Tamerlane,,936 | Cavalry Archer Group,,,,Tamerlane
+583,Genitour,,936 | Cavalry Archer Group,,,,
+596,Elite Genitour,,936 | Cavalry Archer Group,,,,
+5,Hand Cannoneer,hand-cannoneer,944 | Hand Cannoneer Group,,,,Hand Cannoneer
+46,Janissary,janissary,944 | Hand Cannoneer Group,-278 | janissary-line | Janissary Line,,,Janissary
+557,Elite Janissary,elite-janissary,944 | Hand Cannoneer Group,-278 | janissary-line | Janissary Line,,,Elite Janissary
+448,Scout Cavalry,scout-cavalry,947 | Scout Cavalry Group,-286 | scout-cavalry-line | Scout Cavalry Line,,,Scout Cavalry
+546,Light Cavalry,light-cavalry,912 | Cavalry Group,-286 | scout-cavalry-line | Scout Cavalry Line,,,Light Cavalry
+441,Hussar,hussar,912 | Cavalry Group,-286 | scout-cavalry-line | Scout Cavalry Line,,,Hussar
+38,Knight,knight,912 | Cavalry Group,-287 | knight-line | Knight Line,,,Knight
+283,Cavalier,cavalier,912 | Cavalry Group,-287 | knight-line | Knight Line,,,Cavalier
+569,Paladin,paladin,912 | Cavalry Group,-287 | knight-line | Knight Line,,,Paladin
+329,Camel,camel,912 | Cavalry Group,-288 | camel-line | Camel Line,,,Camel [Rider]
+330,Heavy Camel,heavy-camel,912 | Cavalry Group,-288 | camel-line | Camel Line,,,Heavy Camel [Rider]
+40,Cataphract,cataphract,912 | Cavalry Group,-281 | cataphract-line | Cataphract Line,,,Cataphract
+553,Elite Cataphract,elite-cataphract,912 | Cavalry Group,-281 | cataphract-line | Cataphract Line,,,Elite Cataphract
+282,Mameluke,mameluke,912 | Cavalry Group,-276 | mameluke-line | Mameluke Line,,,Mameluke
+556,Elite Mameluke,elite-mameluke,912 | Cavalry Group,-276 | mameluke-line | Mameluke Line,,,Elite Mameluke
+755,Tarkan,tarkan,912 | Cavalry Group,-265 | tarkan-line | Tarkan Line,,,Tarkan
+757,Elite Tarkan,elite-tarkan,912 | Cavalry Group,-265 | tarkan-line | Tarkan Line,,,Elite Tarkan
+239,War Elephant,war-elephant,912 | Cavalry Group,-271 | war-elephant-line | War Elephant Line,,,War Elephant
+558,Elite War Elephant,elite-war-elephant,912 | Cavalry Group,-271 | war-elephant-line | War Elephant Line,,,Elite War Elephant
+197,Alesander Nevski,,912 | Cavalry Group,,,,Alexander Nevski
+777,Attila the Hun,,912 | Cavalry Group,,,,Attila the Hun
+167,Belisarius,,912 | Cavalry Group,,,,Belisarius
+779,Bleda the Hun,,912 | Cavalry Group,,,,Bleda the Hun
+646,Constable Richemont,,912 | Cavalry Group,,,,Constable Richemont
+638,Duke D'Alen_on,,912 | Cavalry Group,,,,Duke D'Alençon
+824,El Cid Campeador,,912 | Cavalry Group,,,,El Cid Campeador
+632,Frankish Paladin,,912 | Cavalry Group,,,,Frankish Paladin
+175,Gawain,,912 | Cavalry Group,,,,Gawain
+648,Guy Josselyne,,912 | Cavalry Group,,,,Guy Josselyne
+847,Henry V,,912 | Cavalry Group,,,,Henry V
+629,Joan of Arc,,912 | Cavalry Group,,,,Joan of Arc
+702,Kushluk,,912 | Cavalry Group,,,,Kushluk
+174,Lancelot,,912 | Cavalry Group,,,,Lancelot
+680,Master of the Templar,,912 | Cavalry Group,,,,Master of the Templar
+176,Mordred,,912 | Cavalry Group,,,,Mordred
+678,Reynald de Chatillon,,912 | Cavalry Group,,,,Reynald de Chatillon
+160,Richard the Lionhearted,,912 | Cavalry Group,,,,Richard the Lionheart
+166,Roland,,912 | Cavalry Group,,,,Roland
+852,Scythian Scout,,912 | Cavalry Group,,,,Scythian Scout
+636,Sieur Bertrand,,912 | Cavalry Group,,,,Sieur Bertrand
+634,Sieur de Metz,,912 | Cavalry Group,,,,Sieur de Metz
+652,Sir John Fastolf,,912 | Cavalry Group,,,,Sir John Fastolf
+161,The Black Prince,,912 | Cavalry Group,,,,The Black Prince
+849,William the Conqueror,,912 | Cavalry Group,,,,William the Conqueror
+35,Battering Ram,battering-ram,913 | Siege Group,-291 | battering-ram-line | Battering Ram Line,,,Battering Ram
+422,Capped Ram,capped-ram,913 | Siege Group,-291 | battering-ram-line | Battering Ram Line,,,Capped Ram
+548,Siege Ram,siege-ram,913 | Siege Group,-291 | battering-ram-line | Battering Ram Line,,,Siege Ram
+280,Mangonel,mangonel,913 | Siege Group,-290 | mangonel-line | Mangonel Line,,,Mangonel
+550,Onager,onager,913 | Siege Group,-290 | mangonel-line | Mangonel Line,,,Onager (non-WK)
+588,Siege Onager,siege-onager,913 | Siege Group,-290 | mangonel-line | Mangonel Line,,,Siege Onager
+36,Bombard Cannon,bombard-cannon,913 | Siege Group,,,,Bombard Cannon
+650,Jean Bureau,,913 | Siege Group,,,,Jean Bureau
+644,Jean de Lorrain,,913 | Siege Group,,,,Jean de Lorrain
+748,COBRA,,913 | Siege Group,,,,Cobra Car
+279,Scorpion,scorpion,955 | Scorpion Group,-289 | scorpion-line | Scorpion Line,,,Scorpion
+542,Heavy Scorpion,heavy-scorpion,955 | Scorpion Group,-289 | scorpion-line | Scorpion Line,,,Heavy Scorpion
+771,Conquistador,conquistador,923 | Conquistador Group,-264 | conquistador-line | Conquistador Line,,,Conquistador
+773,Elite Conquistador,elite-conquistador,923 | Conquistador Group,-264 | conquistador-line | Conquistador Line,,,Elite Conquistador
+440,Petard,petard,935 | Petard Group,,,,Petard
+42,Trebuchet(Unpacked),,954 | Unpacked Trebuchet Group,,,,Trebuchet (Unpacked)
+682,Bad Neighbor(Unpacked),,954 | Unpacked Trebuchet Group,,,,Bad Neighbor
+683,God's own Sling(Unpacked),,954 | Unpacked Trebuchet Group,,,,God's Own Sling
+331,Trebuchet(Packed),trebuchet,951 | Packed Trebuchet Group,,,,Trebuchet (Packed)
+730,Bad Neighbor(Packed),,951 | Packed Trebuchet Group,,,,Bad Neighbor (Packed)
+729,God's own Sling(Packed),,951 | Packed Trebuchet Group,,,,God's Own Sling (Packed)
+434,King,,959 | King Group,,,,King
+840,King Alfonso,,959 | King Group,,,,King Alfonso
+838,King Sancho,,959 | King Group,,,,King Sancho
+704,Shah,,959 | King Group,,,,Shah
+814,Horse,,961 | Horse Group,,,,Horse A
+65,Deer,,909 | Tame Animal Group,,yes,,Deer
+835,Wild Horse,,909 | Tame Animal Group,,yes,,Wild Horse A (Bay Dun)
+812,Jaguar,,910 | Dangerous Animal Group,,yes,,Jaguar
+48,Wild Boar,,910 | Dangerous Animal Group,,yes,,Wild Boar
+126,Wolf,,910 | Dangerous Animal Group,,yes,,Wolf (Grey)
+860,Furious the Monkey Boy,,910 | Dangerous Animal Group,,,,Furious the Monkey Boy
+700,Hunting Wolf,,910 | Dangerous Animal Group,,,,Hunting Wolf
+707,Ornlu the Wolf,,910 | Dangerous Animal Group,,,,Ornlu the Wolf
+89,Dire Wolf,,910 | Dangerous Animal Group,,yes,,Wolf (Dire)
+810,Iron Boar,,910 | Dangerous Animal Group,,yes,,
+822,Javelina,,910 | Dangerous Animal Group,,yes,,Javelina
+202,Rabid Wolf,,910 | Dangerous Animal Group,,yes,,Wolf (Rabid)
+594,Sheep,,958 | Livestock Group,,,,Sheep
+833,Turkey,,958 | Livestock Group,,,,Turkey
+348,Bamboo Forest Tree,,915 | Tree Group,,yes,,Bamboo Forest Tree
+411,Forest Tree,,915 | Tree Group,,yes,,Forest Tree
+414,Jungle Tree,,915 | Tree Group,,yes,,Jungle Tree
+394,Oak Forest Tree,,915 | Tree Group,,yes,,
+351,Palm Forest Tree,,915 | Tree Group,,yes,,Palm Forest Tree
+350,Pine Forest Tree,,915 | Tree Group,,yes,,Pine Forest Tree
+413,Snow Pine Tree,,915 | Tree Group,,yes,,Snow Pine Tree
+399,Tree A,,915 | Tree Group,,yes,,
+400,Tree B,,915 | Tree Group,,yes,,
+401,Tree C,,915 | Tree Group,,yes,,
+402,Tree D,,915 | Tree Group,,yes,,
+403,Tree E,,915 | Tree Group,,yes,,
+404,Tree F,,915 | Tree Group,,yes,,
+405,Tree G,,915 | Tree Group,,yes,,
+406,Tree H,,915 | Tree Group,,yes,,
+407,Tree I,,915 | Tree Group,,yes,,
+408,Tree J,,915 | Tree Group,,yes,,
+409,Tree K,,915 | Tree Group,,yes,,
+410,Tree L,,915 | Tree Group,,yes,,
+284,Tree TD,,915 | Tree Group,,yes,,
+723,Crater,,915 | Tree Group,,yes,,
+59,Forage Bush,,907 | Forage Bush Group,,yes,,Forage Bush
+66,Gold Mine,,932 | Gold Mine Group,,yes,,Gold Mine
+102,Stone Mine,,908 | Stone Mine Group,,yes,,Stone Mine
+69,Shore Fish,,933 | Shore Fish Group,,yes,,Fish (Shore)
+455,Fish(Dorado),,905 | Fishing Grounds Group,,yes,,Fish (Dorado)
+53,Fish(Perch),,905 | Fishing Grounds Group,,yes,,Fish (Perch)
+456,Fish(Salmon),,905 | Fishing Grounds Group,,yes,,Fish (Salmon)
+458,Fish(Snapper),,905 | Fishing Grounds Group,,yes,,Fish (Snapper)
+457,Fish(Tuna),,905 | Fishing Grounds Group,,yes,,Fish (Tuna)
+450,Great Fish(Marlin),,905 | Fishing Grounds Group,,yes,,Great Fish (Marlin)
+451,Great Fish(Marlin),,905 | Fishing Grounds Group,,yes,,Great Fish (Marlin)
+285,Relic,,942 | Relic Group,,yes,,Relic
+688,Piece of the True Cross,,942 | Relic Group,,yes,,
+264,Cliff,,934 | Cliff Group,,yes,,
+265,Cliff,,934 | Cliff Group,,yes,,
+266,Cliff,,934 | Cliff Group,,yes,,
+267,Cliff,,934 | Cliff Group,,yes,,
+268,Cliff,,934 | Cliff Group,,yes,,
+269,Cliff,,934 | Cliff Group,,yes,,
+270,Cliff,,934 | Cliff Group,,yes,,
+271,Cliff,,934 | Cliff Group,,yes,,
+272,Cliff,,934 | Cliff Group,,yes,,
+70,House,house,903 | Building Group,,,,House (Dark Age)
+68,Mill,mill,903 | Building Group,,,,Mill (Dark Age)
+562,Lumber Camp,lumber-camp,903 | Building Group,,,,Lumber Camp (Dark Age)
+584,Mining Camp,mining-camp,903 | Building Group,,,,Mining Camp (Dark Age)
+45,Dock,dock,903 | Building Group,,,,Dock (Dark Age)
+84,Market,market,903 | Building Group,,,,Market (Feudal Age)
+103,Blacksmith,blacksmith,903 | Building Group,,,,Blacksmith (Feudal Age)
+104,Monastery,monastery,903 | Building Group,,,,"Monastery (Castle Age, Base)"
+209,University,university,903 | Building Group,,,,University (Castle Age)
+109,Town Center,town-center,903 | Building Group,,,Countable normally,Town Center (Dark Age)
+598,Outpost,outpost,903 | Building Group,,,,Outpost
+12,Barracks,barracks,903 | Building Group,,,,Barracks (Dark Age)
+87,Archery Range,archery-range,903 | Building Group,,,,Archery Range (Feudal Age)
+101,Stable,stable,903 | Building Group,,,,Stable (Feudal Age)
+49,Siege Workshop,siege-workshop,903 | Building Group,,,,Siege Workshop
+82,Castle,castle,903 | Building Group,,,,Castle
+276,Wonder,wonder,903 | Building Group,,,,Wonder
+599,Cathedral,,903 | Building Group,,,,
+690,Dome of the Rock,,903 | Building Group,,,,
+696,Great Pyramid,,903 | Building Group,,,,
+655,Mosque,,903 | Building Group,,,,
+624,Pavilion,,903 | Building Group,,,,Pavilion A
+625,Pavilion,,903 | Building Group,,,,Pavilion C
+626,Pavilion,,903 | Building Group,,,,Pavilion B
+689,Pyramid,,903 | Building Group,,,,
+110,Trade Workshop,,903 | Building Group,,,,
+712,Yurt,,903 | Building Group,,,,Yurt A
+713,Yurt,,903 | Building Group,,,,Yurt B
+714,Yurt,,903 | Building Group,,,,Yurt C
+715,Yurt,,903 | Building Group,,,,Yurt D
+716,Yurt,,903 | Building Group,,,,Yurt E
+717,Yurt,,903 | Building Group,,,,Yurt F
+718,Yurt,,903 | Building Group,,,,Yurt G
+719,Yurt,,903 | Building Group,,,,Yurt H
+50,Farm,farm,949 | Farm&Fish Trap Group,,,,Farm
+199,Fish Trap,fish-trap,949 | Farm&Fish Trap Group,,,,Fish Trap
+72,Palisade Wall,palisade-wall,927 | Wall Group,,,,Palisade Wall
+117,Stone Wall,stone-wall,927 | Wall Group,-399 | stone-wall-line | Stone Wall Line,,,Stone Wall
+155,Fortified Wall,fortified-wall,927 | Wall Group,-399 | stone-wall-line | Stone Wall Line,,,Fortified Wall
+659,Closed Gate(Horizontal),,939 | Gate Group,663 | Gate(Horizontal),,,Gate (Horizontal Closed)
+661,Opened Gate(Horizontal),,939 | Gate Group,663 | Gate(Horizontal),,,Gate (Horizontal Open)
+88,Closed Gate(Downward-Sloping),,939 | Gate Group,95 | Gate(Downward-Sloping),,,Gate (Descending Closed)
+91,Opened Gate(Downward-Sloping),,939 | Gate Group,95 | Gate(Downward-Sloping),,,Gate (Descending Open)
+667,Closed Gate(Vertical),,939 | Gate Group,671 | Gate(Vertical),,,Gate (Vertical Closed)
+669,Opened Gate(Vertical),,939 | Gate Group,671 | Gate(Vertical),,,Gate (Vertical Open)
+64,Closed Gate(Upward-Sloping),,939 | Gate Group,81 | Gate(Upward-Sloping),,,Gate (Ascending Closed)
+78,Opened Gate(Upward-Sloping),,939 | Gate Group,81 | Gate(Upward-Sloping),,,Gate (Ascending Open)
+79,Watch Tower,watch-tower,952 | Tower Group,-398 | watch-tower-line | Watch Tower Line,,,Watch Tower
+234,Guard Tower,guard-tower,952 | Tower Group,-398 | watch-tower-line | Watch Tower Line,,Uncountable with any count commands,Guard Tower
+235,Keep,keep,952 | Tower Group,-398 | watch-tower-line | Watch Tower Line,,Uncountable with any count commands,Keep
+236,Bombard Tower,bombard-tower,952 | Tower Group,,,,Bombard Tower
+684,The Accursed Tower,,952 | Tower Group,,,,The Accursed Tower
+685,The Tower of Files,,952 | Tower Group,,,,The Tower of Flies
+826,Monument,,901 | Monument Group,,,,Monument
+851,ES Flag,,930 | Landmark Group,,,,
+600,Flag A,,930 | Landmark Group,,,,
+601,Flag B,,930 | Landmark Group,,,,
+602,Flag C,,930 | Landmark Group,,,,
+603,Flag D,,930 | Landmark Group,,,,
+604,Flag E,,930 | Landmark Group,,,,
+837,Map Revealer,,930 | Landmark Group,,,,Map Revealer
+720,Nine Bands,,930 | Landmark Group,,,,
+721,Shipwreck(Upward-Sloping),,930 | Landmark Group,,,,
+722,Shipwreck(Downward-Sloping),,930 | Landmark Group,,,,
+605,Bridge A--Top,,914 | Other Building Group,,,,
+606,Bridge A--Middle,,914 | Other Building Group,,,,
+607,Bridge A--Bottom,,914 | Other Building Group,,,,
+739,Bridge A--Broken Top,,914 | Other Building Group,,,,
+738,Bridge A--Cracked,,914 | Other Building Group,,,,
+740,Bridge A--Broken Bottom,,914 | Other Building Group,,,,
+608,Bridge B--Top,,914 | Other Building Group,,,,
+609,Bridge B--Middle,,914 | Other Building Group,,,,
+610,Bridge B--Bottom,,914 | Other Building Group,,,,
+742,Bridge B--Broken Top,,914 | Other Building Group,,,,
+741,Bridge B--Cracked,,914 | Other Building Group,,,,
+743,Bridge B--Broken Bottom,,914 | Other Building Group,,,,
+143,Building Rubble 1x1,,914 | Other Building Group,,,,
+144,Building Rubble 2x2,,914 | Other Building Group,,,,
+145,Building Rubble 3x3,,914 | Other Building Group,,,,
+146,Building Rubble 4x4,,914 | Other Building Group,,,,
+147,Building Rubble 5x5,,914 | Other Building Group,,,,
+148,Building Rubble 6x6,,914 | Other Building Group,,,,
+863,Rubble 1x1,,914 | Other Building Group,,,,
+864,Rubble 2x2,,914 | Other Building Group,,,,
+865,Rubble 3x3,,914 | Other Building Group,,,,
+499,Torch,,914 | Other Building Group,,,,
+854,Torch(Converting),,914 | Other Building Group,,,,
+858,Broken Cart,,914 | Other Building Group,,yes,,
+709,Cactus,,914 | Other Building Group,,yes,,
+241,Cracks,,914 | Other Building Group,,yes,,
+334,Flower 1,,914 | Other Building Group,,yes,,
+335,Flower 2,,914 | Other Building Group,,yes,,
+336,Flower 3,,914 | Other Building Group,,yes,,
+337,Flower 4,,914 | Other Building Group,,yes,,
+859,Flower Bed,,914 | Other Building Group,,yes,,
+820,Grave,,914 | Other Building Group,,yes,,
+857,Hay Stack,,914 | Other Building Group,,yes,,
+821,Head,,914 | Other Building Group,,yes,,
+310,Mountain 1,,914 | Other Building Group,,yes,,
+311,Mountain 2,,914 | Other Building Group,,yes,,
+744,Mountain 3,,914 | Other Building Group,,yes,,
+745,Mountain 4,,914 | Other Building Group,,yes,,
+855,Old Stone Head,,914 | Other Building Group,,yes,,
+339,Path 1,,914 | Other Building Group,,yes,,
+340,Path 2,,914 | Other Building Group,,yes,,
+341,Path 3,,914 | Other Building Group,,yes,,
+338,Path 4,,914 | Other Building Group,,yes,,
+818,Plant,,914 | Other Building Group,,yes,,
+623,Rock,,914 | Other Building Group,,yes,,
+856,Roman Ruins,,914 | Other Building Group,,yes,,
+711,Rugs,,914 | Other Building Group,,yes,,
+345,Ruins,,914 | Other Building Group,,yes,,
+389,Sea Rocks 1,,914 | Other Building Group,,yes,,
+396,Sea Rocks 2,,914 | Other Building Group,,yes,,
+819,Sign,,914 | Other Building Group,,yes,,
+710,Skelton,,914 | Other Building Group,,yes,,
+817,Statue,,914 | Other Building Group,,yes,,
+809,Stump,,914 | Other Building Group,,yes,,
+415,Stump(Commom Tree),,914 | Other Building Group,,yes,,
+737,Stump(Bamboo Forest Tree),,914 | Other Building Group,,yes,,
+509,Arrow(Male Hunter) | Arrow(Female Hunter),,911 | Other Object Group,,,,
+363,Arrow(Archer),,911 | Other Object Group,,,,
+364,Arrow(Crossbowman),,911 | Other Object Group,,,,
+507,Arrow(Arbalest) | Arrow(Archers of the Eyes) | Arrow(Lord de Graville),,911 | Other Object Group,,,,
+365,Spear(Skirmisher),,911 | Other Object Group,,,,
+366,Spear(Elite Skirmisher) | Spear(Genitour Line),,911 | Other Object Group,,,,
+511,Arrow(Longbowman Line) | Arrow(Plumed Archer Line) | Arrow(Robin Hood),,911 | Other Object Group,,,,
+510,Arrow(Chu Ko Nu Line),,911 | Other Object Group,,,,
+477,Arrow(Cavalry Archer) | Arrow(Mangudai Line) | Arrow(Genghis Khan) | Arrow(Tamerlane),,911 | Other Object Group,,,,
+478,Arrow(Heavy Cavalry Archer) | Arrow(Subotai),,911 | Other Object Group,,,,
+367,Arrow(Scorpion),,911 | Other Object Group,,,,
+627,Arrow(Heavy Scorpion),,911 | Other Object Group,,,,
+371,Stone(Trebuchet) | Stone(Bad Neighbor) | Stone(God's own Sling),,911 | Other Object Group,,,,
+540,Arrow(Galley),,911 | Other Object Group,,,,
+372,Arrow(War Galley),,911 | Other Object Group,,,,
+373,Arrow(Galleon) | Arrow(War Wagon Line),,911 | Other Object Group,,,,
+512,Arrow(Longboat Line),,911 | Other Object Group,,,,
+54,Arrow(Town Center),,911 | Other Object Group,,,,
+504,Arrow(Watch Tower Line),,911 | Other Object Group,,,Both 504 and 505,
+505,,,911 | Other Object Group,,,,
+746,Arrow(Castle),,911 | Other Object Group,,,,
+521,Flaming Arrow(Male Hunter) | Flaming Arrow(Female Hunter),,911 | Other Object Group,,,After research Chemistory,
+466,Flaming Arrow(Archer),,911 | Other Object Group,,,After research Chemistory,
+375,Flaming Arrow(Crossbowman),,911 | Other Object Group,,,After research Chemistory,
+519,Flaming Arrow(Archers of the Eyes) | Flaming Arrow(Lord de Graville),,911 | Other Object Group,,,After research Chemistory,
+376,Flaming Spear(Skirmisher),,911 | Other Object Group,,,After research Chemistory,
+377,Flaming Spear(Elite Skirmisher) | Flaming Spear(Genitour Line),,911 | Other Object Group,,,After research Chemistory,
+523,Flaming Arrow(Longbowman Line) | Flaming Arrow(Plumed Archer Line) | Flaming Arrow(Robin Hood),,911 | Other Object Group,,,After research Chemistory,
+522,Flaming Arrow(Chu Ko Nu Line),,911 | Other Object Group,,,After research Chemistory,
+475,Flaming Arrow(Cavalry Archer) | Flaming Arrow(Mangudai Line) | Flaming Arrow(Genghis Khan) | Flaming Arrow(Tamerlane),,911 | Other Object Group,,,After research Chemistory,
+476,Flaming Arrow(Heavy Cavalry Archer) | Flaming Arrow(Subotai),,911 | Other Object Group,,,After research Chemistory,
+378,Flaming Arrow(Scorpion),,911 | Other Object Group,,,After research Chemistory,
+628,Flaming Arrow(Heavy Scorpion),,911 | Other Object Group,,,After research Chemistory,
+469,Flaming Stone(Trebuchet) | Flaming Stone(Bad Neighbor) | Flaming Stone(God's own Sling),,911 | Other Object Group,,,After research Chemistory,
+541,Flaming Arrow(Galley),,911 | Other Object Group,,,After research Chemistory,
+470,Flaming Arrow(War Galley),,911 | Other Object Group,,,After research Chemistory,
+471,Flaming Arrow(Galleon) | Flaming Arrow(War Wagon Line),,911 | Other Object Group,,,After research Chemistory,
+524,Flaming Arrow(Longboat Line),,911 | Other Object Group,,,After research Chemistory,
+328,Flaming Arrow(Town Center),,911 | Other Object Group,,,After research Chemistory,
+517,Flaming Arrow(Watch Tower Line),,911 | Other Object Group,,,After research Chemistory,
+518,Both 517 and 518,,911 | Other Object Group,,,,
+747,Flaming Arrow(Castle),,911 | Other Object Group,,,After research Chemistory,
+676,Fire(Fire ship Line),,911 | Other Object Group,,,,
+112,Explosion(Demolition Ship Line) | Explosion(Petard) | Explosion(Saboteur),,911 | Other Object Group,,,Has Two Meanings,Revealer
+374,Bullet(Cannon Galleon Line),,911 | Other Object Group,,,,
+767,Bullet(Turtle Ship Line) | Bullet(Admiral Yi Sun-shin),,911 | Other Object Group,,,,
+380,Bullet(Hand Cannoneer) | Bullet(Janissary Line) | Bullet(Conquistador Line) | Bullet(COBRA),,911 | Other Object Group,,,,
+368,Bullet(Bombard Cannon) | Bullet(Jean de Lorrain) | Bullet(Jean Bureau),,911 | Other Object Group,,,,
+515,Axe(Throwing Axeman Line) | Axe(Charles Martel) | Axe(Charlemagne),,911 | Other Object Group,,,,
+736,Axe(Mameluke Line),,911 | Other Object Group,,,,
+506,Bullet(Bombard Tower),,911 | Other Object Group,,,,
+224,Body(Male Villager),,911 | Other Object Group,,,,
+211,Body(Female Villager),,911 | Other Object Group,,,,
+593,Body(Male Shepherd),,911 | Other Object Group,,,,
+591,Body(Female Shepherd),,911 | Other Object Group,,,,
+353,Body(Male Forager),,911 | Other Object Group,,,,
+355,Body(Female Forager),,911 | Other Object Group,,,,
+227,Body(Male Hunter),,911 | Other Object Group,,,,
+217,Body(Female Hunter),,911 | Other Object Group,,,,
+58,Body(Male Fisherman),,911 | Other Object Group,,,,
+60,Body(Female Fisherman),,911 | Other Object Group,,,,
+226,Body(Male Farmer),,911 | Other Object Group,,,,
+215,Body(Female Farmer),,911 | Other Object Group,,,,
+228,Body(Male Lumberjack),,911 | Other Object Group,,,,
+219,Body(Female Lumberjack),,911 | Other Object Group,,,,
+229,Body(Male Gold Miner) | Body(Male Stone Miner),,911 | Other Object Group,,,,
+221,Body(Female Gold Miner) | Body(Female Stone Miner),,911 | Other Object Group,,,,
+225,Body(Male Builder) | Body(Male Repairer),,911 | Other Object Group,,,,
+213,Body(Female Builder) | Body(Female Repairer),,911 | Other Object Group,,,,
+178,Body(Trade Cart(Load Empty)),,911 | Other Object Group,,,,
+205,Body(Trade Cart(Load Full)) | Body(Emperor in a Barrel),,911 | Other Object Group,,,,
+152,Body(Militia) | Body(Genitour Line),,911 | Other Object Group,,,,
+154,Body(Man-at-arms),,911 | Other Object Group,,,,
+180,Body(Long Swordman) | Body(Joan the Maid),,911 | Other Object Group,,,,
+500,Body(Two-Handed Swordman),,911 | Other Object Group,,,,
+568,Body(Champion) | Body(El Cid) | Body(La Hire) | Body(Siegfried),,911 | Other Object Group,,,,
+140,Body(Spearman),,911 | Other Object Group,,,,
+501,Body(Pikeman),,911 | Other Object Group,,,,
+502,Body(Halberdier),,911 | Other Object Group,,,,
+754,Body(Eagle Warrior Line),,911 | Other Object Group,,,,
+3,Body(Archer),,911 | Other Object Group,,,,
+26,Body(Crossbowman),,911 | Other Object Group,,,,
+496,Body(Arbalest) | Body(Lord de Graville),,911 | Other Object Group,,,,
+238,Body(Skirmisher),,911 | Other Object Group,,,,
+100,Body(Elite Skirmisher),,911 | Other Object Group,,,,
+34,Body(Cavalry Archer),,911 | Other Object Group,,,,
+631,Body(Heavy Cavalry Archer) | Body(Subotai),,911 | Other Object Group,,,,
+98,Body(Hand Cannoneer),,911 | Other Object Group,,,,
+449,Body(Scout Cavalry),,911 | Other Object Group,,,,
+547,Body(Light Cavalry) | Body(Scythian Scout),,911 | Other Object Group,,,,
+480,Body(Hussar),,911 | Other Object Group,,,,
+111,Body(Knight) | Body(Roland) | Body(Sieur Bertrand) | Body(Sieur de Metz),,911 | Other Object Group,,,,
+139,Body(Cavalier) | Body(Alesander Nevski) | Body(Gawain) | Body(Kushluk) | Body(The Black Prince),,911 | Other Object Group,,,,
+570,Body(Paladin) | Body(Guy Josselyne) | Body(Henry V) | Body(Lancelot) | Body(Mordred) | Body(Richard the Lionhearted),,911 | Other Object Group,,,,
+113,Body(Camel),,911 | Other Object Group,,,,
+495,Body(Heavy Camel),,911 | Other Object Group,,,,
+134,Body(Monk) | Body(Archbishop) | Body(Friar Tuck) | Body(Imam) | Body(Pope Leo I),,911 | Other Object Group,,,,
+776,Body(Missionary),,911 | Other Object Group,,,,
+23,Wreckage(Battering Ram),,911 | Other Object Group,,,,
+423,Wreckage(Capped Ram),,911 | Other Object Group,,,,
+549,Wreckage(Siege Ram),,911 | Other Object Group,,,,
+121,Wreckage(Mangonel),,911 | Other Object Group,,,,
+675,Wreckage(Onager),,911 | Other Object Group,,,,
+589,Wreckage(Siege Onager),,911 | Other Object Group,,,,
+149,Wreckage(Scorpion),,911 | Other Object Group,,,,
+543,Wreckage(Heavy Scorpion),,911 | Other Object Group,,,,
+16,Wreckage(Bombard Cannon) | Wreckage(Jean Bureau) | Wreckage(Jean de Lorrain),,911 | Other Object Group,,,,
+107,Body(Janissary Line),,911 | Other Object Group,,,,
+233,Body(Woad Raider Line) | Body(Aethelfirth),,911 | Other Object Group,,,,
+136,Body(War Elephant Line),,911 | Other Object Group,,,,
+27,Body(Cataphract Line) | Body(Attila the Hun) | Body(Belisarius),,911 | Other Object Group,,,,
+772,Body(Conquistador Line),,911 | Other Object Group,,,,
+750,Body(Jaguar Warrior Line),,911 | Other Object Group,,,,
+756,Body(Tarkan Line),,911 | Other Object Group,,,,
+181,Body(Teutonic Knight Line),,911 | Other Object Group,,,,
+62,Body(Huskarl Line) | Body(Theodoric the Goth),,911 | Other Object Group,,,,
+157,Body(Throwing Axeman Line) | Body(Charlemagne) | Body(Charles Martel),,911 | Other Object Group,,,,
+693,Body(Berserk) | Body(Erik the Red) | Body(Harald Hardraade),,911 | Other Object Group,,,,
+695,Body(Elite Berserk) | Body(Hrolf the Ganger),,911 | Other Object Group,,,,
+244,Body(Mameluke Line),,911 | Other Object Group,,,,
+135,Body(Mangudai Line) | Body(Bleda the Hun) | Body(Genghis Khan) | Body(Tamerlane),,911 | Other Object Group,,,,
+115,Body(Longbowman Line) | Body(Robin Hood),,911 | Other Object Group,,,,
+828,Body(War Wagon Line),,911 | Other Object Group,,,,
+764,Body(Plumed Archer Line),,911 | Other Object Group,,,,
+151,Body(Samurai Line) | Body(Kitabatake) | Body(Minamoto) | Body(Nobunaga),,911 | Other Object Group,,,,
+28,Body(Chu Ko Nu Line),,911 | Other Object Group,,,,
+194,Wreckage(Trebuchet(Unpacked)) | Wreckage(Bad Neighbor(Unpacked)) | Wreckage(God's own Sling(Unpacked)),,911 | Other Object Group,,,,
+735,Wreckage(Trebuchet(Packed)) | Wreckage(Bad Neighbor(Packed)) | Wreckage(God's own Sling(Packed)),,911 | Other Object Group,,,,
+435,Body(King) | Body(King Alfonso) | Body(King Sancho) | Body(Shah),,911 | Other Object Group,,,,
+433,Body(William Wallace),,911 | Other Object Group,,,,
+431,Body(Joan the Maid) | Body(Saythan Wild Woman),,911 | Other Object Group,,,,
+630,Body(Joan of Arc),,911 | Other Object Group,,,,
+861,Body(Furious the Monkey Boy),,911 | Other Object Group,,,,
+687,Body(Archers of the Eyes),,911 | Other Object Group,,,,
+633,Body(Constable Richemont) | Body(Duke D'Alen_on) | Body(El Cid Campeador) | Body(Frankish Paladin) | Body(Master of the Templar) | Body(Reynald de Chatillon) | Body(Sir John Fastolf) | Body(William the Conqueror),,911 | Other Object Group,,,,
+815,Body(Horse) | Body(Wild Horse),,911 | Other Object Group,,yes,,
+43,Body(Deer),,911 | Other Object Group,,yes,,
+356,Body(Wild Boar) | Body(Iron Boar),,911 | Other Object Group,,yes,,
+237,Body(Wolf) | Body(Rabid Wolf),,911 | Other Object Group,,yes,,
+813,Body(Jaguar),,911 | Other Object Group,,yes,,
+595,Body(Sheep),,911 | Other Object Group,,yes,,
+834,Body(Turkey),,911 | Other Object Group,,yes,,
+357,Rough Farm,,911 | Other Object Group,,,,
+278,Battered Fish Trap,,911 | Other Object Group,,,,
+816,Macaw,,911 | Other Object Group,,yes,,
+96,Hawk,,911 | Other Object Group,,yes,,
+862,Stormy Dog,,911 | Other Object Group,,yes,,
+274,Flare,,911 | Other Object Group,,,"Alt + F | 2007.06.22 Tea315 Updated and Corrected the following: | skirmisher-line id corrected to -297 | Male Farmer id corrected to 259 | Female Farmer id corrected to 214 | Note: | The GROUP-ID only work with cc command, if you are checking other than own units (with own units it work). | That is cc-players-unit-type-count work for Group ID, players-unit-type-count not work except for own unit | There seems some bug on counting watch-tower-line, may need some more tests . I prefer use watch-tower. | Updated: 2007.10.30 The ai cannot detect enemy villager unit id (eg. gold miner id, stone miner id)unless using cc- command.",Flare
