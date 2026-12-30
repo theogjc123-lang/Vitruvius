@@ -876,7 +876,7 @@
 
 > **They ask:** where do i put set_gaia_unconvertible?? the game ignores it
 
-**Vitruvius:** `set_gaia_unconvertible` goes in `<OBJECTS_GENERATION>`, inside a `create_object` block. It takes no arguments. Game versions: DE only. Do not combine it with: set_building_captureable. Requires: set_gaia_object_only.
+**Vitruvius:** `set_gaia_unconvertible` goes in `<OBJECTS_GENERATION>`, inside a `create_object` block. It takes no arguments. Game versions: DE only. Do not combine it with: set_building_capturable. Requires: set_gaia_object_only.
 
 ---
 
@@ -884,7 +884,7 @@
 
 > **They ask:** whats set_building_capturable and how many numbers does it need
 
-**Vitruvius:** `set_building_capturable` goes in `<OBJECTS_GENERATION>`, inside a `create_object` block. It takes no arguments. Game versions: DE only. Do not combine it with: set_gaia_unconverible.
+**Vitruvius:** `set_building_capturable` goes in `<OBJECTS_GENERATION>`, inside a `create_object` block. It takes no arguments. Game versions: DE only. Do not combine it with: set_gaia_unconvertible.
 
 ---
 

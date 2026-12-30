@@ -1,15 +1,27 @@
 # Training on Google Colab
 
-A phone is enough.
+A phone is enough. There are two notebooks:
 
-**[Open the second run in Colab](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/second_run.ipynb)**
+- **[Talk with Vitruvius, his library open](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/vitruvius.ipynb)**: uses the Vitruvius trained by the second run. Nothing is trained.
+- [The second training run](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/second_run.ipynb): done on 30 December 2026.
 
-1. Sign in with the same Google account as before, so that the first run is found in Drive.
+For both:
+
+1. Sign in with the same Google account as before, so that the results in Drive are found.
 2. Menu: **Runtime**, then **Run all**. The free T4 GPU is already chosen.
-3. Google warns that the notebook comes from GitHub: *Run anyway*. Then allow Google Drive, where the results are kept.
-4. Keep the page open until box 7 shows the marks.
+3. Google warns that the notebook comes from GitHub: *Run anyway*. Then allow Google Drive.
+4. Keep the page open until the marks appear. If it stops, open the same link and choose *Run all* again: it goes on from the last saved point.
 
-If it stops, open the same link and choose *Run all* again. It goes on from the last saved point.
+## The library
+
+Training taught him manners and form, not facts. So `library.py` does for him what a good clerk does:
+
+1. **Before he answers**, `look_up` reads the question and lays out what our tables say: commands and where they belong, XS functions, AI commands, prices, hit points, sums, blows, a few of our lessons, and short examples from real scripts. If a name is in none of the tables, the notes say so. Plain talk gets no notes.
+2. **After he answers**, `faults` reads his work: brackets, commands that do not exist or stand in the wrong place, real commands that he denies. He mends it, at most twice, and the attempt with the fewest faults is kept. Faults that remain are shown.
+
+The notes come only from files in this repository, and the exam is not among them. To see the notes for any question: `python3 colab/library.py "your question"`.
+
+What it cannot do: judge whether a map is good, notice a wrong reason in a sentence, or play the game.
 
 ## Results so far
 
@@ -49,5 +61,7 @@ The results are in Google Drive, folder `Vitruvius/second_run`: `report.md` has 
 
 - `make_notebook.py` writes `second_run.ipynb`. Change the first, not the second.
 - `first_run.ipynb` is kept as it was used. Its lessons have since grown, so running it afresh would not repeat the first run.
+- `make_library_notebook.py` writes `vitruvius.ipynb`.
+- `library.py` finds notes and checks answers. `tests/test_library.py` checks it.
 - `helpers.py` chooses the lessons, marks the exam and writes the report.
 - `tests/test_colab.py` checks them.

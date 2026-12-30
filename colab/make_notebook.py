@@ -188,9 +188,9 @@ print(ask(question, 1200)["answer"])"""),
 ]
 
 
-def notebook():
+def notebook(made_of=None):
     cells = []
-    for kind, text in CELLS:
+    for kind, text in made_of or CELLS:
         lines = text.splitlines(keepends=True)
         if kind == "text": cells.append({"cell_type": "markdown", "metadata": {}, "source": lines})
         else: cells.append({"cell_type": "code", "metadata": {"cellView": "form"}, "execution_count": None, "outputs": [], "source": lines})

@@ -108,8 +108,8 @@ OBJECTS_GENERATION,place_on_specific_land_id,attribute,create_object,N,0,All,set
 OBJECTS_GENERATION,avoid_other_land_zones,attribute,create_object,N,0,DE only,,set_place_for_every_player or place_on_specific_land_id
 OBJECTS_GENERATION,generate_for_first_land_only,attribute,create_object,,0,DE only,,set_place_for_every_player or place_on_specific_land_id
 OBJECTS_GENERATION,set_gaia_object_only,attribute,create_object,,0,All,,
-OBJECTS_GENERATION,set_gaia_unconvertible,attribute,create_object,,0,DE only,set_building_captureable,set_gaia_object_only
-OBJECTS_GENERATION,set_building_capturable,attribute,create_object,,0,DE only,set_gaia_unconverible,
+OBJECTS_GENERATION,set_gaia_unconvertible,attribute,create_object,,0,DE only,set_building_capturable,set_gaia_object_only
+OBJECTS_GENERATION,set_building_capturable,attribute,create_object,,0,DE only,set_gaia_unconvertible,
 OBJECTS_GENERATION,make_indestructible,attribute,create_object,,0,DE only,,
 OBJECTS_GENERATION,min_distance_to_players,attribute,create_object,N,0,All,,
 OBJECTS_GENERATION,max_distance_to_players,attribute,create_object,N,0,All,,

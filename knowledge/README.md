@@ -14,6 +14,7 @@ Built by `scripts/build_id_dictionary.py`, then `scripts/build_userpatch_tables.
 | `rms/de_commands.csv` | Definitive Edition map-script commands: section, arguments, versions. From Zetnus's guide by `scripts/extract_de_commands.py` |
 | `rms/de_constants.csv` | 679 constants listed in the same guide |
 | `rms/commands_in_use.csv` | How many of 943 distinct collected scripts use each command, and where. From `scripts/survey_rms.py` |
+| `rms/names_in_use.csv` | Objects and terrains that our tables lack, but that at least five of the collected maps use without defining them. From `scripts/names_in_use.py` |
 | `rms/words_not_in_table.csv` | Words in those scripts that the command table lacks. Many are misspellings copied from map to map, so frequent does not mean valid |
 | `xs/*.csv` | XS functions and constants of DE, from the prelude of xs-check by `scripts/extract_xs.py` |
 | `rms/userpatch_commands.csv` | 13 map-script commands documented by UserPatch, with ranges and examples |

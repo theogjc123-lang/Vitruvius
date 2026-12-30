@@ -48,6 +48,10 @@ for i in range(end, len(lines)):
 # The guide's summary leaves out this argument; its own entry and 446 uses in the Zetnus maps have it.
 for r in rows:
     if r['name'] == 'group_placement_radius': r['arguments'] = 'N'
+# Two cross-references in the guide are misspelt; its own entries for the two commands are not.
+for heads in facts.values():
+    for _, extra in heads:
+        if 'excludes' in extra: extra['excludes'] = extra['excludes'].replace('set_building_captureable', 'set_building_capturable').replace('set_gaia_unconverible', 'set_gaia_unconvertible')
 # The guide says these may be written without their last argument.
 # ai_info_map_type's last argument, ShowType, does nothing in DE. Arabia.rms and
 # 40 other scripts in rms/misc omit it, including Canals.rms (Forgotten Empires, 2025).

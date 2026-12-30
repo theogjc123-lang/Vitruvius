@@ -101,3 +101,22 @@ def write_report(folder, settings, lessons_table, losses, title="The first run o
     text = "\n".join(out)
     (folder / "report.md").write_text(text, encoding="utf-8")
     return "\n".join(out[:out.index("## Every answer")])
+
+
+def compare(report, title, sets):
+    """Any number of answer files side by side: [(name, file)]. The marks come first, then every question with all the answers."""
+    read = {n: {r["id"]: r for r in map(json.loads, Path(f).read_text(encoding="utf-8").splitlines())} for n, f in sets if Path(f).exists()}
+    totals = {n: dict(re.findall(r"^(Part \w|Total): (\d+ of \d+)", marks(f), re.M)) for n, f in sets if n in read}
+    out = [f"# {title}", "", "## Marks", "", "| | " + " | ".join(read) + " |", "|---" * (len(read) + 1) + "|"]
+    for part in next(iter(totals.values())): out.append(f"| {part} | " + " | ".join(totals[n][part] for n in read) + " |")
+    out.append("| Maps nobody asked for | " + " | ".join(unasked_maps(r) for r in read.values()) + " |")
+    short = "\n".join(out)
+    out += ["", "Part F (manners) is for a person to judge. Part E (whole projects) was not asked.", "", "## Every answer", ""]
+    for q in questions():
+        out += [f"### {q['id']}", "", "> " + q["question"].replace("\n", "\n> "), ""]
+        for n, r in read.items():
+            r = r.get(q["id"], {})
+            out += [f"**{n}:**", "", r.get("answer", "(not asked)"), ""]
+            if r.get("mended"): out += [f"*Sent back {r['mended']} time(s). Faults that remain: {'; '.join(r['faults']) or 'none'}*", ""]
+    Path(report).write_text("\n".join(out), encoding="utf-8")
+    return short
