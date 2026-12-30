@@ -11,6 +11,8 @@ from check_rms import check
 from exam import blocks, names_exist
 from review_old_training import LESSONS as MENDED
 FOLDER = ROOT / 'training/old_sorted'
+# Lessons that need files of their own; test_file_lessons gives them small made-up ones
+FOLDERS = {'more_objects', 'back_up_maps', 'number_the_frames', 'shared_numbers', 'constants_twice', 'sld_header', 'open_wem', 'compare_sounds', 'packed_files'}
 
 
 def stand_in():
@@ -69,10 +71,11 @@ class Mended(unittest.TestCase):
         source = next((ROOT / 'projects/hold_the_forum').rglob('*.aoe2scenario')); here = os.getcwd()
         with tempfile.TemporaryDirectory() as d:
             os.chdir(d); self.addCleanup(os.chdir, here); os.mkdir('scenarios')
+            Path('score.xs').write_text('void main() {}\n')
             for n in ('my', 'base', 'extra', 'scenarios/a'): shutil.copy(source, f'{n}.aoe2scenario')
             for name, _, a in MENDED:
                 for kind, text in blocks(a):
-                    if kind == 'python' and 'genieutils' not in text and 'mgz' not in text:
+                    if kind == 'python' and 'genieutils' not in text and 'mgz' not in text and name not in FOLDERS:
                         with contextlib.redirect_stdout(io.StringIO()): exec(compile(text, name, 'exec'), {})
             with contextlib.redirect_stdout(io.StringIO()):
                 count = lambda f: AoE2DEScenario.from_file(f).trigger_manager.triggers
@@ -115,6 +118,57 @@ class Mended(unittest.TestCase):
         dat = run('dat_clone'); self.assertEqual((len(dat.unit_headers), {len(c.units) for c in dat.civs}), (601, {601}))
         self.assertEqual((dat.civs[1].units[600].id, dat.civs[1].units[600].hit_points, dat.civs[1].units[38].hit_points), (600, 120, 100))
 
+    def test_file_lessons(self):
+        import struct, wave, zlib
+        lesson = lambda n: next(a for m, _, a in MENDED if m == n)
+        out, here = io.StringIO(), os.getcwd()
+        def run(name):
+            out.seek(0); out.truncate()
+            with contextlib.redirect_stdout(out): exec(compile(next(t for k, t in blocks(lesson(name)) if k == 'python'), name, 'exec'), {})
+            return out.getvalue()
+        with tempfile.TemporaryDirectory() as d:
+            os.chdir(d); self.addCleanup(os.chdir, here)
+            for f in ('maps', 'project/deep', 'frames', 'wem'): os.makedirs(f)
+            Path('maps/a.rms').write_bytes(b'/* number_of_objects 10 \xe9 */\r\nnumber_of_objects 10\r\nnumber_of_objects  2\r\nnumber_of_objects rnd(3,5)')
+            run('more_objects')
+            self.assertEqual(Path('maps_new/a.rms').read_bytes(), b'/* number_of_objects 10 \xe9 */\r\nnumber_of_objects 12\r\nnumber_of_objects  2\r\nnumber_of_objects rnd(3,5)')
+            Path('project/deep/b.rms').write_text('x'); self.assertIn('Could not copy: nothing', run('back_up_maps'))
+            self.assertEqual(len(list(Path('.').glob('backup_*/deep/b.rms'))), 1)
+            for f in ('walk2', 'walk10', 'odd name'): Path(f'frames/{f}.png').write_text(f)
+            self.assertIn('Skipped: odd name.png', run('number_the_frames'))
+            self.assertEqual(sorted(p.name for p in Path('frames_numbered').iterdir()), ['walk_002.png', 'walk_010.png'])
+            for text, bad in (('50000,a,A\n50001,b,B\n', 0), ('50000,a,A\n50000,b,B\n', 1)):
+                Path('ids.csv').write_text('id,name,owner\n' + text)
+                with self.assertRaises(SystemExit) as end: run('shared_numbers')
+                self.assertEqual(int(end.exception.code), bad)
+            self.assertIn('id 50000 is used 2 times', out.getvalue())
+            Path('my_map.rms').write_text('#const A 1\n/* #const A 9 */\n#const B 2\n#const A 3\n')
+            self.assertEqual(run('constants_twice'), 'A: first 1, later 3\n2 constants read\n')
+            Path('unit.sld').write_bytes(struct.pack('<4s4HI', b'SLDX', 4, 721, 0, 16, 0xFF000000) + struct.pack('<2H2h2BH', 200, 180, 100, 90, 0x17, 1, 0))
+            self.assertEqual(run('sld_header'), 'Version 4 | frames 721\nFirst frame: 200 x 180 | anchor 100 90\nLayers: main picture, shadow, unknown, player colour mask\n')
+            Path('empires2_x2_p1.dat').write_bytes(zlib.compress(b'VER 8.8\0' + bytes(92), wbits=-15))
+            self.assertEqual(run('packed_files'), '100 bytes; version VER 8.8\n')
+            if shutil.which('ffmpeg'):
+                for f, rate, channels in (('from_the_game', 48000, 1), ('mine', 44100, 2)):
+                    with wave.open(f'{f}.wav', 'wb') as w: w.setnchannels(channels); w.setsampwidth(2); w.setframerate(rate); w.writeframes(b'\x10\x20' * rate * channels)
+                self.assertRegex(run('compare_sounds'), r'sample_rate 48000 \| mine: 44100 <- differs')
+                for n, f in (('compare_sounds', 'mine_fixed'), ('equal_loudness', 'mine_even')):
+                    command = next(t for k, t in blocks(lesson(n)) if k == 'bash').split()
+                    subprocess.run(command, check=True, capture_output=True)
+                    with wave.open(f'{f}.wav') as w: self.assertEqual((w.getframerate(), w.getsampwidth()), (48000, 2))
+            Path('wem/one two.wem').write_text('x'); calls = []       # no .wem here: only the command itself is looked at
+            from unittest import mock
+            with mock.patch.object(subprocess, 'run', lambda c, **k: calls.append(c) or subprocess.CompletedProcess(c, 0, '', '')): run('open_wem')
+            self.assertEqual(calls, [['vgmstream-cli', '-o', str(Path('wav/one two.wav')), str(Path('wem/one two.wem'))]])
+            os.chdir(here)
+
+    def test_damage_tables(self):
+        units = json.load(open(ROOT / 'Reference/aoe2techtree-master/data/data.json'))['data']['units']
+        table = lambda n, key: {x['Class']: x['Amount'] for x in units[n][key]}
+        def damage(a, b): return sum(max(v - table(b, 'Armours')[k], 0) for k, v in table(a, 'Attacks').items() if k in table(b, 'Armours'))
+        self.assertEqual([damage('359', n) for n in ('239', '38', '40', '553')], [65, 36, 24, 20])
+        self.assertEqual([units[n]['HP'] for n in ('239', '38', '553')], [450, 100, 150])
+
     @unittest.skipUnless(os.environ.get('ADEX'), 'set ADEX to adex.py')
     def test_adex_joins_only_the_hash_form(self):
         with tempfile.TemporaryDirectory() as d:
@@ -129,13 +183,16 @@ class Mended(unittest.TestCase):
     def test_replay_lessons(self):
         source, here = Path(os.environ['REPLAY']).resolve(), os.getcwd()
         with tempfile.TemporaryDirectory() as d:
-            os.chdir(d); shutil.copy(source, 'game.aoe2record'); out = io.StringIO()
+            os.chdir(d); shutil.copy(source, 'game.aoe2record'); os.mkdir('games'); shutil.copy(source, 'games/good.aoe2record')
+            Path('games/bad.aoe2record').write_bytes(source.read_bytes()[:3000]); out = io.StringIO()
             try:
-                for name in ('replay_summary', 'replay_chat'):
+                for name in ('replay_summary', 'replay_chat', 'replay_actions', 'replay_json', 'replay_whole'):
                     with contextlib.redirect_stdout(out): exec(compile(blocks(next(a for n, _, a in MENDED if n == name))[0][1], name, 'exec'), {})
-                chat = Path('chat.txt').read_text(encoding='utf-8')
+                chat = Path('chat.txt').read_text(encoding='utf-8'); data = json.loads(Path('game.json').read_text(encoding='utf-8'))
             finally: os.chdir(here)
         self.assertRegex(out.getvalue(), r'Length: \d+:\d\d\nMap: \w+'); self.assertRegex(chat, r'^\d+:\d\d P\d: ')
+        self.assertRegex(out.getvalue(), r'\nMOVE +\d+\n'); self.assertGreater(len(data['players']), 1)
+        self.assertRegex(out.getvalue(), r'bad.aoe2record - could not be read: \w+\ngood.aoe2record - sound, length \d')
 
     def test_numbers_in_the_trigger_table(self):
         try:
@@ -147,17 +204,18 @@ class Mended(unittest.TestCase):
 
     @unittest.skipUnless((FOLDER / 'review_1.csv').exists(), 'review not built')
     def test_review_and_files_agree(self):
-        review = [r for n in (1, 2) for r in csv.DictReader(open(FOLDER / f'review_{n}.csv', encoding='utf-8'))]
+        review = [dict(r, size=100 if n == 3 else 60) for n in (1, 2, 3) for r in csv.DictReader(open(FOLDER / f'review_{n}.csv', encoding='utf-8'))]
         names = {n for n, *_ in MENDED}
         self.assertEqual({r['replaced_by'] for r in review if r['verdict'] == 'mended'}, names)
         read = lambda f: [tuple(c['parts'][0]['text'] for c in json.loads(l)['contents']) for l in (FOLDER / f).read_text(encoding='utf-8').splitlines()]
         keep, repair, retired = read('keep.jsonl'), read('repair.jsonl'), read('retired.jsonl')
-        start = lambda l: tuple(json.loads(l)['contents'][i]['parts'][0]['text'][:n].replace('\n', ' ') for i, n in ((0, 100), (-1, 60)))
-        where = {f: [start(l) for l in (FOLDER / f'{f}.jsonl').read_text(encoding='utf-8').splitlines()] for f in ('keep', 'unchecked', 'retired')}
+        start = lambda lesson, size: tuple(t[:n].replace('\n', ' ') for t, n in ((lesson[0], 100), (lesson[-1], size)))
+        where = {(f, size): [start(l, size) for l in read(f'{f}.jsonl')] for f in ('keep', 'unchecked', 'retired') for size in (60, 100)}
+        self.assertEqual(where['unchecked', 60], [])
         for r in review:
             if r['was'] == 'unchecked':
-                self.assertNotIn((r['question'], r['answer']), where['unchecked'])
-                self.assertEqual(where['keep' if r['verdict'] == 'keep' else 'retired'].count((r['question'], r['answer'])), 1)
+                self.assertNotIn((r['question'], r['answer']), where['unchecked', r['size']])
+                self.assertEqual(where['keep' if r['verdict'] == 'keep' else 'retired', r['size']].count((r['question'], r['answer'])), 1)
         self.assertEqual(len(retired), sum(r['verdict'] != 'keep' for r in review))
         for lesson in retired: self.assertNotIn(lesson, keep + repair)      # question and answer: some questions occur twice
         self.assertEqual(len((ROOT / 'training/restored_v1.jsonl').read_text(encoding='utf-8').splitlines()), len(MENDED))
