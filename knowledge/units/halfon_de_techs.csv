@@ -1,0 +1,1511 @@
+id,internal_name,localised_name,food,wood,gold,stone
+0,New Research,,0,0,0,0
+1,Tarkan (make avail),,0,0,0,0
+2,Elite Tarkan,Elite Tarkan,1000,0,500,0
+3,British Yeoman,Yeomen,0,750,450,0
+4,Mayan El Dorado,Holcans,750,0,450,0
+5,Celtic Furor Celtica,Furor Celtica,750,0,450,0
+6,Mongol Siege Drill,Drill,0,500,450,0
+7,Citadels,Citadels,0,600,300,0
+8,Town Watch,Town Watch,75,0,0,0
+9,Saracen Zealotry,Zealotry,400,0,400,0
+10,Turkish Artillery,Artillery,600,0,650,0
+11,Teuton Crenellations,Crenellations,600,0,0,400
+12,Crop rotation,Crop Rotation,250,250,0,0
+13,Heavy plow,Heavy Plow,125,125,0,0
+14,Horse collar,Horse Collar,75,75,0,0
+15,Guilds,Guilds,300,0,200,0
+16,Gothic Anarchy,Anarchy,450,0,250,0
+17,Banking,Banking,300,0,200,0
+18,[SCEN] Move Huskarl,,0,0,0,0
+19,Cartography,Cartography,0,0,0,0
+20,Auto upgrade Scout Feudal Age,,0,0,0,0
+21,Hun Atheism,Atheism,500,300,0,0
+22,Loom,Loom,0,0,50,0
+23,Coinage,Coinage,200,0,100,0
+24,Aztec Garland Wars,Garland Wars,450,0,750,0
+25,STBL (make avail),,0,0,0,0
+26,Plumed Archer (make avail),,0,0,0,0
+27,Elite Plumed Archer,Elite Plumed Archer,700,1000,0,0
+28,Bimaristan,Bimaristan,0,300,200,0
+29,"C-Bonus, +5 monk HP",,0,0,0,0
+30,"C-Bonus, +5 monk HP",,0,0,0,0
+31,"C-Bonus, +5 monk HP",,0,0,0,0
+32,"C-Bonus, +5 monk HP",,0,0,0,0
+33,"C-Bonus, +5 monk HP",,0,0,0,0
+34,War Galley,Medium Warships,0,150,100,0
+35,Galleon,Heavy Warships,0,400,315,0
+36,"C-Bonus, +5 monk HP",,0,0,0,0
+37,Cannon Galleon,Cannon Galleon,0,0,0,0
+38,"C-Bonus, +5 monk HP",,0,0,0,0
+39,Husbandry,Husbandry,150,0,0,0
+40,"C-Bonus, +5 monk HP",,0,0,0,0
+41,"C-Bonus, +5 monk HP",,0,0,0,0
+42,"C-Bonus, +1 inf attk",,0,0,0,0
+43,"C-Bonus, +1 inf attk",,0,0,0,0
+44,"C-Bonus, +1 inf attk",,0,0,0,0
+45,Faith,Faith,550,0,750,0
+46,Devotion,Devotion,100,0,200,0
+47,Chemistry,Chemistry,300,0,200,0
+48,Caravan,Caravan,200,0,200,0
+49,Bogsveigar,Bogsveigar,650,0,500,0
+50,Masonry,Masonry,150,175,0,0
+51,Architecture,Architecture,300,200,0,0
+52,Chinese Rocketry,Rocketry,1100,0,900,0
+53,"C-Bonus, -20% archer cost",,0,0,0,0
+54,Stone cutting,Treadmill Crane,0,200,0,50
+55,Gold Mining,Gold Mining,100,75,0,0
+56,"C-Bonus, -30% archer cost",,0,0,0,0
+57,"C-Bonus, Parthian Tactics age and cost",,0,0,0,0
+58,Conquistador (make avail),,0,0,0,0
+59,Japanese Kataparuto,Kataparuto,0,550,300,0
+60,Elite Conquistador,Elite Conquistador,900,0,600,0
+61,Byzantine Logistica,Logistica,800,0,600,0
+62,"C-Bonus, Cavalry gold",,0,0,0,0
+63,Keep,Keep,500,350,0,0
+64,Bombard Tower,Bombard Tower,800,400,0,0
+65,Gillnets,Gillnets,100,125,0,0
+66,"C-Bonus, +5 monk HP",,0,0,0,0
+67,Forging,Forging,150,0,0,0
+68,Iron casting,Iron Casting,220,0,120,0
+69,"C-Bonus, +2 vs Animals",,0,0,0,0
+70,"C-Bonus, start with eagle",,0,0,0,0
+71,Walls HP castle age,,0,0,0,0
+72,Palisade Walls HP feudal age,,0,0,0,0
+73,New Research,,0,0,0,0
+74,Scale Mail Armor,Scale Mail Armor,100,0,0,0
+75,Blast Furnace,Blast Furnace,275,0,225,0
+76,Chain Mail Armor,Chain Mail Armor,200,0,100,0
+77,Plate Mail Armor,Plate Mail Armor,300,0,150,0
+78,[FTT] Enable Regionals,,0,0,0,0
+79,Disable Regionals,,0,0,0,0
+80,Plate Barding Armor,Plate Barding Armor,350,0,200,0
+81,Scale Barding Armor,Scale Barding Armor,150,0,0,0
+82,Chain Barding Armor,Chain Barding Armor,250,0,150,0
+83,Frankish Bearded Axe,Bearded Axe,300,0,300,0
+84,Missionary (avail),,0,0,0,0
+85,Hand Cannoneer,Hand Cannon,0,0,0,0
+86,New Research,,0,0,0,0
+87,Spearman (make avail),,0,0,0,0
+88,New Research,,0,0,0,0
+89,New Research,,0,0,0,0
+90,Tracking,Tracking,0,0,0,0
+91,New Research,,0,0,0,0
+92,New Research,,0,0,0,0
+93,Ballistics,Ballistics,0,300,175,0
+94,Scorpion,Scorpion,0,0,0,0
+95,C-Bonus: free Hussars,,0,0,0,0
+96,Capped Ram,Capped Ram,300,0,0,0
+97,New Research,,0,0,0,0
+98,Elite Skirmisher,Elite Skirmisher,0,230,130,0
+99,Skirmisher (make avail),,0,0,0,0
+100,Crossbow,Crossbowman,175,0,100,0
+101,Middle Age,Feudal Age,500,0,0,0
+102,Feudal Age,Castle Age,800,0,200,0
+103,Imperial Age,Imperial Age,1000,0,800,0
+104,Dark Age,Dark Age,0,0,0,0
+105,New Research,,0,0,0,0
+106,Shadow Blacksmith -- Age One,,0,0,0,0
+107,Shadow Church -- Age One,,0,0,0,0
+108,Shadow Dock -- Age One,,0,0,0,0
+109,Farm -- Age One,,0,0,0,0
+110,Shadow Mill -- Age One,,0,0,0,0
+111,New Research,,0,0,0,0
+112,Fishing Ship,,0,0,0,0
+113,Dupl. Castle Age,,0,0,0,0
+114,Spearman,,0,0,0,0
+115,Dupl. Imperial Age,,0,0,0,0
+116,Villager,,0,0,0,0
+117,Disable Spies (Regicide only),,0,0,0,0
+118,TC -- Age One,,0,0,0,0
+119,New Research,,0,0,0,0
+120,Shadow Node for Age Two,,0,0,0,0
+121,[FTT] Adjust Regionals Positions,,0,0,0,0
+122,Shadow Barracks -- Age Two,,0,0,0,0
+123,Shadow Blacksmith -- Age Two,,0,0,0,0
+124,Shadow Church -- Age Two,,0,0,0,0
+125,Shadow Dock -- Age Two,,0,0,0,0
+126,Shadow Farm -- Age Two,,0,0,0,0
+127,Watch Tower (make avail),,0,0,0,0
+128,Shadow Market -- Age Two,,0,0,0,0
+129,Shadow Mill -- Age Two,,0,0,0,0
+130,Stable -- Age Two,,0,0,0,0
+131,Shadow Trade Wksp -- Age Two,,0,0,0,0
+132,Shadow Archery Rg -- Age Two,,0,0,0,0
+133,New Research,,0,0,0,0
+134,Archery Rg Upgrade -- Age Two,,0,0,0,0
+135,Shadow Node for Age Three,,0,0,0,0
+136,New Research,,0,0,0,0
+137,Castle -- Age Three,,0,0,0,0
+138,ShadowSiege Wrksp -- Age Three,,0,0,0,0
+139,New Research,,0,0,0,0
+140,Guard Tower,Guard Tower,100,250,0,0
+141,New Research,,0,0,0,0
+142,Shadow Node for Age Four,,0,0,0,0
+143,Shadow Tower -- Age Four,,0,0,0,300
+144,Wonder Plans,,0,0,0,0
+145,New Research,,0,0,0,0
+146,Shadow University -- Age Three,,0,0,0,0
+147,ARRG (make avail),,0,0,0,0
+148,MRKT TDWS (make avail),,0,0,0,0
+149,Siege Wksp (make avail),,0,0,0,0
+150,Univ (make avail),,0,0,0,0
+151,Archer (make avail),,0,0,0,0
+152,"C-Bonus, Military cost -15%",,0,0,0,0
+153,"C-Bonus, Military cost -20%",,0,0,0,0
+154,"C-Bonus, Military cost -25%",,0,0,0,0
+155,"C-Bonus, Military cost -30%",,0,0,0,0
+156,"C-Bonus, TC Wood cost",,0,0,0,0
+157,Monk (make avail),,0,0,0,0
+158,"C-Bonus, TC Stone cost",,0,0,0,0
+159,"C-Bonus, TC constr time",,0,0,0,0
+160,Swordsman (make avail),,0,0,0,0
+161,Trade Cart (make avail),,0,0,0,0
+162,Bat Ram (make avail),,0,0,0,0
+163,New Research,,0,0,0,0
+164,New Research,,0,0,0,0
+165,New Research,,0,0,0,0
+166,Knight (make avail),,0,0,0,0
+167,New Research,,0,0,0,0
+168,New Research,,0,0,0,0
+169,New Research,,0,0,0,0
+170,New Research,,0,0,0,0
+171,New Research,,0,0,0,0
+172,New Research,,0,0,0,0
+173,New Research,,0,0,0,0
+174,New Research,,0,0,0,0
+175,Paladin (make avail),,0,0,0,0
+176,New Research,,0,0,0,0
+177,New Research,,0,0,0,0
+178,All Ages,,0,0,0,0
+179,New Research,,0,0,0,0
+180,Cog,,0,0,0,0
+181,New Research,,0,0,0,0
+182,Gold Shaft Mining,Gold Shaft Mining,175,75,0,0
+183,New Research,,0,0,0,0
+184,New Research,,0,0,0,0
+185,New Research,,0,0,0,0
+186,"C-Bonus, Tech reward",,0,0,0,0
+187,R TC (make avail),,0,0,0,0
+188,Bombard Cannon,Bombard Cannon,0,0,0,0
+189,Wall 2 (make avail),,0,0,0,0
+190,"C-Bonus, CA vs Archers",,0,0,0,0
+191,New Research,,0,0,0,0
+192,Cav Archer (make avail),,0,0,0,0
+193,New Research,,0,0,0,0
+194,Fortified Wall,Fortified Wall,200,100,0,0
+195,New Research,,0,0,0,0
+196,New Research,,0,0,0,0
+197,Pikeman,Pikeman,160,0,90,0
+198,New Research,,0,0,0,0
+199,Fletching,Fletching,100,0,50,0
+200,Bodkin Arrow,Bodkin Arrow,200,0,100,0
+201,Bracer,Bracer,300,0,200,0
+202,Double Bit Axe,Double-Bit Axe,100,50,0,0
+203,Bow Saw,Bow Saw,150,100,0,0
+204,Scout (make avail),,0,0,0,0
+205,New Research,,0,0,0,0
+206,New Research,,0,0,0,0
+207,Long Swordsman,Long Swordsman,150,0,65,0
+208,New Research,,0,0,0,0
+209,Cavalier,Cavalier,300,0,300,0
+210,Church (make avail),,0,0,0,0
+211,Padded Archer Armor,Padded Archer Armor,100,0,0,0
+212,Leather Archer Armor,Leather Archer Armor,150,0,150,0
+213,Wheel Barrow,Wheelbarrow,175,50,0,0
+214,New Research,,0,0,0,0
+215,Squires,Squires,100,0,0,0
+216,Farms (make avail),,0,0,0,0
+217,Two-Handed Swordsman,Two-Handed Swordsman,200,0,100,0
+218,Heavy Cavalry Archer,Heavy Cavalry Archer,900,0,500,0
+219,Ring Archer Armor,Ring Archer Armor,250,0,250,0
+220,Barracks (make avail),,0,0,0,0
+221,Two Man Saw,Two-Man Saw,300,200,0,0
+222,Man-At-Arms,Man-at-Arms,100,0,40,0
+223,"C-Bonus, +50f +50w",,0,0,0,0
+224,"C-Bonus, +50g",,0,0,0,0
+225,"C-Bonus, -100w",,0,0,0,0
+226,"C-Bonus, -200f -50w",,0,0,0,0
+227,"C-Bonus, -50f",,0,0,0,0
+228,"C-Bonus, +100s",,0,0,0,0
+229,New Research,,0,0,0,0
+230,Block Printing,Block Printing,0,0,200,0
+231,Sanctity,Sanctity,0,0,175,0
+232,Chinese team bonus,,1,0,0,0
+233,Illumination,Illumination,0,0,120,0
+234,Conversion enabler,,0,0,0,0
+235,Make Camels Available,,0,0,0,0
+236,Heavy Camel,Heavy Camel Rider,325,0,360,0
+237,Arbalest,Arbalester,450,0,350,0
+238,"C-Bonus, Start w/ Horse",,0,0,0,0
+239,Heavy Scorpion,Heavy Scorpion,800,750,0,0
+240,Make Scout Ship Avail,,0,0,0,0
+241,"C-Bonus, Disable Horse",,0,0,0,0
+242,"C-Bonus, Disable Horse2",,0,0,0,0
+243,Make Fire Galley Avail,,0,0,0,0
+244,Heavy Demolition,Heavy Demolition Ship,0,250,300,0
+245,New Research,,0,0,0,0
+246,Fast Fire Ship,Fast Fire Ship,0,0,0,0
+247,New Research,,0,0,0,0
+248,New Research,,0,0,0,0
+249,Hand Cart,Hand Cart,300,200,0,0
+250,New Research,,0,0,0,0
+251,New Research,,0,0,0,0
+252,Fervor,Fervor,0,0,140,0
+253,New Research,,0,0,0,0
+254,Light Cavalry,Light Cavalry,150,0,50,0
+255,Siege Ram,Siege Ram,1000,0,0,0
+256,Trebuchet,,0,0,0,0
+257,Onager,Onager,800,0,500,0
+258,Shadow Saw Mill 1,,0,0,0,0
+259,Post-TC +50f +50w,,0,0,0,0
+260,Post-TC +50g,,0,0,0,0
+261,Post-TC +100s,,0,0,0,0
+262,Samurai (make avail),,0,0,0,0
+263,Longbow (make avail),,0,0,0,0
+264,Champion,Champion,650,0,350,0
+265,Paladin,Paladin,1300,0,750,0
+266,Castle built,,0,0,0,0
+267,Cataphract (make avail),,0,0,0,0
+268,Chu-Ko-Nu (make avail),,0,0,0,0
+269,Mameluke (make avail),,0,0,0,0
+270,Berserker (make avail),,0,0,0,0
+271,Jannisary (make avail),,0,0,0,0
+272,Longship (make avail),,0,0,0,0
+273,Mobile Siege Unit (make avail),,0,0,0,0
+274,War Elephant (make avail),,0,0,0,0
+275,Throwing Axemen (make avail),,0,0,0,0
+276,Teutonic Knight (make avail),,0,0,0,0
+277,Woad Berserker (make avail),,0,0,0,0
+278,Stone Mining,Stone Mining,100,75,0,0
+279,Stone Shaft Mining,Stone Shaft Mining,175,75,0,0
+280,Town Patrol,Town Patrol,300,0,100,0
+281,Blacksmith (make avail),,0,0,0,0
+282,Mine has been built,,0,0,0,0
+283,"C-Bonus, Building HP x1.5",,0,0,0,0
+284,"C-Bonus, Skirms Pikes cost -25%",,0,0,0,0
+285,New Research,,0,0,0,0
+286,"C-Bonus, Light Cavalry +20% HP + BL",,0,0,0,0
+287,"C-Bonus, Light Cavalry +30% HP + BL",,0,0,0,0
+288,"C-Bonus, Light Cavalry +20% HP",,0,0,0,0
+289,[EW] Remove hun houses,,0,0,0,0
+290,"C-Bonus, Cavalry +20% HP",,0,0,0,0
+291,Donjon built,,0,0,0,0
+292,Krepost built,,0,0,0,0
+293,New Research,,0,0,0,0
+294,New Research,,0,0,0,0
+295,Cuman Siege Workshop built,,0,0,0,0
+296,New Research,,0,0,0,0
+297,New Research,,0,0,0,0
+298,Feudal Age start,,1,0,0,0
+299,"C-Bonus, Sheep annex HP",,0,0,0,0
+300,"C-Bonus, Mining +25%",,0,0,0,0
+301,"C-Bonus, Gunpowder +25% HP",,0,0,0,0
+302,"C-Bonus, Start w/ 6 villagers",,0,0,0,0
+303,"C-Bonus, Extra sheep from TC",,0,0,0,0
+304,"C-Bonus, Techs -15% cost",,0,0,0,0
+305,"C-Bonus, Sheep from second TC",,0,0,0,0
+306,"C-Bonus, Better Fishing Ships",,0,0,0,0
+307,Shadow TC Annex,,0,0,0,0
+308,Shadow TC Foundation,,0,0,0,0
+309,Castle Age start,,1,0,0,0
+310,"C-Bonus, Sheep bonus age3 start",,0,0,0,0
+311,Imperial Age start,,1,0,0,0
+312,"C-Bonus, Camels +25% HP",,0,0,0,0
+313,New Research,,0,0,0,0
+314,"C-Bonus, Cheap Farms",,0,0,0,0
+315,Conscription,Conscription,150,0,150,0
+316,Redemption,Redemption,0,0,475,0
+317,Convert Ships,,0,0,0,0
+318,New Research,,0,0,0,0
+319,Atonement,Atonement,0,0,325,0
+320,Siege Onager,Siege Onager,1450,0,1000,0
+321,Sappers,Sappers,400,200,0,0
+322,Murder Holes,Murder Holes,200,0,0,100
+323,Exclude Age2 from tech reward,,0,0,0,0
+324,Exclude Age3 from tech reward,,0,0,0,0
+325,"C-Bonus, Castle 15% cheaper",,0,0,0,0
+326,Exclude Age4 from tech reward,,0,0,0,0
+327,"C-Bonus, Inf v Building Age2",,0,0,0,0
+328,"C-Bonus, Inf v Building Age3",,0,0,0,0
+329,"C-Bonus, Inf v Building Age4",,0,0,0,0
+330,"C-Bonus, Castle 25% cheaper",,0,0,0,0
+331,New Research,,0,0,0,0
+332,Outpost (make avail),,0,0,0,0
+333,"C-Bonus, Tower Arrows",,0,0,0,0
+334,"C-Bonus, Inf Cav +1 armor Age3",,0,0,0,0
+335,"C-Bonus, Inf Cav +1 armor Age4",,0,0,0,0
+336,"C-Bonus, TC + Atk",,0,0,0,0
+337,"C-Bonus, Spr Xport Ship",,0,0,0,0
+338,New Research,,0,0,0,0
+339,"C-Bonus, Ship LOS",,0,0,0,0
+340,"C-Bonus, Gather Price",,0,0,0,0
+341,"C-Bonus, Inf Attack Spd",,0,0,0,0
+342,"C-Bonus, TC Productivity",,0,0,0,0
+343,"C-Bonus, Instant Loom",,0,0,0,0
+344,"C-Bonus, Infantry Cost -15%",,0,0,0,0
+345,"C-Bonus, Unit Cost 35%",,0,0,0,0
+346,"C-Bonus, Unit Cost 50%",,0,0,0,0
+347,"C-Bonus, Monk Heal Range",,0,0,0,0
+348,New Research,,0,0,0,0
+349,"C-Bonus, Super Dock",,0,0,0,0
+350,"C-Bonus, Tec Cost",,0,0,0,0
+351,"C-Bonus, Tec Cost",,0,0,0,0
+352,"C-Bonus, Tec Cost",,0,0,0,0
+353,"C-Bonus, Tower Arrows",,0,0,0,0
+354,Turk Castle,,0,0,0,0
+355,"C-Bonus, Market",,0,0,0,0
+356,New Research,,0,0,0,0
+357,Fish Trap (make avail),,0,0,0,0
+358,Mangonel,,0,0,0,0
+359,Sub-Shadow Age4,,0,0,0,0
+360,Elite Longbow,Elite Longbowman,850,0,850,0
+361,Elite Cataphract,Elite Cataphract,1200,0,800,0
+362,Elite Chu Ko Nu,Elite Chu Ko Nu,1300,0,1300,0
+363,Elite Throwing Axemen,Elite Throwing Axeman,850,0,550,0
+364,Elite Teutonic Knight,Elite Teutonic Knight,950,0,500,0
+365,Elite Huskarl,Elite Huskarl,1200,0,550,0
+366,Elite Samurai,Elite Samurai,750,0,650,0
+367,Elite War Elephant,Elite War Elephant,1350,0,800,0
+368,Elite Mameluke,Elite Mameluke,600,0,500,0
+369,Elite Jannisary,Elite Janissary,850,0,750,0
+370,Elite Woad Raider,Elite Woad Raider,1000,0,800,0
+371,Elite Mangudai,Elite Mangudai,1100,0,675,0
+372,Unique Heroic Viking LBT,Elite Longship,750,0,475,0
+373,Shipwright,Shipwright,1000,0,300,0
+374,Careening,Careening,100,0,200,0
+375,Dry Dock,Dry Dock,200,0,400,0
+376,Elite Cannon Galley,Elite Cannon Galleon,0,525,500,0
+377,Siege Engineers,Siege Engineers,500,600,0,0
+378,Xolotl (make avail) Ande,,0,0,0,0
+379,Hoardings,Hoardings,400,400,0,0
+380,Heated Shot,Heated Shot,350,0,100,0
+381,"C-Bonus, 1/2 TCs",,0,0,0,0
+382,"C-Bonus, +1 Archer range",,0,0,0,0
+383,"C-Bonus, +25% Shepherd",,0,0,0,0
+384,Heavy Eagle Warrior,Eagle Warrior,200,0,200,0
+385,"C-Bonus, Lumberjacks 15% faster",,0,0,0,0
+386,"C-Bonus, Siege fire rate",,0,0,0,0
+387,Upgrade Eagle in Age3,,0,0,0,0
+388,"C-Bonus, Light Cavalry +30% HP",,0,0,0,0
+389,"C-Bonus, Hunters 40% faster",,0,0,0,0
+390,"C-Bonus, Units cost less wood",,0,0,0,0
+391,"C-Bonus, Inf +20% HP",,0,0,0,0
+392,"C-Bonus, Free Wheel",,0,0,0,0
+393,"C-Bonus, Infantry +5% speed",,0,0,0,0
+394,None,,0,0,0,0
+395,"C-Bonus, Warship cost age2",,0,0,0,0
+396,"C-Bonus, +50% Demo HP",,0,0,0,0
+397,"C-Bonus, Navy attack speed",,0,0,0,0
+398,Elite Berserk,Elite Berserk,1075,0,475,0
+399,Berserk,,0,0,0,0
+400,"C-Bonus, Free Hand Cart",,0,0,0,0
+401,"C-Bonus, +15% farmers",,0,0,0,0
+402,"C-Bonus, Hunting bonuses",,0,0,0,0
+403,"C-Bonus, archer range +1",,0,0,0,0
+404,"C-Bonus, Galley +20% fire",,0,0,0,0
+405,"C-Bonus, Dominant LOS",,0,0,0,0
+406,"C-Bonus, +10 pop",,0,0,0,0
+407,Monk Ranged Heal,,0,0,0,0
+408,Spy Technology,Spies/Treason,0,0,200,0
+409,"C-Bonus, TC and Dock work rate",,0,0,0,0
+410,New Research,,0,0,0,0
+411,New Research,,0,0,0,0
+412,New Research,,0,0,0,0
+413,New Research,,0,0,0,0
+414,New Research,,0,0,0,0
+415,"C-Bonus, Inf +15% HP",,0,0,0,0
+416,"C-Bonus, Inf +20% HP",,0,0,0,0
+417,"C-Bonus, Bld +20%",,0,0,0,0
+418,"C-Bonus, Bld +30%",,0,0,0,0
+419,"C-Bonus, Bld +40%",,0,0,0,0
+420,C-Bonus,,0,0,0,0
+421,C-Bonus,,0,0,0,0
+422,C-Bonus,,0,0,0,0
+423,C-Bonus,,0,0,0,0
+424,C-Bonus,,0,0,0,0
+425,C-Bonus Chinese TC POP,,0,0,0,0
+426,Petard (make avail),,0,0,0,0
+427,Genitour (make avail),,0,0,0,0
+428,Hussar,Hussar,500,0,600,0
+429,Halberdier,Halberdier,300,0,600,0
+430,Elite Genitour,,800,0,500,0
+431,Jaguar Man,,0,0,0,0
+432,Elite Jaguar Man,Elite Jaguar Warrior,1000,0,500,0
+433,Eagle Warrior (make avail),,0,0,0,0
+434,Elite Eagle Warrior,Elite Eagle Warrior,800,0,500,0
+435,Bloodlines,Bloodlines,150,0,100,0
+436,Parthian Tactics,Parthian Tactics,200,0,250,0
+437,Thumb Ring,Thumb Ring,300,250,0,0
+438,Theocracy,Theocracy,0,0,200,0
+439,Heresy,Heresy,0,0,1000,0
+440,Spanish Supremacy,Supremacy,400,0,250,0
+441,Herbal Medicine,Herbal Medicine,0,0,200,0
+442,New Research,,0,0,0,0
+443,New Research,,0,0,0,0
+444,New Research,,0,0,0,0
+445,Korean catapults,Shinkichon,1100,0,800,0
+446,Huskarl (make avail),,0,0,0,0
+447,Turtle Ship (make avail),,0,0,0,0
+448,Elite Turtle Ship,Elite Turtle Ship,650,0,500,0
+449,War Wagon,,0,0,0,0
+450,Elite War Wagon,Elite War Wagon,0,1000,800,0
+451,"C-Bonus, Archer armor free",,0,0,0,0
+452,"C-Bonus, Light cavalry +1P armor",,0,0,0,0
+453,"C-Bonus, Foragers generate wood",,0,0,0,0
+454,Counterweights,Counterweights,650,0,500,0
+455,Detinets,Detinets,0,400,200,0
+456,"C-Bonus, +5 monk HP",,0,0,0,0
+457,Gothic Perfusion,Perfusion,0,400,600,0
+458,"C-Bonus, 35% CA",,0,0,0,0
+459,"C-Bonus, 40% CA",,0,0,0,0
+460,Aztec Sacrifice,Atlatl,400,0,350,0
+461,Britons City Rights,Warwolf,0,800,400,0
+462,Chinese Great Wall,Great Wall,0,400,0,200
+463,Viking Chieftains,Chieftains,600,0,450,0
+464,Byzantines Greek Fire,Greek Fire,250,0,300,0
+465,Greek Fire + Chemistry,,0,0,0,0
+466,C-Bonus Free War Galley,,0,0,0,0
+467,Genoese Bow (make avail),,0,0,0,0
+468,Elite Genoese Bow,Elite Genoese Crossbowman,900,0,750,0
+469,[SCEN] Move Tarkan,,0,0,0,0
+470,Wonder Built,,0,0,0,0
+471,Magyar Huszar (make avail),,0,0,0,0
+472,Elite Magyar Huszar,Elite Magyar Huszar,800,0,600,0
+473,C-Bonus Lcav Cheaper,,0,0,0,0
+474,C-Bonus Vil Forging,,0,0,0,0
+475,C-Bonus Vil Iron Casting,,0,0,0,0
+476,C-Bonus Vil Blast Furnace,,0,0,0,0
+477,C-Bonus Vil Scale Armor,,0,0,0,0
+478,C-Bonus Vil Chain Armor,,0,0,0,0
+479,C-Bonus Vil Plate Armor,,0,0,0,0
+480,Elephant Archer (make avail),,0,0,0,0
+481,Elite Elephant Archer,Elite Elephant Archer,900,0,500,0
+482,Stronghold,Stronghold,250,0,200,0
+483,Huns UT,Marauders,0,300,200,0
+484,Japanese UT,Yasama,300,300,0,0
+485,Mayans UT,Hul'che Javelineers,300,0,300,0
+486,Koreans UT,Eupseong,300,300,0,0
+487,Mongols UT,Nomads,0,300,150,0
+488,Persians UT,Kamandaran,400,0,300,0
+489,Teutons UT,Ironclad,0,400,350,0
+490,Saracens UT,Madrasah,200,0,100,0
+491,Sipahi,Sipahi,350,0,150,0
+492,Spanish UT,Inquisition,100,0,300,0
+493,Franks UT,Chivalry,0,600,500,0
+494,Pavise,Pavise,0,200,150,0
+495,"C-Bonus, Houses +5 pop",,0,0,0,0
+496,"C-Bonus, Villager cost Age1",,0,0,0,0
+497,"C-Bonus, Villager cost Age2",,0,0,0,0
+498,"C-Bonus, Villager cost Age3",,0,0,0,0
+499,Silk Route,Silk Road,250,0,250,0
+500,"C-Bonus, Gunpowder -20% cheaper",,0,0,0,0
+501,"C-Bonus, Warship cost age3",,0,0,0,0
+502,"C-Bonus, Warship cost age4",,0,0,0,0
+503,Boyar (make avail),,0,0,0,0
+504,Elite Siege Tower,Elite Boyar,1000,0,600,0
+505,"C-Bonus, Camel Rider attack speed",,0,0,0,0
+506,Indians UT,Grand Trunk Road,250,200,0,0
+507,Indians UT2,Shatagni,500,0,650,0
+508,Kamayuk (make avail),,0,0,0,0
+509,Elite Kamayuk,Elite Kamayuk,900,0,500,0
+510,"C-Bonus, Monks 20% faster",,0,0,0,0
+511,"C-Bonus, Siege Units Cheaper",,0,0,0,0
+512,Slavs UT,Orthodoxy,200,0,300,0
+513,Slavs UT,Druzhina,900,0,500,0
+514,Magyars UT,Corvinian Army,200,0,300,0
+515,Indians UT,Recurve Bow,0,600,400,0
+516,Incas UT,Andean Sling,200,0,300,0
+517,Indians UT,Fabric Shields,600,0,600,0
+518,Caravanserai (make avail),,0,0,0,0
+519,"C-Bonus, Building Stone cost",,0,0,0,0
+520,"C-Bonus, Gunpowder armor",,0,0,0,0
+521,Heavy Camel,Imperial Camel Rider,1000,0,500,0
+522,Condottiero (make avail),,0,0,0,0
+523,Palisade Wall (make avail),,0,0,0,0
+524,"C-Bonus, 15% faster foragers",,0,0,0,0
+525,Fire Tower (make avail),Revetments,0,10,0,0
+526,Savar,Savar,1200,0,600,0
+527,[FTT] Disable Paladin,,0,0,0,0
+528,Slinger (make avail),,0,0,0,0
+529,Britons,Britons,0,1,0,0
+530,Franks,Franks,0,1,0,0
+531,Goths,Goths,0,1,0,0
+532,Teutons,Teutons,0,1,0,0
+533,Japanese,Japanese,0,1,0,0
+534,Chinese,Chinese,0,1,0,0
+535,Byzantines,Byzantines,0,1,0,0
+536,Persians,Persians,0,1,0,0
+537,Saracens,Saracens,0,1,0,0
+538,Turks,Turks,0,1,0,0
+539,Vikings,Vikings,0,1,0,0
+540,Mongols,Mongols,0,1,0,0
+541,Celts,Celts,0,1,0,0
+542,Spanish,Spanish,0,1,0,0
+543,Aztecs,Aztecs,0,1,0,0
+544,Maya,Maya,0,1,0,0
+545,Huns,Huns,0,1,0,0
+546,Koreans,Koreans,0,1,0,0
+547,Italians,Italians,0,1,0,0
+548,Hindustanis,Hindustanis,0,1,0,0
+549,Inca,Inca,0,1,0,0
+550,Magyars,Magyars,0,1,0,0
+551,Slavs,Slavs,0,1,0,0
+552,Caravanserai (make avail),,0,0,0,0
+553,"C-Bonus, Villager cost Age4",,0,0,0,0
+554,"C-Bonus, Start w/ 4 villagers",,0,0,0,0
+555,Enable sheep,Enable Sheep,40,25,0,0
+556,Enable llamas,Enable Llamas,40,25,0,0
+557,Enable cows,Enable Cows,40,25,0,0
+558,Enable turkeys,Enable Turkeys,40,25,0,0
+559,"C-Bonus, All units -20% gold",,0,0,0,0
+560,"C-Bonus, Ships +10% HP",,0,0,0,0
+561,"C-Bonus, University +80% faste",,0,0,0,0
+562,Organ Gun (make avail),,0,0,0,0
+563,Elite Organ Gun,Elite Organ Gun,1200,0,500,0
+564,Camel Archer (make avail),,0,0,0,0
+565,Elite Camel Archer,Elite Camel Archer,0,1000,500,0
+566,Gbeto (make avail),,0,0,0,0
+567,Elite Mali Unit,Elite Gbeto,900,0,600,0
+568,Shotel Warrior (make avail),,0,0,0,0
+569,Elite Ethiopia Unit,Elite Shotel Warrior,900,0,450,0
+570,Feitoria (make avail),,0,0,0,0
+571,Citadels + Chemistry,,0,0,0,0
+572,Portuguese UT,Carrack,0,200,300,0
+573,Portuguese UT,Arquebus,700,0,400,0
+574,Ethiopian UT,Royal Heirs,300,0,300,0
+575,Ethiopian UT,Torsion Engines,1000,0,600,0
+576,Malian UT,Tigui,200,300,0,0
+577,Malian UT,Farimba,650,0,400,0
+578,Berber UT,Kasbah,250,0,250,0
+579,Berber UT,Maghrebi Camels,700,0,300,0
+580,Portuguese,Portuguese,0,1,0,0
+581,Ethiopians,Ethiopians,0,1,0,0
+582,Malians,Malians,0,1,0,0
+583,Berbers,Berbers,0,1,0,0
+584,"C-Bonus, Villagers 5% faster",,0,0,0,0
+585,"C-Bonus, Ships +10% faster",,0,0,0,0
+586,"C-Bonus, Stable units -15% che",,0,0,0,0
+587,"C-Bonus, +100f, +100g in age2",,0,0,0,0
+588,"C-Bonus, +100f, +100g in age3",,0,0,0,0
+589,"C-Bonus, +100f, +100g in age4",,0,0,0,0
+590,"C-Bonus, Free Pike",,0,0,0,0
+591,"C-Bonus, inf +1 armor feudal",,0,0,0,0
+592,"C-Bonus, inf +1 armor castle",,0,0,0,0
+593,"C-Bonus, inf +1 armor imp",,0,0,0,0
+594,"C-Bonus, Gold productivity",,0,0,0,0
+595,"C-Bonus, buildings cost -15% w",,0,0,0,0
+596,Caravel (make avail),,0,0,0,0
+597,Elite Caravel,Elite Caravel,700,0,525,0
+598,Genitour (make avail),,0,0,0,0
+599,Elite Genitour,Elite Genitour,500,450,0,0
+600,"C-Bonus, Villagers 10% faster",,0,0,0,0
+601,Genitour (make avail),,0,0,0,0
+602,Arson,Arson,75,0,25,0
+603,Siege Tower (make avail),,0,0,0,0
+604,Fire Galley (make avail),,0,0,0,0
+605,Demo Galley (make avail),,0,0,0,0
+606,Elite Genitour (post-imperial),,1,0,0,0
+607,"C-Bonus, Archers fire +15% fas",,0,0,0,0
+608,Arrowslits,Arrowslits,250,250,0,0
+609,Chemistry + Torsion,,0,0,0,0
+610,Arrowslits (Guard tower),,0,0,0,0
+611,Arrowslits (Keep),,0,0,0,0
+612,New Research,,0,0,0,0
+613,"C-Bonus, Stable units -20% che",,0,0,0,0
+614,Ballista Elephant (make avail),,0,0,0,0
+615,Elite Ballista Elephant,Elite Ballista Elephant,1000,0,500,0
+616,Karambit Warrior (make avail),,0,0,0,0
+617,Elite Karambit Warrior,Elite Karambit Warrior,900,0,600,0
+618,Arambai (make avail),,0,0,0,0
+619,Elite Arambai,Elite Arambai,1000,0,750,0
+620,Rattan Archer (make avail),,0,0,0,0
+621,Elite Rattan Archer,Elite Rattan Archer,800,0,750,0
+622,Khmer UT,Tusk Swords,0,300,450,0
+623,Khmer UT,Double Crossbow,700,0,400,0
+624,Malay UT,Thalassocracy,300,0,300,0
+625,Malay UT,Forced Levy,850,0,500,0
+626,Burmese UT,Howdah,400,300,0,0
+627,Burmese UT,Manipur Cavalry,300,0,300,0
+628,Vietnamese UT,Chatras,250,0,250,0
+629,Vietnamese UT,Paper Money,550,200,0,0
+630,Battle Elephant (make avail),,0,0,0,0
+631,Elite Battle Elephant,Elite Battle Elephant,1100,0,700,0
+632,"C-Bonus, Archers +20% HP",,0,0,0,0
+633,"C-Bonus, inf +1 attack dark",,0,0,0,0
+634,"C-Bonus, Age up faster",,0,0,0,0
+635,"C-Bonus, Fish Trap 33% cheaper",,0,0,0,0
+636,Post-Imperial Age start,,1,0,0,0
+637,"C-Bonus, 3x food fish traps",,0,0,0,0
+638,Khmer requirement,,0,0,0,0
+639,Town Center Spawn,Town Center Spawn,0,0,0,0
+640,"C-Bonus, Battle Elephant armor",,0,0,0,0
+641,Imperial Nomads,,0,0,0,0
+642,"C-Bonus, +2% arc HP feudal",,0,0,0,0
+643,"C-Bonus, +2% arc HP castle",,0,0,0,0
+644,"C-Bonus, +2% arc HP imp",,0,0,0,0
+645,"C-Bonus, free lumberjack upgra",,0,0,0,0
+646,"C-Bonus, inf +1 attack feudal",,0,0,0,0
+647,"C-Bonus, inf +1 attack castle",,0,0,0,0
+648,"C-Bonus, inf +1 attack imp",,0,0,0,0
+649,"C-Bonus, monastery techs -50% cost",,0,0,0,0
+650,Khmer,Khmer,0,1,0,0
+651,Malay,Malay,0,1,0,0
+652,Burmese,Burmese,0,1,0,0
+653,Vietnamese,Vietnamese,0,1,0,0
+654,"C-Bonus, Instant Farmers",,0,0,0,0
+655,Imperial Skirmisher,Imperial Skirmisher,0,300,300,0
+656,Imperial Skirmisher (disable),,0,0,0,0
+657,"C-Bonus, Houses garrison",,0,0,0,0
+658,Set Max pop (no houses),Set maximum population (no Houses),0,0,0,0
+659,Shadow Node+ for Age Two,,0,0,0,0
+660,Shadow Node+ for Age Three,,0,0,0,0
+661,Shadow Node+ for Age Four,,0,0,0,0
+662,"C-Bonus, Battle Ele 25% cheaper",,0,0,0,0
+663,"C-Bonus, Battle Ele 35% cheaper",,0,0,0,0
+664,"C-Bonus, Cheap Ranges and Stables",,0,0,0,0
+665,"C-Bonus, Vietnamese Vision",Vietnamese Vision,0,0,0,0
+666,Shadow Node Mill + Khmer,,0,0,0,0
+667,Shadow Node Barracks/Donjon + Khmer,,0,0,0,0
+668,Shadow Node Blacksmith + Khmer,,0,0,0,0
+669,Thalassocracy + Fletching,,0,0,0,0
+670,Thalassocracy + Bodkin,,0,0,0,0
+671,Thalassocracy + Bracer,,0,0,0,0
+672,"C-Bonus, Battle Ele 10% faster",,0,0,0,0
+673,Bulgarians,Bulgarians,0,1,0,0
+674,Tatars,Tatars,0,1,0,0
+675,Cumans,Cumans,0,1,0,0
+676,Lithuanians,Lithuanians,0,1,0,0
+677,Konnik (make avail),,0,0,0,0
+678,Elite Konnik,Elite Konnik,1000,0,750,0
+679,Keshik (make avail),,0,0,0,0
+680,Elite Keshik,Elite Keshik,700,0,600,0
+681,Kipchak (make avail),,0,0,0,0
+682,Elite Kipchak,Elite Kipchak,1100,1000,0,0
+683,Leitis (make avail),,0,0,0,0
+684,Elite Leitis,Elite Leitis,750,0,750,0
+685,Khmer UT,Stirrups,400,0,200,0
+686,Khmer UT,Bagains,900,0,450,0
+687,Malay UT,Silk Armor,0,400,300,0
+688,Malay UT,Timurid Siegecraft,0,500,400,0
+689,Burmese UT,Steppe Husbandry,200,300,0,0
+690,Burmese UT,Cuman Mercenaries,650,0,400,0
+691,Vietnamese UT,Hill Forts,250,0,250,0
+692,Vietnamese UT,Tower Shields,500,0,200,0
+693,"C-Bonus, Free Militia upgrades",,0,0,0,0
+694,"C-Bonus, TC Cost 1/2 Stone",,0,0,0,0
+695,"C-Bonus, Enable Krepost",,0,0,0,0
+696,"C-Bonus, Elevation Bonus",,0,0,0,0
+697,"C-Bonus, +100 food per TC",,0,0,0,0
+698,"C-Bonus, Free Parthian Tactics",,0,0,0,0
+699,"C-Bonus, Relic +1 cav attack 1",,0,0,0,0
+700,"C-Bonus, Relic +1 cav attack 2",,0,0,0,0
+701,"C-Bonus, Relic +1 cav attack 3",,0,0,0,0
+702,"C-Bonus, Relic +1 cav attack 4",,0,0,0,0
+703,Flaming Camel (make avail),,0,0,0,0
+704,"C-Bonus, Sheep +50% food",,0,0,0,0
+705,"C-Bonus, Age2 Siege Wksp",,0,0,0,0
+706,Upgrade Rams in Castle,,0,0,0,0
+707,Cuman Merc Part2,,0,0,0,0
+708,[FTT] Move Flaming/Siege Camels,,0,0,0,0
+709,"C-Bonus, Feudal TC",,0,0,0,0
+710,"C-Bonus, Skirms Pikes 10% faster",,0,0,0,0
+711,"C-Bonus, Cavalry +5% speed Age2",,0,0,0,0
+712,Upgrade Rams,,0,0,0,0
+713,Rename Units,,0,0,0,0
+714,Steppe Lancer (make avail),,0,0,0,0
+715,Elite Steppe Lancer,Elite Steppe Lancer,600,0,550,0
+716,Supplies,Supplies,75,0,75,0
+717,[FTT] Disable Paphos Regionals,,0,0,0,0
+718,[FTT] Move Tarkans,,0,0,0,0
+719,[FTT] Move Huskarls,,0,0,0,0
+720,[FTT] Move Slingers,,0,0,0,0
+721,Slavic team bonus,,0,0,0,0
+722,Shadow TC -- Age One,,0,0,0,0
+723,Change TC constr time1,,0,0,0,0
+724,Change TC constr time2,,0,0,0,0
+725,"C-Bonus, Archers vs buildings Age3",,0,0,0,0
+726,"C-Bonus, Archers vs buildings Age4",,0,0,0,0
+727,"C-Bonus, Cavalry +5% speed Age3",,0,0,0,0
+728,"C-Bonus, Cavalry +5% speed Age4",,0,0,0,0
+729,Monument Resources (KotH only),,0,0,0,0
+730,"T-Bonus, Start w/ Llama",,0,0,0,0
+731,"C-Bonus, Infantry Cost -20%",,0,0,0,0
+732,"C-Bonus, Infantry Cost -25%",,0,0,0,0
+733,"C-Bonus, Infantry Cost -30%",,0,0,0,0
+734,Thalassocracy + Chemistry,,0,0,0,0
+735,Thalassocracy + Murder Holes,,0,0,0,0
+736,Thalassocracy + Heated Shot,,0,0,0,0
+737,Resources last +15%,Resources last 15% longer,1,0,0,0
+738,Resources last +30%,Resources last 30% longer,1,0,0,0
+739,Resources last +40%,Resources last 40% longer,1,0,0,0
+740,Resources last +50%,Resources last 50% longer,1,0,0,0
+741,Resources last +75%,Resources last 75% longer,1,0,0,0
+742,Resources last +100%,Resources last 100% longer,1,0,0,0
+743,Resources last +125%,Resources last 125% longer,1,0,0,0
+744,Resources last +150%,Resources last 150% longer,1,0,0,0
+745,Resources last +175%,Resources last 175% longer,1,0,0,0
+746,Resources last +200%,Resources last 200% longer,1,0,0,0
+747,Resources last +300%,Resources last 300% longer,1,0,0,0
+748,Burgundians,Burgundians,0,1,0,0
+749,Sicilians,Sicilians,0,1,0,0
+750,Coustillier (make avail),,0,0,0,0
+751,Elite Coustillier,Elite Coustillier,1000,0,800,0
+752,Serjeant (make avail),,0,0,0,0
+753,Elite Serjeant,Elite Serjeant,800,0,675,0
+754,Burgundian Vineyards,Burgundian Vineyards,400,0,300,0
+755,Flemish Revolution,Flemish Revolution,200,0,150,0
+756,First Crusade,First Crusade,400,0,300,0
+757,Hauberk,Hauberk,700,0,600,0
+758,Feudal eco tech requirement,,0,0,0,0
+759,Castle eco tech requirement,,0,0,0,0
+760,Imperial eco tech requirement,,0,0,0,0
+761,Heavy Plow requirement,,0,0,0,0
+762,Bow Saw requirement,,0,0,0,0
+763,Hand Cart requirement,,0,0,0,0
+764,Gold Shaft Mining requirement,,0,0,0,0
+765,Stone Shaft Mining requirement,,0,0,0,0
+766,Crop Rotation requirement,,0,0,0,0
+767,Two-Man Saw requirement,,0,0,0,0
+768,Cavalier requirement,,0,0,0,0
+769,"C-Bonus, Gunpowder units +25% attack",,0,0,0,0
+770,"C-Bonus, Fast Castle and TC",,0,0,0,0
+771,"C-Bonus, Bonus damage resistance",,0,0,0,0
+772,"C-Bonus, Farms extra food",,0,0,0,0
+773,Flemish Militia (make avail),,0,0,0,0
+774,Flemish Militia Age3,,0,0,0,0
+775,"C-Bonus, Enable Donjon",,0,0,0,0
+776,Poles,Poles,0,1,0,0
+777,Bohemians,Bohemians,0,1,0,0
+778,Obuch (make avail),,0,0,0,0
+779,Elite Obuch,Elite Obuch,800,0,600,0
+780,Hussite Wagon (make avail),,0,0,0,0
+781,Elite Hussite Wagon,Elite Hussite Wagon,0,800,600,0
+782,Szlachta Privileges,Szlachta Privileges,500,0,300,0
+783,Lechitic Legacy,Lechitic Legacy,750,0,550,0
+784,Wagenburg Tactics,Wagenburg Tactics,300,0,300,0
+785,Hussite Reforms,Hussite Reforms,500,0,450,0
+786,Winged Hussar,Winged Hussar,600,0,800,0
+787,Houfnice,Houfnice,1100,0,800,0
+788,Winged Hussar (Lithuanians),,0,0,0,0
+789,Winged Hussar (Poles),,0,0,0,0
+790,Winged Hussar (L. post-imperial),,1,0,0,0
+791,Winged Hussar (P. post-imperial),,1,0,0,0
+792,"C-Bonus, Villager regeneration",,0,0,0,0
+793,"C-Bonus, Enable Folwark",Folwark,0,0,0,0
+794,Folwark Age2 upgrade,,0,0,0,0
+795,Folwark Age3 upgrade,,0,0,0,0
+796,Folwark Age4 upgrade,,0,0,0,0
+797,Flemish Militia Age4,,0,0,0,0
+798,New Research,,0,0,0,0
+799,New Research,,0,0,0,0
+800,"C-Bonus, Earlier Chemistry",,0,0,0,0
+801,"C-Bonus, Earlier Hand Cannon",,0,0,0,0
+802,"C-Bonus, Bonus damage increase",,0,0,0,0
+803,"C-Bonus, Villager Sanctity",,0,0,0,0
+804,"C-Bonus, Villager Fervor",,0,0,0,0
+805,"C-Bonus, Stone Miners generate gold",,0,0,0,0
+806,New Research,,0,0,0,0
+807,New Research,,0,0,0,0
+808,"C-Bonus, Cheap buildings",,0,0,0,0
+809,"C-Bonus, Villager regeneration age2",,0,0,0,0
+810,"C-Bonus, Villager regeneration age3",,0,0,0,0
+811,"C-Bonus, Villager regeneration age4",,0,0,0,0
+812,New Research,,0,0,0,0
+813,New Research,,0,0,0,0
+814,New Research,,0,0,0,0
+815,New Research,,0,0,0,0
+816,New Research,,0,0,0,0
+817,New Research,,0,0,0,0
+818,New Research,,0,0,0,0
+819,New Research,,0,0,0,0
+820,New Research,,0,0,0,0
+821,New Research,,0,0,0,0
+822,Dravidians,Dravidians,0,1,0,0
+823,Bengalis,Bengalis,0,1,0,0
+824,Gurjaras,Gurjaras,0,1,0,0
+825,Urumi Swordsman (make avail),,0,0,0,0
+826,Elite Urumi Swordsman,Elite Urumi Swordsman,900,0,450,0
+827,Ratha (make avail),,0,0,0,0
+828,Elite Ratha,Elite Ratha,800,800,0,0
+829,Chakram Thrower (make avail),,0,0,0,0
+830,Elite Chakram Thrower,Elite Chakram Thrower,1000,0,650,0
+831,Medical Corps,Medical Corps,300,0,200,0
+832,Wootz Steel,Wootz Steel,650,0,550,0
+833,Paiks,Paiks,0,375,275,0
+834,Mahayana,Mahayana,0,800,650,0
+835,Kshatriyas,Kshatriyas,500,0,450,0
+836,Frontier Guards,Frontier Guards,800,0,700,0
+837,Armored Elephant (make avail),,0,0,0,0
+838,Elite Armored Elephant,Siege Elephant,850,0,0,0
+839,Ghulam (make avail),,0,0,0,0
+840,Elite Ghulam,Elite Ghulam,950,0,575,0
+841,Thirisadai (make avail),,0,0,0,0
+842,Shrivamsha Rider (make avail),,0,0,0,0
+843,Elite Shrivamsha Rider,Elite Shrivamsha Rider,850,0,500,0
+844,"C-Bonus, Fish carry",,0,0,0,0
+845,"C-Bonus, Skirm and EA faster attack",,0,0,0,0
+846,"C-Bonus, Elephant resistance",,0,0,0,0
+847,"C-Bonus, Villagers in age2",,0,0,0,0
+848,"C-Bonus, Villagers in age3",,0,0,0,0
+849,"C-Bonus, Villagers in age4",,0,0,0,0
+850,"C-Bonus, Ships regenerate",,0,0,0,0
+851,"C-Bonus, +200w in age2",,0,0,0,0
+852,"C-Bonus, +200w in age3",,0,0,0,0
+853,"C-Bonus, +200w in age4",,0,0,0,0
+854,"C-Bonus, +20% Cav bonus damage",,0,0,0,0
+855,"C-Bonus, Docks garrison",,0,0,0,0
+856,"C-Bonus, Herdables garrison",,0,0,0,0
+857,"C-Bonus, Start w/ 2 bushes",,0,0,0,0
+858,Camel Scout (make avail),,0,0,0,0
+859,"C-Bonus, +30% Cav bonus damage",,0,0,0,0
+860,Upgrade Camel Scouts to Riders,,0,0,0,0
+861,Kshatriyas + Supplies,,0,0,0,0
+862,[FTT] Move Tarkans 2,,0,0,0,0
+863,[FTT] Move Elephant Archers,,0,0,0,0
+864,[FTT] Move Armored Elephants,,0,0,0,0
+865,[FTT] Move Shrivamsha Riders,,0,0,0,0
+866,[FTT] Move Shrivamsha Riders 2,,0,0,0,0
+867,Paper Money + Double-Bit Axe,,0,0,0,0
+868,Paper Money + Bow Saw,,0,0,0,0
+869,Paper Money + Two-Man Saw,,0,0,0,0
+870,"C-Bonus, Monk armor",,0,0,0,0
+871,"C-Bonus, +100f, +100g GS",,0,0,0,0
+872,"C-Bonus, +200w GS",,0,0,0,0
+873,"C-Bonus, +2vill GS",,0,0,0,0
+874,"C-Bonus, +40% Cav bonus damage",,0,0,0,0
+875,Gambesons,Gambesons,50,0,100,0
+876,"C-Bonus, Siege wood discount",,0,0,0,0
+877,"C-Bonus, Cavalry vs Skirm",,0,0,0,0
+878,RESERVED,,0,0,0,0
+879,RESERVED,,0,0,0,0
+880,Romans,Romans,0,1,0,0
+881,Centurion (make avail),,0,0,0,0
+882,Elite Centurion,Elite Centurion,1100,0,900,0
+883,Ballistas,Ballistas,0,400,300,0
+884,Comitatenses,Comitatenses,700,0,800,0
+885,Legionary,Legionary,800,0,400,0
+886,Dromon (make avail),,0,0,0,0
+887,"C-Bonus, Villagers work faster",,0,0,0,0
+888,"C-Bonus, Navy armor",,0,0,0,0
+889,"C-Bonus, Double Scale Mail",,0,0,0,0
+890,"C-Bonus, Double Chain Mail",,0,0,0,0
+891,"C-Bonus, Double Plate Mail",,0,0,0,0
+892,"C-Bonus, Cheaper scorpions",,0,0,0,0
+893,RESERVED,,0,0,0,0
+894,[FTT] Move Dromon,,0,0,0,0
+895,[FTT] Disable militia upgrades,,0,0,0,0
+896,RESERVED,,0,0,0,0
+897,RESERVED,,0,0,0,0
+898,"C-Bonus, Infantry +10% speed",,0,0,0,0
+899,"C-Bonus, Infantry +15% speed",,0,0,0,0
+900,"C-Bonus, Infantry +20% speed",,0,0,0,0
+901,"C-Bonus, Archers +1/+1 armor",,0,0,0,0
+902,Pirotecnia,Pirotechnia,650,0,500,0
+903,Hulk (make avail),,0,0,0,0
+904,Carrack,,0,0,0,0
+905,Demolition Ship,Demolition Ship,0,25,75,0
+906,Fishing Lines,Fishing Lines,50,100,0,0
+907,Carvel Hull,Carvel Hull,350,200,0,0
+908,Clinker Construction,Clinker Construction,150,100,0,0
+909,Carvel Hull,Siphons,100,0,175,0
+910,Clinker Construction,Incendiaries,200,0,325,0
+911,Galleon,,0,0,0,0
+912,Gillnets requirement,,0,0,0,0
+913,Catapult Galleon (make avail),,0,0,0,0
+914,RESERVED,,0,0,0,0
+915,Armenians,Armenians,0,1,0,0
+916,Georgians,Georgians,0,1,0,0
+917,Composite Bowman (make avail),,0,0,0,0
+918,Elite Composite Bowman,Elite Composite Bowman,0,600,500,0
+919,Monaspa (make avail),,0,0,0,0
+920,Elite Monaspa,Elite Monaspa,1000,0,700,0
+921,Fereters,Fereters,550,0,400,0
+922,Cilician Fleet,Cilician Fleet,0,350,300,0
+923,Svan Towers,Svan Towers,300,0,200,0
+924,Aznauri Cavalry,Aznauri Cavalry,550,0,250,0
+925,"C-Bonus, Start w/ mule cart",,0,0,0,0
+926,"C-Bonus, Elevation Bonus Defense",,0,0,0,0
+927,RESERVED,,0,0,0,0
+928,RESERVED,,0,0,0,0
+929,"C-Bonus, Fortified Church",Fortified Church,0,0,0,0
+930,Fortified Church (Georgians),,0,0,0,0
+931,Fortified Church + Svan Towers,,0,0,0,0
+932,Mule Cart (make avail),,0,0,0,0
+933,Shadow Mule Cart 1,,0,0,0,0
+934,"C-Bonus, Fortified Church area effect",,0,0,0,0
+935,RESERVED,,0,0,0,0
+936,Svan Towers + Chemistry,,0,0,0,0
+937,"C-Bonus, Cavalry regeneration age2",,0,0,0,0
+938,"C-Bonus, Cavalry regeneration age3",,0,0,0,0
+939,"C-Bonus, Cavalry regeneration age4",,0,0,0,0
+940,Mule Cart (make avail),,0,0,0,0
+941,Fortified Church (Armenians),,0,0,0,0
+942,Fortified Church Age4 upgrade,,0,0,0,0
+943,Fortified Church + Fletching,,0,0,0,0
+944,Fortified Church + Bodkin,,0,0,0,0
+945,Fortified Church + Bracer,,0,0,0,0
+946,Fortified Church + Chemistry,,0,0,0,0
+947,Fortified Church + Murder Holes,,0,0,0,0
+948,Warrior Priest (make avail),,0,0,0,0
+949,"C-Bonus, Free Relic",,0,0,0,0
+950,"C-Bonus, Early Barracks techs",,0,0,0,0
+951,Castle Barracks tech requirement,,0,0,0,0
+952,Long Swordsman requirement,,0,0,0,0
+953,Two-Handed Swordsman requirement,,0,0,0,0
+954,Champion requirement,,0,0,0,0
+955,Pikeman requirement,,0,0,0,0
+956,Halberdier requirement,,0,0,0,0
+957,"C-Bonus, Free Relic2",,0,0,0,0
+958,"C-Bonus, Cheaper Mule Cart",,0,0,0,0
+959,"C-Bonus, Navy +1 projectile",,0,0,0,0
+960,"C-Bonus, +% Double-Bit Axe",,0,0,0,0
+961,"C-Bonus, +% Bow Saw",,0,0,0,0
+962,"C-Bonus, +% Two-Man Saw",,0,0,0,0
+963,"C-Bonus, +% Gold Mining",,0,0,0,0
+964,"C-Bonus, +% Gold Shaft Mining",,0,0,0,0
+965,"C-Bonus, +% Stone Mining",,0,0,0,0
+966,"C-Bonus, +% Stone Shaft Mining",,0,0,0,0
+967,Elite Qizilbash Warrior,Elite Qizilbash Warrior,850,0,600,0
+968,Placeholder 1,Technology Placeholder 01,100,0,0,0
+969,Placeholder 2,Technology Placeholder 02,100,0,0,0
+970,Placeholder 3,Technology Placeholder 03,100,0,0,0
+971,Placeholder 4,Technology Placeholder 04,100,0,0,0
+972,Placeholder 5,Technology Placeholder 05,100,0,0,0
+973,Placeholder 6,Technology Placeholder 06,100,0,0,0
+974,Placeholder 7,Technology Placeholder 07,100,0,0,0
+975,Placeholder 8,Technology Placeholder 08,100,0,0,0
+976,Placeholder 9,Technology Placeholder 09,100,0,0,0
+977,Placeholder 10,Technology Placeholder 10,100,0,0,0
+978,SIege Engineers requirement,,0,0,0,0
+979,Rocket Cart (make avail),,0,0,0,0
+980,Heavy Rocket Cart,Heavy Rocket Cart,0,800,600,0
+981,Fire Lancer (make avail),,0,0,0,0
+982,Elite Fire Lancer,Elite Fire Lancer,750,0,400,0
+983,"C-Bonus, Fire Lancer/Ship speed Castle",,0,0,0,0
+984,"C-Bonus, Fire Lancer/Ship speed Imp",,0,0,0,0
+985,,,0,0,0,0
+986,Jurchens,Jurchens,0,1,0,0
+987,,,0,0,0,0
+988,Khitans,Khitans,0,1,0,0
+989,,,0,0,0,0
+990,Iron Pagoda (make avail),,0,0,0,0
+991,Elite Iron Pagoda,Elite Iron Pagoda,950,0,550,0
+992,Grenadier (make avail),,0,0,0,0
+993,"C-Bonus, Animals don't decay",,0,0,0,0
+994,"C-Bonus, cav & Fire Lancer +25% attack",,0,0,0,0
+995,"C-Bonus, SIege and Defensive techs",,0,0,0,0
+996,Fortifed Bastions,Fortified Bastions,350,250,0,0
+997,Thunderclap Bombs,Thunderclap Bombs,900,0,600,0
+998,"C-Bonus, Double Forging",,0,0,0,0
+999,"C-Bonus, Double Iron Casting",,0,0,0,0
+1000,"C-Bonus, Double Blast Furnace",,0,0,0,0
+1001,Liao Dao (make avail),,0,0,0,0
+1002,Elite Liao Dao,Elite Liao Dao,800,0,650,0
+1003,RESERVED,,0,0,0,0
+1004,"C-Bonus, Early + Cheaper HCA",,0,0,0,0
+1005,Mounted Trebuchet (make avail),,0,0,0,0
+1006,Lamellar Armor,Lamellar Armor,450,0,300,0
+1007,Ordo Cavalry,Ordo Cavalry,600,0,300,0
+1008,"C-Bonus, Pastures",,0,0,0,0
+1009,"C-Bonus, No friendly damage",,0,0,0,0
+1010,Dragon Ship,Dragon Ship,0,0,0,0
+1011,"C-Bonus, Skirms Spear Scout train 25% faster",,0,0,0,0
+1012,Grazing Grasslands,Transhumance,175,325,0,0
+1013,Enclosures,Pastoralism,100,150,0,0
+1014,Livestock Husbandry,Domestication,50,100,0,0
+1015,Rocketry + Chemistry,,0,0,0,0
+1016,RESERVED,,0,0,0,0
+1017,RESERVED,,0,0,0,0
+1018,RESERVED,,0,0,0,0
+1019,RESERVED,,0,0,0,0
+1020,RESERVED,,0,0,0,0
+1021,RESERVED,,0,0,0,0
+1022,RESERVED,,0,0,0,0
+1023,RESERVED,,0,0,0,0
+1024,Achaemenids,Achaemenids,0,1,0,0
+1025,Traction Trebuchet (make avail),,0,0,0,0
+1026,Spartans,Spartans,0,1,0,0
+1027,Athenians,Athenians,0,1,0,0
+1028,Shu,Shu,0,1,0,0
+1029,Wei,Wei,0,1,0,0
+1030,Wu,Wu,0,1,0,0
+1031,Wu Team Bonus,,0,0,0,0
+1032,Hei-Kuang Cavalry (make avail),,0,0,0,0
+1033,Heavy Hei-Kuang Cavalry,Heavy Hei Guang Cavalry,350,0,250,0
+1034,Lou Chuan (make avail),,0,0,0,0
+1035,Tiger Cavalry (make avail),,0,0,0,0
+1036,Elite Tiger Cavalry,Elite Tiger Cavalry,1000,0,800,0
+1037,Xianbei Raider (make avail),,0,0,0,0
+1038,Cao Cao (make avail),,0,0,0,0
+1039,"C-Bonus, Fre vill + Bit Axe",,0,0,0,0
+1040,"C-Bonus, Fre vill + Bow Saw",,0,0,0,0
+1041,"C-Bonus, Fre vill + Two-Man Saw",,0,0,0,0
+1042,"C-Bonus, Fre vill + Horse collar",,0,0,0,0
+1043,"C-Bonus, Fre vill + Heavy Plow",,0,0,0,0
+1044,"C-Bonus, Fre vill + Crop Rotation",,0,0,0,0
+1045,"C-Bonus, Fre vill + Gold Mining",,0,0,0,0
+1046,"C-Bonus, Fre vill + Gold Shaft",,0,0,0,0
+1047,"C-Bonus, Fre vill + Stone Mining",,0,0,0,0
+1048,"C-Bonus, Fre vill + Stone Shaft",,0,0,0,0
+1049,"C-Bonus, Fre vill + Wheelbarrow",,0,0,0,0
+1050,"C-Bonus, Fre vill + Hand Cart",,0,0,0,0
+1051,"C-Bonus, Fre vill + Gillnets",,0,0,0,0
+1052,"C-Bonus, Fre vill + Caravan",,0,0,0,0
+1053,"C-Bonus, Fre vill + Guilds",,0,0,0,0
+1054,"C-Bonus, Fre vill + Gillnets",,0,0,0,0
+1055,RESERVED,,0,0,0,0
+1056,"C-Bonus, Heavy Cav +15% HP + BL",,0,0,0,0
+1057,"C-Bonus, Heavy Cav +30% HP + BL",,0,0,0,0
+1058,"C-Bonus, Heavy Cav +15% HP",,0,0,0,0
+1059,"C-Bonus, Heavy Cav +30% HP",,0,0,0,0
+1060,C-Bonus Cheaper Traction Treb,,0,0,0,0
+1061,Tuntian,Tuntian,250,300,0,0
+1062,Ming-Kuang Armor,Ming Guang Armor,600,0,450,0
+1063,White Feather Guard (make avail),,0,0,0,0
+1064,Elite White Feather Guard,Elite White Feather Guard,900,0,500,0
+1065,War Chariot (make avail),,0,0,0,0
+1066,Liu Bei (make avail),,0,0,0,0
+1067,"C-Bonus, cheaper archer upg",,0,0,0,0
+1068,"C-Bonus, Siege +10% movement",,0,0,0,0
+1069,Bolt Magazine,Bolt Magazine,650,0,750,0
+1070,Coiled Serpent Array,Coiled Serpent Array,350,0,300,0
+1071,"C-Bonus, Lumberjacks food",,0,0,0,0
+1072,"C-Bonus, Siege +15% movement",,0,0,0,0
+1073,Fire Archer (make avail),,0,0,0,0
+1074,Elite Fire Archer,Elite Fire Archer,800,0,800,0
+1075,Jian Swordsman (make avail),,0,0,0,0
+1076,"C-Bonus, Jian & Hei Kuang attack",,0,0,0,0
+1077,,,0,0,0,0
+1078,,,0,0,0,0
+1079,"C-Bonus, free Careening, Dry Dock",,0,0,0,0
+1080,Red Cliffs Tactics,Red Cliffs Tactics,400,0,250,0
+1081,Ming-Kuang Armor,Sitting Tiger,0,600,300,0
+1082,Sitting Tiger + Chemistry,,0,0,0,0
+1083,Sun Jian (make avail),,0,0,0,0
+1084,"C-Bonus, Military Buildings +65f",,0,0,0,0
+1085,"C-Bonus, inf regen Feudal",,0,0,0,0
+1086,"C-Bonus, inf regen Castle",,0,0,0,0
+1087,"C-Bonus, inf regen Imp",,0,0,0,0
+1088,Hero Shadow Tech,,0,0,0,0
+1089,Wu TB local,,0,0,0,0
+1090,RESERVED,,0,0,0,0
+1091,RESERVED,,0,0,0,0
+1092,RESERVED,,0,0,0,0
+1093,RESERVED,,0,0,0,0
+1094,RESERVED,,0,0,0,0
+1095,RESERVED,,0,0,0,0
+1096,RESERVED,,0,0,0,0
+1097,RESERVED,,0,0,0,0
+1098,RESERVED,,0,0,0,0
+1099,RESERVED,,0,0,0,0
+1100,RESERVED,,0,0,0,0
+1101,,,0,0,0,0
+1102,,,0,0,0,0
+1103,Achaemenids Static Bonuses,,0,0,0,0
+1104,,,0,0,0,0
+1105,,,0,0,0,0
+1106,,,0,0,0,0
+1107,,,0,0,0,0
+1108,,,0,0,0,0
+1109,,,0,0,0,0
+1110,"Sparabaras, Achaemenid Unique Tech",,350,0,300,0
+1111,"Reed Arrows, Achaemenid Unique Tech",,400,0,300,0
+1112,"Scythed Chariots, Achaemenid Unique Tech",,0,500,500,0
+1113,"Sagaris, Achaemenid Unique Tech",,600,0,550,0
+1114,"Enable Immortal, Achaemenid Unique Unit",,0,0,0,0
+1115,Elite Immortal,,850,0,350,0
+1116,Athenians Static Bonuses,,0,0,0,0
+1117,,,0,0,0,0
+1118,,,0,0,0,0
+1119,,,0,0,0,0
+1120,"Dekate, Athenian Unique Tech",,300,0,400,0
+1121,"Taxiarchs, Athenian Unique Tech",,0,500,450,0
+1122,"Eisphora, Athenian Unique Tech",,500,0,350,0
+1123,"Delian League, Athenian Unique Tech",,0,500,300,0
+1124,"Enable Strategos, Athenian Unique Unit",,0,0,0,0
+1125,Elite Strategos,,700,0,800,0
+1126,Spartans Static Bonuses,,0,0,0,0
+1127,"Spawn first Polemarch, Spartan Civ bonus",,0,0,0,0
+1128,"Spawn second Polemarch, Spartan Civ Bonus",,0,0,0,0
+1129,"Polemarchs become stronger in Imperial Age, Spartan Civ Bonus",,0,0,0,0
+1130,"Helot Levies, Spartan Unique Tech",,0,500,300,0
+1131,"Agoge, Spartan Unique Tech",,500,0,400,0
+1132,"Xyphos, Spartan Unique Tech",,300,0,250,0
+1133,"Peloponnesian League, Spartan Unique Tech",,700,0,450,0
+1134,"Enable Hippeus, Spartan Unique Unit",,0,0,0,0
+1135,Elite Hippeus,,800,0,600,0
+1136,"Enable Hoplite, Greek Regional Unit",,1,0,0,0
+1137,Elite Hoplite,,600,0,550,0
+1138,Paphos Shadow Tech,,1,0,0,0
+1139,,,0,0,0,0
+1140,Enable Shipyard,,0,0,0,0
+1141,Shipyard built,,1,0,0,0
+1142,Paphos Naval,,0,0,0,0
+1143,Enable Lembos,,0,0,0,0
+1144,War Lembos,,80,0,30,0
+1145,Heavy Lembos,,150,0,80,0
+1146,Elite Lembos,,350,0,170,0
+1147,Enable Monoreme,,0,0,0,0
+1148,Bireme,,0,160,95,0
+1149,Trireme,,0,280,250,0
+1150,Enable Galley - Antiquity,,0,0,0,0
+1151,War Galley - Antiquity,,135,0,75,0
+1152,Elite Galley,,250,0,225,0
+1153,Enable Incendiary Raft,,0,0,0,0
+1154,Incendiary Ship,,0,155,80,0
+1155,Heavy Incendiary Ship,,0,250,200,0
+1156,,,0,0,0,0
+1157,,,0,0,0,0
+1158,Enable Catapult Ship,,0,0,0,0
+1159,Onager Ship,,600,0,500,0
+1160,Enable Leviathan,,0,0,0,0
+1161,Scoop Nets,,150,200,0,0
+1162,Drums,,300,0,200,0
+1163,Shadow Transport Ship -- Age Three,,0,0,0,0
+1164,Shadow Transport Ship -- Age Four,,0,0,0,0
+1165,Hypozomata,,225,0,125,0
+1166,Enable Merchant Ship,,0,0,0,0
+1167,Shipwright,,1000,0,300,0
+1168,,,0,0,0,0
+1169,Enable War Chariot,,1,0,0,0
+1170,Enable War Chariot Full Techs,,1,0,0,0
+1171,Elite War Chariot,,600,500,0,0
+1172,,,0,0,0,0
+1173,Two-Handed Swordsman,,300,0,100,0
+1174,Champion,,750,0,350,0
+1175,Paphos Port Age 2,,0,0,0,0
+1176,Paphos Port Age 3,,0,0,0,0
+1177,Paphos Port Age 4,,0,0,0,0
+1178,,,0,0,0,0
+1179,,,0,0,0,0
+1180,Blank Technology 0,,0,0,0,0
+1181,Blank Technology 1,,0,0,0,0
+1182,Blank Technology 2,,0,0,0,0
+1183,Blank Technology 3,,0,0,0,0
+1184,Blank Technology 4,,0,0,0,0
+1185,Blank Technology 5,,0,0,0,0
+1186,Blank Technology 6,,0,0,0,0
+1187,Blank Technology 7,,0,0,0,0
+1188,Blank Technology 8,,0,0,0,0
+1189,Blank Technology 9,,0,0,0,0
+1190,,,0,0,0,0
+1191,,,0,0,0,0
+1192,,,0,0,0,0
+1193,,,0,0,0,0
+1194,,,0,0,0,0
+1195,Economic Satrapy Upgrade,,75,125,0,0
+1196,Military Satrapy Upgrade,,0,125,75,0
+1197,Defensive Satrapy Upgrade,,0,100,0,50
+1198,Spawn Lembos from Port,,0,0,0,0
+1199,,,0,0,0,0
+1200,,,0,0,0,0
+1201,,,0,0,0,0
+1202,Oligarchy,,0,0,0,0
+1203,Democracy,,0,0,0,0
+1204,Tyranny,,0,0,0,0
+1205,Reset Oligarchy,,1,0,0,0
+1206,Reset Democracy,,1,1,0,0
+1207,Reset Tyranny,,1,1,0,0
+1208,Dupl. Dark Age,,0,0,0,0
+1209,Dupl. Feudal Age,,0,0,0,0
+1210,First change of Government,,0,0,0,0
+1211,Second change of Government,,0,0,0,0
+1212,Third change of Government,,0,0,0,0
+1213,Fourth change of Government,,0,0,0,0
+1214,Initial Oligarchy researched,,1,0,0,0
+1215,Trade 25% wood,,0,0,0,0
+1216,Trade 50% wood,,0,0,0,0
+1217,Trade 75% wood,,0,0,0,0
+1218,Civ specific Castle Age prereq,,0,0,0,0
+1219,,,0,0,0,0
+1220,Shadow Port -- Age One,,0,0,0,0
+1221,Dark Age Naval building,,0,0,0,0
+1222,Port built,,1,0,0,0
+1223,Ephorate,,200,0,125,0
+1224,Morai,,100,0,75,0
+1225,Skeuophoroi,,250,0,100,0
+1226,Hippagretai,,350,0,200,0
+1227,Macedonians full tech tree,,0,0,0,0
+1228,Thracians full tech tree,,0,0,0,0
+1229,Puru full tech tree,,0,0,0,0
+1230,TC built for Polemarch,,0,0,0,0
+1231,,,0,0,0,0
+1232,,,0,0,0,0
+1233,,,0,0,0,0
+1234,,,0,0,0,0
+1235,,,0,0,0,0
+1236,,,0,0,0,0
+1237,,,0,0,0,0
+1238,,,0,0,0,0
+1239,,,0,0,0,0
+1240,Blank Technology 0,,0,0,0,0
+1241,Blank Technology 1,,0,0,0,0
+1242,Blank Technology 2,,0,0,0,0
+1243,Blank Technology 3,,0,0,0,0
+1244,Blank Technology 4,,0,0,0,0
+1245,Blank Technology 5,,0,0,0,0
+1246,Blank Technology 6,,0,0,0,0
+1247,Blank Technology 7,,0,0,0,0
+1248,Blank Technology 8,,0,0,0,0
+1249,Blank Technology 9,,0,0,0,0
+1250,,,0,0,0,0
+1251,,,0,0,0,0
+1252,,,0,0,0,0
+1253,,,0,0,0,0
+1254,,,0,0,0,0
+1255,,,0,0,0,0
+1256,,,0,0,0,0
+1257,,,0,0,0,0
+1258,Achaemenids full tech tree,,0,0,0,0
+1259,Athenians full tech tree,,0,0,0,0
+1260,Spartans full tech tree,,0,0,0,0
+1261,Paphos full tech tree prereq,,0,0,0,0
+1262,Antiquity Mode Enabled,,0,0,0,0
+1263,Trade 25% wood,"25% wood, 75% gold",0,0,0,0
+1264,Trade 50% wood,"50% wood, 50% gold",0,0,0,0
+1265,Trade 75% wood,"75% wood, 25% gold",0,0,0,0
+1266,Free Elite Hoplite,,1,0,0,0
+1267,Elite Hoplite requirement,,0,0,0,0
+1268,Macedonians Static Bonuses,,0,0,0,0
+1269,Macedonian Team Bonus,,1,0,0,0
+1270,Fortified Outpost,,0,50,0,0
+1271,"Scale Mail for Cavalry, Macedonian Civ Bonus",,0,0,0,0
+1272,"Chain Mail for Cavalry, Macedonian Civ Bonus",,0,0,0,0
+1273,"Plate Mail for Cavalry, Macedonian Civ Bonus",,0,0,0,0
+1274,,,0,0,0,0
+1275,Barracks Balanced Doctrine,,0,0,0,0
+1276,Barracks Regulars Doctrine,,0,0,0,0
+1277,Barracks Mercenaries Doctrine,,0,0,0,0
+1278,Archery Range Balanced Doctrine,,0,0,0,0
+1279,Archery Range Regulars Doctrine,,0,0,0,0
+1280,Archery Range Mercenaries Doctrine,,0,0,0,0
+1281,Stable Balanced Doctrine,,0,0,0,0
+1282,Stable Regulars Doctrine,,0,0,0,0
+1283,Stable Mercenaries Doctrine,,0,0,0,0
+1284,"Veteran Chiliarchs, Macedonian Unique Tech",,200,0,150,0
+1285,"Ends of the World, Macedonian Unique Tech",,0,300,0,100
+1286,"Pezhetairoi, Macedonian Unique Tech",,500,0,450,0
+1287,"Sarissophoroi, Macedonian Unique Tech",,300,0,500,0
+1288,"Enable Companion, Macedonian Unique Unit",,0,0,0,0
+1289,Elite Companion,,1100,0,800,0
+1290,"Enable Phalangite, Macedonian Unique Unit",,0,0,0,0
+1291, Elite Phalangite,,600,0,500,0
+1292,Thracians Static Bonuses,,0,0,0,0
+1293,"Skirmishers regen 5 hp in Civic Age, Thracian Civ Bonus",,0,0,0,0
+1294,"Skirmishers regen 10 hp in Classical Age, Thracian Civ Bonus",,0,0,0,0
+1295,"Early Battle Drills requirement, Thracian Civ Bonus",,0,0,0,0
+1296,"Odomantian Raiders, Thracian Unique Tech",,300,0,150,0
+1297,"Dii Plunderers, Thracian Unique Tech",,0,300,200,0
+1298,"Bessian Metalworking, Thracian Unique Tech",,1100,0,700,0
+1299,"Peltasts, Thracian Unique Tech",,0,800,900,0
+1300,"Enable Rhomphaia Warrior, Thracian Unique Unit",,0,0,0,0
+1301,Elite Rhomphaia Warrior,,700,0,400,0
+1302,Puru Static Bonuses,,0,0,0,0
+1303,"Stable units heal when no nearby enemies, Puru Civ Bonus",,0,0,0,0
+1304,"Lemboi cost -10% and +1 attack in Civic Age, Puru Civ Bonus",,0,0,0,0
+1305,"Lemboi cost -10% and +1 attack in Classical Age, Puru Civ Bonus",,0,0,0,0
+1306,"Lemboi cost -10% and +1 attack in Imperial Age, Puru Civ Bonus",,0,0,0,0
+1307,"Vadhavadha, Puru Unique Tech",,300,0,150,0
+1308,"Leaf-Headed Shafts, Puru Unique Tech",,0,300,200,0
+1309,"Vedic Teachings, Puru Unique Tech",,1100,0,700,0
+1310,"Skandhavaras, Puru Unique Tech",,0,800,900,0
+1311,Masonry Researched for Vedic Teachings,,0,0,0,0
+1312,Architecture Researched for Vedic Teachings,,0,0,0,0
+1313,Fortified Wall Researched for Vedic Teachings,,0,0,0,0
+1314,Chemistry Researched for Vedic Teachings,,0,0,0,0
+1315,Ballistics Researched for Vedic Teachings,,0,0,0,0
+1316,Siege Engineers Researched for Vedic Teachings,,0,0,0,0
+1317,Guard Tower Researched for Vedic Teachings,,0,0,0,0
+1318,Keep Researched for Vedic Teachings,,0,0,0,0
+1319,Heated Shot Researched for Vedic Teachings,,0,0,0,0
+1320,Arrowslits Researched for Vedic Teachings,,0,0,0,0
+1321,Murder Holes Researched for Vedic Teachings,,0,0,0,0
+1322,Treadmill Crane Researched for Vedic Teachings,,0,0,0,0
+1323,Defensive Emplacement,,0,100,0,50
+1324,Offensive Emplacement,,0,150,0,50
+1325,"Enable Pattiyodha Longbowman, Puru Unique Unit",,0,0,0,0
+1326,Elite Pattiyodha Longbowman,,0,900,700,0
+1327,"Enable Sannahya, Puru Unique Unit",,0,0,0,0
+1328,Elite Sannahya,,1000,0,900,0
+1329,"Stone Mining food generation increase, Puru Civ Bonus",,0,0,0,0
+1330,"Stone Shaft Mining food generation increase, Puru Civ Bonus",,0,0,0,0
+1331,Scale Alexander's Soldiers in Imperial Age,,0,0,0,0
+1332,Kotthybos/Telamon choice,,0,0,0,0
+1333,Kopis/Sarissa choice,,0,0,0,0
+1334,Elite Scythian Horse Archer,,800,0,700,0
+1335,Enable Scythian Horse Archer,,0,0,0,0
+1336,Functional Enable Scythian Horse Archer,,0,0,0,0
+1337,,,0,0,0,0
+1338,,,0,0,0,0
+1339,,,0,0,0,0
+1340,Blank Technology 20,,0,0,0,0
+1341,Blank Technology 21,,0,0,0,0
+1342,Blank Technology 22,,0,0,0,0
+1343,Blank Technology 23,,0,0,0,0
+1344,Blank Technology 24,,0,0,0,0
+1345,Blank Technology 25,,0,0,0,0
+1346,Blank Technology 26,,0,0,0,0
+1347,Blank Technology 27,,0,0,0,0
+1348,Blank Technology 28,,0,0,0,0
+1349,Blank Technology 29,,0,0,0,0
+1350,Champi Scout (Make avail),,0,0,0,0
+1351,Champi Warrior,Champi Warrior,150,0,175,0
+1352,Elite Champi Warrior,Elite Champi Warrior,650,0,450,0
+1353,Settlement (make avail),,0,0,0,0
+1354,Settlement Age2 upgrade,,0,0,0,0
+1355,Settlement Age3 upgrade,,0,0,0,0
+1356,Settlement Age4 upgrade,,0,0,0,0
+1357,Shadow Settlement -- Age One,,0,0,0,0
+1358,Shadow Node Mule Cart/Settlement,,0,0,0,0
+1359,Trade 0% wood,"0% wood, 100% gold",0,0,0,0
+1360,Muisca,Muisca,0,1,0,0
+1361,Mapuche,Mapuche,0,1,0,0
+1362,Tupi,Tupi,0,1,0,0
+1363,Guecha Warrior (make avail),,0,0,0,0
+1364,Guecha Warrior Pagoda,Elite Guecha Warrior,0,750,600,0
+1365,Herbalism,Herbalism,300,0,350,0
+1366,Huaracas,Huaracas,0,450,350,0
+1367,"C-Bonus, Age up -50% gold",,0,0,0,0
+1368,"C-Bonus, Cheaper + Healing Settlement",,0,0,0,0
+1369,"C-Bonus, Arch + Champi +1 armor Age2",,0,0,0,0
+1370,"C-Bonus, Arch + Champi +1 armor Age3",,0,0,0,0
+1371,"C-Bonus, Arch + Champi +1 armor Age4",,0,0,0,0
+1372,"C-Bonus, Monks Faster Faith",,0,0,0,0
+1373,Trade 100% wood,"100% wood, 0% gold",0,0,0,0
+1374,"C-Bonus, Free Caravan and Guilds",,0,0,0,0
+1375,Kona (make avail),,0,0,0,0
+1376,Elite Kona,Elite Kona,800,0,800,0
+1377,Bolas Rider (make avail),,0,0,0,0
+1378,Elite Bolas Rider,Elite Bolas Rider,800,0,500,0
+1379,Malon,Malon,300,0,350,0
+1380,Butalmapu,Butalmapu,500,0,450,0
+1381,"C-Bonus, Forager productivity",,0,0,0,0
+1382,"C-Bonus, Skirms Spear Settlements",,0,0,0,0
+1383,"C-Bonus, Skirm Spear +5 HP Feudal",,0,0,0,0
+1384,"C-Bonus, Skirm Spear +5 HP Castle",,0,0,0,0
+1385,"C-Bonus, Skirm Spear +5 HP Imperial",,0,0,0,0
+1386,"C-Bonus, Reveal Castle",,0,0,0,0
+1387,Elite War Dog,Elite War Dog,450,0,300,0
+1388,Blackwood Archer (make avail),,0,0,0,0
+1389,Elite Blackwood Archer,Elite Blackwood Archer,600,0,500,0
+1390,Ibirapema Warrior (make avail),,0,0,0,0
+1391,Elite Ibirapema Warrior,Elite Ibirapema Warrior,1000,0,600,0
+1392,Caciques,Caciques,400,0,200,0
+1393,Curare,Curare,650,0,600,0
+1394,"C-Bonus, +25 each res",,0,0,0,0
+1395,"C-Bonus, Settlement garrison",,0,0,0,0
+1396,"C-Bonus, Unit Refund",,0,0,0,0
+1397,"C-Bonus, Barracks + Range tech discount",,0,0,0,0
+1398,"C-Bonus, Ships +15% HP",,0,0,0,0
+1399,"C-Bonus, Ships +20% HP",,0,0,0,0
+1400,Temple Guard (make avail),,0,0,0,0
+1401,Elite Temple Guard,Elite Temple Guard,500,0,650,0
+1402,Champi Runner,Champi Runner,90,0,60,0
+1403,Tupi team bonus,,0,0,0,0
+1404,Circumnavigation,Circumnavigation,250,150,0,0
+1405,"C-Bonus, Skirms Spear Settlements Feudal",,0,0,0,0
+1406,"C-Bonus, Skirms Spear Settlements Castle",,0,0,0,0
+1407,"C-Bonus, Skirms Spear Settlements Imperia;",,0,0,0,0
+1408,Post-TC +25 each res,,0,0,0,0
+1409,,,0,0,0,0
+1410,,,0,0,0,0
+1411,,,0,0,0,0
+1412,,,0,0,0,0
+1413,,,0,0,0,0
+1414,,,0,0,0,0
+1415,,,0,0,0,0
+1416,,,0,0,0,0
+1417,,,0,0,0,0
+1418,,,0,0,0,0
+1419,,,0,0,0,0
+1420,,,0,0,0,0
+1421,,,0,0,0,0
+1422,,,0,0,0,0
+1423,,,0,0,0,0
+1424,,,0,0,0,0
+1425,,,0,0,0,0
+1426,,,0,0,0,0
+1427,,,0,0,0,0
+1428,,,0,0,0,0
+1429,,,0,0,0,0
+1430,,,0,0,0,0
+1431,,,0,0,0,0
+1432,,,0,0,0,0
+1433,,,0,0,0,0
+1434,,,0,0,0,0
+1435,,,0,0,0,0
+1436,,,0,0,0,0
+1437,,,0,0,0,0
+1438,,,0,0,0,0
+1439,,,0,0,0,0
+1440,,,0,0,0,0
+1441,,,0,0,0,0
+1442,,,0,0,0,0
+1443,,,0,0,0,0
+1444,,,0,0,0,0
+1445,,,0,0,0,0
+1446,,,0,0,0,0
+1447,,,0,0,0,0
+1448,,,0,0,0,0
+1449,,,0,0,0,0
+1450,Mounted Crossbowman (Make avail),,0,0,0,0
+1451,Heavy Mounted Crossbowman,Heavy Mounted Crossbowman,1000,0,650,0
+1452,Cranequins,Cranequins,300,0,200,0
+1453,Varangian Guard (make avail),,0,0,0,0
+1454,Elite Varangian Guard,Elite Varangian Guard,750,0,475,0
+1455,,,0,0,0,0
+1456,,,0,0,0,0
+1457,,,0,0,0,0
+1458,Saxons,Saxons,0,1,0,0
+1459,Varangians,Varangians,0,1,0,0
+1460,Danes,Danes,0,1,0,0
+1461,Hearth Troop (make avail),,0,0,0,0
+1462,Elite Hearth Troop,Elite Hearth Troop,0,750,700,0
+1463,,,0,0,0,0
+1464,Shield Wall,Shield Wall,525,0,475,0
+1465,"C-Bonus, Dropsites +35 food, +10 stone",,0,0,0,0
+1466,,,0,0,0,0
+1467,,,0,0,0,0
+1468,,,0,0,0,0
+1469,"C-Bonus, Castle/TC Foot Soldiers Discount",,0,0,0,0
+1470,"C-Bonus, Longboats and Catapult Galleon +20% HP",,0,0,0,0
+1471,Jarl (make avail),,0,0,0,0
+1472,Elite Jarl,Elite Jarl,825,0,725,0
+1473,Vendel Legacy,Vendel Legacy,500,0,300,0
+1474,Gothikon,Gothikon,475,0,400,0
+1475,"C-Bonus, gold from sheep, hunt, fishing ships",,0,0,0,0
+1476,New Research,,0,0,0,0
+1477,New Research,,0,0,0,0
+1478,"C-Bonus, VG attack +25% faster",,0,0,0,0
+1479,"C-Bonus, Lonbgoats and Catapult Galleon attack +15% faster",,0,0,0,0
+1480,,,0,0,0,0
+1481,Jomsviking (make avail),,0,0,0,0
+1482,Elite Jomsviking ,Elite Jomsviking,825,0,825,0
+1483,Northmen's Fury,Northmen's Fury,0,950,900,0
+1484,Hamask,Hamask,250,0,450,0
+1485,"C-Bonus, Razing Bounty",,0,0,0,0
+1486,"C-Bonus, Longboats & VG move +10% faster",,0,0,0,0
+1487,,,0,0,0,0
+1488,"C-Bonus, VG +33% more gold",,0,0,0,0
+1489,"C-Bonus, Bloodlines +65% more effective",,0,0,0,0
+1490,"C-Bonus, Caravan +65% more effective",,0,0,0,0
+1491,Clerical Recruitment,Clerical Recruitment,350,0,200,0
+1492,"C-Bonus, Barracks & Siege Workshop upgrades no gold",,0,0,0,0
+1493,"C-Bonus, Towers and Castles x2 arrows",,0,0,0,0
+1494,"C-Bonus, Villagers & Fishing Ships +10% food",,0,0,0,0
+1495,New Research,,0,0,0,0
+1496,Ordonnance Companies,Ordonnance Companies,400,0,250,0
+1497,Castle/TC Destroyed,,0,0,0,0
+1498,Castle/TC Built,,0,0,0,0
+1499,,,0,0,0,0
+1500,Blank Technology 30,,0,0,0,0
+1501,Blank Technology 31,,0,0,0,0
+1502,Blank Technology 32,,0,0,0,0
+1503,Blank Technology 33,,0,0,0,0
+1504,Blank Technology 34,,0,0,0,0
+1505,Blank Technology 35,,0,0,0,0
+1506,Blank Technology 36,,0,0,0,0
+1507,Blank Technology 37,,0,0,0,0
+1508,Blank Technology 38,,0,0,0,0
+1509,Blank Technology 39,,0,0,0,0
