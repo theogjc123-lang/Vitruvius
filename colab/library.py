@@ -152,12 +152,35 @@ def object_numbers():
     return out
 
 
+@functools.lru_cache(None)
+def numbered():
+    """Name in small letters -> [(name, 'object' or 'technology', number, building, civilization)], from the game's standard mode."""
+    out = collections.defaultdict(list)
+    for f, kind in (('units/objects', 'object'), ('technologies/technologies', 'technology')):
+        for r in rows(f'knowledge/{f}.csv'):
+            if r['game_mode'] == 'standard' and 'DE' in r['versions']: out[r['name'].lower()].append((r['name'], kind, r['id'], r['building'], r['civilization']))
+    return out
+
+
+def number_notes(question, most=6):
+    """All the numbers of what is named, when a question asks for a number."""
+    text, out = re.sub(r'\s+', ' ', FENCE.sub(' ', question).lower()), []
+    if not re.search(r'\b(ids?|numbers?|const|constants?)\b', text): return out
+    for name in sorted(numbered(), key=len, reverse=True):
+        if name not in text or not re.search(rf'(?<![\w-]){re.escape(name)}(?![\w-])', text): continue
+        text = text.replace(name, '#')
+        found = numbered()[name]
+        if len(found) <= most: out.append(f'{found[0][0]} in Definitive Edition: ' + '; '.join(f"{k} number {i}" + (f" ({', '.join(x for x in (b, c) if x)})" if b or c else '') for _, k, i, b, c in found) + '.')
+    return out
+
+
 def things_in(question):
     """[(how many or None, entry)], in the order they are named. The longest name wins, so a Siege Ram is not a Ram."""
     text, found = re.sub(r'\s+', ' ', FENCE.sub(' ', question).lower()), []
     for name in sorted(things(), key=len, reverse=True):
         forms = '|'.join(re.escape(f.lower()) for f in {name, costs.plural(things()[name][0])})
         for m in re.finditer(rf'(?<![\w-])(?:(\d[\d,]*|{"|".join(NUMBER)})\s+(?:pieces? of\s+)?)?({forms})(?![\w-])', text):
+            if name == 'keep' and not re.search(r'(?:\b(?:an?|the|one|my|his|their)|\d)\s+keeps?\b|\bKeeps?\b', re.sub(r'(?:^|[.!?]\s+)Keep\b', ' ', question)): continue      # "I keep losing"
             count = m.group(1)
             count = None if not count or count in ('a', 'an') else NUMBER.get(count) or int(count.replace(',', ''))
             found.append((m.start(), count, things()[name]))
@@ -229,7 +252,7 @@ class Shelf:
         return [(show, known) for _, known, show in sorted(scored, key=lambda s: -s[0])[:most]]
 
 
-LESSONS = ('restored_v1', 'techniques_v1', 'sieges_v1', 'files_v1', 'erudition_v1', 'scripts_v1', 'companion_v1', 'companion_v2')
+LESSONS = ('restored_v1', 'techniques_v1', 'sieges_v1', 'files_v1', 'erudition_v1', 'fog_v1', 'scripts_v1', 'companion_v1', 'companion_v2')
 
 
 @functools.lru_cache(None)
@@ -295,8 +318,9 @@ FORM = {
  'xs': 'Form of XS: `void name() { }`, or `rule name active minInterval 10 { }`. `minInterval` is in seconds. Lines end with `;`.'}
 
 
-def look_up(question, most_letters=7000):
-    """Notes for one question, the surest first. An empty text means that it is only talk."""
+def look_up(question, most_letters=7000, own=False):
+    """Notes for one question, the surest first. An empty text means that it is only talk.
+    own: the question is itself one of our lessons, which must then not be shown to him with its answer."""
     out, told = [], set()
     def tell(n):
         if n in told or n not in names(): return
@@ -308,7 +332,7 @@ def look_up(question, most_letters=7000):
         elif not is_real(w) and not re.search(rf'(?<![\w-]){re.escape(w)}\s*(=|\()', code):
             near = nearest(w, kind_of(w))
             out.append(f"`{w}`: NOT in our tables, which list every {LANGUAGE[kind_of(w)]} name we know. Say that you know of no such name." + (f" Real names that look like it: {', '.join(f'`{n}`' for n in near)}." if near else ''))
-    out += thing_notes(question)
+    out += thing_notes(question) + number_notes(question)
     about = languages(question)
     broken = faults(question, asked=True) if code else []
     if broken: out.append('Our checker read the script in the question and found:\n' + '\n'.join('- ' + f for f in broken))
@@ -316,7 +340,7 @@ def look_up(question, most_letters=7000):
     if work:
         for k in about: out.append(FORM[k] + ('' if k == 'rms' else ' ' + daily_bread(k)))
     invented = any('NOT in our tables' in n for n in out)
-    lessons = [] if invented else [(s, k) for s, k in lesson_shelf().find(FENCE.sub(' ', question), 2, fits=lambda s: not about or set(about) & set(languages(s))) if k >= .5]
+    lessons = [] if invented else [(s, k) for s, k in lesson_shelf().find(FENCE.sub(' ', question), 2, fits=lambda s: (not code or re.search(r'```|create_\w+|\(defrule|\bxs[A-Z]', s)) and not (own and s.startswith(f'Asked: {question}\n')) and (not about or set(about) & set(languages(s)))) if k >= .5]
     for show, _ in lessons: out.append('From our lessons.\n' + show)
     if work or not out:
         for k in about or []:
@@ -441,6 +465,11 @@ def with_notes(question, notes):
             f'and do not mention the notes.\n\n{notes}\n\n---\nThe question:\n\n{question}')
 
 
+def sent_back(found):
+    listing = '\n'.join('- ' + f for f in found[:12])
+    return f'Our checker read this and found:\n{listing}\n\nWrite the whole answer again with these faults mended. Do not mention the checker or the first attempt.'
+
+
 def reply(ask, talk, question, tries=2):
     """talk is the conversation so far, without notes. He answers, the checkers read it, and he may mend it `tries` times."""
     notes = look_up(question)
@@ -449,9 +478,7 @@ def reply(ask, talk, question, tries=2):
     best, rounds = (len(found), answer, found), 0
     while found and rounds < tries:
         rounds += 1
-        listing = '\n'.join('- ' + f for f in found[:12])
-        answer = ask(start + [{'role': 'assistant', 'content': answer}, {'role': 'user', 'content':
-            f'Our checker read this and found:\n{listing}\n\nWrite the whole answer again with these faults mended. Do not mention the checker or the first attempt.'}])
+        answer = ask(start + [{'role': 'assistant', 'content': answer}, {'role': 'user', 'content': sent_back(found)}])
         found = faults(answer, question)
         if len(found) < best[0] and answer.strip(): best = (len(found), answer, found)
     return {'answer': best[1], 'faults': best[2], 'notes': notes, 'mended': rounds}

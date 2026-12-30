@@ -40,6 +40,14 @@ class Library(unittest.TestCase):
         found = '\n'.join(library.faults('```per\n(defrule\n (current-age-time 5 0)\n (game-time >= 300)\n=>\n (do-nothing)\n)\n```\n```rms\n<LAND_GENERATION>\nif TINY_MAP\nbase_terrain GRASS\n```'))
         self.assertIn('(current-age-time compareOp Value)', found); self.assertNotIn('game-time >=', found); self.assertIn('write `endif`', found)
 
+    def test_keep_is_not_always_a_building(self):
+        self.assertEqual(library.things_in('I keep losing to raids'), [])
+        for q in ('How strong is a keep?', 'Price of 3 Keeps?', 'My rams reached a Keep.'): self.assertEqual(len(library.things_in(q)), 1, q)
+
+    def test_all_numbers_of_a_name(self):
+        notes = library.look_up('elite war elephant object id?')
+        self.assertIn('object number 558', notes); self.assertIn('technology number 367', notes)
+
     def test_he_mends_and_the_best_attempt_is_kept(self):
         said = []
         def ask(messages):

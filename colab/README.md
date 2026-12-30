@@ -1,11 +1,12 @@
 # Training on Google Colab
 
-A phone is enough. There are two notebooks:
+A phone is enough. There are three notebooks:
 
-- **[Talk with Vitruvius, his library open](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/vitruvius.ipynb)**: uses the Vitruvius trained by the second run. Nothing is trained.
+- **[The third training run](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/third_run.ipynb)**: he learns with his library open. This is the next one to run.
+- **[Talk with Vitruvius, his library open](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/vitruvius.ipynb)**: uses the newest trained Vitruvius in your Drive. Nothing is trained.
 - [The second training run](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/second_run.ipynb): done on 30 December 2026.
 
-For both:
+For all of them:
 
 1. Sign in with the same Google account as before, so that the results in Drive are found.
 2. Menu: **Runtime**, then **Run all**. The free T4 GPU is already chosen.
@@ -43,6 +44,15 @@ The first run taught him the right languages, but he answered greetings with map
 A trial on 30 December 2026 with the *untrained* model (Qwen2.5-Coder-7B-Instruct in a 4-bit GGUF file, run without a GPU): facts 16 of 23, refusing to invent 12 of 15, mending 13 of 21, writing 25 of 34, total **66 of 93**, against 13 from memory. The two were run with different 4-bit versions of the model. The exam was not used to choose the notes, but whoever wrote the library had read it. Two checks were added to the library after this trial had begun.
 
 The trained Vitruvius then sat the same exam with his library: facts 17 of 23, refusing to invent 11 of 15, mending 13 of 21, writing 25 of 34, total **66 of 93**, against 31 from memory. He gave 1 map that nobody asked for, in 26 questions. The library therefore does most of the work, and his training adds the voice. His weak place is now the explanation around the script: he invents reasons, reports faults that were not there, and twice claimed to have tested something in the game.
+
+## What the third run changes
+
+- **Notes beside the lessons.** `class_notes.py` lays the library's notes beside the lessons, exactly as he gets them when he answers. A lesson whose numbers do not stand in its notes is left out, and his own answer is never among them.
+- **`library_v1`**: sums, comparisons, what the notes do not say, pieces of real scripts with one fault to mend, and honest words about testing. Program-made by `scripts/library_lessons.py`: every fault was put in on purpose, so its cause is certain.
+- **`mending_v1`**: a first attempt with one fault, the checker's own message, and the mended answer. **Only the last answer may be learned**, for the first is wrong on purpose; the notebook hides it, and a test checks that.
+- **`fog_v1`**: lessons on *Las leyes de la niebla* by Andrés Sebastián Cortés (see `books/`).
+- 150 of the 1,183 table lessons, 90 of the 245 denials and 60 of the 271 sums. `features_v1` is left out because two of its three answers have faults.
+- The exam is taken with the library open. Three of the new kinds of lesson (mending, sums, honesty about testing) practise skills that the exam tests, though with other questions.
 
 ## What the second run changes
 

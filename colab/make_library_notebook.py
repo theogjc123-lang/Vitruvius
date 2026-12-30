@@ -17,7 +17,7 @@ If you would rather talk at once, take the tick out of box 4 first."""),
 INSTALL,
 ("code", """#@title 2. Find the trained Vitruvius and his library
 MODEL = "unsloth/Qwen2.5-Coder-7B-Instruct"
-RUN = "second_run"    # the folder in Drive that holds the trained Vitruvius
+RUN = "the newest"    # or the name of a folder in Drive, such as "second_run"
 TRY = [12288]         # tokens he can hold at once: notes, conversation and answer together
 
 import json, os, sys
@@ -35,12 +35,14 @@ import helpers, library
 from google.colab import drive
 drive.mount("/content/drive")
 DRIVE = Path("/content/drive/MyDrive/Vitruvius")
+if RUN == "the newest":
+    RUN = next((r for r in ("third_run", "second_run") if (DRIVE / r / "vitruvius_lora/adapter_model.safetensors").exists()), "second_run")
 TRAINED = DRIVE / RUN / "vitruvius_lora"
 if not (TRAINED / "adapter_model.safetensors").exists():
     raise SystemExit(f"I do not find the trained Vitruvius in {TRAINED}. Is this the Google account you trained him with?")
 PLACE = DRIVE / "library"
 PLACE.mkdir(parents=True, exist_ok=True)
-print("Found him. Results go to", PLACE)"""),
+print("Found him:", RUN + ". Results go to", PLACE)"""),
 ("code", LOAD[1].replace("#@title 3. Load the model (a few minutes)", "#@title 3. Wake him (a few minutes)") + """
 
 # The layers above are empty. Now what he learned is put into them.
@@ -61,7 +63,7 @@ def ask(messages, most=1500):
     return tokenizer.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True).strip()"""),
 ("code", """#@title 4. The exam with the library open (once; it is saved as it goes)
 sit_the_exam = True #@param {type:"boolean"}
-file = PLACE / f"after_{library.VERSION}.jsonl"
+file = PLACE / f"after_{library.VERSION}.jsonl" if RUN == "second_run" else DRIVE / RUN / "after.jsonl"      # the third run has already sat it
 done = {json.loads(l)["id"] for l in file.read_text(encoding="utf-8").splitlines()} if file.exists() else set()
 todo = [q for q in helpers.questions() if q["id"] not in done]
 if sit_the_exam:
@@ -71,7 +73,8 @@ if sit_the_exam:
         print(f"\\r{len(done) + n} of {len(done) + len(todo)}", end="")
     print()
     print(helpers.compare(PLACE / f"report_{library.VERSION}.md", "Vitruvius with his library",
-        [("Untrained", DRIVE / RUN / "before.jsonl"), ("Trained, from memory", DRIVE / RUN / "after.jsonl"), ("Trained, with his library", file)]))
+        [("Untrained", DRIVE / "second_run/before.jsonl"), ("Second run, from memory", DRIVE / "second_run/after.jsonl"),
+         ("Second run, with his library", PLACE / "after_1.jsonl")] + ([("Third run, with his library", file)] if RUN != "second_run" else [])))
     print("The whole report, with every answer:", PLACE / f"report_{library.VERSION}.md")
 else: print("Left for another day.")"""),
 ("code", """#@title 5. Talk to him. Write, then press the round button on the left
