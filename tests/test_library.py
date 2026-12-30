@@ -36,6 +36,10 @@ class Library(unittest.TestCase):
         found = '\n'.join(library.faults(bad))
         for word in ('create_lava', 'land_percent', 'number_of_objects', 'can-train', 'xsKillUnit', 'You deny `create_terrain`'): self.assertIn(word, found)
 
+    def test_comparisons_and_open_ifs(self):
+        found = '\n'.join(library.faults('```per\n(defrule\n (current-age-time 5 0)\n (game-time >= 300)\n=>\n (do-nothing)\n)\n```\n```rms\n<LAND_GENERATION>\nif TINY_MAP\nbase_terrain GRASS\n```'))
+        self.assertIn('(current-age-time compareOp Value)', found); self.assertNotIn('game-time >=', found); self.assertIn('write `endif`', found)
+
     def test_he_mends_and_the_best_attempt_is_kept(self):
         said = []
         def ask(messages):

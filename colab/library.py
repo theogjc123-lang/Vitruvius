@@ -365,6 +365,8 @@ def rms_faults(code):
         elif level == 'misplaced':
             word = msg.split()[0].lower()
             if word in names(): msg = f"`{word}` does not belong in {msg.split(' in ')[-1]}: take that line out. " + names()[word][1].split('. ')[1] + '.'
+        elif msg.endswith(' is never closed') and msg.split()[0] in ('if', 'start_random'):
+            msg = f"the `{msg.split()[0]}` is never closed: write `{'endif' if msg.startswith('if') else 'end_random'}` on a line of its own, after the last thing that depends on it"
         out.append(f'Line {line}: {msg}')
     if whole:
         bare = re.sub(r'/\*.*?\*/', ' ', code, flags=re.S)
@@ -374,12 +376,23 @@ def rms_faults(code):
     return out
 
 
+@functools.lru_cache(None)
+def parameters():
+    return {r['command']: r['parameters'].split() for r in rows('knowledge/ai/commands.csv')}
+
+
 def per_faults(code):
     text = re.sub(r'"[^"\n]*"', '""', re.sub(r';[^\n]*', '', code))
     out, table = [], names()
     if text.count('(') != text.count(')'): out.append(f"{text.count('(')} opening brackets but {text.count(')')} closing ones")
     for body in re.split(r'\(\s*defrule\b', text)[1:]:
         if '=>' not in body: out.append('a rule has no `=>` between its conditions and its actions')
+    for w, given in re.findall(r'\(\s*([a-z][\w-]*)((?:\s+[^\s()]+)*)\s*\)', text):
+        form = parameters().get(w, [])
+        if form.count('compareOp') == 1 and len(given.split()) == len(form):
+            sign = given.split()[form.index('compareOp')]
+            if not re.fullmatch(r'[a-z]*:?(?:[<>]=?|[!=]=|=|less-than|less-or-equal|greater-than|greater-or-equal|equal|not-equal)', sign): out.append(f"`({w}{given})` is not right: the form is `({w} {' '.join(form)})`, for example with `>=` in the place of compareOp")
+        elif form.count('compareOp') == 1 and given.strip(): out.append(f"`({w}{given})` has {len(given.split())} values, but the form is `({w} {' '.join(form)})`")
     own = set(re.findall(r'\(\s*defconst\s+([\w-]+)', text))
     for w in dict.fromkeys(re.findall(r'\(\s*([a-zA-Z][\w-]*)', text)):
         if w not in table and w not in WORDS_OF_AI:
