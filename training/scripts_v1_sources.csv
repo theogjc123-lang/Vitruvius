@@ -1,0 +1,32 @@
+line,script,author_named_in_file,characters,sha256_of_script
+1,per/Jadwiga-scn2 player 7.per,Lord Basse,25629,1c1a938f4aa77d03d687298751c7df7cb134f5d92c051746bc088a7ba11709b7
+2,per/Jadwiga-scn3 player 2.per,Lord Basse,18868,6256ab01c2705d96caeb8ab4af3d786716649c2708d8368f6d1a38fcfdea27ab
+3,per/Jadwiga-scn3 player 4.per,Lord Basse,10638,0081359bb3260ccc785948fedb8e5583d0610cbb368d3614eca06581e2cef5bb
+4,per/Jadwiga-scn3 player 5.per,Lord Basse,784,8ddb25a111a94ed9c5dec7f2cfae57380994ebccd3c7d5f5be8be9ddafce071b
+5,per/Jadwiga-scn3 player 6.per,,1580,683bf992a92e6bba3c2e7454a206157909adb10c160e7522e16cc70c9610f7dd
+6,per/Jadwiga-scn4 player 2.per,Lord Basse,24496,56eb68362aa07f7a1f976bd5acbe8b0157e65c82ef227ca52085528248eab444
+7,per/Jadwiga-scn4 player 3.per,Lord Basse,2234,b218e1a8ecb89be2d85ef92adf4c647eabdf36ca23baeaeaa5a439dd428ded0b
+8,per/Jadwiga-scn4 player 5.per,Lord Basse,1761,c1285655d19088c89c4d0e82d6fa978486fc19ab8c05044c9f535974d7e6e6e6
+9,per/Jadwiga-scn4 player 6.per,Lord Basse,23492,2513e4f7450412db240ceb7c9fbc00470c8a0ac5b5094df285a414dc235ecf42
+10,per/Jadwiga-scn4 player 7.per,"Bassi, edited by Lord Basse",1536,25e5417bf4924229d341e9cb55ede5c857397dedbb598c3b7d86b12a959a55c7
+11,per/Jadwiga-scn5 player 2.per,,1765,775c318b80ea54a5c2c77aa68bbead756f8241d0f8ee4b620a8f976457e730e3
+12,per/Jadwiga-scn5 player 3.per,Lord Basse,25672,2d49ea719c2765b01e066329e5a45630cabd75e4221cd2ab5d6bd5129e13c6be
+13,per/Jadwiga-scn5 player 4.per,Lord Basse,26915,8bfb9ebb4324a5f7971b9dde7fc6c70bed122728afa1b5b9cc733abad486f92d
+14,per/Jadwiga-scn5 player 6.per,Lord Basse,26214,efb0c7e79e85cd7b38ac9388dfb5e9258d8bf53546ed70deefaac4c73966fa41
+15,per/Jadwiga-scn5 player 7.per,Lord Basse,27925,9b6cbd84107c7480b6b0a9f1598116e91df96366deb6a30541ea825032cd403b
+16,per/Jadwiga-scn5 player 8.per,Lord Basse,18295,5ff97d71f5ed9ce2b598a707bc3ad239c401030d080859ced966e8e82c9c485a
+17,per/Jadwiga-scn6 player 2.per,,1459,36c5906b0b0fb603576cbb70b964a6a7f39b37bab4bcca253598cfe730481d14
+18,per/Jadwiga-scn6 player 3.per,Lord Basse,9045,5db9bd13a929db3dd4d3b5c0a190f87590d4c40f76ce5d6982fed5b78a9b3975
+19,per/Jadwiga-scn6 player 4.per,Lord Basse,2482,6194582787dec336204325695eebdde3ccfb13ad0229967f18c687a629767757
+19,per/Jadwiga-scn6 player 6.per,Lord Basse,2498,14c4d8e18a2aaaa2c2e950d2c1f1aed5c717768f31452aead39a37c64659f43c
+19,per/Jadwiga-scn6 player 7.per,Lord Basse,2482,bfbad7c6ba992c5ff38ceadd40ffa30aa3ad44f7062edaa4c7f864deaf292c78
+20,per/Jadwiga-scn6 player 5.per,Lord Basse,2486,f8a041af96cea3fc2eae79baf7a7cf839696c45ba4b0ef900fc9088e5a0ff37e
+21,per/Jadwiga-scn6 player 8.per,Lord Basse,23859,4bb152e0c5e06254ddf19981b1def670add92ea6a47ed8e7eca4494cbde9216e
+22,xs/aoe2tetris-main/xs-scripts/tetris.xs,,61934,27ffaf570f72a712b6791021b5625511f93155c1e5b72894a77b6a89367bf532
+23,xs/AOE2SuperXS-main/AlltechFunctionROR.xs,,82102,6c62dba51b4ace8bf9ded1a98f7361a68dafd919161605be45a6a9213a9b1c68
+23,xs/AOE2SuperXS-main/RORTest.xs,,202,285d0a5e53f0e0e2dfcc4246253faf8d0f78f649e3f6fa5e28861d58346b4e38
+24,xs/AOE2SuperXS-main/Bannerlord.xs,,2888,ed594f02e6ddd062e069474c0cc643b712fe330dcd288b50976540c419b7f1de
+25,Tools/xs-check-main/test_xs/xslc_core.xs,,8307,86d83d6d9a82652c829c983d04be63f45a5e9e5e27ff771072bdfb7ad40d7444
+25,Tools/xs-check-main/test_xs/starter.xs,,1409,5f85e5b943677f9af2c58ca52934a6a901beb99b08f87563aa3f4a915292fd81
+26,Tools/adex-master/xs/adex/DEButtonSlot.xs,Anton Yashchenko,5013,6f8dbecccc26b3b681ebb136f8c6a939a6d91d5baa9da98261911b728578d90e
+27,Tools/adex-master/xs/adex/DEUnitTrait.xs,Anton Yashchenko,7330,f775949fb1d4706cfb1aa6491b15d8fa0baf5388dbe684dea998ad9ee61f3d09

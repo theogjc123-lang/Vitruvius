@@ -1,0 +1,60 @@
+"""Write reading/: every lesson as an ordinary page that wraps on a phone. For people, not for training.
+
+    python3 scripts/make_reading_copy.py
+
+Long maps and scripts are replaced here by a note of their length; they are whole in training/*.jsonl.
+"""
+import json, re, shutil
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT, PAGE, LONG = ROOT / "reading", 60_000, 3_000
+TITLES = {"vitruvius_v1": "Facts: units, technologies, terrain, commands", "manners_v1": "Manners: how he treats people",
+          "restored_v1": "Old lessons, mended", "files_v1": "File types and converters", "projects_v1": "Projects of several files",
+          "techniques_v1": "Techniques", "sieges_v1": "Sieges and fortification", "erudition_v1": "Erudition: the ancients on war",
+          "maps_v1": "Whole maps", "maps_long_v1": "Whole maps, the longest", "scripts_v1": "Whole AI and XS files",
+          "vitruvius_v2_filetypes": "File types, the first lessons"}
+
+
+def shorten(text):
+    def note(m):
+        body = m[3]
+        return m[0] if len(body) <= LONG else f"> *[{'Map' if m[2] == 'rms' else 'File'} of {len(body):,} characters, whole in the lesson itself.]*"
+    return re.sub(r"^(`{3,})(\w*)\n(.*?)\n\1$", note, text, flags=re.S | re.M)
+
+
+def page(n, talk):
+    out = [f"### {n}"]
+    for turn in talk:
+        text = shorten(turn["parts"][0]["text"])
+        if turn["role"] == "user":
+            out.append("\n".join(("> " + line).rstrip() for line in ("**They ask:** " + text).split("\n")))
+        else:
+            out.append("**Vitruvius:** " + text)
+    return "\n\n".join(out) + "\n\n---\n\n"
+
+
+if __name__ == "__main__":
+    shutil.rmtree(OUT, ignore_errors=True)
+    OUT.mkdir()
+    index, total = [], 0
+    for f in sorted((ROOT / "training").glob("*.jsonl"), key=lambda f: (list(TITLES).index(f.stem) if f.stem in TITLES else 99)):
+        lessons = [json.loads(l)["contents"] for l in f.read_text(encoding="utf-8").splitlines()]
+        total += len(lessons)
+        pages = [[]]
+        for n, talk in enumerate(lessons, 1):
+            text = page(n, talk)
+            if pages[-1] and sum(len(t) for _, t in pages[-1]) + len(text) > PAGE:
+                pages.append([])
+            pages[-1].append((n, text))
+        title = TITLES.get(f.stem, f.stem)
+        index.append(f"\n## {title}\n\n{len(lessons):,} lessons.\n")
+        for i, made in enumerate(pages, 1):
+            name = f"{f.stem}_{i:02}.md"
+            link = f"[Next page]({f.stem}_{i + 1:02}.md)" if i < len(pages) else "[Back to the list](README.md)"
+            (OUT / name).write_text(f"# {title}, page {i} of {len(pages)}\n\n" + "".join(t for _, t in made) + link + "\n", encoding="utf-8")
+            index.append(f"- [Lessons {made[0][0]} to {made[-1][0]}]({name})")
+    (OUT / "README.md").write_text(f"# The lessons of Vitruvius, for reading\n\nAll {total:,} lessons, as pages that fit a phone. "
+                                   "Where a map or script is long, its length is noted here and the whole of it is in the lesson.\n"
+                                   + "\n".join(index) + "\n", encoding="utf-8")
+    print(total, "lessons,", len(list(OUT.glob("*.md"))) - 1, "pages")
