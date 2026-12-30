@@ -1,0 +1,1239 @@
+id,name,game_mode,versions,ai_name,class,building,age,civilization,notes
+4,Bowman,chronicles,,archer,archery-class (900),Archery Range,2,,
+5,Gastraphetoros,chronicles,,hand-cannoneer,archery-cannon-class (944),Archery Range,4,Athenians,Requires Flaming Arrows
+6,Elite Skirmisher,chronicles,,elite-skirmisher,archery-class (900),Archery Range,3,,
+7,Skirmisher,chronicles,,skirmisher,archery-class (900),Archery Range,2,,
+10,Archery Range (Classical Age),chronicles,,,building-class (903),Buildings,3,,
+12,Barracks (Archaic Age),chronicles,,barracks,building-class (903),Buildings,1,,
+14,Archery Range (Imperial Age),chronicles,,,building-class (903),Buildings,4,,
+18,Blacksmith (Classical Age),chronicles,,,building-class (903),Buildings,3,,
+19,Blacksmith (Imperial Age),chronicles,,,building-class (903),Buildings,4,,
+20,Barracks (Imperial Age),chronicles,,,building-class (903),Buildings,4,,
+24,Laminated Bowman,chronicles,,crossbowman,archery-class (900),Archery Range,3,,
+30,Temple (Civic Age),chronicles,,,building-class (903),Buildings,3,,"The Civic Age tech upgrades the temple to this unit, but it's not available until Classical Age."
+31,"Temple (Classical Age, Upgraded)",chronicles,,,building-class (903),Buildings,3,,The Classical Age tech upgrades the temple to this unit.
+32,Temple (Imperial Age),chronicles,,,building-class (903),Buildings,4,,
+35,Battering Ram,chronicles,,battering-ram,siege-weapon-class (913),Siege Workshop,3,,
+38,Lancer,chronicles,,knight,cavalry-class (912),Stable,3,,
+39,Cavalry Archer,chronicles,,cavalry-archer,cavalry-archer-class (936),Archery Range,3,,
+42,Palintonon (Unpacked),chronicles,,,unpacked-trebuchet-class (954),Fort,4,,Can be counted with trebuchet-set
+49,Siege Workshop,chronicles,,siege-workshop,building-class (903),Buildings,3,,
+50,Farm,chronicles,,farm,farm-class (949),Buildings,1,,
+56,Fisherman (Male),chronicles,,,villager-class (904),Town Center,1,,Can be counted with villager-fisherman
+57,Fisherman (Female),chronicles,,,villager-class (904),Town Center,1,,Can be counted with villager-fisherman
+63,Fortified Gate (Ascending Closed),chronicles,,,gate-class (939),Buildings,3,,
+64,Gate (Ascending Closed),chronicles,,gate-ascending-closed,gate-class (939),Buildings,2,,
+67,Fortified Gate (Ascending Open),chronicles,,,gate-class (939),Buildings,3,,
+68,Mill (Archaic Age),chronicles,,mill,building-class (903),Buildings,1,,
+70,House (Archaic Age),chronicles,,house,building-class (903),Buildings,1,,
+71,Town Center (Civic Age),chronicles,,,building-class (903),Buildings,2,,For TC foundations use town-center-foundation (ID 621)
+72,Palisade Wall,chronicles,,palisade-wall,wall-class (927),Buildings,1,,
+74,Levy,chronicles,,militiaman,infantry-class (906),Barracks,1,,
+75,Maceman,chronicles,,man-at-arms,infantry-class (906),Barracks,2,,
+77,Swordsman,chronicles,,long-swordsman,infantry-class (906),Barracks,3,,
+78,Gate (Ascending Open),chronicles,,gate-ascending-open,gate-class (939),Buildings,2,,
+79,Watch Tower,chronicles,,watch-tower,tower-class (952),Buildings,2,,
+80,Fortified Gate (Ascending Endpieces),chronicles,,,gate-class (939),Buildings,3,,Each gate has two endpieces that are adjacent to the main gate object.
+81,Gate (Ascending Endpieces),chronicles,,,gate-class (939),Buildings,2,,Each gate has two endpieces that are adjacent to the main gate object.
+82,Fort,chronicles,,castle,building-class (903),Buildings,3,,
+83,Villager (Male),chronicles,,villager,villager-class (904),Town Center,1,,"Can be counted with villager-base, which will only include attacking villagers or villagers never assigned to a task"
+84,Market (Civic Age),chronicles,,market,building-class (903),Buildings,2,,
+85,Fortified Gate (Descending Closed),chronicles,,,gate-class (939),Buildings,3,,
+86,Stable (Classical Age),chronicles,,,building-class (903),Buildings,3,,
+87,Archery Range (Civic Age),chronicles,,archery-range,building-class (903),Buildings,2,,
+88,Gate (Descending Closed),chronicles,,gate-descending-closed,gate-class (939),Buildings,2,,
+90,Fortified Gate (Descending Open),chronicles,,,gate-class (939),Buildings,3,,
+91,Gate (Descending Open),chronicles,,,gate-class (939),Buildings,2,,gate-descending-open is incorrectly defined in UserPatchConst.per as 99 instead of 91
+92,Fortified Gate (Descending Endpieces),chronicles,,,gate-class (939),Buildings,3,,Each gate has two endpieces that are adjacent to the main gate object.
+93,Spearman,chronicles,,spearman,infantry-class (906),Barracks,2,,
+95,Gate (Descending Endpieces),chronicles,,,gate-class (939),Buildings,2,,Each gate has two endpieces that are adjacent to the main gate object.
+101,Stable (Civic Age),chronicles,,stable,building-class (903),Buildings,2,,
+103,Blacksmith (Civic Age),chronicles,,blacksmith,building-class (903),Buildings,2,,
+104,"Temple (Archaic Age, Base)",chronicles,,monastery,building-class (903),Buildings,3,,
+109,Town Center (Archaic Age),chronicles,,town-center,building-class (903),Buildings,1,,For TC foundations use town-center-foundation (ID 621)
+116,Market (Classical Age),chronicles,,,building-class (903),Buildings,3,,
+117,Stone Wall,chronicles,,stone-wall,wall-class (927),Buildings,2,,
+118,Builder (Male),chronicles,,,villager-class (904),Town Center,1,,Can be counted with villager-builder
+120,Forager (Male),chronicles,,,villager-class (904),Town Center,1,,Can be counted with villager-forager
+122,Hunter (Male),chronicles,,,villager-class (904),Town Center,1,,Can be counted with villager-hunter
+123,Lumberjack (Male),chronicles,,,villager-class (904),Town Center,1,,Can be counted with villager-wood
+124,Stone Miner (Male),chronicles,,,villager-class (904),Town Center,1,,Can be counted with villager-stone
+125,Priestess,chronicles,,monk,monastery-class (918),Temple,3,,Can be counted with monk-set
+128,Trade Cart (Empty),chronicles,,trade-cart,trade-cart-class (919),Market,2,,"trade-cart is defined as ID 128, but it also counts full trade carts (ID 204)"
+129,Mill (Civic Age),chronicles,,,building-class (903),Buildings,2,,
+130,Mill (Classical Age),chronicles,,,building-class (903),Buildings,3,,
+131,Mill (Imperial Age),chronicles,,,building-class (903),Buildings,4,,
+132,Barracks (Classical Age),chronicles,,,building-class (903),Buildings,3,,
+137,Market (Imperial Age),chronicles,,,building-class (903),Buildings,4,,
+141,Town Center (Classical Age),chronicles,,,building-class (903),Buildings,3,,For TC foundations use town-center-foundation (ID 621)
+142,Town Center (Imperial Age),chronicles,,,building-class (903),Buildings,4,,For TC foundations use town-center-foundation (ID 621)
+153,Stable (Imperial Age),chronicles,,,building-class (903),Buildings,4,,
+155,Fortified Wall,chronicles,,fortified-wall,wall-class (927),Buildings,3,,
+156,Repairer (Male),chronicles,,,villager-class (904),Town Center,1,,Can be counted with villager-repairer
+199,Fish Trap,chronicles,,fish-trap,farm-class (949),Buildings,2,,
+204,Trade Cart (Full),chronicles,,trade-cart,trade-cart-class (919),Market,2,,"trade-cart is defined as ID 128, but it works for both carts"
+209,Academy (Classical Age),chronicles,,university,building-class (903),Buildings,3,,
+210,Academy (Imperial Age),chronicles,,,building-class (903),Buildings,3,,
+212,Builder (Female),chronicles,,,villager-class (904),Town Center,1,,Can be counted with villager-builder
+214,Farmer (Female),chronicles,,,villager-class (904),Town Center,1,,Can be counted with villager-farmer
+216,Hunter (Female),chronicles,,,villager-class (904),Town Center,1,,Can be counted with villager-hunter
+218,Lumberjack (Female),chronicles,,,villager-class (904),Town Center,1,,Can be counted with villager-wood
+220,Stone Miner (Female),chronicles,,,villager-class (904),Town Center,1,,Can be counted with villager-stone
+222,Repairer (Female),chronicles,,,villager-class (904),Town Center,1,,Can be counted with villager-repairer
+234,Guard Tower,chronicles,,guard-tower,tower-class (952),Buildings,3,,
+235,Bastion,chronicles,,keep,tower-class (952),Buildings,4,,
+259,Farmer (Male),chronicles,,,villager-class (904),Town Center,1,,Can be counted with villager-farmer
+276,Wonder,chronicles,,wonder,building-class (903),Buildings,4,,
+279,Scorpion,chronicles,,scorpion,scorpion-class (955),Siege Workshop,3,,
+280,Mangonel,chronicles,,mangonel,siege-weapon-class (913),Siege Workshop,3,,
+283,Shock Cavalry,chronicles,,cavalier,cavalry-class (912),Stable,4,,
+286,Priestess with Relic,chronicles,,,monk-with-relic-class (943),Temple,3,,Priestesses change to this unit ID when carrying relics
+293,Villager (Female),chronicles,,,villager-class (904),Town Center,1,,"Can be counted with villager-base, which will only include attacking villagers or villagers never assigned to a task"
+331,Palintonon (Packed),chronicles,,trebuchet,packed-trebuchet-class (951),Fort,4,,
+354,Forager (Female),chronicles,,,villager-class (904),Town Center,1,,Can be counted with villager-forager
+358,Guardsman,chronicles,,pikeman,infantry-class (906),Barracks,3,,
+359,Elite Guardsman,chronicles,,halberdier,infantry-class (906),Barracks,4,,
+422,Capped Ram,chronicles,,capped-ram,siege-weapon-class (913),Siege Workshop,4,,
+441,Raider,chronicles,,hussar,scout-cavalry-class (947),Stable,4,,Starting raiders in scenarios are cavalry-class
+448,Scout Cavalry,chronicles,,scout-cavalry,scout-cavalry-class (947),Stable,2,,
+463,House (Civic Age),chronicles,,,building-class (903),Buildings,2,,
+464,House (Classical Age),chronicles,,,building-class (903),Buildings,3,,
+465,House (Imperial Age),chronicles,,,building-class (903),Buildings,4,,
+474,Heavy Cavalry Archer,chronicles,,heavy-cavalry-archer,cavalry-archer-class (936),Archery Range,4,,
+481,"Town Center (Annex 1, Classical Age)",chronicles,,,building-class (903),Buildings,3,,"This is the graphics of the main part of the TC. This graphic is stacked on top of the main TC object. It is located offset of the main TC object by (1, -1), i.e. one tile north."
+482,"Town Center (Annex 2, Classical Age)",chronicles,,,building-class (903),Buildings,3,,"This is the graphics of the pillers supporting the left and right sides of the TC. The graphics are stacked on top of the main TC object. It is located offset of the main TC object by (-1, 0), i.e. 1 tile SW."
+483,"Town Center (Annex 3, Classical Age)",chronicles,,,building-class (903),Buildings,3,,"This is the graphics of the left and right sides of the TC. The graphics are stacked on top of the main TC object. It is located offset of the main TC object by (-1, 1), i.e. 1 tile south."
+487,Gate (Ascending Foundation),chronicles,,"gate, / gate-ascending",gate-class (939),Buildings,2,,
+488,Fortified Gate (Ascending Foundation),chronicles,,,gate-class (939),Buildings,3,,
+490,Gate (Descending Foundation),chronicles,,gate-descending,gate-class (939),Buildings,2,,
+491,Fortified Gate (Descending Foundation),chronicles,,,gate-class (939),Buildings,3,,
+492,Recurve Bowman,chronicles,,arbalest,archery-class (900),Archery Range,4,,
+498,Barracks (Civic Age),chronicles,,,building-class (903),Buildings,2,,
+542,Heavy Scorpion,chronicles,,heavy-scorpion,scorpion-class (955),Siege Workshop,4,,
+546,Light Cavalry,chronicles,,light-cavalry,scout-cavalry-class (947),Stable,3,,Starting light cavalry in scenarios are cavalry-class
+548,Siege Ram,chronicles,,siege-ram,siege-weapon-class (913),Siege Workshop,4,,
+550,Onager (non-WK),chronicles,,onager,siege-weapon-class (913),Siege Workshop,4,,
+562,Lumber Camp (Archaic Age),chronicles,,lumber-camp,building-class (903),Buildings,1,,
+563,Lumber Camp (Civic Age),chronicles,,,building-class (903),Buildings,2,,
+564,Lumber Camp (Classical Age),chronicles,,,building-class (903),Buildings,3,,
+565,Lumber Camp (Imperial Age),chronicles,,,building-class (903),Buildings,4,,
+567,Paragon,chronicles,,champion,infantry-class (906),Barracks,4,,
+569,Imperial Cavalry,chronicles,,paladin,cavalry-class (912),Stable,4,,
+579,Gold Miner (Male),chronicles,,,villager-class (904),Town Center,1,,Can be counted with villager-gold
+581,Gold Miner (Female),chronicles,,,villager-class (904),Town Center,1,,Can be counted with villager-gold
+584,Mining Camp (Archaic Age),chronicles,,mining-camp,building-class (903),Buildings,1,,
+585,Mining Camp (Civic Age),chronicles,,,building-class (903),Buildings,2,,
+586,Mining Camp (Classical Age),chronicles,,,building-class (903),Buildings,3,,
+587,Mining Camp (Imperial Age),chronicles,,,building-class (903),Buildings,4,,
+588,Siege Onager,chronicles,,siege-onager,siege-weapon-class (913),Siege Workshop,4,,
+590,Shepherd (Female),chronicles,,,villager-class (904),Town Center,1,,Can be counted with villager-shepherd
+592,Shepherd (Male),chronicles,,,villager-class (904),Town Center,1,,Can be counted with villager-shepherd
+598,Outpost,chronicles,,outpost,building-class (903),Buildings,1,,
+611,"Town Center (Annex 1, Imperial Age)",chronicles,,,building-class (903),Buildings,4,,"This is the graphics of the main part of the TC. This graphic is stacked on top of the main TC object. It is located offset of the main TC object by (1, -1), i.e. one tile north."
+612,"Town Center (Annex 2, Classical Age)",chronicles,,,building-class (903),Buildings,1,,"This is the graphics of the pillers supporting the left and right sides of the TC. The graphics are stacked on top of the main TC object. It is located offset of the main TC object by (-1, 0), i.e. 1 tile SW."
+613,"Town Center (Annex 3, Imperial Age)",chronicles,,,building-class (903),Buildings,4,,"This is the graphics of the left and right sides of the TC. The graphics are stacked on top of the main TC object. It is located offset of the main TC object by (-1, 1), i.e. 1 tile south."
+614,"Town Center (Annex 1, Civic Age)",chronicles,,,building-class (903),Buildings,2,,"This is the graphics of the main part of the TC. This graphic is stacked on top of the main TC object. It is located offset of the main TC object by (1, -1), i.e. one tile north."
+615,"Town Center (Annex 2, Civic Age)",chronicles,,,building-class (903),Buildings,2,,"This is the graphics of the pillers supporting the left and right sides of the TC. The graphics are stacked on top of the main TC object. It is located offset of the main TC object by (-1, 0), i.e. 1 tile SW."
+616,"Town Center (Annex 3, Civic Age)",chronicles,,,building-class (903),Buildings,2,,"This is the graphics of the left and right sides of the TC. The graphics are stacked on top of the main TC object. It is located offset of the main TC object by (-1, 1), i.e. 1 tile south."
+618,"Town Center (Annex 1, Archaic Age)",chronicles,,,building-class (903),Buildings,1,,"This is the graphics of the main part of the TC. This graphic is stacked on top of the main TC object. It is located offset of the main TC object by (1, -1), i.e. one tile north."
+619,"Town Center (Annex 2, Archaic Age)",chronicles,,,building-class (903),Buildings,1,,"This is the graphics of the pillers supporting the left and right sides of the TC. The graphics are stacked on top of the main TC object. It is located offset of the main TC object by (-1, 0), i.e. 1 tile SW."
+620,"Town Center (Annex 3, Archaic Age)",chronicles,,,building-class (903),Buildings,1,,"This is the graphics of the left and right sides of the TC. The graphics are stacked on top of the main TC object. It is located offset of the main TC object by (-1, 1), i.e. 1 tile south."
+621,Town Center (Foundation),chronicles,,town-center-foundation,building-class (903),Buildings,1,,
+659,Gate (Horizontal Closed),chronicles,,gate-horizontal-closed,gate-class (939),Buildings,2,,
+660,Fortified Gate (Horizontal Closed),chronicles,,,gate-class (939),Buildings,3,,
+661,Gate (Horizontal Open),chronicles,,gate-horizontal-open,gate-class (939),Buildings,2,,
+662,Fortified Gate (Horizontal Open),chronicles,,,gate-class (939),Buildings,3,,
+663,Gate (Horizontal Endpieces),chronicles,,gate-horizontal-open,gate-class (939),Buildings,2,,Each gate has two endpieces that are adjacent to the main gate object.
+664,Fortified Gate (Horizontal Endpieces),chronicles,,,gate-class (939),Buildings,3,,Each gate has two endpieces that are adjacent to the main gate object.
+665,Gate (Horizontal Foundation),chronicles,,gate-horizontal,gate-class (939),Buildings,2,,
+666,Fortified Gate (Horizontal Foundation),chronicles,,,gate-class (939),Buildings,3,,
+667,Gate (Vertical Closed),chronicles,,gate-vertical-closed,gate-class (939),Buildings,2,,
+668,Fortified Gate (Vertical Closed),chronicles,,,gate-class (939),Buildings,3,,
+669,Gate (Vertical Open),chronicles,,gate-vertical-open,gate-class (939),Buildings,2,,
+670,Fortified Gate (Vertical Open),chronicles,,,gate-class (939),Buildings,3,,
+672,Fortified Gate (Vertical Endpieces),chronicles,,,gate-class (939),Buildings,3,,Each gate has two endpieces that are adjacent to the main gate object.
+673,Gate (Vertical Endpieces),chronicles,,gate-vertical-open,gate-class (939),Buildings,2,,Each gate has two endpieces that are adjacent to the main gate object.
+673,Gate (Vertical Foundation),chronicles,,gate-vertical,gate-class (939),Buildings,2,,
+674,Fortified Gate (Vertical Foundation),chronicles,,,gate-class (939),Buildings,3,,
+789,Palisade Gate (Ascending Closed),chronicles,,,gate-class (939),Buildings,1,,
+790,Palisade Gate (Ascending Open),chronicles,,,gate-class (939),Buildings,1,,
+791,Palisade Gate (Ascending Endpieces),chronicles,,,gate-class (939),Buildings,1,,Each gate has two endpieces that are adjacent to the main gate object.
+792,Palisade Gate (Ascending Foundation),chronicles,,,gate-class (939),Buildings,1,,
+793,Palisade Gate (Descending Closed),chronicles,,,gate-class (939),Buildings,1,,
+794,Palisade Gate (Descending Open),chronicles,,,gate-class (939),Buildings,1,,
+795,Palisade Gate (Descending Endpieces),chronicles,,,gate-class (939),Buildings,1,,Each gate has two endpieces that are adjacent to the main gate object.
+796,Palisade Gate (Descending Foundation),chronicles,,,gate-class (939),Buildings,1,,
+797,Palisade Gate (Horizontal Closed),chronicles,,,gate-class (939),Buildings,1,,
+798,Palisade Gate (Horizontal Open),chronicles,,,gate-class (939),Buildings,1,,
+799,Palisade Gate (Horizontal Endpieces),chronicles,,,gate-class (939),Buildings,1,,Each gate has two endpieces that are adjacent to the main gate object.
+800,Palisade Gate (Horizontal Foundation),chronicles,,,gate-class (939),Buildings,1,,
+801,Palisade Gate (Vertical Closed),chronicles,,,gate-class (939),Buildings,1,,
+802,Palisade Gate (Vertical Open),chronicles,,,gate-class (939),Buildings,1,,
+803,Palisade Gate (Vertical Endpieces),chronicles,,,gate-class (939),Buildings,1,,Each gate has two endpieces that are adjacent to the main gate object.
+804,Palisade Gate (Vertical Foundation),chronicles,,,gate-class (939),Buildings,1,,
+826,Monument,chronicles,,,monument-class (901),Buildings,1,,
+1105,Siege Tower,chronicles,,,siege-weapon-class (913),Siege Workshop,3,,cmdid 12 is cmdid-siege-tower. cmdid-siege-tower must be defined in your AI script before it can be used.
+1258,Battering Ram (Civic),chronicles,,feudal-battering-ram,siege-weapon-class (913),Siege Workshop,2,,"In DE, this unit ID is now the base unit for ALL civs. ID 35 is an upgrade."
+2101,Immortal,chronicles,,,infantry-class (906),Fort,3,Achaemenids,
+2102,Elite Immortal,chronicles,,,infantry-class (906),Fort,4,Achaemenids,
+2104,Strategos,chronicles,,,infantry-class (906),Fort,3,Athenians,
+2105,Elite Strategos,chronicles,,,infantry-class (906),Fort,4,Athenians,
+2107,Hippeus,chronicles,,,infantry-class (906),Fort,3,Spartans,
+2108,Elite Hippeus,chronicles,,,infantry-class (906),Fort,4,Spartans,
+2110,Hoplite,chronicles,,,infantry-class (906),Barracks,3,,
+2111,Elite Hoplite,chronicles,,,infantry-class (906),Barracks,4,,
+2117,Shipyard (Imperial Age),chronicles,,,building-class (903),Buildings,4,,
+2118,Shipyard (Classical Age),chronicles,,,building-class (903),Buildings,3,,
+2119,Shipyard (Civic Age),chronicles,,paphos-shipyard,building-class (903),Buildings,2,,
+2123,Lembos,chronicles,,,warship-class (922),Shipyard,1,,
+2124,War Lembos,chronicles,,,warship-class (922),Shipyard,2,,
+2125,Heavy Lembos,chronicles,,,warship-class (922),Shipyard,3,,
+2126,Elite Lembos,chronicles,,,warship-class (922),Shipyard,4,,
+2127,Monoreme,chronicles,,,warship-class (922),Shipyard,2,,
+2128,Bireme,chronicles,,,warship-class (922),Shipyard,3,,
+2129,Trireme,chronicles,,,warship-class (922),Shipyard,4,,
+2130,Galley (Antiquity),chronicles,,,warship-class (922),Shipyard,2,,
+2131,War Galley (Antiquity),chronicles,,,warship-class (922),Shipyard,3,,
+2132,Elite Galley,chronicles,,,warship-class (922),Shipyard,4,,
+2133,Incendiary Raft,chronicles,,,warship-class (922),Shipyard,2,,
+2134,Incendiary Ship,chronicles,,,warship-class (922),Shipyard,3,,
+2135,Heavy Incendiary Ship,chronicles,,,warship-class (922),Shipyard,4,,
+2138,Catapult Ship,chronicles,,,warship-class (922),Shipyard,3,,
+2139,Onager Ship,chronicles,,,warship-class (922),Shipyard,4,,
+2140,Leviathan,chronicles,,,warship-class (922),Shipyard,4,,
+2141,Port (Imperial Age),chronicles,,,building-class (903),Buildings,4,,
+2142,Port (Classical Age),chronicles,,,building-class (903),Buildings,3,,
+2143,Port (Civic Age),chronicles,,,building-class (903),Buildings,2,,
+2147,Fishing Ship (Antiquity),chronicles,,,fishing-ship-class (921),Port,1,,
+2148,Transport Ship (Antiquity),chronicles,,,transport-ship-class (920),Port,1,,
+2149,Merchant Ship,chronicles,,,trade-cog-class (902),Port,2,,
+2150,War Chariot,chronicles,,,cavalry-class (912),Stable,3,Achaemenids,
+2151,Elite War Chariot,chronicles,,,cavalry-class (912),Stable,4,Achaemenids,
+2162,Polemarch (Archaic Age),chronicles,,,infantry-class (906),,1,Spartans,
+2164,Polemarch (Civic Age),chronicles,,,infantry-class (906),,2,Spartans,
+2165,Polemarch (Classical Age),chronicles,,,infantry-class (906),,3,Spartans,
+2166,Polemarch (Imperial Age),chronicles,,,infantry-class (906),,2,Spartans,
+2167,"Polemarch (Classical Age, with Ephorate)",chronicles,,,infantry-class (906),,3,Spartans,
+2171,Oystering Ship,chronicles,,,fishing-ship-class (921),Port,1,,
+2172,Port (Archaic Age),chronicles,,paphos-port,building-class (903),Buildings,1,,
+2174,Immortal (Ranged),chronicles,,,archery-class (900),Fort,3,Achaemenids,
+2175,Elite Immortal (Ranged),chronicles,,,archery-class (900),Fort,4,Achaemenids,
+2187,Hoplite (with Xyphos),chronicles,,,infantry-class (906),Barracks,3,Spartans,"Hoplite upgrades to this unit when Xyphos is researched, not included in hoplite-line"
+2188,Elite Hoplite (with Xyphos),chronicles,,,infantry-class (906),Barracks,4,Spartans,"Elite Hoplite upgrades to this unit when Xyphos is researched, not included in hoplite-line"
+2227,Strategos (with Taxiarchs),chronicles,,,infantry-class (906),Fort,3,Athenians,Strategos upgrades to this unit when Taxiarchs is researched
+2228,Elite Strategos (with Taxiarchs),chronicles,,,infantry-class (906),Fort,4,Athenians,Elite Strategos upgrades to this unit when Taxiarchs is researched
+2275,Economic Town Center,chronicles,,,building-class (903),Buildings,2,Achaemenids,
+2276,Defensive Town Center,chronicles,,,building-class (903),Buildings,2,Achaemenids,
+2277,Military Town Center,chronicles,,,building-class (903),Buildings,2,Achaemenids,
+2333,Oyster Gatherer (Male),chronicles,,,villager-class (904),Town Center,1,,Doesn't seem to have a villager-oyster-gatherer counting option
+2334,Oyster Gatherer (Female),chronicles,,,villager-class (904),Town Center,1,,Doesn't seem to have a villager-oyster-gatherer counting option
+2382,Companion Cavalry,chronicles,,,cavalry-class (912),Fort,3,Macedonians,
+2383,Elite Companion Cavalry,chronicles,,,cavalry-class (912),Fort,4,Macedonians,
+2384,Phalangite,chronicles,,,infantry-class (906),Barracks,3,Macedonians,
+2385,Elite Phalangite,chronicles,,,infantry-class (906),Barracks,4,Macedonians,
+2386,Rhomphaia Warrior,chronicles,,,infantry-class (906),Fort,3,Thracians,
+2387,Elite Rhomphaia Warrior,chronicles,,,infantry-class (906),Fort,4,Thracians,
+2388,Pattiyodha Longbowman,chronicles,,,archery-class (900),Fort,3,Puru,
+2389,Elite Pattiyodha Longbowman,chronicles,,,archery-class (900),Fort,4,Puru,
+2390,Sannahya,chronicles,,,cavalry-class (912),Stable,3,Puru,
+2391,Elite Sannahya,chronicles,,,cavalry-class (912),Stable,4,Puru,
+2630,Whaling Ship,chronicles,,,fishing-ship-class (921),Port,1,,
+4,Bowman,return_of_rome,,archer,archery-class (900),Archery Range,2,,
+5,Chariot Archer,return_of_rome,,hand-cannoneer,cavalry-archer-class (936),Archery Range,3,,Requires Wheel
+7,Slinger,return_of_rome,,skirmisher,archery-class (900),Barracks,2,,
+8,Flying Dutchman,return_of_rome,,,warship-class (922),Other,1,,
+10,Archery Range (Bronze Age),return_of_rome,,,building-class (903),Buildings,3,,
+11,Merchant Ship,return_of_rome,,,trade-cog-class (902),Dock,3,,
+12,Barracks (Stone Age),return_of_rome,,barracks,building-class (903),Buildings,1,,
+13,Fishing Boat,return_of_rome,,fishing-ship,fishing-ship-class (921),Dock,1,,
+14,Archery Range (Iron Age),return_of_rome,,,building-class (903),Buildings,4,,
+15,Fishing Ship,return_of_rome,,,fishing-ship-class (921),Dock,3,,
+16,Discovery,return_of_rome,,,monument-class (901),Other,1,,
+17,Trade Boat,return_of_rome,,trade-cog,trade-cog-class (902),Dock,3,,
+18,Academy (Tool Age),return_of_rome,,,building-class (903),Buildings,3,,Academy ID 103 upgrades to this building in Tool Age.
+19,Academy (Bronze Age),return_of_rome,,,building-class (903),Buildings,3,,
+20,Barracks (Iron Age),return_of_rome,,,building-class (903),Buildings,4,,
+21,War Galley,return_of_rome,,war-galley,warship-class (922),Dock,3,,
+24,Improved Bowman,return_of_rome,,crossbowman,archery-class (900),Archery Range,3,,Requires Improved Bow
+25,Artifact,return_of_rome,,,monument-class (901),Other,1,,
+30,Temple (Tool Age),return_of_rome,,,building-class (903),Buildings,2,,Temple ID 104 upgrades to this building in Tool Age.
+31,Temple (Bronze Age),return_of_rome,,,building-class (903),Buildings,3,,The Bronze Age tech upgrades the temple to this unit.
+32,Temple (Iron Age),return_of_rome,,,building-class (903),Buildings,4,,
+37,Heavy Transport,return_of_rome,,,transport-ship-class (920),Dock,4,,
+38,Cavalry,return_of_rome,,knight,cavalry-class (912),Stable,3,,
+39,Horse Archer,return_of_rome,,cavalry-archer,cavalry-archer-class (936),Archery Range,4,,
+45,Dock (Stone Age),return_of_rome,,dock,building-class (903),Buildings,1,,
+47,Dock (Bronze Age),return_of_rome,,,building-class (903),Buildings,3,,
+49,Siege Workshop,return_of_rome,,siege-workshop,building-class (903),Buildings,3,,
+50,Farm,return_of_rome,,farm,farm-class (949),Buildings,1,,
+51,Dock (Iron Age),return_of_rome,,,building-class (903),Buildings,4,,
+52,Ruins,return_of_rome,,,monument-class (901),Other,1,,
+56,Fisherman (Male),return_of_rome,,,villager-class (904),Town Center,1,,Can be counted with villager-fisherman
+57,Fisherman (Female),return_of_rome,,,villager-class (904),Town Center,1,,Can be counted with villager-fisherman
+63,Fortified Gate (Ascending Closed),return_of_rome,,,gate-class (939),Buildings,4,,
+64,Medium Gate (Ascending Closed),return_of_rome,,gate-ascending-closed,gate-class (939),Buildings,3,,
+67,Fortified Gate (Ascending Open),return_of_rome,,,gate-class (939),Buildings,4,,
+68,Granary (Stone Age),return_of_rome,,mill,building-class (903),Buildings,1,,
+70,House (Stone Age),return_of_rome,,house,building-class (903),Buildings,1,,
+71,Town Center (Tool Age),return_of_rome,,,building-class (903),Buildings,2,,For TC foundations use town-center-foundation (ID 621)
+72,Small Wall,return_of_rome,,palisade-wall,wall-class (927),Buildings,2,,
+74,Short Swordsman,return_of_rome,,militiaman,infantry-class (906),Barracks,3,,
+75,Broad Swordsman,return_of_rome,,man-at-arms,infantry-class (906),Barracks,3,,
+77,Long Swordsman,return_of_rome,,long-swordsman,infantry-class (906),Barracks,4,,
+78,Medium Gate (Ascending Open),return_of_rome,,gate-ascending-open,gate-class (939),Buildings,3,,
+79,Watch Tower,return_of_rome,,watch-tower,tower-class (952),Buildings,2,,
+80,Fortified Gate (Ascending Endpieces),return_of_rome,,,gate-class (939),Buildings,4,,Each gate has two endpieces that are adjacent to the main gate object.
+81,Medium Gate (Ascending Endpieces),return_of_rome,,gate-ascending-open,gate-class (939),Buildings,3,,Each gate has two endpieces that are adjacent to the main gate object.
+83,Villager (Male),return_of_rome,,villager,villager-class (904),Town Center,1,,"Can be counted with villager-base, which will only include attacking villagers or villagers never assigned to a task"
+84,Market (Tool Age),return_of_rome,,market,building-class (903),Buildings,2,,
+85,Fortified Gate (Descending Closed),return_of_rome,,,gate-class (939),Buildings,4,,
+86,Stable (Bronze Age),return_of_rome,,,building-class (903),Buildings,3,,
+87,Archery Range (Tool Age),return_of_rome,,archery-range,building-class (903),Buildings,2,,
+88,Medium Gate (Descending Closed),return_of_rome,,gate-descending-closed,gate-class (939),Buildings,3,,
+90,Fortified Gate (Descending Open),return_of_rome,,,gate-class (939),Buildings,4,,
+91,Medium Gate (Descending Open),return_of_rome,,,gate-class (939),Buildings,3,,gate-descending-open is incorrectly defined in UserPatchConst.per as 99 instead of 91
+92,Fortified Gate (Descending Endpieces),return_of_rome,,,gate-class (939),Buildings,4,,Each gate has two endpieces that are adjacent to the main gate object.
+93,Hoplite,return_of_rome,,spearman,infantry-class (906),Academy,3,,
+95,Medium Gate (Descending Endpieces),return_of_rome,,,gate-class (939),Buildings,3,,Each gate has two endpieces that are adjacent to the main gate object.
+101,Stable (Tool Age),return_of_rome,,stable,building-class (903),Buildings,2,,
+103,Academy (Stone Age),return_of_rome,,blacksmith,building-class (903),Buildings,3,,"This is the base Academy, but it upgrades to ID 19 in Bronze age."
+104,Temple (Stone Age),return_of_rome,,monastery,building-class (903),Buildings,1,,"This is the base Temple, but it upgrades to ID 31 in Bronze age."
+105,Academy (Iron Age),return_of_rome,,,building-class (903),Buildings,4,,
+106,Black Rider,return_of_rome,,,cavalry-archer-class (936),Other,1,,
+109,Town Center (Stone Age),return_of_rome,,town-center,building-class (903),Buildings,1,,For TC foundations use town-center-foundation (ID 621)
+112,Revealer,return_of_rome,,,flag-class (930),Other,1,,This object is a small area of the map that is revealed wherever ranged units are attacking the player
+115,Medusa,return_of_rome,,,infantry-class (906),Other,1,,
+116,Market (Bronze Age),return_of_rome,,,building-class (903),Buildings,3,,
+117,Medium Wall,return_of_rome,,stone-wall,wall-class (927),Buildings,3,,
+118,Builder (Male),return_of_rome,,,villager-class (904),Town Center,1,,Can be counted with villager-builder
+120,Forager (Male),return_of_rome,,,villager-class (904),Town Center,1,,Can be counted with villager-forager
+122,Hunter (Male),return_of_rome,,,villager-class (904),Town Center,1,,Can be counted with villager-hunter
+123,Woodcutter (Male),return_of_rome,,,villager-class (904),Town Center,1,,Can be counted with villager-wood
+124,Stone Miner (Male),return_of_rome,,,villager-class (904),Town Center,1,,Can be counted with villager-stone
+125,Priest,return_of_rome,,monk,monastery-class (918),Temple,3,,
+128,Trade Cart (Empty),return_of_rome,,trade-cart,trade-cart-class (919),Market,3,,"trade-cart is defined as ID 128, but it also counts full trade carts (ID 204)"
+129,Granary (Tool Age),return_of_rome,,,building-class (903),Buildings,2,,
+130,Granary (Bronze Age),return_of_rome,,,building-class (903),Buildings,3,,
+131,Granary (Iron Age),return_of_rome,,,building-class (903),Buildings,4,,
+132,Barracks (Bronze Age),return_of_rome,,,building-class (903),Buildings,3,,
+133,Dock (Tool Age),return_of_rome,,,building-class (903),Buildings,2,,
+137,Market (Iron Age),return_of_rome,,,building-class (903),Buildings,4,,
+141,Town Center (Bronze Age),return_of_rome,,,building-class (903),Buildings,3,,"For TC foundations use town-center-foundation (ID 621), In DE dead unit is 1432"
+142,Town Center (Iron Age),return_of_rome,,,building-class (903),Buildings,4,,For TC foundations use town-center-foundation (ID 621)
+153,Stable (Iron Age),return_of_rome,,,building-class (903),Buildings,4,,
+155,Fortified Wall,return_of_rome,,fortified-wall,wall-class (927),Buildings,4,,
+156,Repairer (Male),return_of_rome,,,villager-class (904),Town Center,1,,Can be counted with villager-repairer
+160,Winsett's Z,return_of_rome,,,infantry-class (906),Other,1,,
+161,Winsett's other Z,return_of_rome,,,infantry-class (906),Other,1,,
+164,Zug 209,return_of_rome,,,infantry-class (906),Other,1,,
+165,Saint Francis,return_of_rome,,,infantry-class (906),Other,1,,
+181,Stealth Archer,return_of_rome,,,archery-class (900),Other,1,,
+184,Big Bertha,return_of_rome,,,siege-weapon-class (913),Other,1,,
+204,Trade Cart (Full),return_of_rome,,trade-cart,trade-cart-class (919),Market,3,,"trade-cart is defined as ID 128, but it works for both carts"
+209,Government Center (Bronze Age),return_of_rome,,university,building-class (903),Buildings,3,,
+210,Government Center (Iron Age),return_of_rome,,,building-class (903),Buildings,4,,
+212,Builder (Female),return_of_rome,,,villager-class (904),Town Center,1,,Can be counted with villager-builder
+214,Farmer (Female),return_of_rome,,,villager-class (904),Town Center,1,,Can be counted with villager-farmer
+216,Hunter (Female),return_of_rome,,,villager-class (904),Town Center,1,,Can be counted with villager-hunter
+218,Woodcutter (Female),return_of_rome,,,villager-class (904),Town Center,1,,Can be counted with villager-wood
+220,Stone Miner (Female),return_of_rome,,,villager-class (904),Town Center,1,,Can be counted with villager-stone
+222,Repairer (Female),return_of_rome,,,villager-class (904),Town Center,1,,Can be counted with villager-repairer
+234,Sentry Tower,return_of_rome,,guard-tower,tower-class (952),Buildings,3,,
+235,Guard Tower,return_of_rome,,keep,tower-class (952),Buildings,4,,
+236,Ballista Tower,return_of_rome,,bombard-tower,tower-class (952),Buildings,4,,
+259,Farmer (Male),return_of_rome,,,villager-class (904),Town Center,1,,Can be counted with villager-farmer
+274,Flare,return_of_rome,,flare,miscellaneous-class (911),Other,1,,Placed on map when flare is sent.
+276,Wonder,return_of_rome,,wonder,building-class (903),Buildings,4,,
+279,Ballista,return_of_rome,,scorpion,scorpion-class (955),Siege Workshop,4,,
+280,Stone Thrower,return_of_rome,,mangonel,siege-weapon-class (913),Siege Workshop,3,,
+281,Clubman,return_of_rome,,throwing-axeman,infantry-class (906),Barracks,1,,
+283,Heavy Cavalry,return_of_rome,,cavalier,cavalry-class (912),Stable,4,,
+293,Villager (Female),return_of_rome,,,villager-class (904),Town Center,1,,"Can be counted with villager-base, which will only include attacking villagers or villagers never assigned to a task"
+329,Camel Rider,return_of_rome,,camel,cavalry-class (912),Stable,3,,
+354,Forager (Female),return_of_rome,,,villager-class (904),Town Center,1,,Can be counted with villager-forager
+358,Phalangite,return_of_rome,,pikeman,infantry-class (906),Academy,4,,Called Phalanx before Return of Rome
+359,Centurion,return_of_rome,,halberdier,infantry-class (906),Academy,4,,
+420,Catapult Trireme,return_of_rome,,cannon-galleon,warship-class (922),Dock,4,,Requires Trireme and the Catapult Trireme tech
+442,Trireme,return_of_rome,,galleon,warship-class (922),Dock,4,,
+448,Scout,return_of_rome,,scout-cavalry,scout-cavalry-class (947),Stable,2,,
+463,House (Tool Age),return_of_rome,,,building-class (903),Buildings,2,,
+464,House (Bronze Age),return_of_rome,,,building-class (903),Buildings,3,,
+465,House (Iron Age),return_of_rome,,,building-class (903),Buildings,4,,
+473,Legionary,return_of_rome,,two-handed-swordsman,infantry-class (906),Barracks,4,,Called Legion before DE
+474,Heavy Horse Archer,return_of_rome,,heavy-cavalry-archer,cavalry-archer-class (936),Archery Range,4,,
+487,Medium Gate (Ascending Foundation),return_of_rome,,"gate, / gate-ascending",gate-class (939),Buildings,3,,
+488,Fortified Gate (Ascending Foundation),return_of_rome,,,gate-class (939),Buildings,4,,
+490,Medium Gate (Descending Foundation),return_of_rome,,gate-descending,gate-class (939),Buildings,3,,
+491,Fortified Gate (Descending Foundation),return_of_rome,,,gate-class (939),Buildings,4,,
+492,Composite Bowman,return_of_rome,,arbalest,archery-class (900),Archery Range,3,,
+498,Barracks (Tool Age),return_of_rome,,,building-class (903),Buildings,2,,
+531,Axeman,return_of_rome,,elite-throwing-axeman,infantry-class (906),Barracks,2,,
+539,Scout Ship,return_of_rome,,galley,warship-class (922),Dock,2,,
+542,Helepolis,return_of_rome,,heavy-scorpion,scorpion-class (955),Siege Workshop,4,,
+545,Light Transport,return_of_rome,,transport-ship,transport-ship-class (920),Dock,2,,
+550,Catapult,return_of_rome,,onager,siege-weapon-class (913),Siege Workshop,4,,
+562,Storage Pit (Stone Age),return_of_rome,,lumber-camp,building-class (903),Buildings,1,,
+563,Storage Pit (Tool Age),return_of_rome,,,building-class (903),Buildings,2,,
+564,Storage Pit (Bronze Age),return_of_rome,,,building-class (903),Buildings,3,,
+565,Storage Pit (Iron Age),return_of_rome,,,building-class (903),Buildings,4,,
+569,Cataphract,return_of_rome,,paladin,cavalry-class (912),Stable,4,,
+579,Gold Miner (Male),return_of_rome,,,villager-class (904),Town Center,1,,Can be counted with villager-gold
+581,Gold Miner (Female),return_of_rome,,,villager-class (904),Town Center,1,,Can be counted with villager-gold
+588,Heavy Catapult,return_of_rome,,siege-onager,siege-weapon-class (913),Siege Workshop,4,,
+621,Town Center (Foundation),return_of_rome,,town-center-foundation,building-class (903),Buildings,1,,
+659,Medium Gate (Horizontal Closed),return_of_rome,,gate-horizontal-closed,gate-class (939),Buildings,3,,
+660,Fortified Gate (Horizontal Closed),return_of_rome,,,gate-class (939),Buildings,4,,
+661,Medium Gate (Horizontal Open),return_of_rome,,gate-horizontal-open,gate-class (939),Buildings,3,,
+662,Fortified Gate (Horizontal Open),return_of_rome,,,gate-class (939),Buildings,4,,
+663,Medium Gate (Horizontal Endpieces),return_of_rome,,gate-horizontal-open,gate-class (939),Buildings,3,,Each gate has two endpieces that are adjacent to the main gate object.
+664,Fortified Gate (Horizontal Endpieces),return_of_rome,,,gate-class (939),Buildings,4,,Each gate has two endpieces that are adjacent to the main gate object.
+665,Medium Gate (Horizontal Foundation),return_of_rome,,gate-horizontal,gate-class (939),Buildings,3,,
+666,Fortified Gate (Horizontal Foundation),return_of_rome,,,gate-class (939),Buildings,4,,
+667,Medium Gate (Vertical Closed),return_of_rome,,gate-vertical-closed,gate-class (939),Buildings,3,,
+668,Fortified Gate (Vertical Closed),return_of_rome,,,gate-class (939),Buildings,4,,
+669,Medium Gate (Vertical Open),return_of_rome,,gate-vertical-open,gate-class (939),Buildings,3,,
+670,Fortified Gate (Vertical Open),return_of_rome,,,gate-class (939),Buildings,4,,
+672,Fortified Gate (Vertical Endpieces),return_of_rome,,,gate-class (939),Buildings,4,,Each gate has two endpieces that are adjacent to the main gate object.
+673,Medium Gate (Vertical Endpieces),return_of_rome,,gate-vertical-open,gate-class (939),Buildings,3,,Each gate has two endpieces that are adjacent to the main gate object.
+673,Medium Gate (Vertical Foundation),return_of_rome,,gate-vertical,gate-class (939),Buildings,3,,
+674,Fortified Gate (Vertical Foundation),return_of_rome,,,gate-class (939),Buildings,3,,
+691,Juggernaut,return_of_rome,,elite-cannon-galleon,warship-class (922),Dock,4,,
+789,Small Gate (Ascending Closed),return_of_rome,,,gate-class (939),Buildings,2,,
+790,Small Gate (Ascending Open),return_of_rome,,,gate-class (939),Buildings,2,,
+791,Small Gate (Ascending Endpieces),return_of_rome,,,gate-class (939),Buildings,2,,Each gate has two endpieces that are adjacent to the main gate object.
+792,Small Gate (Ascending Foundation),return_of_rome,,,gate-class (939),Buildings,2,,
+793,Small Gate (Descending Closed),return_of_rome,,,gate-class (939),Buildings,2,,
+794,Small Gate (Descending Open),return_of_rome,,,gate-class (939),Buildings,2,,
+795,Small Gate (Descending Endpieces),return_of_rome,,,gate-class (939),Buildings,2,,Each gate has two endpieces that are adjacent to the main gate object.
+796,Small Gate (Descending Foundation),return_of_rome,,,gate-class (939),Buildings,2,,
+797,Small Gate (Horizontal Closed),return_of_rome,,,gate-class (939),Buildings,2,,
+798,Small Gate (Horizontal Open),return_of_rome,,,gate-class (939),Buildings,2,,
+799,Small Gate (Horizontal Endpieces),return_of_rome,,,gate-class (939),Buildings,2,,Each gate has two endpieces that are adjacent to the main gate object.
+800,Small Gate (Horizontal Foundation),return_of_rome,,,gate-class (939),Buildings,2,,
+801,Small Gate (Vertical Closed),return_of_rome,,,gate-class (939),Buildings,2,,
+802,Small Gate (Vertical Open),return_of_rome,,,gate-class (939),Buildings,2,,
+803,Small Gate (Vertical Endpieces),return_of_rome,,,gate-class (939),Buildings,2,,Each gate has two endpieces that are adjacent to the main gate object.
+804,Small Gate (Vertical Foundation),return_of_rome,,,gate-class (939),Buildings,2,,
+837,Map Revealer,return_of_rome,,,flag-class (930),Other,1,,"Scenario Editor object, basically an invisible flag that provides LOS"
+873,Elephant Archer,return_of_rome,,elephant-archer,cavalry-archer-class (936),Archery Range,4,,
+1103,Fire Galley,return_of_rome,,fire-galley,warship-class (922),Dock,4,,
+1132,War Elephant,return_of_rome,,battle-elephant,cavalry-class (912),Stable,4,,
+1134,Armored Elephant,return_of_rome,,elite-battle-elephant,cavalry-class (912),Stable,4,,
+1370,Chariot,return_of_rome,,steppe-lancer,cavalry-class (912),Stable,3,,Requires Wheel
+1372,Scythe Chariot,return_of_rome,,elite-steppe-lancer,cavalry-class (912),Stable,4,,Requires Wheel
+1574,Nuke Trooper,return_of_rome,,,archery-cannon-class (944),Other,1,,
+1577,Laser Trooper,return_of_rome,,,archery-cannon-class (944),Other,1,,
+4,Archer,standard,AoK TC WK DE,archer,archery-class (900),Archery Range,2,,
+5,Hand Cannoneer,standard,AoK TC WK DE,hand-cannoneer,archery-cannon-class (944),Archery Range,4,,Requires Chemistry (and Hand Cannon tech for AoK)
+6,Elite Skirmisher,standard,AoK TC WK DE,elite-skirmisher,archery-class (900),Archery Range,3,,Mapuche can train from the settlement with the action-train option of up-target-point
+7,Skirmisher,standard,AoK TC WK DE,skirmisher,archery-class (900),Archery Range,2,,Mapuche can train from the settlement with the action-train option of up-target-point
+8,Longbowman,standard,AoK TC WK DE,longbowman,archery-class (900),Castle,3,Britons,
+10,Archery Range (Castle Age),standard,AoK TC WK DE,,building-class (903),Buildings,3,,"In DE, dead unit is 1416"
+11,Mangudai,standard,AoK TC WK DE,mangudai,cavalry-archer-class (936),Castle,3,Mongols,
+12,Barracks (Dark Age),standard,AoK TC WK DE,barracks,building-class (903),Buildings,1,,"In DE, dead unit is 1402"
+13,Fishing Ship,standard,AoK TC WK DE,fishing-ship,fishing-ship-class (921),Dock,1,,
+14,Archery Range (Imperial Age),standard,AoK TC WK DE,,building-class (903),Buildings,4,,"In DE, dead unit is 1416"
+17,Trade Cog,standard,AoK TC WK DE,trade-cog,trade-cog-class (902),Dock,2,,
+18,Blacksmith (Castle Age),standard,AoK TC WK DE,,building-class (903),Buildings,3,,"In DE, dead unit is 1420"
+19,Blacksmith (Imperial Age),standard,AoK TC WK DE,,building-class (903),Buildings,4,,"In DE, dead unit is 1420"
+20,Barracks (Imperial Age),standard,AoK TC WK DE,,building-class (903),Buildings,4,,"In DE, dead unit is 1414"
+21,War Galley,standard,AoK TC WK DE,war-galley,warship-class (922),Dock,3,,
+24,Crossbowman,standard,AoK TC WK DE,crossbowman,archery-class (900),Archery Range,3,,
+25,Teutonic Knight,standard,AoK TC WK DE,teutonic-knight,infantry-class (906),Castle,3,Teutons,
+30,Monastery (Feudal Age),standard,AoK TC WK DE,,building-class (903),Buildings,3,,"In DE, dead unit is 1421. The Feudal Age tech upgrades the monastery to this unit, but it's not available unit Castle Age."
+31,"Monastery (Castle Age, Upgraded)",standard,AoK TC WK DE,,building-class (903),Buildings,3,,"In DE, dead unit is 1421. The Castle Age tech upgrades the monastery to this unit."
+32,Monastery (Imperial Age),standard,AoK TC WK DE,,building-class (903),Buildings,4,,"In DE, dead unit is 1421"
+35,Battering Ram,standard,AoK TC WK DE,battering-ram,siege-weapon-class (913),Siege Workshop,3,,
+36,Bombard Cannon,standard,AoK TC WK DE,bombard-cannon,siege-weapon-class (913),Siege Workshop,4,,Requires Chemistry (and Bombard Cannon tech for AoK)
+38,Knight,standard,AoK TC WK DE,knight,cavalry-class (912),Stable,3,,
+39,Cavalry Archer,standard,AoK TC WK DE,cavalry-archer,cavalry-archer-class (936),Archery Range,3,,
+40,Cataphract,standard,AoK TC WK DE,cataphract,cavalry-class (912),Castle,3,Byzantines,
+41,Huskarl,standard,AoK TC WK DE,huskarl,infantry-class (906),Castle,3,Goths,Can be counted with huskarl-set
+42,Trebuchet (Unpacked),standard,AoK TC WK DE,,unpacked-trebuchet-class (954),Castle,4,,Can be counted with trebuchet-set
+45,Dock (Dark Age),standard,AoK TC WK DE,dock,building-class (903),Buildings,1,,
+46,Janissary,standard,AoK TC WK DE,janissary,archery-cannon-class (944),Castle,3,Turks,
+47,Dock (Castle Age),standard,AoK TC WK DE,,building-class (903),Buildings,3,,
+48,Wild Boar,standard,AoK TC WK DE,,predator-animal-class (910),Gaia,1,,
+49,Siege Workshop,standard,AoK TC WK DE,siege-workshop,building-class (903),Buildings,3,,"In DE, dead units are 1425 (Age 3), 1426 (Ages 4)"
+50,Farm,standard,AoK TC WK DE,farm,farm-class (949),Buildings,1,,
+51,Dock (Imperial Age),standard,AoK TC WK DE,,building-class (903),Buildings,4,,
+53,Fish (Perch),standard,AoK TC WK DE,,ocean-fish-class (905),Gaia,1,,
+56,Fisherman (Male),standard,AoK TC WK DE,,villager-class (904),Town Center,1,,Can be counted with villager-fisherman
+57,Fisherman (Female),standard,AoK TC WK DE,,villager-class (904),Town Center,1,,Can be counted with villager-fisherman
+59,Forage Bush,standard,AoK TC WK DE,,forage-class (907),Gaia,1,,
+63,Fortified Gate (Ascending Closed),standard,AoK TC WK DE,,gate-class (939),Buildings,3,,"In DE, dead unit is 1504"
+64,Gate (Ascending Closed),standard,AoK TC WK DE,gate-ascending-closed,gate-class (939),Buildings,2,,"In DE, dead unit is 1500"
+65,Deer,standard,AoK TC WK DE,,prey-animal-class (909),Gaia,1,,
+66,Gold Mine,standard,AoK TC WK DE,,gold-mine-class (932),Gaia,1,,
+67,Fortified Gate (Ascending Open),standard,AoK TC WK DE,,gate-class (939),Buildings,3,,"In DE, dead unit is 1504"
+68,Mill (Dark Age),standard,AoK TC WK DE,mill,building-class (903),Buildings,1,,"In DE, dead unit is 1404"
+69,Fish (Shore),standard,AoK TC WK DE,,shore-fish-class (933),Gaia,1,,
+70,House (Dark Age),standard,AoK TC WK DE,house,building-class (903),Buildings,1,,"In DE, dead unit is 1403"
+71,Town Center (Feudal Age),standard,AoK TC WK DE,,building-class (903),Buildings,2,,"For TC foundations use town-center-foundation (ID 621), In DE dead unit is 1431"
+72,Palisade Wall,standard,AoK TC WK DE,palisade-wall,wall-class (927),Buildings,1,,"In DE, dead unit is 1407"
+73,Chu Ko Nu,standard,AoK TC WK DE,chu-ko-nu,archery-class (900),Castle,3,Chinese,Kipchaks also use projectile 510
+74,Militia,standard,AoK TC WK DE,"militiaman, militia (DE only)",infantry-class (906),Barracks,1,,
+75,Man-at-Arms,standard,AoK TC WK DE,man-at-arms,infantry-class (906),Barracks,2,,
+77,Long Swordsman,standard,AoK TC WK DE,long-swordsman,infantry-class (906),Barracks,3,,
+78,Gate (Ascending Open),standard,AoK TC WK DE,gate-ascending-open,gate-class (939),Buildings,2,,"In DE, dead unit is 1500"
+79,Watch Tower,standard,AoK TC WK DE,watch-tower,tower-class (952),Buildings,2,,"watch-tower-line doesn't work except in DE, in DE dead unit is 1436"
+80,Fortified Gate (Ascending Endpieces),standard,AoK TC WK DE,,gate-class (939),Buildings,3,,Each gate has two endpieces that are adjacent to the main gate object.
+81,Gate (Ascending Endpieces),standard,AoK TC WK DE,,gate-class (939),Buildings,2,,Each gate has two endpieces that are adjacent to the main gate object.
+82,Castle,standard,AoK TC WK DE,castle,building-class (903),Buildings,3,,"In DE, dead unit is 1430"
+83,Villager (Male),standard,AoK TC WK DE,villager,villager-class (904),Town Center,1,,"Can be counted with villager-base, which will only include attacking villagers or villagers never assigned to a task"
+84,Market (Feudal Age),standard,AoK TC WK DE,market,building-class (903),Buildings,2,,"In DE, dead unit is 1422"
+85,Fortified Gate (Descending Closed),standard,AoK TC WK DE,,gate-class (939),Buildings,3,,"In DE, dead unit is 1505"
+86,Stable (Castle Age),standard,AoK TC WK DE,,building-class (903),Buildings,3,,"In DE, dead unit is 1418"
+87,Archery Range (Feudal Age),standard,AoK TC WK DE,archery-range,building-class (903),Buildings,2,,"In DE, dead unit is 1415"
+88,Gate (Descending Closed),standard,AoK TC WK DE,gate-descending-closed,gate-class (939),Buildings,2,,"In DE, dead unit is 1501"
+89,Wolf (Dire),standard,AoK TC WK DE,,predator-animal-class (910),Gaia,1,,
+90,Fortified Gate (Descending Open),standard,AoK TC WK DE,,gate-class (939),Buildings,3,,"In DE, dead unit is 1505"
+91,Gate (Descending Open),standard,AoK TC WK DE,,gate-class (939),Buildings,2,,"gate-descending-open is incorrectly defined in UserPatchConst.per as 99 instead of 91, in DE dead unit is 1501"
+92,Fortified Gate (Descending Endpieces),standard,AoK TC WK DE,,gate-class (939),Buildings,3,,Each gate has two endpieces that are adjacent to the main gate object.
+93,Spearman,standard,AoK TC WK DE,spearman,infantry-class (906),Barracks,2,,Mapuche can train from the settlement with the action-train option of up-target-point
+95,Gate (Descending Endpieces),standard,AoK TC WK DE,,gate-class (939),Buildings,2,,Each gate has two endpieces that are adjacent to the main gate object.
+101,Stable (Feudal Age),standard,AoK TC WK DE,stable,building-class (903),Buildings,2,,"In DE, dead unit is 1417"
+102,Stone Mine,standard,AoK TC WK DE,,stone-mine-class (908),Gaia,1,,
+103,Blacksmith (Feudal Age),standard,AoK TC WK DE,blacksmith,building-class (903),Buildings,2,,"In DE, dead unit is 1419"
+104,"Monastery (Castle Age, Base)",standard,AoK TC WK DE,monastery,building-class (903),Buildings,3,,"In DE, dead unit is 1421"
+106,Organ Gun,standard,WK,organ-gun,siege-weapon-class (913),Castle,3,Portuguese,
+106,Leif Erikson,standard,DE,,warship-class (922),Heroes,1,,Harbors also use projectiles 512 and 524
+109,Town Center (Dark Age),standard,AoK TC WK DE,town-center,building-class (903),Buildings,1,,"For TC foundations use town-center-foundation (ID 621), In DE dead unit is 1408"
+112,Revealer,standard,AoK TC WK DE,,flag-class (930),Other,1,,This object is a small area of the map that is revealed wherever ranged units are attacking the player
+114,Elite Organ Gun,standard,WK,elite-organ-gun,siege-weapon-class (913),Castle,4,Portuguese,
+116,Market (Castle Age),standard,AoK TC WK DE,,building-class (903),Buildings,3,,"In DE, dead unit is 1423"
+117,Stone Wall,standard,AoK TC WK DE,stone-wall,wall-class (927),Buildings,2,,"In DE, dead unit is 1508"
+118,Builder (Male),standard,AoK TC WK DE,,villager-class (904),Town Center,1,,Can be counted with villager-builder
+120,Forager (Male),standard,AoK TC WK DE,,villager-class (904),Town Center,1,,Can be counted with villager-forager
+122,Hunter (Male),standard,AoK TC WK DE,,villager-class (904),Town Center,1,,Can be counted with villager-hunter
+123,Lumberjack (Male),standard,AoK TC WK DE,,villager-class (904),Town Center,1,,Can be counted with villager-wood
+124,Stone Miner (Male),standard,AoK TC WK DE,,villager-class (904),Town Center,1,,Can be counted with villager-stone
+125,Monk,standard,AoK TC WK DE,monk,monastery-class (918),Monastery,3,,Can be counted with monk-set
+126,Wolf (Grey),standard,AoK TC WK DE,,predator-animal-class (910),Gaia,1,,
+128,Trade Cart (Empty),standard,AoK TC WK DE,trade-cart,trade-cart-class (919),Market,2,,"trade-cart is defined as ID 128, but it also counts full trade carts (ID 204)"
+129,Mill (Feudal Age),standard,AoK TC WK DE,,building-class (903),Buildings,2,,"In DE, dead unit is 1404"
+130,Mill (Castle Age),standard,AoK TC WK DE,,building-class (903),Buildings,3,,"In DE, dead unit is 1404"
+131,Mill (Imperial Age),standard,AoK TC WK DE,,building-class (903),Buildings,4,,"In DE, dead unit is 1404"
+132,Barracks (Castle Age),standard,AoK TC WK DE,,building-class (903),Buildings,3,,"In DE, dead unit is 1414"
+133,Dock (Feudal Age),standard,AoK TC WK DE,,building-class (903),Buildings,2,,
+137,Market (Imperial Age),standard,AoK TC WK DE,,building-class (903),Buildings,4,,"In DE, dead unit is 1424"
+141,Town Center (Castle Age),standard,AoK TC WK DE,,building-class (903),Buildings,3,,"For TC foundations use town-center-foundation (ID 621), In DE dead unit is 1432"
+142,Town Center (Imperial Age),standard,AoK TC WK DE,,building-class (903),Buildings,4,,"For TC foundations use town-center-foundation (ID 621), In DE dead unit is 1433"
+153,Stable (Imperial Age),standard,AoK TC WK DE,,building-class (903),Buildings,4,,"In DE, dead unit is 1418"
+155,Fortified Wall,standard,AoK TC WK DE,fortified-wall,wall-class (927),Buildings,3,,"In DE, dead unit is 1509"
+156,Repairer (Male),standard,AoK TC WK DE,,villager-class (904),Town Center,1,,Can be counted with villager-repairer
+160,Richard the Lionheart,standard,AoK TC WK DE,,cavalry-class (912),Heroes,1,,
+161,The Black Prince,standard,AoK TC WK DE,,cavalry-class (912),Heroes,1,,
+163,Friar Tuck,standard,AoK TC WK DE,,monastery-class (918),Heroes,1,,
+164,Sheriff of Nottingham,standard,AoK TC WK DE,,infantry-class (906),Heroes,1,,
+165,Charlemagne,standard,AoK TC WK DE,,infantry-class (906),Heroes,1,,
+166,Roland,standard,AoK TC WK DE,,cavalry-class (912),Heroes,1,,
+167,Belisarius,standard,AoK TC WK DE,,cavalry-class (912),Heroes,1,,
+168,Theodoric the Goth,standard,AoK TC WK DE,,infantry-class (906),Heroes,1,,
+169,Aethelfirth,standard,AoK TC WK DE,,infantry-class (906),Heroes,1,,
+170,Siegfried,standard,AoK TC WK DE,,infantry-class (906),Heroes,1,,
+171,Erik the Red,standard,AoK TC WK DE,,infantry-class (906),Heroes,1,,
+172,Tamerlane,standard,AoK TC WK DE,,cavalry-archer-class (936),Heroes,1,,
+173,King Arthur,standard,AoK TC WK DE,,infantry-class (906),Heroes,1,,
+174,Lancelot,standard,AoK TC WK DE,,cavalry-class (912),Heroes,1,,
+175,Gawain,standard,AoK TC WK DE,,cavalry-class (912),Heroes,1,,
+176,Mordred,standard,AoK TC WK DE,,cavalry-class (912),Heroes,1,,
+177,Archbishop,standard,AoK TC WK DE,,monastery-class (918),Heroes,1,,
+183,Elite Caravel,standard,WK,elite-caravel,warship-class (922),Dock,4,Portuguese,
+184,Condottiero (Placeholder),standard,WK,,infantry-class (906),Barracks,4,Italians,"WK only, used only for can-train and train rules"
+185,Slinger,standard,WK DE,slinger,archery-class (900),Archery Range,3,,
+193,Vlad Dracula,standard,WK DE,,cavalry-class (912),Heroes,1,,"In DE, dead unit is 1617"
+195,Kitabatake,standard,AoK TC WK DE,,infantry-class (906),Heroes,1,,
+196,Minamoto,standard,AoK TC WK DE,,infantry-class (906),Heroes,1,,
+197,Alexander Nevski,standard,AoK TC WK DE,,cavalry-class (912),Heroes,1,,
+198,El Cid,standard,AoK TC WK DE,,infantry-class (906),Heroes,1,,
+199,Fish Trap,standard,AoK TC WK DE,fish-trap,farm-class (949),Buildings,2,,
+200,Robin Hood,standard,AoK TC WK DE,,archery-class (900),Heroes,1,,
+202,Wolf (Rabid),standard,AoK TC WK DE,,predator-animal-class (910),Gaia,1,,
+203,Camel Archer,standard,WK,camel-archer,cavalry-archer-class (936),Castle,3,Berbers,
+203,Vasco da Gama,standard,DE,,warship-class (922),Heroes,1,,
+204,Trade Cart (Full),standard,AoK TC WK DE,trade-cart,trade-cart-class (919),Market,2,,"trade-cart is defined as ID 128, but it works for both carts"
+206,VMDL,standard,AoK TC WK DE,,villager-class (904),Other,1,,
+207,Imperial Camel [Rider],standard,WK DE,"imperial-camel, imperial-camel-rider",cavalry-class (912),Stable,4,Hindustanis/Indians,
+208,Elite Camel Archer,standard,WK,elite-camel-archer,cavalry-archer-class (936),Castle,4,Berbers,
+209,University (Castle Age),standard,AoK TC WK DE,university,building-class (903),Buildings,3,,"In DE, dead unit is 1427"
+210,University (Imperial Age),standard,AoK TC WK DE,,building-class (903),Buildings,3,,"In DE, dead unit is 1428"
+212,Builder (Female),standard,AoK TC WK DE,,villager-class (904),Town Center,1,,Can be counted with villager-builder
+214,Farmer (Female),standard,AoK TC WK DE,,villager-class (904),Town Center,1,,Can be counted with villager-farmer
+216,Hunter (Female),standard,AoK TC WK DE,,villager-class (904),Town Center,1,,Can be counted with villager-hunter
+218,Lumberjack (Female),standard,AoK TC WK DE,,villager-class (904),Town Center,1,,Can be counted with villager-wood
+220,Stone Miner (Female),standard,AoK TC WK DE,,villager-class (904),Town Center,1,,Can be counted with villager-stone
+222,Repairer (Female),standard,AoK TC WK DE,,villager-class (904),Town Center,1,,Can be counted with villager-repairer
+223,Genitour,standard,WK,genitour,cavalry-archer-class (936),Archery Range,3,Berbers,"In WK, must use ID 732 for can-train and train commands"
+223,Alaric the Goth,standard,DE,,cavalry-class (912),Heroes,1,,
+230,Elite Genitour,standard,WK,elite-genitour,cavalry-archer-class (936),Archery Range,4,Berbers,"In WK, must use ID 732 for can-train and train commands"
+230,King Bela IV,standard,DE,,king-class (959),Heroes,1,,
+232,Woad Raider,standard,AoK TC WK DE,woad-raider,infantry-class (906),Castle,3,Celts,
+234,Guard Tower,standard,AoK TC WK DE,guard-tower,tower-class (952),Buildings,3,,"watch-tower-line doesn't work except in DE, In DE, dead unit is 1437"
+235,Keep,standard,AoK TC WK DE,keep,tower-class (952),Buildings,4,,"watch-tower-line doesn't work except in DE, In DE, dead unit is 1438"
+236,Bombard Tower,standard,AoK TC WK DE,bombard-tower,tower-class (952),Buildings,4,,"Requires Chemistry, in DE dead unit is 1439"
+239,War Elephant,standard,AoK TC WK DE,war-elephant,cavalry-class (912),Castle,3,Persians,
+250,Longboat,standard,AoK TC WK DE,longboat,warship-class (922),Dock,3,Vikings,Harbors also use projectiles 512 and 525
+259,Farmer (Male),standard,AoK TC WK DE,,villager-class (904),Town Center,1,,Can be counted with villager-farmer
+260,Gbeto,standard,WK,gbeto,infantry-class (906),Castle,3,Malians,
+274,Flare,standard,AoK TC WK DE,flare,miscellaneous-class (911),Other,1,,Placed on map when flare is sent.
+276,Wonder,standard,AoK TC WK DE,wonder,building-class (903),Buildings,4,,"In DE, dead unit is 1445"
+279,Scorpion,standard,AoK TC WK DE,scorpion,scorpion-class (955),Siege Workshop,3,,
+280,Mangonel,standard,AoK TC WK DE,mangonel,siege-weapon-class (913),Siege Workshop,3,,
+281,Throwing Axeman,standard,AoK TC WK DE,throwing-axeman,infantry-class (906),Castle,3,Franks,
+282,Mameluke,standard,AoK TC WK DE,mameluke,cavalry-class (912),Castle,3,Saracens,
+283,Cavalier,standard,AoK TC WK DE,cavalier,cavalry-class (912),Stable,4,,
+285,Relic,standard,AoK TC WK DE,,relic-class (942),Gaia,1,,
+286,Monk with Relic,standard,AoK TC WK DE,monk-with-relic,monk-with-relic-class (943),Monastery,3,,Monks change to this unit ID when carrying relics
+291,Samurai,standard,AoK TC WK DE,samurai,infantry-class (906),Castle,3,Japanese,
+293,Villager (Female),standard,AoK TC WK DE,,villager-class (904),Town Center,1,,"Can be counted with villager-base, which will only include attacking villagers or villagers never assigned to a task"
+302,Bush A,standard,DE,,tree-class (915),Gaia,1,,
+305,Llama A (Brown),standard,WK DE,,livestock-class (958),Gaia,1,,
+307,Cuauhtemoc,standard,WK DE,,infantry-class (906),Heroes,1,,"In DE, dead unit is 1117"
+329,Camel [Rider],standard,AoK TC WK DE,"camel, camel-rider (DE only)",cavalry-class (912),Stable,3,,
+330,Heavy Camel [Rider],standard,AoK TC WK DE,"heavy-camel, heavy-camel-rider (DE only)",cavalry-class (912),Stable,3,,
+331,Trebuchet (Packed),standard,AoK TC WK DE,trebuchet,packed-trebuchet-class (951),Castle,4,,
+348,Bamboo Forest Tree,standard,AoK TC WK DE,,tree-class (915),Gaia,1,,
+349,Oak Forest Tree,standard,AoK TC WK DE,,tree-class (915),Gaia,1,,
+350,Pine Forest Tree,standard,AoK TC WK DE,,tree-class (915),Gaia,1,,
+351,Palm Forest Tree,standard,AoK TC WK DE,,tree-class (915),Gaia,1,,
+354,Forager (Female),standard,AoK TC WK DE,,villager-class (904),Town Center,1,,Can be counted with villager-forager
+358,Pikeman,standard,AoK TC WK DE,pikeman,infantry-class (906),Barracks,3,,Mapuche can train from the settlement with the action-train option of up-target-point
+359,Halberdier,standard,TC WK DE,halberdier,infantry-class (906),Barracks,4,,Mapuche can train from the settlement with the action-train option of up-target-point
+411,Forest Tree,standard,AoK TC WK DE,,tree-class (915),Gaia,1,,
+412,Elephant,standard,WK,,predator-animal-class (910),Gaia,1,,
+413,Snow Pine Tree,standard,TC WK DE,,tree-class (915),Gaia,1,,
+414,Jungle Tree,standard,TC WK DE,,tree-class (915),Gaia,1,,
+418,Elite Gbeto,standard,WK,elite-gbeto,infantry-class (906),Castle,4,Malians,
+418,Henry the Lion,standard,DE,,cavalry-class (912),Heroes,1,,
+420,Cannon Galleon,standard,AoK TC WK DE,cannon-galleon,warship-class (922),Dock,4,,Requires Chemistry
+422,Capped Ram,standard,AoK TC WK DE,capped-ram,siege-weapon-class (913),Siege Workshop,4,,Available in Castle Age for Cumans
+424,Charles Martel,standard,TC WK DE,,infantry-class (906),Heroes,1,,
+425,Francisco de Orellana,standard,WK DE,,cavalry-cannon-class (923),Heroes,1,,
+426,Harald Hardraade,standard,AoK TC WK DE,,infantry-class (906),Heroes,1,,
+427,Gonzalo Pizarro,standard,WK DE,,cavalry-cannon-class (923),Heroes,1,,
+428,Hrolf the Ganger,standard,AoK TC WK DE,,infantry-class (906),Heroes,1,,
+429,Frederick Barbarossa,standard,WK DE,,infantry-class (906),Heroes,1,,
+430,Joan the Maid,standard,AoK TC WK DE,,infantry-class (906),Heroes,1,,
+432,William Wallace,standard,AoK TC WK DE,,infantry-class (906),Heroes,1,,
+434,King,standard,AoK TC WK DE,,king-class (959),Other,1,,
+437,Prithviraj,standard,WK DE,,cavalry-archer-class (936),Heroes,1,,"In DE, dead unit is 1627"
+439,Francesco Sforza,standard,WK DE,,infantry-class (906),Heroes,1,,"In DE, dead unit is 1615"
+440,Petard,standard,TC WK DE,petard,petard-class (935),Castle,3,,
+441,Hussar,standard,TC WK DE,hussar,scout-cavalry-class (947),Stable,4,,Starting hussars in scenarios are cavalry-class
+442,Galleon,standard,AoK TC WK DE,galleon,warship-class (922),Dock,4,,War wagons also use projectiles 373 and 471
+448,Scout Cavalry,standard,AoK TC WK DE,scout-cavalry,scout-cavalry-class (947),Stable,2,,
+450,Great Fish (Marlin),standard,AoK TC WK DE,,ocean-fish-class (905),Gaia,1,,Marlin leaps from right to left
+451,Great Fish (Marlin),standard,AoK TC WK DE,,ocean-fish-class (905),Gaia,1,,Marlin leaps from left to right
+453,Shotel Warrior,standard,WK,"shotel, shotel-warrior",infantry-class (906),Castle,3,Ethiopians,
+453,Ataulf,standard,DE,,infantry-class (906),Heroes,1,,
+455,Fish (Dorado),standard,AoK TC WK DE,,ocean-fish-class (905),Gaia,1,,
+456,Fish (Salmon),standard,AoK TC WK DE,,ocean-fish-class (905),Gaia,1,,
+457,Fish (Tuna),standard,AoK TC WK DE,,ocean-fish-class (905),Gaia,1,,
+458,Fish (Snapper),standard,AoK TC WK DE,,ocean-fish-class (905),Gaia,1,,
+459,Elite Shotel Warrior,standard,WK,"elite-shotel, elite-shotel-warrior",infantry-class (906),Castle,4,Ethiopians,
+463,House (Feudal Age),standard,AoK TC WK DE,,building-class (903),Buildings,2,,"In DE, dead unit is 1434"
+464,House (Castle Age),standard,AoK TC WK DE,,building-class (903),Buildings,3,,"In DE, dead unit is 1435"
+465,House (Imperial Age),standard,AoK TC WK DE,,building-class (903),Buildings,4,,"In DE, dead unit is 1435"
+467,Fire Ship (WK),standard,WK,,warship-class (922),Dock,3,,
+473,Two-Handed Swordsman,standard,AoK TC WK DE,two-handed-swordsman,infantry-class (906),Barracks,4,,
+474,Heavy Cavalry Archer,standard,AoK TC WK DE,heavy-cavalry-archer,cavalry-archer-class (936),Archery Range,4,,
+481,"Town Center (Annex 1, Castle Age)",standard,AoK TC WK DE,,building-class (903),Buildings,3,,"This is the graphics of the main part of the TC. This graphic is stacked on top of the main TC object. It is located offset of the main TC object by (1, -1), i.e. one tile north."
+482,"Town Center (Annex 2, Castle Age)",standard,AoK TC WK DE,,building-class (903),Buildings,3,,"This is the graphics of the pillers supporting the left and right sides of the TC. The graphics are stacked on top of the main TC object. It is located offset of the main TC object by (-1, 0), i.e. 1 tile SW."
+483,"Town Center (Annex 3, Castle Age)",standard,AoK TC WK DE,,building-class (903),Buildings,3,,"This is the graphics of the left and right sides of the TC. The graphics are stacked on top of the main TC object. It is located offset of the main TC object by (-1, 1), i.e. 1 tile south."
+486,Bear (Brown),standard,WK DE,,predator-animal-class (910),Gaia,1,,
+487,Gate (Ascending Foundation),standard,AoK TC WK DE,"gate, / gate-ascending",gate-class (939),Buildings,2,,"In DE, dead unit is 1406"
+488,Fortified Gate (Ascending Foundation),standard,AoK TC WK DE,,gate-class (939),Buildings,3,,"In DE, dead unit is 1407"
+490,Gate (Descending Foundation),standard,AoK TC WK DE,gate-descending,gate-class (939),Buildings,2,,"In DE, dead unit is 1408"
+491,Fortified Gate (Descending Foundation),standard,AoK TC WK DE,,gate-class (939),Buildings,3,,"In DE, dead unit is 1409"
+492,Arbalest,standard,AoK TC WK DE,"arbalest, arbalester (DE only)",archery-class (900),Archery Range,4,,Renamed Arbalester in DE
+494,Siege Tower,standard,WK,,siege-weapon-class (913),Siege Workshop,3,,cmdid 12 is cmdid-siege-tower. cmdid-siege-tower must be defined in your AI script before it can be used.
+498,Barracks (Feudal Age),standard,AoK TC WK DE,,building-class (903),Buildings,2,,"In DE, dead unit is 1413"
+527,Demolition Raft,standard,WK,demo-raft,warship-class (922),Dock,2,,"In WK, the Demolition Raft has the same ID as the AoC Demolition Ship, and it's defined as ""demolition-ship"""
+527,Demolition Ship (non-WK),standard,AoK TC DE,demolition-ship,warship-class (922),Dock,3,,
+528,Heavy Demolition Ship,standard,AoK TC WK DE,heavy-demolition-ship,warship-class (922),Dock,4,,
+529,Fire Galley,standard,WK,fire-galley,warship-class (922),Dock,2,,"In WK, the Fire Galley has the same ID as the AoC Fire Ship, and it's defined as ""fire-ship""."
+529,Fire Ship (non-WK),standard,AoK TC DE,fire-ship,warship-class (922),Dock,3,,
+530,Elite Longbowman,standard,AoK TC WK DE,elite-longbowman,archery-class (900),Castle,4,Britons,
+531,Elite Throwing Axeman,standard,AoK TC WK DE,elite-throwing-axeman,infantry-class (906),Castle,4,Franks,
+532,Fast Fire Ship,standard,AoK TC WK DE,fast-fire-ship,warship-class (922),Dock,4,,
+533,Elite Longboat,standard,AoK TC WK DE,elite-longboat,warship-class (922),Dock,4,Vikings,Harbors also use projectiles 512 and 526
+534,Elite Woad Raider,standard,AoK TC WK DE,elite-woad-raider,infantry-class (906),Castle,4,Celts,
+539,Galley,standard,AoK TC WK DE,galley,warship-class (922),Dock,2,,
+542,Heavy Scorpion,standard,AoK TC WK DE,heavy-scorpion,scorpion-class (955),Siege Workshop,4,,
+545,Transport Ship,standard,AoK TC WK DE,transport-ship,transport-ship-class (920),Dock,2,,"Available in Dark Age in HD, DE"
+546,Light Cavalry,standard,AoK TC WK DE,light-cavalry,scout-cavalry-class (947),Stable,3,,Starting light cavalry in scenarios are cavalry-class
+548,Siege Ram,standard,AoK TC WK DE,siege-ram,siege-weapon-class (913),Siege Workshop,4,,
+550,Onager (non-WK),standard,AoK TC DE,onager,siege-weapon-class (913),Siege Workshop,4,,Onager is ID 701 in WK
+553,Elite Cataphract,standard,AoK TC WK DE,elite-cataphract,cavalry-class (912),Castle,4,Byzantines,
+554,Elite Teutonic Knight,standard,AoK TC WK DE,elite-teutonic-knight,infantry-class (906),Castle,4,Teutons,
+555,Elite Huskarl,standard,AoK TC WK DE,elite-huskarl,infantry-class (906),Castle,4,Goths,
+556,Elite Mameluke,standard,AoK TC WK DE,elite-mameluke,cavalry-class (912),Castle,4,Saracens,
+557,Elite Janissary,standard,AoK TC WK DE,elite-janissary,archery-cannon-class (944),Castle,4,Turks,
+558,Elite War Elephant,standard,AoK TC WK DE,elite-war-elephant,cavalry-class (912),Castle,4,Persians,
+559,Elite Chu Ko Nu,standard,AoK TC WK DE,elite-chu-ko-nu,archery-class (900),Castle,4,Chinese,Kipchaks also use projectile 510
+560,Elite Samurai,standard,AoK TC WK DE,elite-samurai,infantry-class (906),Castle,4,Japanese,
+561,Elite Mangudai,standard,AoK TC WK DE,elite-mangudai,cavalry-archer-class (936),Castle,4,Mongols,
+562,Lumber Camp (Dark Age),standard,AoK TC WK DE,lumber-camp,building-class (903),Buildings,1,,"In DE, dead unit is 1409"
+563,Lumber Camp (Feudal Age),standard,AoK TC WK DE,,building-class (903),Buildings,2,,"In DE, dead unit is 1409"
+564,Lumber Camp (Castle Age),standard,AoK TC WK DE,,building-class (903),Buildings,3,,"In DE, dead unit is 1409"
+565,Lumber Camp (Imperial Age),standard,AoK TC WK DE,,building-class (903),Buildings,4,,"In DE, dead unit is 1409"
+567,Champion,standard,AoK TC WK DE,champion,infantry-class (906),Barracks,4,,
+569,Paladin,standard,AoK TC WK DE,paladin,cavalry-class (912),Stable,4,,
+579,Gold Miner (Male),standard,AoK TC WK DE,,villager-class (904),Town Center,1,,Can be counted with villager-gold
+581,Gold Miner (Female),standard,AoK TC WK DE,,villager-class (904),Town Center,1,,Can be counted with villager-gold
+584,Mining Camp (Dark Age),standard,AoK TC WK DE,mining-camp,building-class (903),Buildings,1,,"In DE, dead unit is 1410"
+585,Mining Camp (Feudal Age),standard,AoK TC WK DE,,building-class (903),Buildings,2,,"In DE, dead unit is 1410"
+586,Mining Camp (Castle Age),standard,AoK TC WK DE,,building-class (903),Buildings,3,,"In DE, dead unit is 1410"
+587,Mining Camp (Imperial Age),standard,AoK TC WK DE,,building-class (903),Buildings,4,,"In DE, dead unit is 1410."
+588,Siege Onager,standard,AoK TC WK DE,siege-onager,siege-weapon-class (913),Siege Workshop,4,,
+590,Shepherd (Female),standard,AoK TC WK DE,,villager-class (904),Town Center,1,,Can be counted with villager-shepherd
+592,Shepherd (Male),standard,AoK TC WK DE,,villager-class (904),Town Center,1,,Can be counted with villager-shepherd
+594,Sheep,standard,AoK TC WK DE,,livestock-class (958),Gaia,1,,ID 595 is the dead sheep after all food has been gathered. Slaughtered sheep that still have food remain as ID 594.
+598,Outpost,standard,AoK TC WK DE,outpost,building-class (903),Buildings,1,,"In DE, dead unit is 1405"
+611,"Town Center (Annex 1, Imperial Age)",standard,AoK TC WK DE,,building-class (903),Buildings,4,,"This is the graphics of the main part of the TC. This graphic is stacked on top of the main TC object. It is located offset of the main TC object by (1, -1), i.e. one tile north."
+612,"Town Center (Annex 2, Castle Age)",standard,AoK TC WK DE,,building-class (903),Buildings,1,,"This is the graphics of the pillers supporting the left and right sides of the TC. The graphics are stacked on top of the main TC object. It is located offset of the main TC object by (-1, 0), i.e. 1 tile SW."
+613,"Town Center (Annex 3, Imperial Age)",standard,AoK TC WK DE,,building-class (903),Buildings,4,,"This is the graphics of the left and right sides of the TC. The graphics are stacked on top of the main TC object. It is located offset of the main TC object by (-1, 1), i.e. 1 tile south."
+614,"Town Center (Annex 1, Feudal Age)",standard,AoK TC WK DE,,building-class (903),Buildings,2,,"This is the graphics of the main part of the TC. This graphic is stacked on top of the main TC object. It is located offset of the main TC object by (1, -1), i.e. one tile north."
+615,"Town Center (Annex 2, Feudal Age)",standard,AoK TC WK DE,,building-class (903),Buildings,2,,"This is the graphics of the pillers supporting the left and right sides of the TC. The graphics are stacked on top of the main TC object. It is located offset of the main TC object by (-1, 0), i.e. 1 tile SW."
+616,"Town Center (Annex 3, Feudal Age)",standard,AoK TC WK DE,,building-class (903),Buildings,2,,"This is the graphics of the left and right sides of the TC. The graphics are stacked on top of the main TC object. It is located offset of the main TC object by (-1, 1), i.e. 1 tile south."
+618,"Town Center (Annex 1, Dark Age)",standard,AoK TC WK DE,,building-class (903),Buildings,1,,"This is the graphics of the main part of the TC. This graphic is stacked on top of the main TC object. It is located offset of the main TC object by (1, -1), i.e. one tile north."
+619,"Town Center (Annex 2, Dark Age)",standard,AoK TC WK DE,,building-class (903),Buildings,1,,"This is the graphics of the pillers supporting the left and right sides of the TC. The graphics are stacked on top of the main TC object. It is located offset of the main TC object by (-1, 0), i.e. 1 tile SW."
+620,"Town Center (Annex 3, Dark Age)",standard,AoK TC WK DE,,building-class (903),Buildings,1,,"This is the graphics of the left and right sides of the TC. The graphics are stacked on top of the main TC object. It is located offset of the main TC object by (-1, 1), i.e. 1 tile south."
+621,Town Center (Foundation),standard,AoK TC WK DE,town-center-foundation,building-class (903),Buildings,1,,"In DE, dead unit is 1408"
+624,Pavilion A,standard,AoK TC WK DE,,building-class (903),Buildings,1,,"In DE, dead unit is 1476"
+625,Pavilion C,standard,AoK TC WK DE,,building-class (903),Buildings,1,,"In DE, dead unit is 1478"
+626,Pavilion B,standard,AoK TC WK DE,,building-class (903),Buildings,1,,"In DE, dead unit is 1477"
+629,Joan of Arc,standard,AoK TC WK DE,,cavalry-class (912),Heroes,1,,
+632,Frankish Paladin,standard,AoK TC WK DE,,cavalry-class (912),Heroes,1,,
+634,Sieur de Metz,standard,AoK TC WK DE,,cavalry-class (912),Heroes,1,,
+636,Sieur Bertrand,standard,AoK TC WK DE,,cavalry-class (912),Heroes,1,,
+638,Duke D'Alençon,standard,AoK TC WK DE,,cavalry-class (912),Heroes,1,,
+639,Penguin,standard,WK DE,,infantry-class (906),Other,1,,Hey scripter!
+640,La Hire,standard,AoK TC WK DE,,infantry-class (906),Heroes,1,,Wishes to kill something
+642,Lord de Graville,standard,AoK TC WK DE,,archery-class (900),Heroes,1,,
+644,Jean de Lorrain,standard,AoK TC WK DE,,siege-weapon-class (913),Heroes,1,,
+646,Constable Richemont,standard,AoK TC WK DE,,cavalry-class (912),Heroes,1,,
+648,Guy Josselyne,standard,AoK TC WK DE,,cavalry-class (912),Heroes,1,,
+650,Jean Bureau,standard,AoK TC WK DE,,siege-weapon-class (913),Heroes,1,,
+652,Sir John Fastolf,standard,AoK TC WK DE,,cavalry-class (912),Heroes,1,,
+653,Demolition Ship (WK),standard,WK,,warship-class (922),Dock,3,,
+659,Gate (Horizontal Closed),standard,AoK TC WK DE,gate-horizontal-closed,gate-class (939),Buildings,2,,"In DE, dead unit is 1502"
+660,Fortified Gate (Horizontal Closed),standard,AoK TC WK DE,,gate-class (939),Buildings,3,,"In DE, dead unit is 1506"
+661,Gate (Horizontal Open),standard,AoK TC WK DE,gate-horizontal-open,gate-class (939),Buildings,2,,"In DE, dead unit is 1502"
+662,Fortified Gate (Horizontal Open),standard,AoK TC WK DE,,gate-class (939),Buildings,3,,"In DE, dead unit is 1506"
+663,Gate (Horizontal Endpieces),standard,AoK TC WK DE,gate-horizontal-open,gate-class (939),Buildings,2,,Each gate has two endpieces that are adjacent to the main gate object.
+664,Fortified Gate (Horizontal Endpieces),standard,AoK TC WK DE,,gate-class (939),Buildings,3,,Each gate has two endpieces that are adjacent to the main gate object.
+665,Gate (Horizontal Foundation),standard,AoK TC WK DE,gate-horizontal,gate-class (939),Buildings,2,,"In DE, dead unit is 1406"
+666,Fortified Gate (Horizontal Foundation),standard,AoK TC WK DE,,gate-class (939),Buildings,3,,"In DE, dead unit is 1406"
+667,Gate (Vertical Closed),standard,AoK TC WK DE,gate-vertical-closed,gate-class (939),Buildings,2,,"In DE, dead unit is 1503"
+668,Fortified Gate (Vertical Closed),standard,AoK TC WK DE,,gate-class (939),Buildings,3,,"In DE, dead unit is 1507"
+669,Gate (Vertical Open),standard,AoK TC WK DE,gate-vertical-open,gate-class (939),Buildings,2,,"In DE, dead unit is 1503"
+670,Fortified Gate (Vertical Open),standard,AoK TC WK DE,,gate-class (939),Buildings,3,,"In DE, dead unit is 1507"
+671,Gate (Vertical Endpieces),standard,AoK TC WK DE,gate-vertical-open,gate-class (939),Buildings,2,,Each gate has two endpieces that are adjacent to the main gate object.
+672,Fortified Gate (Vertical Endpieces),standard,AoK TC WK DE,,gate-class (939),Buildings,3,,Each gate has two endpieces that are adjacent to the main gate object.
+673,Gate (Vertical Foundation),standard,AoK TC WK DE,gate-vertical,gate-class (939),Buildings,2,,"In DE, dead unit is 1406"
+674,Fortified Gate (Vertical Foundation),standard,AoK TC WK DE,,gate-class (939),Buildings,3,,"In DE, dead unit is 1406"
+678,Reynald de Chatillon,standard,AoK TC WK DE,,cavalry-class (912),Heroes,1,,
+680,Master of the Templar,standard,AoK TC WK DE,,cavalry-class (912),Heroes,1,,
+682,Bad Neighbor,standard,AoK TC WK DE,,unpacked-trebuchet-class (954),Heroes,1,,
+683,God's Own Sling,standard,AoK TC WK DE,,unpacked-trebuchet-class (954),Heroes,1,,
+684,The Accursed Tower,standard,AoK TC WK DE,,tower-class (952),Buildings,1,,"In DE, dead unit is 1494"
+685,The Tower of Flies,standard,AoK TC WK DE,,tower-class (952),Buildings,1,,"In DE, dead unit is 1495"
+686,Archer of the Eyes,standard,AoK TC WK DE,,archery-class (900),Heroes,1,,
+691,Elite Cannon Galleon,standard,AoK TC WK DE,elite-cannon-galleon,warship-class (922),Dock,4,,Requires Chemistry
+692,Berserk,standard,AoK TC WK DE,berserk,infantry-class (906),Castle,3,Vikings,
+694,Elite Berserk,standard,AoK TC WK DE,elite-berserk,infantry-class (906),Castle,4,Vikings,
+698,Subotai,standard,AoK TC WK DE,,cavalry-archer-class (936),Heroes,1,,"In DE, dead unit is 1618"
+700,Hunting Wolf,standard,AoK TC WK DE,,infantry-class (906),Heroes,1,,
+701,Onager (WK),standard,WK,,siege-weapon-class (913),Siege Workshop,4,,
+702,Kushluk,standard,AoK TC WK DE,,cavalry-class (912),Heroes,1,,"In DE, dead unit is 1638"
+703,Topa Yupanqui,standard,DE,,infantry-class (906),Heroes,1,,
+704,Shah,standard,AoK TC WK DE,,king-class (959),Heroes,1,,"In DE, dead unit is 1337"
+705,Cow (Black and White),standard,WK DE,,livestock-class (958),Gaia,1,,
+706,Saboteur,standard,AoK TC WK DE,,petard-class (935),Heroes,1,,
+707,Ornlu the Wolf,standard,AoK TC WK DE,,predator-animal-class (910),Heroes,1,,
+712,Yurt A,standard,AoK TC WK DE,,building-class (903),Buildings,1,,"In DE, dead unit is 1447"
+713,Yurt B,standard,AoK TC WK DE,,building-class (903),Buildings,1,,"In DE, dead unit is 1448"
+714,Yurt C,standard,AoK TC WK DE,,building-class (903),Buildings,1,,"In DE, dead unit is 1449"
+715,Yurt D,standard,AoK TC WK DE,,building-class (903),Buildings,1,,"In DE, dead unit is 1450"
+716,Yurt E,standard,AoK TC WK DE,,building-class (903),Buildings,1,,"In DE, dead unit is 1451"
+717,Yurt F,standard,AoK TC WK DE,,building-class (903),Buildings,1,,"In DE, dead unit is 1452"
+718,Yurt G,standard,AoK TC WK DE,,building-class (903),Buildings,1,,"In DE, dead unit is 1453"
+719,Yurt H,standard,AoK TC WK DE,,building-class (903),Buildings,1,,"in DE, dead unit is 1454"
+725,Jaguar Warrior,standard,TC WK DE,"jaguar-man, jaguar-warrior (DE only)",infantry-class (906),Castle,3,Aztecs,
+726,Elite Jaguar Warrior,standard,TC WK DE,"elite-jaguar-man, elite-jaguar-warrior (DE only)",infantry-class (906),Castle,4,Aztecs,
+729,God's Own Sling (Packed),standard,AoK TC WK DE,,packed-trebuchet-class (951),Heroes,1,,
+730,Bad Neighbor (Packed),standard,AoK TC WK DE,,packed-trebuchet-class (951),Heroes,1,,
+731,Genghis Khan,standard,AoK TC WK DE,,cavalry-archer-class (936),Heroes,1,,
+732,Genitour (Placeholder),standard,WK,,cavalry-archer-class (936),Archery Range,3,,No longer required for DE. Used only in WK for can-train and train rules.
+733,Emperor in a Barrel,standard,AoK TC WK DE,,king-class (959),Heroes,1,,
+734,Feitoria,standard,WK,feitoria,building-class (903),Buildings,4,Portuguese,"In DE, dead unit is 1446"
+748,Cobra Car,standard,AoK TC WK DE,,siege-weapon-class (913),Other,1,,
+749,Cusi Yupanqui,standard,DE,,infantry-class (906),Heroes,1,,
+751,Eagle Scout (non-TC)/ / Eagle Warrior (TC),standard,TC WK DE,eagle-warrior,infantry-class (906),Barracks,2/3,,"Available in Castle Age in TC, renamed Eagle Scout in DE and moved to Feudal Age"
+752,Elite Eagle Warrior,standard,TC WK DE,elite-eagle-warrior,infantry-class (906),Barracks,4,,
+753,Eagle Warrior,standard,WK DE,heavy-eagle-warrior,infantry-class (906),Barracks,3,,This is not the same as the base eagle warrior in The Conquerors.
+755,Tarkan,standard,TC WK DE,tarkan,cavalry-class (912),Castle,3,Huns,Can be counted with tarkan-set
+757,Elite Tarkan,standard,TC WK DE,elite-tarkan,cavalry-class (912),Castle,4,Huns,Can be counted with tarkan-set
+759,Huskarl (Barracks),standard,TC WK DE,,infantry-class (906),Barracks,3,Goths,Can be counted with huskarl-set. Only used to train the huskarl line from the barracks.
+760,Ballista Elephant,standard,WK,ballista-elephant,cavalry-class (912),Castle,3,Khmer,
+761,Elite Huskarl (Barracks),standard,TC WK DE,,infantry-class (906),Barracks,4,Goths,Can be counted with huskarl-set. Use ID 759 to train the huskarl line from the barracks.
+762,Imperial Skirmisher,standard,WK,imperial-skirmisher,archery-class (900),Archery Range,4,Vietnamese,Mapuche can train from the settlement with the action-train option of up-target-point
+763,Plumed Archer,standard,TC WK DE,plumed-archer,archery-class (900),Castle,3,Mayans,
+765,Elite Plumed Archer,standard,TC WK DE,elite-plumed-archer,archery-class (900),Castle,4,Mayans,
+766,Elite Battle Elephant,standard,WK,elite-battle-elephant,cavalry-class (912),Stable,4,,
+771,Conquistador,standard,TC WK DE,conquistador,cavalry-cannon-class (923),Castle,3,Spanish,
+773,Elite Conquistador,standard,TC WK DE,elite-conquistador,cavalry-cannon-class (923),Castle,4,Spanish,
+774,Battle Elephant,standard,WK,battle-elephant,cavalry-class (912),Stable,3,,
+775,Missionary,standard,TC WK DE,missionary,monastery-class (918),Monastery,3,Spanish,
+777,Attila the Hun,standard,TC WK DE,,cavalry-class (912),Heroes,1,,"In DE, dead unit is 1619"
+779,Bleda the Hun,standard,TC WK DE,,cavalry-class (912),Heroes,1,,"In DE, dead unit is 1371"
+781,Pope Leo I,standard,TC WK DE,,monastery-class (918),Heroes,1,,
+782,Elite Rattan Archer,standard,WK,elite-rattan-archer,archery-class (900),Castle,4,Vietnamese,
+783,Scythian Wild Woman,standard,TC WK DE,,infantry-class (906),Heroes,1,,
+784,Rattan Archer,standard,WK,rattan-archer,archery-class (900),Castle,3,Vietnamese,
+789,Palisade Gate (Ascending Closed),standard,WK DE,,gate-class (939),Buildings,1,,"In DE, dead unit is 1440"
+790,Palisade Gate (Ascending Open),standard,WK DE,,gate-class (939),Buildings,1,,"In DE, dead unit is 1440"
+791,Palisade Gate (Ascending Endpieces),standard,WK DE,,gate-class (939),Buildings,1,,Each gate has two endpieces that are adjacent to the main gate object.
+792,Palisade Gate (Ascending Foundation),standard,WK DE,,gate-class (939),Buildings,1,,"In DE, dead unit is 1406"
+793,Palisade Gate (Descending Closed),standard,WK DE,,gate-class (939),Buildings,1,,"In DE, dead unit is 1441"
+794,Palisade Gate (Descending Open),standard,WK DE,,gate-class (939),Buildings,1,,"In DE, dead unit is 1441"
+795,Palisade Gate (Descending Endpieces),standard,WK DE,,gate-class (939),Buildings,1,,Each gate has two endpieces that are adjacent to the main gate object.
+796,Palisade Gate (Descending Foundation),standard,WK DE,,gate-class (939),Buildings,1,,"In DE, dead unit is 1406"
+797,Palisade Gate (Horizontal Closed),standard,WK DE,,gate-class (939),Buildings,1,,"In DE, dead unit is 1442"
+798,Palisade Gate (Horizontal Open),standard,WK DE,,gate-class (939),Buildings,1,,"In DE, dead unit is 1442"
+799,Palisade Gate (Horizontal Endpieces),standard,WK DE,,gate-class (939),Buildings,1,,Each gate has two endpieces that are adjacent to the main gate object.
+800,Palisade Gate (Horizontal Foundation),standard,WK DE,,gate-class (939),Buildings,1,,"In DE, dead unit is 1406"
+801,Palisade Gate (Vertical Closed),standard,WK DE,,gate-class (939),Buildings,1,,"In DE, dead unit is 1443"
+802,Palisade Gate (Vertical Open),standard,WK DE,,gate-class (939),Buildings,1,,"In DE, dead unit is 1444"
+803,Palisade Gate (Vertical Endpieces),standard,WK DE,,gate-class (939),Buildings,1,,Each gate has two endpieces that are adjacent to the main gate object.
+804,Palisade Gate (Vertical Foundation),standard,WK DE,,gate-class (939),Buildings,1,,"In DE, dead unit is 1406"
+811,Elite Arambai,standard,WK,elite-arambai,cavalry-cannon-class (923),Castle,4,Burmese,
+812,Jaguar,standard,TC WK DE,,predator-animal-class (910),Gaia,1,,
+814,Horse A,standard,TC WK DE,,controlled-animal-class (961),Other,1,,Can be controlled.
+822,Javelina,standard,TC WK DE,,predator-animal-class (910),Gaia,1,,
+823,Arambai,standard,WK,arambai,cavalry-cannon-class (923),Castle,3,Burmese,
+824,El Cid Campeador,standard,TC WK DE,,cavalry-class (912),Heroes,1,,
+826,Monument,standard,TC WK DE,,monument-class (901),Buildings,1,,
+827,War Wagon,standard,TC WK DE,war-wagon,cavalry-archer-class (936),Castle,3,Koreans,Galleons also use projectiles 373 and 471
+829,Elite War Wagon,standard,TC WK DE,elite-war-wagon,cavalry-archer-class (936),Castle,4,Koreans,Galleons also use projectiles 373 and 472
+830,Elite Karambit Warrior,standard,WK,elite-karambit-warrior,infantry-class (906),Castle,4,Malay,
+831,Turtle Ship,standard,TC WK DE,turtle-ship,warship-class (922),Dock,3,Koreans,
+832,Elite Turtle Ship,standard,TC WK DE,elite-turtle-ship,warship-class (922),Dock,4,Koreans,
+833,Turkey,standard,TC WK DE,,livestock-class (958),Gaia,1,,
+835,Wild Horse A (Bay Dun),standard,TC WK DE,,prey-animal-class (909),Gaia,1,,Cannot be hunted.
+836,Karambit Warrior,standard,WK,karambit-warrior,infantry-class (906),Castle,3,Malay,
+837,Map Revealer,standard,TC WK DE,,flag-class (930),Other,1,,"Scenario Editor object, basically an invisible flag that provides LOS"
+838,King Sancho,standard,TC WK DE,,king-class (959),Heroes,1,,"In DE, dead unit is 435"
+840,King Alfonso,standard,TC WK DE,,king-class (959),Heroes,1,,"In DE, dead unit is 497"
+842,Imam,standard,TC WK DE,,monastery-class (918),Heroes,1,,"In DE, dead unit is 1326"
+844,Admiral Yi Sun-shin,standard,TC WK DE,,warship-class (922),Heroes,1,,
+845,Nobunaga,standard,TC WK DE,,infantry-class (906),Heroes,1,,
+847,Henry V,standard,TC WK DE,,cavalry-class (912),Heroes,1,,
+849,William the Conqueror,standard,TC WK DE,,cavalry-class (912),Heroes,1,,
+852,Scythian Scout,standard,TC WK DE,,cavalry-class (912),Heroes,1,,
+860,Furious the Monkey Boy,standard,TC WK DE,,predator-animal-class (910),Other,1,,"In DE, dead unit is 861"
+861,Caravel,standard,WK,caravel,warship-class (922),Dock,3,Portuguese,
+866,Genoese Crossbowman,standard,WK DE,genoese-crossbowman,archery-class (900),Castle,3,Italians,
+868,Elite Genoese Crossbowman,standard,WK DE,elite-genoese-crossbowman,archery-class (900),Castle,4,Italians,
+869,Magyar Huszar,standard,WK DE,magyar-huszar,cavalry-class (912),Castle,3,Magyars,
+871,Elite Magyar Huszar,standard,WK DE,elite-magyar-huszar,cavalry-class (912),Castle,4,Magyars,
+873,Elephant Archer,standard,DE,elephant-archer,cavalry-archer-class (936),Archery Range,3,,Was Indians unique unit in HD/WK
+873,Elephant Archer,standard,WK,elephant-archer,cavalry-archer-class (936),Castle,3,Indians,Moved to archery range in DE
+875,Elite Elephant Archer,standard,DE,elite-elephant-archer,cavalry-archer-class (936),Archery Range,4,,Was Indians unique unit in HD/WK
+875,Elite Elephant Archer,standard,WK,elite-elephant-archer,cavalry-archer-class (936),Castle,4,Indians,Moved to archery range in DE
+876,Boyar,standard,WK DE,boyar,cavalry-class (912),Castle,3,Slavs,
+878,Elite Boyar,standard,WK DE,elite-boyar,cavalry-class (912),Castle,4,Slavs,
+879,Kamayuk,standard,WK DE,kamayuk,infantry-class (906),Castle,3,Incas,
+881,Elite Kamayuk,standard,WK DE,elite-kamayuk,infantry-class (906),Castle,4,Incas,
+882,Condottiero,standard,WK DE,condottiero,infantry-class (906),Barracks,4,Italians,"In WK, must use ID 184 for can-train and train commands"
+884,Wild Camel,standard,WK DE,,prey-animal-class (909),Gaia,1,,Cannot be hunted.
+886,Tarkan (Stable),standard,WK DE,stable-tarkan,cavalry-class (912),Stable,3,Huns,"Can be counted with tarkan-set. In DE, only used to train tarkans from stables."
+887,Elite Tarkan (Stable),standard,WK DE,stable-elite-tarkan,cavalry-class (912),Stable,4,Huns,"Can be counted with tarkan-set. In DE, use stable-tarkan to train the tarkan line from stables."
+891,Elite Ballista Elephant,standard,WK,elite-ballista-elephant,cavalry-class (912),Castle,4,Khmer,
+897,Camel,standard,WK DE,,controlled-animal-class (961),Other,1,,Can be controlled.
+925,Sanyogita,standard,WK,,king-class (959),Heroes,1,,
+926,Prithvi,standard,WK,,archery-class (900),Heroes,1,,
+927,Chand Bardai,standard,WK,,monastery-class (918),Heroes,1,,
+929,Saladin,standard,WK,,cavalry-class (912),Heroes,1,,
+930,Khosrau,standard,WK,,cavalry-archer-class (936),Heroes,1,,
+931,Jarl,standard,WK,,cavalry-class (912),Heroes,1,,
+934,Alfred the Alpaca,standard,WK,,cavalry-class (912),Other,1,,
+943,Osman,standard,WK,,cavalry-archer-class (936),Heroes,1,,
+1001,Organ Gun,standard,DE,organ-gun,siege-weapon-class (913),Castle,3,Portuguese,
+1003,Elite Organ Gun,standard,DE,elite-organ-gun,siege-weapon-class (913),Castle,4,Portuguese,
+1004,Caravel,standard,DE,caravel,warship-class (922),Dock,3,Portuguese,
+1006,Elite Caravel,standard,DE,elite-caravel,warship-class (922),Dock,4,Portuguese,
+1007,Camel Archer,standard,DE,camel-archer,cavalry-archer-class (936),Castle,3,Berbers,
+1009,Elite Camel Archer,standard,DE,elite-camel-archer,cavalry-archer-class (936),Castle,4,Berbers,
+1010,Genitour,standard,DE,genitour,cavalry-archer-class (936),Archery Range,3,Berbers,"In WK, must use ID 732 for can-train and train commands"
+1012,Elite Genitour,standard,DE,elite-genitour,cavalry-archer-class (936),Archery Range,4,Berbers,"In WK, must use ID 732 for can-train and train commands"
+1013,Gbeto,standard,DE,gbeto,infantry-class (906),Castle,3,Malians,
+1015,Elite Gbeto,standard,DE,elite-gbeto,infantry-class (906),Castle,4,Malians,
+1016,Shotel Warrior,standard,DE,"shotel, shotel-warrior",infantry-class (906),Castle,3,Ethiopians,
+1018,Elite Shotel Warrior,standard,DE,"elite-shotel, elite-shotel-warrior",infantry-class (906),Castle,4,Ethiopians,
+1019,Zebra,standard,WK DE,,prey-animal-class (909),Gaia,1,,
+1021,Feitoria,standard,DE,feitoria,building-class (903),Buildings,4,Portuguese,"In DE, dead unit is 1446"
+1026,Ostrich,standard,WK DE,,prey-animal-class (909),Gaia,1,,
+1029,Lion,standard,WK DE,,predator-animal-class (910),Gaia,1,,
+1031,Crocodile,standard,WK DE,,predator-animal-class (910),Gaia,1,,
+1034,Musa ibn Nusayr,standard,WK DE,,cavalry-archer-class (936),Heroes,1,,
+1035,Sundjata,standard,WK DE,,cavalry-class (912),Heroes,1,,"In DE, dead unit is 1395"
+1036,Tariq ibn Ziyad,standard,WK DE,,cavalry-archer-class (936),Heroes,1,,"In DE, dead unit is 1616"
+1037,Richard de Clare,standard,WK DE,,cavalry-class (912),Heroes,1,,
+1038,Tristan,standard,WK DE,,cavalry-class (912),Heroes,1,,
+1039,Princess Yodit,standard,WK DE,,king-class (959),Heroes,1,,"In DE, dead unit is 1328"
+1040,Henry II,standard,WK DE,,infantry-class (906),Heroes,1,,
+1051,Dragon Tree,standard,WK DE,,tree-class (915),Gaia,1,,
+1052,Baobab Tree,standard,WK DE,,tree-class (915),Gaia,1,,"In DE, dead unit is 1634"
+1053,Bush B,standard,DE,,tree-class (915),Gaia,1,,
+1054,Bush C,standard,DE,,tree-class (915),Gaia,1,,
+1059,Fruit Bush,standard,WK DE,,forage-class (907),Gaia,1,,
+1060,Goat,standard,WK DE,,livestock-class (958),Gaia,1,,
+1063,Acacia Tree,standard,WK DE,,tree-class (915),Gaia,1,,
+1064,Yekuno Amlak,standard,WK DE,,infantry-class (906),Heroes,1,,
+1066,Yodit,standard,WK DE,,infantry-class (906),Heroes,1,,"In DE, dead unit is 1625"
+1067,Itzcoatl,standard,WK DE,,infantry-class (906),Heroes,1,,"In DE, dead unit is 1221"
+1068,Mustafa Pasha,standard,WK DE,,archery-cannon-class (944),Heroes,1,,
+1069,Pacal II,standard,WK DE,,archery-class (900),Heroes,1,,
+1070,Babur,standard,WK DE,,cavalry-class (912),Heroes,1,,
+1071,Abraha Elephant,standard,WK DE,,cavalry-class (912),Heroes,1,,
+1072,Guglielmo Embriaco,standard,WK DE,,archery-class (900),Heroes,1,,
+1073,Su Dingfang,standard,WK DE,,archery-class (900),Heroes,1,,Kipchaks also use projectile 510
+1074,Pachacuti,standard,WK DE,,infantry-class (906),Heroes,1,,"In DE, dead unit is 1633"
+1075,Huanya Capac,standard,WK DE,,archery-class (900),Heroes,1,,
+1076,Miklos Toldi,standard,WK DE,,cavalry-class (912),Heroes,1,,
+1077,Little John,standard,WK DE,,infantry-class (906),Heroes,1,,
+1078,Zawisza the Black,standard,WK DE,,cavalry-class (912),Heroes,1,,
+1080,Sumanguru,standard,WK DE,,cavalry-class (912),Heroes,1,,"In DE, dead unit is 1621"
+1103,Fire Galley,standard,DE,fire-galley,warship-class (922),Dock,2,,"In WK, the Fire Galley has the same ID as the AoC Fire Ship, and it's defined as ""fire-ship""."
+1104,Demolition Raft,standard,DE,demo-raft,warship-class (922),Dock,2,,"In WK, the Demolition Raft has the same ID as the AoC Demolition Ship, and it's defined as ""demolition-ship"""
+1105,Siege Tower,standard,DE,,siege-weapon-class (913),Siege Workshop,3,,cmdid 12 is cmdid-siege-tower. cmdid-siege-tower must be defined in your AI script before it can be used.
+1106,Dagnajan,standard,WK DE,,cavalry-archer-class (936),Heroes,1,,
+1109,Gidajan,standard,WK DE,,infantry-class (906),Heroes,1,,
+1120,Ballista Elephant,standard,DE,ballista-elephant,cavalry-class (912),Castle,3,Khmer,
+1122,Elite Ballista Elephant,standard,DE,elite-ballista-elephant,cavalry-class (912),Castle,4,Khmer,
+1123,Karambit Warrior,standard,DE,karambit-warrior,infantry-class (906),Castle,3,Malay,
+1125,Elite Karambit Warrior,standard,DE,elite-karambit-warrior,infantry-class (906),Castle,4,Malay,
+1126,Arambai,standard,DE,arambai,cavalry-cannon-class (923),Castle,3,Burmese,
+1128,Elite Arambai,standard,DE,elite-arambai,cavalry-cannon-class (923),Castle,4,Burmese,
+1129,Rattan Archer,standard,DE,rattan-archer,archery-class (900),Castle,3,Vietnamese,
+1131,Elite Rattan Archer,standard,DE,elite-rattan-archer,archery-class (900),Castle,4,Vietnamese,
+1132,Battle Elephant,standard,DE,battle-elephant,cavalry-class (912),Stable,3,,
+1134,Elite Battle Elephant,standard,DE,elite-battle-elephant,cavalry-class (912),Stable,4,,
+1135,Komodo Dragon,standard,WK DE,,predator-animal-class (910),Gaia,1,,
+1137,Tiger,standard,WK DE,,predator-animal-class (910),Gaia,1,,
+1139,Rhinoceros,standard,WK DE,,predator-animal-class (910),Gaia,1,,
+1141,Box Turtles,standard,WK DE,,shore-fish-class (933),Gaia,1,,
+1142,Water Buffalo,standard,WK DE,,livestock-class (958),Gaia,1,,
+1144,Mangrove Tree,standard,WK DE,,tree-class (915),Gaia,1,,
+1146,Rainforest Tree,standard,WK DE,,tree-class (915),Gaia,1,,
+1155,Imperial Skirmisher,standard,DE,imperial-skirmisher,archery-class (900),Archery Range,4,Vietnamese,Mapuche can train from the settlement with the action-train option of up-target-point
+1157,Gajah Mada,standard,WK DE,,infantry-class (906),Heroes,1,,
+1158,Jayanegara,standard,WK DE,,king-class (959),Heroes,1,,"In DE, dead unit is 732"
+1159,Raden Wijaya,standard,WK DE,,cavalry-class (912),Heroes,1,,
+1160,Sunda Royal Fighter,standard,WK DE,,infantry-class (906),Heroes,1,,
+1162,Suryavarman I,standard,WK DE,,cavalry-class (912),Heroes,1,,
+1163,Udayadityavarman I,standard,WK DE,,king-class (959),Heroes,1,,"In DE, dead unit is 732"
+1164,Jayaviravarman,standard,WK DE,,infantry-class (906),Heroes,1,,
+1165,Bayinnaung,standard,WK DE,,cavalry-class (912),Heroes,1,,"In DE, dead unit is 1637"
+1166,Tabinshwehti,standard,WK DE,,cavalry-archer-class (936),Heroes,1,,
+1178,Le Loi,standard,WK DE,,infantry-class (906),Heroes,1,,"In DE, dead unit is 1623"
+1180,Le Lai,standard,WK DE,,infantry-class (906),Heroes,1,,"In DE, dead unit is 1224"
+1181,Le Trien,standard,WK DE,,infantry-class (906),Heroes,1,,
+1182,Luu Nhan Chu,standard,WK DE,,archery-class (900),Heroes,1,,
+1183,Bui Bi,standard,WK DE,,monastery-class (918),Heroes,1,,"In DE, dead unit is 1329"
+1184,Dinh Le,standard,WK DE,,cavalry-class (912),Heroes,1,,"In DE, dead unit is 1224"
+1185,Wang Tong,standard,WK DE,,cavalry-class (912),Heroes,1,,"In DE, dead unit is 1225"
+1186,Envoy,standard,WK DE,,cavalry-class (912),Heroes,1,,"In DE, dead unit is 1636"
+1187,Rice Farm,standard,WK DE,,farm-class (949),Buildings,1,,Farms built on mangrove shallows become rice farms
+1189,Harbor,standard,WK DE,,building-class (903),Buildings,3,Malay,Longboats also use projectiles 512 and 524
+1222,Sharkatzor,standard,WK DE,,siege-weapon-class (913),Other,1,,"In DE, projectile unit is 1595"
+1225,Konnik,standard,DE,konnik,cavalry-class (912),Castle,3,Bulgarians,Can be counted with konnik-set
+1227,Elite Konnik,standard,DE,elite-konnik,cavalry-class (912),Castle,4,Bulgarians,Can be counted with konnik-set
+1228,Keshik,standard,DE,keshik,cavalry-class (912),Castle,3,Tatars,
+1230,Elite Keshik,standard,DE,elite-keshik,cavalry-class (912),Castle,4,Tatars,
+1231,Kipchak,standard,DE,kipchak,cavalry-archer-class (936),Castle,3,Cumans,"Can be counted with kipchak-set, Chu Ko Nus also use projectile 510"
+1233,Elite Kipchak,standard,DE,elite-kipchak,cavalry-archer-class (936),Castle,4,Cumans,"Can be counted with kipchak-set, Chu Ko Nus also use projectile 511"
+1234,Leitis,standard,DE,leitis,cavalry-class (912),Castle,3,Lithuanians,
+1236,Elite Leitis,standard,DE,elite-leitis,cavalry-class (912),Castle,4,Lithuanians,
+1237,Bactrian Camel,standard,DE,,controlled-animal-class (961),Other,1,,Can be controlled.
+1239,Ibex,standard,DE,,prey-animal-class (909),Gaia,1,,
+1241,Snow Leopard,standard,DE,,predator-animal-class (910),Gaia,1,,
+1243,Goose,standard,DE,,livestock-class (958),Gaia,1,,
+1245,Pig,standard,DE,,livestock-class (958),Gaia,1,,
+1247,Wild Bactrian Camel,standard,DE,,prey-animal-class (909),Gaia,1,,Cannot be hunted or controlled.
+1248,Oak Tree (Autumn),standard,DE,,tree-class (915),Gaia,1,,
+1249,Oak Tree (Autumn Snow),standard,DE,,tree-class (915),Gaia,1,,
+1251,Krepost,standard,DE,krepost,building-class (903),Buildings,3,Bulgarians,
+1252,Konnik (Dismounted),standard,DE,foot-konnik,infantry-class (906),Castle,3,Bulgarians,Can be counted with konnik-set
+1253,Elite Konnik (Dismounted),standard,DE,elite-foot-konnik,infantry-class (906),Castle,4,Bulgarians,Can be counted with konnik-set
+1254,Konnik (Krepost),standard,DE,krepost-konnik,cavalry-class (912),Krepost,3,Bulgarians,Only used to train kreposts from the krepost
+1255,Elite Konnik (Krepost),standard,DE,elite-krepost-konnik,cavalry-class (912),Krepost,4,Bulgarians,Use krepost-konnik (1254) to train the konnik line from the krepost.
+1258,Battering Ram (Feudal),standard,DE,feudal-battering-ram,siege-weapon-class (913),Siege Workshop,2,,"In DE, this unit ID is now the base unit for ALL civs. ID 35 is an upgrade."
+1259,Elite Kipchak (Mercenary Placeholder),standard,,,cavalry-archer-class (936),Castle,4,,No longer needed for unit training
+1260,Elite Kipchak (Mercenary),standard,DE,mercenary-kipchak,cavalry-archer-class (936),Castle,4,,"Can be counted with kipchak-set, Chu Ko Nus also use projectile 510"
+1262,Tokhtamysh Khan,standard,DE,,cavalry-class (912),Heroes,1,,
+1263,Flaming Camel,standard,DE,flaming-camel,petard-class (935),Castle,4,Tatars,
+1265,Ivaylo,standard,DE,,cavalry-class (912),Heroes,1,,
+1266,Tsar Konstantin,standard,DE,,cavalry-class (912),Heroes,1,,
+1267,Kotyan Khan,standard,DE,,cavalry-class (912),Heroes,1,,
+1268,Cuman Chief,standard,DE,,cavalry-class (912),Heroes,1,,
+1269,Girgen Khan,standard,DE,,cavalry-archer-class (936),Heroes,1,,
+1276,Urus Khan,standard,DE,,cavalry-archer-class (936),Heroes,1,,
+1281,Vytautas the Great,standard,DE,,cavalry-class (912),Heroes,1,,
+1290,Ivaylo,standard,DE,,infantry-class (906),Heroes,1,,
+1293,Sanyogita,standard,DE,,king-class (959),Heroes,1,,
+1294,Prithvi,standard,DE,,archery-class (900),Heroes,1,,
+1295,Chand Bardai,standard,DE,,monastery-class (918),Heroes,1,,
+1296,Saladin,standard,DE,,cavalry-class (912),Heroes,1,,
+1297,Khosrau,standard,DE,,cavalry-archer-class (936),Heroes,1,,
+1298,Jarl,standard,DE,,cavalry-class (912),Heroes,1,,
+1299,Sogdian Cataphract,standard,WK DE,,cavalry-class (912),Heroes,1,,
+1300,Alfred the Alpaca,standard,DE,,cavalry-class (912),Other,1,,
+1301,Elephant,standard,DE,,predator-animal-class (910),Gaia,1,,
+1302,Dragon Ship,standard,DE,,warship-class (922),Dock,4,Chinese,
+1303,Osman,standard,DE,,cavalry-archer-class (936),Heroes,1,,
+1347,Cypress Tree,standard,DE,,tree-class (915),Gaia,1,,
+1348,Italian Pine Tree,standard,DE,,tree-class (915),Gaia,1,,
+1349,Olive Tree,standard,DE,,tree-class (915),Gaia,1,,
+1350,Reeds,standard,DE,,tree-class (915),Gaia,1,,
+1356,Horse B,standard,DE,,controlled-animal-class (961),Other,1,,Can be controlled.
+1370,Steppe Lancer,standard,DE,steppe-lancer,cavalry-class (912),Stable,3,,
+1372,Elite Steppe Lancer,standard,DE,elite-steppe-lancer,cavalry-class (912),Stable,4,,
+1549,Forage Bush (Gurjaras),standard,DE,,forage-class (907),Gaia,1,Gurjaras,Free forage bushes at start for Gurjaras
+1568,Mounted Samurai,standard,DE,,cavalry-class (912),Heroes,1,,
+1570,Xolotl Warrior,standard,DE,,cavalry-class (912),Stable,3,,
+1574,Sosso Guard,standard,DE,,infantry-class (906),Heroes,1,,
+1577,Photon Man,standard,DE,,archery-cannon-class (944),Other,1,,
+1596,Cow (Black),standard,DE,,livestock-class (958),Gaia,1,,
+1598,Cow (Brown & White),standard,DE,,livestock-class (958),Gaia,1,,
+1600,Cow (Brown),standard,DE,,livestock-class (958),Gaia,1,,
+1602,Horse C,standard,DE,,controlled-animal-class (961),Other,1,,Can be controlled.
+1604,Horse D,standard,DE,,controlled-animal-class (961),Other,1,,Can be controlled.
+1606,Horse E,standard,DE,,controlled-animal-class (961),Other,1,,Can be controlled.
+1655,Coustillier,standard,DE,coustillier,cavalry-class (912),Castle,3,Burgundians,
+1657,Elite Coustillier,standard,DE,elite-coustillier,cavalry-class (912),Castle,4,Burgundians,
+1658,Serjeant,standard,DE,serjeant,infantry-class (906),Castle,2,Sicilians,Can be counted with serjeant-set
+1659,Elite Serjeant,standard,DE,elite-serjeant,infantry-class (906),Castle,4,Sicilians,Can be counted with serjeant-set
+1660,Serjeant (Donjon),standard,DE,donjon-serjeant,infantry-class (906),Donjon,2,Sicilians,Only used to train serjeants from the donjon.
+1661,Elite Serjeant (Donjon),standard,DE,elite-donjon-serjeant,infantry-class (906),Donjon,4,Sicilians,Use donjon-serjeant (1660) to train the serjeant line from the donjon.
+1663,Flemish Militia (Male),standard,DE,flemish-pikeman,infantry-class (906),,4,Burgundians,
+1665,Donjon,standard,DE,donjon,tower-class (952),Buildings,2,Sicilians,
+1669,Edward Longshanks,standard,DE,,cavalry-class (912),Heroes,1,,
+1671,Gilbert de Clare,standard,DE,,cavalry-class (912),Heroes,1,,
+1673,John the Fearless,standard,DE,,cavalry-class (912),Heroes,1,,
+1675,Philip the Good,standard,DE,,cavalry-class (912),Heroes,1,,
+1677,Robert Guiscard,standard,DE,,cavalry-class (912),Heroes,1,,
+1679,Roger Bosso,standard,DE,,cavalry-class (912),Heroes,1,,
+1681,Bohemond,standard,DE,,cavalry-class (912),Heroes,1,,
+1683,Llywelyn ap Gruffydd,standard,DE,,infantry-class (906),Heroes,1,,
+1685,Dafydd ap Gruffydd,standard,DE,,infantry-class (906),Heroes,1,,
+1687,Bernard d'Armagnac,standard,DE,,cavalry-class (912),Heroes,1,,
+1690,Warwolf Trebuchet,standard,DE,,unpacked-trebuchet-class (954),Heroes,1,,
+1691,Warwolf Trebuchet (Packed),standard,DE,,packed-trebuchet-class (951),Heroes,1,,
+1692,Jacqueline of Hainaut,standard,DE,,king-class (959),Heroes,1,,
+1697,Flemish Militia (Female),standard,DE,flemish-pikeman-female,infantry-class (906),,4,Burgundians,
+1699,Flemish Militia (Train),standard,DE,town-center-flemish-pikeman,infantry-class (906),Barracks,2,Burgundians,Does not include villagers that become flemish militia after Flemish Revolution
+1701,Obuch,standard,DE,obuch,infantry-class (906),Castle,3,Poles,
+1703,Elite Obuch,standard,DE,elite-obuch,infantry-class (906),Castle,4,Poles,
+1704,Hussite Wagon,standard,DE,hussite-wagon,scorpion-class (955),Castle,3,Bohemians,
+1706,Elite Hussite Wagon,standard,DE,elite-hussite-wagon,scorpion-class (955),Castle,4,Bohemians,
+1707,Winged Hussar,standard,DE,winged-hussar,scout-cavalry-class (947),Stable,4,,Starting winged hussars in scenarios are cavalry-class
+1709,Houfnice,standard,DE,houfnice,siege-weapon-class (913),Siege Workshop,4,Bohemians,Dawn of the Dukes only. Requires Chemistry.
+1711,Folwark (Feudal Age),standard,DE,,building-class (903),Buildings,2,Poles,Use 'mill' to build and count folwarks
+1713,Jan Zizka,standard,DE,,cavalry-class (912),Heroes,1,,
+1715,Jadwiga,standard,DE,,monastery-class (918),Heroes,1,,
+1717,Birch Tree,standard,DE,,tree-class (915),Gaia,1,,
+1718,Jogaila,standard,DE,,cavalry-class (912),Heroes,1,,
+1720,Folwark (Castle Age),standard,DE,,building-class (903),Buildings,3,Poles,Use 'mill' to build and count folwarks
+1721,Kestutis,standard,DE,,cavalry-class (912),Heroes,1,,
+1723,Crusader Knight,standard,DE,,cavalry-class (912),Heroes,1,,
+1725,Algirdas,standard,DE,,cavalry-class (912),Heroes,1,,
+1727,Ulrich von Jungingen,standard,DE,,cavalry-class (912),Heroes,1,,
+1729,Emperor Sigismund,standard,DE,,cavalry-class (912),Heroes,1,,
+1730,Dmitri of Moscow,standard,DE,,cavalry-class (912),Heroes,1,,
+1731,Mikhail of Tver,standard,DE,,cavalry-class (912),Heroes,1,,
+1732,Young Jagwiga,standard,DE,,infantry-class (906),Heroes,1,,
+1734,Folwark (Dark Age),standard,DE,,building-class (903),Buildings,1,Poles,Use 'mill' to build and count folwarks
+1735,Urumi Swordsman,standard,DE,urumi-swordsman,infantry-class (906),Castle,3,Dravidians,
+1737,Elite Urumi Swordsman,standard,DE,elite-urumi-swordsman,infantry-class (906),Castle,4,Dravidians,
+1738,Ratha (Melee),standard,DE,ratha-melee,cavalry-class (912),Castle,3,Bengalis,"Train with unit ID 1759, can be counted with ratha-set, switches to unit ID 1759 when switching to ranged mode"
+1740,Elite Ratha (Melee),standard,DE,elite-ratha-melee,cavalry-class (912),Castle,4,Bengalis,"Train with unit ID 1740, can be counted with ratha-set, switches to unit ID 1761 when switching to ranged mode"
+1741,Chakram Thrower,standard,DE,chakram-thrower,infantry-class (906),Castle,3,Gurjaras,
+1743,Elite Chakram Thrower,standard,DE,elite-chakram-thrower,infantry-class (906),Castle,4,Gurjaras,
+1744,Armored Elephant,standard,DE,armored-elephant,cavalry-class (912),Siege Workshop,3,,
+1746,Siege Elephant,standard,DE,siege-elephant,cavalry-class (912),Siege Workshop,4,,
+1747,Ghulam,standard,DE,ghulam,infantry-class (906),Castle,3,Hindustanis,
+1749,Elite Ghulam,standard,DE,elite-ghulam,infantry-class (906),Castle,4,Hindustanis,
+1750,Thirisadai,standard,DE,thirisadai,warship-class (922),Dock,4,Dravidians,
+1751,Shrivamsha Rider,standard,DE,shrivamsha-rider,cavalry-class (912),Stable,3,Gurjaras,
+1753,Elite Shrivamsha Rider,standard,DE,elite-shrivamsha-rider,cavalry-class (912),Stable,4,Gurjaras,
+1754,Caravanserai,standard,DE,caravanserai,building-class (903),Buildings,4,Hindustanis,
+1755,Camel Scout,standard,DE,camel-scout,cavalry-class (912),Stable,2,Gurjaras,
+1759,Ratha (Ranged),standard,DE,ratha-ranged,cavalry-archer-class (936),Castle,3,Bengalis,"Can be counted with ratha-set, switches to unit ID 1738 when switching to melee mode"
+1761,Elite Ratha (Ranged),standard,DE,elite-ratha-ranged,cavalry-archer-class (936),Castle,4,Bengalis,"Can be counted with ratha-set, switches to unit ID 1740 when switching to melee mode"
+1762,Mihiro Bhoja,standard,DE,,cavalry-class (912),Heroes,1,,
+1763,Amoghavarsha,standard,DE,,infantry-class (906),Heroes,1,,
+1764,Rajendra Chola,standard,DE,,cavalry-class (912),Heroes,1,,
+1766,General Araiyan,standard,DE,,cavalry-class (912),Heroes,1,,
+1768,Young Babur,standard,DE,,cavalry-class (912),Heroes,1,,
+1769,Qutlugh,standard,DE,,cavalry-archer-class (936),Heroes,1,,
+1771,Ibrahim Lodi,standard,DE,,cavalry-archer-class (936),Heroes,1,,
+1772,Shaybani Khan,standard,DE,,cavalry-archer-class (936),Heroes,1,,
+1786,Spearman (Donjon),standard,DE,,infantry-class (906),Donjon,2,Sicilians,Only used to train spearmen from the donjon
+1787,Pikeman (Donjon),standard,DE,,infantry-class (906),Donjon,3,Sicilians,Use donjon-spearman (1786) to train the spearman line from the donjon.
+1788,Halberdier (Donjon),standard,DE,,infantry-class (906),Donjon,4,Sicilians,Use donjon-spearman (1786) to train the spearman line from the donjon.
+1790,Centurion,standard,DE,centurion,cavalry-class (912),Castle,3,Romans,
+1792,Elite Centurion,standard,DE,elite-centurion,cavalry-class (912),Castle,4,Romans,
+1793,Legionary,standard,DE,legionary,infantry-class (906),Barracks,4,Romans,
+1795,Dromon,standard,DE,dromon,warship-class (922),Dock,4,,
+1796,Gazelle,standard,DE,,prey-animal-class (909),Gaia,1,,
+1800,Composite Bowman,standard,DE,composite-bowman,archery-class (900),Castle,3,Armenians,
+1802,Elite Composite Bowman,standard,DE,elite-composite-bowman,archery-class (900),Castle,4,Armenians,
+1803,Monaspa,standard,DE,monaspa,cavalry-class (912),Castle,3,Georgians,
+1805,Elite Monaspa,standard,DE,elite-monaspa,cavalry-class (912),Castle,4,Georgians,
+1806,Fortified Church,standard,DE,,building-class (903),Buildings,3,,Use 'monastery' to build and count fortified churches
+1808,Mule Cart,standard,DE,mule-cart,building-class (903),Buildings,1,,
+1811,Warrior Priest,standard,DE,warrior-priest,infantry-class (906),Monastery,3,Armenians,
+1813,Savar,standard,DE,savar,cavalry-class (912),Stable,4,Persians,
+1815,Shah Ismail,standard,DE,,cavalry-class (912),Heroes,1,,
+1817,Qizilbash Warrior,standard,DE,,cavalry-class (912),Castle,1,,"Untrainable, scenario unit only"
+1819,Ismail,standard,DE,,cavalry-class (912),Heroes,1,,
+1820,Selim the Grim,standard,DE,,cavalry-class (912),Heroes,1,,
+1821,Thoros,standard,DE,,cavalry-class (912),Heroes,1,,
+1822,Tamar,standard,DE,,monastery-class (918),Heroes,1,,
+1824,Yury,standard,DE,,infantry-class (906),Heroes,1,,
+1825,Ivane,standard,DE,,cavalry-class (912),Heroes,1,,
+1826,Zakare,standard,DE,,infantry-class (906),Heroes,1,,
+1827,Stephan,standard,DE,,infantry-class (906),Heroes,1,,
+1828,Mleh,standard,DE,,infantry-class (906),Heroes,1,,
+1829,Elite Qizilbash Warrior,standard,DE,,cavalry-class (912),Castle,1,,"Untrainable, scenario unit only"
+1831,Warrior Priest with Relic,standard,DE,,monk-with-relic-class (943),Monastery,3,,Warrior Monks change to this unit ID when carrying relics
+1869,Hunnic Horse,standard,DE,,controlled-animal-class (961),Other,1,,Can be controlled.
+1889,Pasture,standard,DE,,farm-class (949),Buildings,1,Khitans,Use 1889 to build pastures; Use 1897 to find land pastures with DUC; Use 1893 to find pastures on wetlands with DUC
+1891,Herder (Female),standard,DE,,villager-class (904),Town Center,1,Khitans,Doesn't seem to have a villager-herder counting option
+1892,Herder (Male),standard,DE,,villager-class (904),Town Center,1,Khitans,Doesn't seem to have a villager-herder counting option
+1893,Pasture (Mangrove),standard,DE,,farm-class (949),Buildings,1,Khitans,Use 1889 to build pastures; Use 1897 to find land pastures with DUC; Use 1893 to find pastures on wetlands with DUC
+1896,Argali,standard,DE,,prey-animal-class (909),Gaia,1,,
+1897,Pasture (Land),standard,DE,,farm-class (949),Buildings,1,Khitans,Use 1889 to build pastures; Use 1897 to find land pastures with DUC; Use 1893 to find pastures on wetlands with DUC
+1899,Argali (Pasture),standard,DE,,farm-class (949),Gaia,1,,Generated on Khitan pastures
+1900,Ibex (Pasture),standard,DE,,farm-class (949),Gaia,1,,Generated on Khitan pastures
+1901,Fire Lancer,standard,DE,,infantry-class (906),Barracks,3,,
+1903,Elite Fire Lancer,standard,DE,,infantry-class (906),Barracks,4,,
+1904,Rocket Cart,standard,DE,,siege-weapon-class (913),Siege Workshop,3,,
+1907,Heavy Rocket Cart,standard,DE,,siege-weapon-class (913),Siege Workshop,4,,
+1908,Iron Pagoda,standard,DE,iron-pagoda,cavalry-class (912),Castle,3,Jurchens,
+1910,Elite Iron Pagoda,standard,DE,elite-iron-pagoda,cavalry-class (912),Castle,4,Jurchens,
+1911,Grenadier,standard,DE,,archery-cannon-class (944),Archery Range,3,Jurchens,
+1920,Liao Dao,standard,DE,liao-dao,infantry-class (906),Castle,3,Khitans,
+1922,Elite Liao Dao,standard,DE,elite-liao-dao,infantry-class (906),Castle,4,Khitans,
+1923,Mounted Trebuchet,standard,DE,,cavalry-class (912),Siege Workshop,4,Khitans,
+1924,Walrus,standard,DE,,predator-animal-class (910),Gaia,1,,
+1942,Traction Trebuchet,standard,DE,,siege-weapon-class (913),Siege Workshop,4,,
+1944,Hei Guang Cavalry,standard,DE,hei-guang-cavalry,cavalry-class (912),Stable,3,,
+1946,Heavy Hei Guang Cavalry,standard,DE,heavy-hei-guang-cavalry,cavalry-class (912),Stable,4,,
+1948,Lou Chuan,standard,DE,,warship-class (922),Dock,4,,
+1949,Tiger Cavalry,standard,DE,tiger-cavalry,cavalry-class (912),Castle,3,Wei,
+1951,Elite Tiger Cavalry,standard,DE,elite-tiger-cavalry,cavalry-class (912),Castle,4,Wei,
+1952,Xianbei Raider,standard,DE,,cavalry-archer-class (936),Archery Range,3,,
+1954,Cao Cao,standard,DE,,cavalry-class (912),Castle,4,Wei,AIs can train more than one Cao Cao
+1955,Fox (Red),standard,DE,,fox-class (965),Gaia,1,,Can be hunted for 35 gold.
+1958,Fox (Arctic),standard,DE,,fox-class (965),Gaia,1,,Can be hunted for 35 gold.
+1959,White Feather Guard,standard,DE,,infantry-class (906),Castle,3,Shu,
+1961,Elite Hearth Troop,standard,DE,,infantry-class (906),Castle,4,Saxons,
+1961,Elite White Feather Guard,standard,DE,,infantry-class (906),Castle,4,Shu,
+1962,War Chariot (Focus Fire),standard,DE,,cavalry-class (912),Siege Workshop,3,Shu,
+1963,Llama B (White),standard,DE,,livestock-class (958),Gaia,1,,
+1965,Wolf (Arctic),standard,DE,,predator-animal-class (910),Gaia,1,,
+1966,Liu Bei,standard,DE,,infantry-class (906),Castle,4,Shu,AIs can train more than one Liu Bei
+1968,Fire Archer,standard,DE,fire-archer,archery-class (900),Castle,3,Wu,
+1970,Elite Fire Archer,standard,DE,elite-fire-archer,archery-class (900),Castle,4,Wu,
+1974,Jian Swordsman (Healthy),standard,DE,,infantry-class (906),Barracks,3,Wu,Changes to 1976 when <= 45 HP. Changes back to 1974 when healthy.
+1976,Jian Swordsman (Injured),standard,DE,,infantry-class (906),Barracks,3,Wu,Changes to this unit when <= 45 HP
+1978,Sun Jian,standard,DE,,cavalry-class (912),Castle,4,Wu,AIs can train more than one Sun Jian
+1980,War Chariot (Barrage),standard,DE,,cavalry-class (912),Siege Workshop,3,Shu,
+1984,Lush Bamboo Tree,standard,DE,,tree-class (915),Gaia,1,,
+2016,Asian Pine Tree,standard,DE,,tree-class (915),Gaia,1,,
+2017,Peach Blossom Tree,standard,DE,,tree-class (915),Gaia,1,,
+2025,Willow Tree,standard,DE,,tree-class (915),Gaia,1,,
+2027,Asian Maple Tree (Green),standard,DE,,tree-class (915),Gaia,1,,
+2028,Asian Maple Tree (Autumn),standard,DE,,tree-class (915),Gaia,1,,
+2083,Chicken A (Brown),standard,DE,,livestock-class (958),Gaia,1,,
+2084,Wild Chicken A (Brown),standard,DE,,prey-animal-class (909),Gaia,1,,Cannot be pushed. Carries 75 food.
+2085,Chicken B (White),standard,DE,,livestock-class (958),Gaia,1,,
+2086,Wild Chicken B (White),standard,DE,,prey-animal-class (909),Gaia,1,,Cannot be pushed. Carries 75 food.
+2087,Chicken C (Black),standard,DE,,livestock-class (958),Gaia,1,,
+2088,Wild Chicken C (Black),standard,DE,,prey-animal-class (909),Gaia,1,,Cannot be pushed. Carries 75 food.
+2089,Bear (Black),standard,DE,,predator-animal-class (910),Gaia,1,,
+2090,Bear (Polar),standard,DE,,predator-animal-class (910),Gaia,1,,
+2091,Wolf (Arabian),standard,DE,,predator-animal-class (910),Gaia,1,,
+2092,Wild Horse B (Draft),standard,DE,,prey-animal-class (909),Gaia,1,,Cannot be hunted.
+2093,Wild Horse C (Dapple),standard,DE,,prey-animal-class (909),Gaia,1,,Cannot be hunted.
+2094,Wild Horse D (Andalusian),standard,DE,,prey-animal-class (909),Gaia,1,,Cannot be hunted.
+2095,Monkey,standard,DE,,prey-animal-class (909),Gaia,1,,Cannot be hunted.
+2095,Wild Horse E (Skewbald),standard,DE,,prey-animal-class (909),Gaia,1,,Cannot be hunted.
+2097,Penguin,standard,DE,,prey-animal-class (909),Gaia,1,,Cannot be hunted.
+2098,Hare A (Brown),standard,DE,,prey-animal-class (909),Gaia,1,,Cannot be pushed. Carries 75 food.
+2099,Hare B (Gray),standard,DE,,prey-animal-class (909),Gaia,1,,Cannot be pushed. Carries 75 food.
+2100,Hare C (Arctic),standard,DE,,prey-animal-class (909),Gaia,1,,Cannot be pushed. Carries 75 food.
+2171,Oystering Ship,standard,DE,,fishing-ship-class (921),Dock,1,,
+2333,Oyster Gatherer (Male),standard,DE,,villager-class (904),Town Center,1,,Doesn't seem to have a villager-oyster-gatherer counting option
+2334,Oyster Gatherer (Female),standard,DE,,villager-class (904),Town Center,1,,Doesn't seem to have a villager-oyster-gatherer counting option
+2340,Mouflon,standard,DE,,prey-animal-class (909),Gaia,1,,
+2550,Champi Scout,standard,DE,,infantry-class (906),Barracks,1,,
+2552,Champi Warrior,standard,DE,,infantry-class (906),Barracks,3,,
+2554,Elite Champi Warrior,standard,DE,,infantry-class (906),Barracks,4,,
+2556,Settlement (Dark Age),standard,DE,,building-class (903),Buildings,1,,
+2557,Missionary with Relic,standard,DE,,monk-with-relic-class (943),Monastery,3,,Missionaries change to this unit ID when carrying relics
+2558,Settlement (Feudal Age),standard,DE,,building-class (903),Buildings,2,,
+2560,Settlement (Castle Age),standard,DE,,building-class (903),Buildings,1,,
+2562,Guecha Warrior,standard,DE,,archery-class (900),Castle,3,Muisca,
+2564,Elite Guecha Warrior,standard,DE,,archery-class (900),Castle,4,Muisca,
+2566,Kona,standard,DE,,cavalry-class (912),Castle,3,Mapuche,
+2568,Elite Kona,standard,DE,,cavalry-class (912),Castle,4,Mapuche,
+2569,Bolas Rider,standard,DE,,cavalry-archer-class (936),Archery Range,3,Mapuche,
+2571,Elite Bolas Rider,standard,DE,,cavalry-archer-class (936),Archery Range,4,Mapuche,
+2579,Blackwood Archer,standard,DE,,archery-class (900),Castle,3,Tupi,
+2581,Elite Blackwood Archer,standard,DE,,archery-class (900),Castle,4,Tupi,
+2582,Ibirapema Warrior,standard,DE,,infantry-class (906),Barracks,3,Tupi,
+2584,Elite Ibirapema Warrior,standard,DE,,infantry-class (906),Barracks,4,Tupi,
+2586,Temple Guard,standard,DE,,infantry-class (906),Barracks,3,Muisca,Can also be trained at the monastery with the action-train option of up-target-point
+2587,Elite Temple Guard,standard,DE,,infantry-class (906),Barracks,4,Muisca,Can also be trained at the monastery with the action-train option of up-target-point
+2588,Champi Runner,standard,DE,,infantry-class (906),Barracks,2,,
+2589,Tapir,standard,DE,,predator-animal-class (910),Gaia,1,,
+2590,Capybara,standard,DE,,livestock-class (958),Gaia,1,,
+2591,Guanaco,standard,DE,,prey-animal-class (909),Gaia,1,,
+2592,Snake,standard,DE,,predator-animal-class (910),Gaia,1,,
+2594,Caiman,standard,DE,,predator-animal-class (910),Gaia,1,,
+2595,Black Panther,standard,DE,,predator-animal-class (910),Gaia,1,,
+2597,Rhea,standard,DE,,prey-animal-class (909),Gaia,1,,
+2599,Papaya Tree,standard,DE,,forage-class (907),Gaia,1,,
+2612,War Dog,standard,DE,,infantry-class (906),Barracks,1,,Must be enabled manually by a trigger
+2613,Elite War Dog,standard,DE,,infantry-class (906),Barracks,4,,Elite upgrade must be enabled manually by a trigger
+2614,Alpaca,standard,DE,,controlled-animal-class (961),Other,1,,Can be controlled.
+2625,Whale,standard,DE,,oyster-class (963),Gaia,1,,Holds 1000 gold
+2626,Hulk,standard,DE,,warship-class (922),Dock,2,,
+2627,War Hulk,standard,DE,,warship-class (922),Dock,3,,
+2628,Carrack,standard,DE,,warship-class (922),Dock,4,,
+2630,Whaling Ship,standard,DE,,fishing-ship-class (921),Dock,1,,
+2633,Catapult Galleon,standard,DE,,warship-class (922),Dock,4,,
+2650,Pineapple Bush,standard,DE,,forage-class (907),Gaia,1,,
+2700,Mounted Crossbowman,standard,DE,,cavalry-archer-class (936),Archery Range,3,,
+2701,Heavy Mounted Crossbowman,standard,DE,,cavalry-archer-class (936),Archery Range,4,,
+2703,Varangian Guard,standard,DE,,infantry-class (906),Barracks,3,,
+2704,Elite Varangian Guard,standard,DE,,infantry-class (906),Barracks,4,,
+2705,Hearth Troop,standard,DE,,infantry-class (906),Castle,3,Saxons,
+2708,Jarl,standard,DE,,cavalry-class (912),Castle,3,Varangians,
+2710,Oysters,standard,DE,,oyster-class (963),Gaia,1,,Holds 450 gold
+2711,Jomsviking,standard,DE,,infantry-class (906),Castle,3,Danes,
+2712,Elite Jomsviking,standard,DE,,infantry-class (906),Castle,4,Danes,
+2720,Elite Jarl,standard,DE,,cavalry-class (912),Castle,4,Varangians,
+2731,Spruce Tree,standard,DE,,tree-class (915),Gaia,1,,
+2732,Spruce Snow Tree,standard,DE,,tree-class (915),Gaia,1,,
+2733,Bush D,standard,DE,,tree-class (915),Gaia,1,,
+2735,Seal,standard,DE,,prey-animal-class (909),Gaia,1,,
+2736,Lynx,standard,DE,,predator-animal-class (910),Gaia,1,,
+2737,Elk,standard,DE,,predator-animal-class (910),Gaia,1,,
+2739,Pheasant,standard,DE,,prey-animal-class (909),Gaia,1,,Cannot be pushed. Carries 75 food.

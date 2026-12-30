@@ -1,0 +1,101 @@
+parameter,version,range,summary
+compareOp,AoC,"0 to 5, 7 to 12, 14 to 19.",Performs a comparison between two parameters in a command.
+mathOp,UP,0 to 35.,Performs a math operation between two parameters in the command.
+typeOp,UP,"6, 13, or 20.",Sets the expected type of the parameter that follows in the command.
+ActionId,UP,"-1, 600 to 699.",The current action(s) of an object.
+Age,AoC,"0 to 3, or 105.",A valid age.
+AttackStance,UP,-1 to 3 (-1 is invalid for up-set-attack-stance).,Controls the attack stance of military units.
+AttrId,DE,a valid attribute from the list below.,"The id of an attribute to modify, such as attribute-hp."
+BuildingId,AoC,A valid building ID.,"A building object, either the defined building type name, the object ID assigned to it, or the building's class."
+Civ,AoC,a valid civ ID from the list below.,The player's civilization.
+ClassId,UP,"-1, 900 to 999.",A class ID.
+CmdId,UP,-1 to 10.,An object's command ID.
+ColorId,UP,1 to 8.,A color number ID.
+Commodity,AoC,0 to 2.,A resource that can be bought or sold. Gold is not a commodity.
+Defconst,UP,A defconst.,A defconst.
+Difficulty,AoC,0 to 4. Range is -1 to 4 for DE.,The current difficulty level.
+DiffParameterId,AoC,0 or 1.,A Difficulty Parameter ID.
+DUCAction,UP,a valid DUCAction from the list below.,The action to perform with the selected units.
+EffectId,DE,a valid EffectId from the list below.,The id of an Effect such as effect_set_attribute.
+EscrowGoalId,UP,"0 or a valid GoalId, ranging from 1 to 16000.","A goal ID that is set to the value ""with-escrow"" or the value ""without-escrow""."
+EventId,AoC,0 to 255.,The event ID.
+EventType,AoC,0.,The type of the event.
+ExploredState,UP,"0, 15, 128 (see Defined Values List).",The exploration state of the point.
+FactId,UP,a valid FactId from the list below.,Selects the fact type to be checked and stored in a goal.
+FactParameter,UP,"An appropriate parameter for the fact, or 0 if not required.",A parameter for the fact.
+FindPlayerMethod,UP,0 to 3.,The method used to find a player.
+Flag,UP,"-2,147,483,648 to 2,147,483,647",A flag that belongs to the given goal.
+Formation,UP,"-1, 2, 4, 7, or 8.",The formation that the units will be set to.
+GameType,AoC,a valid GameType from the list below.,The type of game being played.
+GoalId,AoC,1 to 40 for AoC. 1 to 512 for UP. 1 to 16000 for DE.,A valid goal ID.
+GroupId,UP,0 to 19.,An ID assigned to a group of objects.
+GroupType,UP,100 to 109.,The type of group.
+GuardFlag,UP,"1, 2, 4.",Bitwise flags to store the guard state.
+Id,UP,An ID of an object that is currently on the map.,The object's ID on the map.
+IdleType,UP,0 to 3.,The type of idle unit.
+Index,UP,0 to 239 for the search-local list. 0 to 39 for the search-remote list.,The zero-based index of an object in the search-local or search-remote lists.
+ItemId,DE,an Object ID or Tech ID,The type of object or research name that will be affected.
+LanguageId,AoC,a valid LanguageId.,The ID assigned to a string (quoted text) stored in one of the language.dll files or string text file.
+LineId,AoC,a valid LineId,"A line ID, which refers to any upgraded or non-upgraded versions of a particular unit or building line."
+LoadIfSymbol,AoC,a valid LoadIfSymbol,A game setting which can be checked by a conditional loading command.
+LocalIndex,UP,0 or 1.,Set to 1 to clear the offset into the list of local objects to search.
+LocalList,UP,0 or 1.,Set to 1 to clear the local object list from previous searches.
+MapSize,AoC,A valid map size.,The size of the map.
+MapType,AoC,a valid MapType from the list below.,The map the game is being played on.
+MaxDistance,UP,-1 to 32767.,The maximum acceptable distance from the target-point.
+MaxGarrison,UP,-1 to 32767.,The maximum acceptable value for objects garrisoned.
+MinDistance,UP,-1 to 32767.,The minimum acceptable distance from the target-point.
+MinGarrison,UP,-1 to 32767.,The minimum acceptable value for objects garrisoned.
+ObjectData,UP,a valid ObjectData ID. -1 can only be used with up-remove-objects.,Data information about an object.
+ObjectId,UP,A valid UnitId or a valid BuildingId.,A UnitId or a BuildingId.
+ObjectList,UP,0 or 1.,Either list-active or list-inactive.
+ObjectStatus,UP,"0, 2 to 5.",Specifies the status of objects that should be filtered.
+OnMainland,UP,"-1, 0, or 1.","If set to 1, select only objects on the mainland."
+Option,UP,varies by command,A value that determines different ways the command will work.
+OptionGoalId,UP,a goal ID to control how the command works,A goal ID that controls how a command works.
+OrderId,UP,"-1, 700 to 799.",The current order for the object.
+OutputGoalId,UP,"a valid GoalId, max range of GoalId is 1 to 16000.",A goal to store the data output of a command.
+Percent,UP,-32768 to 32767.,"A percentage, i.e. a decimal multiplied by 100"
+Perimeter,AoC,1 or 2.,The distance to build a wall around the town.
+PlacementType,UP,0 to 3.,The type of building placement.
+PlayerNumber,AoC,A valid player number.,A valid player number.
+PlayerStance,AoC,0 to 4.,A player's diplomatic stance.
+Point,UP,a GoalId from 41 to 15998.,The first of 2 consecutive goals to store the x and y coordinates of the point.
+PositionType,UP,0 to 13.,"The position type, a predefined position that can be stored in a point."
+ProgressType,UP,102 or 103,The type of progress being made by a building.
+ProjectileType,UP,0 to 7.,The source of the projectile to check.
+PriorityType,UP,0 or 1.,The targeting priority type to modify.
+RemoteIndex,UP,0 or 1.,Set to 1 to clear the offset into the list of remote objects to search.
+RemoteList,UP,0 or 1.,Set to 1 to clear the remote object list from previous searches.
+ResearchState,UP,"UP: 0 to 3, DE: -1 to 4.",The status of the research.
+Resource,AoC,"0 to 7, or the ClassId of the resource.",A gatherable resource type.
+ResourceType,UP,A valid ResourceType from the list below.,A resource type. Includes hundreds more resource types beyond the four basic ones.
+RuleDelta,UP,-10000 to 10000,The number of rules to jump.
+RuleId,UP,"A valid zero-based rule id, from 0 to 9999.",The rule number id to jump to.
+ScoutMethod,UP,0 to 6.,The scouting method.
+SearchOrder,UP,0 to 2.,Determines how the results should be sorted.
+SearchSource,UP,1 or 2,The desired search source.
+SetId,UP,970 to 990,"A valid Set Id, which allows you to count multiple related units at once."
+SharedGoalId,AoC,1 to 256.,A goal that is shared among allied computer players.
+SignalId,AoC,0 to 255.,The Id of a scenario trigger signal.
+SnId,AoC,0 to 511.,A valid strategic number.
+StartingResources,AoC,1 to 6.,The starting resources level of the game.
+String,AoC,A string (quoted text).,Text inside double quotes. Used in chat messages.
+SubGameType,DE,"1, 2, 4, 8",A sub-game type.
+TauntId,AoC,1 to 255.,A valid taunt ID.
+TechId,AoC,A valid technology ID.,The name of a technology or the ID number assigned to that technology.
+Terrain,UP,a valid Terrain from the list below.,The name of a terrain or the ID number assigned to that terrain.
+ThreatPlayer,UP,A goal ID between 1 and 16000 to store the player number.,Stores the enemy player who triggered the most recent attack threat event.
+ThreatSource,UP,A goal ID between 1 and 16000 to store the source class.,Stores the class of the enemy object that triggered the most recent attack threat event.
+ThreatTarget,UP,A goal ID between 1 and 16000 to store the elapsed time.,Stores the class of the object that the enemy attacked in the most recent attack threat event.
+ThreatTime,UP,A goal ID between 1 and 16000 to store the elapsed time.,Stores the elapsed time in milliseconds since the most recent attack threat event.
+TimerId,AoC,1 to 100 (1-50 in UP and 1-10 in 1.0c).,The ID of a timer or a defconst representing a timer.
+TimerState,UP,0 to 2.,The current state of a timer.
+TypeId,UP,A valid ObjectId or one of the object line wildcard parameters.,The type of object.
+UnitId,AoC,A valid UnitId.,"The object ID of a unit, the unit type name, or a unit's class."
+Value,AoC,"A 32-bit signed integer (-2,147,483,648 to 2,147,483,647), in most cases. In UP, it may be limited to a 16-bit signed integer (-32768 to 32767).",An integer value. Used for many different purposes.
+VictoryCondition,AoC,0 to 4.,A victory condition.
+VictoryPlayer,UP,A GoalId.,"A GoalId to store the player number of the player approaching victory, or 0 if invalid."
+VictoryTime,UP,A GoalId.,A GoalId to store the time remaining until victory.
+VictoryType,UP,A GoalId. These range from 1 to 16000.,A GoalId that stores the type of victory approaching.
+WallId,AoC,A Wall type.,The BuildingId of a wall type.

@@ -1,0 +1,1171 @@
+parameter,value,id,summary
+ActionId,-1,-1,Use -1 to ignore the ActionId of the object.
+ActionId,actionid-attack,600,The object is attacking.
+ActionId,actionid-defend,601,"The unit is defending. According to scripter64, this is hard to detect, because it quickly changes to other actions like actionid-move."
+ActionId,actionid-build,602,"The villager or fishing ship is building, including farmers reseeding farms."
+ActionId,actionid-heal,603,The monk or missionary is healing.
+ActionId,actionid-convert,604,The monk or missionary is converting
+ActionId,actionid-explore,605,A unit is exploring.
+ActionId,actionid-stop,606,A unit is stopping its action.
+ActionId,actionid-runaway,607,Unknown? Could be non-combat units trying to get away from soldiers attacking them.
+ActionId,actionid-retreat,608,"Unknown. Probably either retreating during a up-retreat-now or up-retreat-to command, or retreating because of minimum range or ability-to-maintain-distance."
+ActionId,actionid-gather,609,"Foragers, farmers, fishermen, gold miners, or stone miners gathering resources. Doesn't include lumberjacks or shepherds."
+ActionId,actionid-move,610,A unit that is moving.
+ActionId,actionid-patrol,611,A unit that is patrolling.
+ActionId,actionid-follow,612,A unit that is following.
+ActionId,actionid-hunt,613,"A villager that is hunting animals, attacking wolves, herding livestock, or villagers gathering wood."
+ActionId,actionid-transport,614,A transport ship that is transporting units. Might also include transport ships that are on their way to picking up units.
+ActionId,actionid-trade,615,A trade unit that is trading.
+ActionId,actionid-evade,616,Could be units dodging missiles because of ability-to-dodge-missiles.
+ActionId,actionid-enter,617,"A unit that is garrisoning inside a building, ram, or a transport ship. It may also include objects that are currently garrisoned."
+ActionId,actionid-repair,618,A villager that is repairing a building.
+ActionId,actionid-train,619,A building that is training a unit.
+ActionId,actionid-research,620,A building that is researching a technology.
+ActionId,actionid-unload,621,A transport ship that is unloading units.
+ActionId,actionid-relic,631,A monk trying to pick up a relic.
+Age,dark-age,0,Dark Age.
+Age,feudal-age,1,Feudal Age.
+Age,castle-age,2,Castle Age.
+Age,imperial-age,3,Imperial Age.
+Age,post-imperial-age,105,Post-Imperial Age. Can only be used with starting-age facts.
+AttackStance,-1,-1,Do not set a new attack stance.
+AttackStance,stance-aggressive,0,Aggressive Stance. Soldiers will attack all enemy objects in line of sight and chase them.
+AttackStance,stance-defensive,1,"Defensive Stance. Soldiers will attack most enemy objects in line of sight, but they will return to their original location if the enemy objects leave the area."
+AttackStance,stance-stand-ground,2,Stand Ground Stance. Soldiers will only attack enemy objects if they can attack the unit from their current location.
+AttackStance,stance-no-attack,3,No Attack Stance. Soldiers will only attack if ordered to target an object through DUC.
+AttrId,attribute-hp,0,The object's hit points.
+AttrId,attribute-los,1,The object's line of sight.
+AttrId,attribute-obj-max,2,Unknown.
+AttrId,attribute-radius-x,3,Unknown. Possibly the radius of the object's size in the x direction.
+AttrId,attribute-radius-y,4,Unknown. Possibly the radius of the object's size in the y direction.
+AttrId,attribute-speed,5,"The object's speed. Probably multiplied by 100, but this is untested."
+AttrId,attribute-turn-speed,6,"The time it takes the object to turn from one rotation/facing direction to the next. Most objects' turn speed is zero, but this is observable for ships and trebuchets."
+AttrId,attribute-armor,8,"The object's armor. Unknown whether this is melee armor, pierce armor, or both, but it's likely just melee armor. It seems like there isn't a way to choose which armor type to modify, or there is a complex formula that allows you to specify the armor type and amount in a single value."
+AttrId,attribute-weapon,9,Unknown. Probably the object's attack. It's possible there is a complex formula that allows you to specify the type of attack/attack bonus and the amount in a single value.
+AttrId,attribute-speed-of-attack,10,"The object's attack speed. Unknown whether this is given in seconds or milliseconds, but probably the latter."
+AttrId,attribute-hit-chance,11,Unknown. Probably the object's accuracy. Likely multiplied by 100.
+AttrId,attribute-weapon-range,12,The object's range.
+AttrId,attribute-work-rate,13,"The object's work rate. This attribute is primarily relevant for buildings, which determines the speed that units and techs are trained and researched."
+AttrId,attribute-carry-capacity,14,The amount the object can carry. This affects the resource capacity villagers can carry and also the amount of resources that Gaia/player owned resources can hold.
+AttrId,attribute-base-armor,15,"Similar to attribute-armor. Untested, but this likely affects the original armor amount, so it wouldn't display as + or - like it would for blacksmith armor upgrades."
+AttrId,attribute-missile-id,16,The ID of the object's projectile. See the Proj. ID in the Objects Table to get the projectile IDs of each unit.
+AttrId,attribute-building-facet,17,"Unknown. Likely the rotation the building faces, though most buildings only have one direction anyway."
+AttrId,attribute-defensive-terrain,18,Unknown. Could be the same as Terrain Defense Bonus from Advanced Genie Editor.
+AttrId,attribute-targetting-type,19,Unknown.
+AttrId,attribute-minimum-weapon-range,20,The object's minimum range.
+AttrId,attribute-attribute-amount-held,21,Unknown. The attribute-attribute in the attribute name isn't a typo. ;)
+AttrId,attribute-area-effect,22,Likely the object's blast radius.
+AttrId,attribute-search-radius,23,"The object's search radius. This is often equal to LOS, and it determines the radius where the object will respond to enemy units."
+AttrId,attribute-hidden-damage-resist,24,Unknown. Could be the same as the Bonus Damage Resist field from Advanced Genie Editor.
+AttrId,attribute-icon-id,25,The ID of the object's icon.
+AttrId,attribute-fire-missile-at-frame,41,"Likely the frame delay, the number of graphical frames to must be displayed from the attack animation before the projectile will fire."
+AttrId,attribute-area-effect-level.,44,"Likely the object's blast attack level. The blast damage for objects with level 3 or higher only damage the targeted object. The blast damage for objects with level 2 will damage nearby objects that are within the blast radius of the attack. The blast damage for objects with level 1 can damage trees. The blast damage for objects with level 0 can damage all resources. Note: many buildings and cavalry units have blast level 0, so it is wise to check if the blast radius is > 0 before checking the blast level."
+AttrId,attribute-blast-defense-level,45,The object's blast defense level. The object will receive blast damage from units with a blast attack level greater than or equal to the object's blast defense level.
+AttrId,attribute-shown-attack,46,"The object's shown attack. A + or - value will be displayed in the interface if the actual attack is higher or lower than the shown attack, respectively."
+AttrId,attribute-shown-range,47,"The object's shown range. A + or - value will be displayed in the interface if the actual range is higher or lower than the shown attack, respectively."
+AttrId,attribute-shown-melee-armor,48,"The object's shown melee armor. A + or - value will be displayed in the interface if the actual melee armor is higher or lower than the shown attack, respectively. Uncertain if shown pierce armor can be affected with this attribute."
+AttrId,attribute-name-id,50,Likely the language ID location of the object's name.
+AttrId,attribute-description-id,51,Likely the language ID location of the object's description.
+AttrId,attribute-terrain-restriction,53,The terrain the object can travel or be placed on. Likely the same as the Terrain Table field in Advanced Genie Editor.
+AttrId,attribute-death-spawn-obj,57,"The ID of a new object that is spawned when an object dies. This is usually the unit's corpse or ruins, but it is used by the Konnik to spawn a dismounted Konnik when the mounted Konnik dies."
+AttrId,attribute-hotkey-id,58,Likely the language ID location of the letter for the object's default hotkey.
+AttrId,attribute-resource-cost,100,"Likely let's you change the ResourceType cost for a resource besides food, wood, gold, or stone."
+AttrId,attribute-creation-time,101,"The amount of time to create the object, in seconds."
+AttrId,attribute-garrison-arrows,102,Likely either the extra number of projectiles the object will fire or the max number of arrows the object can fire when fully garrisoned. Not sure how this differs from attribute-max-dup-missiles.
+AttrId,attribute-food-cost,103,The object's food cost.
+AttrId,attribute-wood-cost,104,The object's wood cost.
+AttrId,attribute-gold-cost,105,The object's gold cost.
+AttrId,attribute-stone-cost,106,The object's stone cost.
+AttrId,attribute-max-dup-missiles,107,Likely either the extra number of projectiles the object will fire or the max number of arrows the object can fire when fully garrisoned. Not sure how this differs from attribute-garrison-arrows
+AttrId,attribute-garrison-heal-rate,108,"The object's heal rate for units that are garrisoned inside. Likely multiplied by 100 or 1000 (not sure which, sorry)."
+AttrId,attribute-regenration-rate,109,"Note the [incorrect] spelling. The speed the object will heal at. Likely multiplied by 100 or 1000 (not sure which, sorry)."
+Civ,gaia,0,Gaia
+Civ,briton,1,Britons
+Civ,frankish,2,Franks
+Civ,gothic,3,Goths
+Civ,teutonic,4,Teutons
+Civ,japanese,5,Japanese
+Civ,chinese,6,Chinese
+Civ,byzantine,7,Byzantines
+Civ,persian,8,Persians
+Civ,saracen,9,Saracens
+Civ,turkish,10,Turks
+Civ,viking,11,Vikings
+Civ,mongol,12,Mongols
+Civ,celtic,13,Celts
+Civ,spanish,14,Spanish
+Civ,aztec,15,Aztecs
+Civ,mayan,16,Mayans
+Civ,hun,17,Huns
+Civ,korean,18,Koreans
+Civ,italian,19,"Italians. In WK, must define with a defconst before it can be used."
+Civ,indian,20,"Hindustanis (DE) or Indians (for HD or WK only). In WK, must define with a defconst before it can be used. ""hindustanis"" CANNOT be used instead."
+Civ,incan,21,"Incas. In WK, must define with a defconst before it can be used."
+Civ,magyar,22,"Magyars. In WK, must define with a defconst before it can be used."
+Civ,slavic,23,"Slavs. In WK, must define with a defconst before it can be used."
+Civ,portuguese,24,"Portuguese. In WK, must define with a defconst before it can be used."
+Civ,ethiopian,25,"Ethiopians. In WK, must define with a defconst before it can be used."
+Civ,malian,26,"Malians. In WK, must define with a defconst before it can be used."
+Civ,berbers,27,"Berbers. In WK, must define with a defconst before it can be used."
+Civ,khmer,28,"Khmer. In WK, must define with a defconst before it can be used."
+Civ,malay,29,"Malay. In WK, must define with a defconst before it can be used."
+Civ,burmese,30,"Burmese. In WK, must define with a defconst before it can be used."
+Civ,vietnamese,31,"Vietnamese. In WK, must define with a defconst before it can be used."
+Civ,bulgarians,32,Bulgarians.
+Civ,tatars,33,Tatars.
+Civ,cumans,34,Cumans.
+Civ,lithuanians,35,Lithuanians.
+Civ,burgundians,36,Burgundians.
+Civ,sicilians,37,Sicilians.
+Civ,poles,38,Poles.
+Civ,bohemians,39,Bohemians.
+Civ,dravidians,40,Dravidians.
+Civ,bengalis,41,Bengalis.
+Civ,gurjaras,42,Gurjaras.
+Civ,romans,43,Romans.
+Civ,armenians,44,Armenians.
+Civ,georgians,45,Georgians.
+Civ,achaemenids,46,Achaemenids (must define with a defconst first).
+Civ,athenians,47,Athenians (must define with a defconst first).
+Civ,spartans,48,Spartans (must define with a defconst first).
+Civ,shu,49,Shu (must define with a defconst first).
+Civ,wu,50,Wu (must define with a defconst first).
+Civ,wei,51,Wei (must define with a defconst first).
+Civ,jurchens,52,Jurchens (must define with a defconst first).
+Civ,khitans,53,Khitans (must define with a defconst first).
+Civ,macedonians,54,Macedonians (must define with a defconst first).
+Civ,thracians,55,Thracians (must define with a defconst first).
+Civ,puru,56,Puru (must define with a defconst first).
+Civ,muisca,57,Muisca (must define with a defconst first).
+Civ,mapuche,58,Mapuche (must define with a defconst first).
+Civ,tupi,59,Tupi (must define with a defconst first).
+Civ,saxons,60,Saxons (must define with a defconst first).
+Civ,varangians,61,Varangians (must define with a defconst first).
+Civ,danes,62,Danes (must define with a defconst first).
+ClassId,all-units-class,-1,"All objects (i.e. any class). Counts all objects, including buildings."
+ClassId,archery-class,900,Foot archer class.
+ClassId,monument-class*,901,Monument class. Mostly includes convertible objects like Monuments.
+ClassId,trade-cog-class*,902,Trade Cog class.
+ClassId,building-class,903,"Buildings class. Doesn't include all buildings, like towers and walls."
+ClassId,villager-class,904,Villager class.
+ClassId,ocean-fish-class,905,Ocean fish class. Excludes shore fish.
+ClassId,infantry-class,906,Infantry class.
+ClassId,forage-class*,907,Forage class. Includes forage and fruit bushes.
+ClassId,stone-mine-class*,908,Stone Mine class.
+ClassId,prey-animal-class*,909,Prey Animal class. Includes deer and its variants. Doesn't include foxes.
+ClassId,predator-animal-class*,910,"Predator Animal class. Includes boar, boar variants, and wolves."
+ClassId,miscellaneous-class*,911,Miscellaneous class. Includes flares. Mostly dead versions of units and eye candy.
+ClassId,cavalry-class,912,"Cavalry class. Doesn't scout cavalry, light cavalry, or hussar, although it includes light cavalry or hussars (not scout cavalry) that are placed at the start of the game in scenarios."
+ClassId,siege-weapon-class,913,"Siege Weapons class. Doesn't include trebuchets, scorpions, or petards."
+ClassId,terrain-class*,914,"Terrain class. Map objects like mountains, bridges, and flowers."
+ClassId,tree-class*,915,Tree class.
+ClassId,monastery-class,918,Monastery class. Includes monks and missionaries. Doesn't include monasteries. Doesn't include monks carrying relics.
+ClassId,trade-cart-class*,919,Trade Cart class.
+ClassId,transport-ship-class*,920,Transport Ship class.
+ClassId,fishing-ship-class*,921,Fishing Ship Class.
+ClassId,warship-class,922,Warship class.
+ClassId,cavalry-cannon-class,923,Cavalry Cannon class. Includes Conquistadors and Arambai.
+ClassId,wall-class,927,Wall class.
+ClassId,flag-class*,930,Flag class. Includes flags and map revealers.
+ClassId,gold-mine-class*,932,Gold Mine class.
+ClassId,shore-fish-class,933,Shore Fish class.
+ClassId,petard-class,935,Petard class.
+ClassId,cavalry-archer-class,936,Cavalry Archer class.
+ClassId,gate-class,939,Gate class.
+ClassId,relic-class*,942,Relic class.
+ClassId,monk-with-relic-class*,943,Monk With Relic class.
+ClassId,archery-cannon-class,944,Archery Cannon class. Includes Hand Cannoneers and Janissaries.
+ClassId,scout-cavalry-class*,947,"Scout Cavalry class. Includes scout cavalry, light cavalry, and hussar, although it doesn't include light cavalry or hussars (not scout cavalry) that are placed at the start of the game in scenarios."
+ClassId,farm-class,949,Farm class. Includes Fish Traps.
+ClassId,packed-trebuchet-class,951,Packed Trebuchet class.
+ClassId,tower-class,952,Tower class.
+ClassId,unpacked-trebuchet-class,954,Unpacked Trebuchet class.
+ClassId,scorpion-class,955,Scorpion class.
+ClassId,livestock-class,958,Livestock class.
+ClassId,king-class*,959,King class.
+ClassId,controlled-animal-class*,961,Controlled animal class.
+ClassId,oyster-class*,963,Oyster class. Includes oysters and whales.
+ClassId,explosion-class*,964,Explosion class. Includes objects that can self-destruct and damage nearby units for a period of time.
+ClassId,fox-class*,965,Fox class.
+CmdId,cmdid-flag,0,Flag command ID. This command ID really just means the object lacks available commands and is used by most Gaia objects and dead unit IDs.
+CmdId,cmdid-livestock-gaia,1,Gaia livestock command ID. Also includes wild animals and resources.
+CmdId,cmdid-civilian-building,2,Non-military buildings command ID.
+CmdId,cmdid-villager,3,Villager command ID.
+CmdId,cmdid-military,4,"Military command ID. Used by military soldiers, siege weapons, and warships."
+CmdId,cmdid-trade,5,Trade units command ID. Includes both Trade Carts and Trade Cogs.
+CmdId,cmdid-monk,6,Monk and Missionary command ID.
+CmdId,cmdid-transport,7,Transport Ship command ID.
+CmdId,cmdid-relic,8,Relic units command ID. Includes monks carrying relics.
+CmdId,cmdid-fishing-ship,9,Fishing Ship command ID.
+CmdId,cmdid-military-building,10,Military Buildings command ID.
+Commodity,food,0,Food
+Commodity,wood,1,Wood
+Commodity,stone,2,Stone
+Difficulty,extreme,-1,Extreme difficulty. Defined only for DE.
+Difficulty,hardest,0,Hardest difficulty.
+Difficulty,hard,1,Hard difficulty.
+Difficulty,moderate,2,Moderate difficulty.
+Difficulty,easy,3,Easy difficulty. Same as Standard difficulty.
+Difficulty,easiest,4,Easiest difficulty.
+DiffParameterId,ability-to-maintain-distance,0,"Chance that a computer player's ranged unit will maintain the distance. Range is 0-100, and the values are opposite from what you'd expect! When set to 0, ranged units will frequently move back to maintain distance. When set to 100, ranged units will not move back. However, this behavior only works on units are not following a move, patrol, or attack move command and are simply using their automatic attacking behavior. Setting sn-enable-patrol-attack may also disable this behavior."
+DiffParameterId,ability-to-dodge-missiles,1,"Chance of a computer player's unit dodging a missile. Range is 0-100, and the values are opposite from what you'd expect! When set to 0, units will try to dodge immediately upon seeing a projectile in the air. When set to 100, they have to hit first to react. Projectiles from siege-weapon-class and unpacked-trebuchet-class (913 and 954, not including scorpions) are always dodged, no matter what this parameter is set to. Note that while setting this to 0 might seem obvious, it may prove better to experiment especially depending on what enemy units you are facing and what units you are producing. For example, navy units have turn rates and so can suffer."
+DUCAction,action-default,0,Equivalent of a right-click for all objects in the local list on the point or target object(s). For up-target-point this is the same as action-move.
+DUCAction,action-move,1,Units in the local list will move to the point or the location of the target object(s).
+DUCAction,action-patrol,2,Units in the local list will patrol to the point or the location of the target object(s).
+DUCAction,action-guard,3,Units in the local list will guard the target object(s). For up-target-point this is the same as action-move.
+DUCAction,action-follow,4,Units in the local list will follow the target object(s). For up-target-point this is the same as action-move.
+DUCAction,action-stop,5,Objects in the local list will stop their current action.
+DUCAction,action-ground,6,Units in the local list will attack ground at the point or against the target object(s).
+DUCAction,action-garrison,7,Units in the local list will garrison inside the target object(s). For up-target-point this is the same as action-move.
+DUCAction,action-delete,8,Deletable objects in the local list will be deleted.
+DUCAction,action-unload,9,Buildings in the local list will ungarrison to the target point. Siege (class 913) in the local list will eject in place. Transport ships in the local list will unload at the target point. For up-target-objects this is the same as action-none.
+DUCAction,action-train,10,"Buildings in the local list will train units. To train units, use this syntax: (up-target-point EscrowGoalId action-train typeOp TypeId). Example: (up-target-point 0 action-train c: spearman-line). For up-target-objects this is the same as action-none."
+DUCAction,action-gather,11,"Buildings in the local list will set their gather point at the given point or at the location of the object(s) in the remote list or the target object. Some buildings, like towers, cannot set gather points onto units or gaia animals, and using action-gather with up-target-objects will simply set the gather point to the location of those objects. To reset a gather point, use (up-target-point g-point-x action-gather -1 -1), where the coordinates of g-point-x are (-1, -1). sn-target-point-adjustment must be set to 0 to reset the gather point."
+DUCAction,action-lock,12,"Gates in the local list will toggle their locked state. If they are locked, they will unlock. If they are unlocked, they will lock. For up-target-objects this is the same as action-none."
+DUCAction,action-work,13,Buildings in the local list will send garrisoned villagers back to work. Same as clicking the Send Back to Work button. For up-target-objects this is the same as action-none.
+DUCAction,action-ungarrison,14,Units in the local list will be ungarrisoned from the building they are garrisoned inside. For up-target-objects this is the same as action-none.
+DUCAction,action-drop-relic,15,Monastery units in the local list will drop any relics they are carrying. For up-target-objects this is the same as action-none.
+DUCAction,action-pack,16,Trebuchets in the local list will pack. For up-target-objects this is the same as action-none.
+DUCAction,action-unpack,17,Trebuchets in the local list will unpack. For up-target-objects this is the same as action-none.
+DUCAction,action-none,18,The current actions of the objects in the local list will not change.
+DUCAction,action-attack-move,19,Must be defined with a defconst. Only available in DE. Units in the local list will attack move to the point or the location of the target object(s).
+DUCAction,action-transform,20,Must be defined with a defconst. Only available in DE. Rathas in the local list will switch between melee and ranged mode.
+DUCAction,action-research,21,Must be defined with a defconst. Only available in DE. Researches a tech at a building in the local list. Use this syntax: (up-target-point EscrowGoalId action-research typeOp TypeId). Example: (up-target-point 0 action-research c: ri-loom). For up-target-objects this is the same as action-none.
+EffectId,effect-set-attribute,0,Set the attribute to the specified value.
+EffectId,effect-mod-resource,1,Add or subtract the specified value to/from a given ResourceType stockpile.
+EffectId,effect-enable-object,2,Enable the specified object for the player. Untested if this effect can also disable the specified object if the Value/Percent parameter is set to 0.
+EffectId,effect-upgrade-unit,3,"Upgrade the specified object to a different specified object. Untested whether you need to specify the upgraded object ID in the AttrId or Value/Percent parameter, or if the effect will automatically calculate which object to upgrade to."
+EffectId,effect-add-attribute,4,Add or subtract the specified value to/from a given object's attribute.
+EffectId,effect-mul-attribute,5,Multiply a given object's attribute by the specified value.
+EffectId,effect-mul-resource,6,Multiply the player's specified ResourceType by a given value.
+EffectId,effect-enable-tech,7,Enable the specified technology for the player. Untested if this effect can also disable the specified technology if the Value/Percent parameter is set to 0.
+EffectId,effect-modify-tech,8,"Add or subtract the given value from the attribute of the specified technology. Untested, but this likely only affects the technology cost and research time. attribute-creation-time and the various attribute-*-cost attributes seem like likely candidates for this."
+EffectId,effect-set-player-data,9,Untested. Set the player's specified player data to the given value. Uncertain what this different player data could be. Perhaps this sets the data for another player?
+EventType,trigger,0,Trigger
+ExploredState,explored-no,0,Point has not been explored.
+ExploredState,explored-active,15,Point is currently visible by an object.
+ExploredState,explored-yes,128,Point has been seen in the past.
+FactId,game-time,0,"The elapsed game time in seconds. The corresponding fact command is game-time. This is a global fact, meaning that it is not player-specific, and any provided PlayerNumber will be ignored."
+FactId,population-cap,1,The player's population cap. The corresponding fact command is population-cap.
+FactId,population-headroom,2,The population headroom. Population headroom is the difference between the game's population cap and current housing capacity. The corresponding fact command is population-headroom.
+FactId,housing-headroom,3,The housing headroom. Housing headroom is the difference between current housing capacity and trained unit capacity. The corresponding fact command is housing-headroom.
+FactId,idle-farm-count,4,The number of farms with no farmers. The corresponding fact command is idle-farm-count.
+FactId,food-amount,5,The current food amount. The corresponding fact command is food-amount.
+FactId,wood-amount,6,The current wood amount. The corresponding fact command is wood-amount.
+FactId,stone-amount,7,The current stone amount. The corresponding fact command is stone-amount.
+FactId,gold-amount,8,The current gold amount. The corresponding fact command is gold-amount.
+FactId,escrow-amount,9,The current amount of escrowed resources for the given resource type. The corresponding fact command is escrow-amount.
+FactId,commodity-buying-price,10,The current buying price for the given commodity type. The corresponding fact command is commodity-buying-price.
+FactId,commodity-selling-price,11,The current selling price for the given commodity type. The corresponding fact command is commodity-selling-price.
+FactId,dropsite-min-distance,12,The minimum dropsite walking distance for the given resource type. The corresponding fact command is dropsite-min-distance.
+FactId,soldier-count,13,The number of the player's land-based military units. The corresponding fact command is soldier-count.
+FactId,attack-soldier-count,14,The number of the player's currently attacking land-based military units. This only counts attacking soldiers during attack-groups and attack-now attacks. The corresponding fact command is attack-soldier-count.
+FactId,defend-soldier-count,15,The number of the player's currently defending land-based military units. This only counts soldiers that aren't part of attack-groups and attack-now attacks. It includes idle military units not actively defending the player's town. The corresponding fact command is defend-soldier-count.
+FactId,warboat-count,16,"The number of the player's warships, not including fishing ships, transport ships, or trade cogs. The corresponding fact command is warboat-count."
+FactId,attack-warboat-count,17,The number of the player's currently attacking warships. This only counts attacking warships during attack-groups and attack-now attacks. The corresponding fact command is attack-warboat-count.
+FactId,defend-warboat-count,18,The number of the player's currently defending warships. This only counts warships that aren't part of attack-groups and attack-now attacks. It includes idle warships not actively defending the player's town. The corresponding fact command is defend-warboat-count.
+FactId,current-age,19,The player's current age. The corresponding fact commands are current-age and players-current-age.
+FactId,current-score,20,The player's current score. The corresponding fact commands are current-score and players-score.
+FactId,civilization,21,The player's civilization. The corresponding fact commands are civ-selected and players-civ.
+FactId,player-number,22,The player's player number. The corresponding fact command is player-number.
+FactId,player-in-game,23,Checks whether the player is valid and still playing. The corresponding fact command is player-in-game.
+FactId,unit-count,24,The number of units the player has. The corresponding fact commands are unit-count and players-unit-count. There isn't a corresponding FactId for unit-count-total.
+FactId,unit-type-count,25,"The number of a given type of unit a player has, excluding units currently training. The corresponding fact commands are unit-type-count and players-unit-type-count."
+FactId,unit-type-count-total,26,"The number of a given type of unit a player has, including units currently training. The corresponding fact command is unit-type-count-total."
+FactId,building-count,27,The number of buildings a player has. The corresponding fact commands are building-count and players-building-count. There isn't a corresponding FactId for building-count-total.
+FactId,building-type-count,28,The number of a given type of buildings a player has. The corresponding fact commands are building-type-count and players-building-type-count.
+FactId,building-type-count-total,29,"The number of a given type of building a player has, including buildings currently under construction. The corresponding fact command is building-type-count-total."
+FactId,population,30,The player's current population. The corresponding fact commands are population and players-population.
+FactId,military-population,31,"The player's military population, including monks and Transport Ships. The corresponding fact commands are military-population and players-military-population."
+FactId,civilian-population,32,"The player's civilian population, including Fishing Ships and trade units. The corresponding fact commands are civilian-population and players-civilian-population."
+FactId,random-number,33,The current random number value generated the last time the generate-random-number command was used. The corresponding fact command is random-number.
+FactId,resource-amount,34,The current stockpile amount of the given resource. The corresponding fact commands are up-resource-amount and up-allied-resource-amount.
+FactId,player-distance,35,The from the AI's town center to the nearest building of the given player number. The corresponding fact command is up-player-distance.
+FactId,allied-goal,36,The current value of an allied AI player's goal variable. The corresponding fact command is up-allied-goal.
+FactId,allied-sn,37,The current value of an allied AI player's strategic number. The corresponding fact command is up-allied-sn.
+FactId,resource-percent,38,The current amount of the given resource * 100. The corresponding fact commands are up-resource-percent and up-allied-resource-amount.
+FactId,enemy-buildings-in-town,39,The number of enemy buildings inside the AI's town. The corresponding fact command is up-enemy-buildings-in-town.
+FactId,enemy-units-in-town,40,The number of enemy units inside the AI's town. The corresponding fact command is up-enemy-units-in-town.
+FactId,enemy-villagers-in-town,41,The number of enemy villagers inside the AI's town. The corresponding fact command is up-enemy-villagers-in-town.
+FactId,players-in-game,42,"The number of players in the game that match the given stance (any, ally, neutral, or enemy). To get the total number of players, use ""any"" as the PlayersStance. The AI player is considered allied with itself, so the number of allied players in the game includes itself. The corresponding fact command is up-players-in-game."
+FactId,defender-count,43,The number of soldiers actively defending its town. This only includes soldiers targeting buildings inside the AI's town. The corresponding fact command is up-defender-count.
+FactId,building-type-in-town,44,The number of enemy buildings of the given type inside the AI's town. The corresponding fact command is up-building-type-in-town.
+FactId,unit-type-in-town,45,The number of enemy units of the given type inside the AI's town. The corresponding fact command is up-unit-type-in-town.
+FactId,villager-type-in-town,46,The number of enemy villagers of the given type inside the AI's town. The corresponding fact command is up-villager-type-in-town.
+FactId,gaia-type-count,47,The number of currently sighted Gaia resources of the given type. The corresponding fact command is up-gaia-type-count.
+FactId,gaia-type-count-total,48,The total number of sighted Gaia resources of the given type. The corresponding fact command is up-gaia-type-count-total.
+FactId,cc-gaia-type-count,49,"The total number of the given Gaia resource that currently exists on the map, regardless of whether the AI has explored it. This FactId does not have a corresponding Fact. If you need to do a comparison with the total number of a given Gaia resource on the map, use cc-players-unit-type-count with Gaia as the player number instead."
+FactId,current-age-time,50,The time the player has spent in the current age. The corresponding fact command is current-age-time.
+FactId,timer-status,51,"The status of a timer, either timer-disabled, timer-running, or timer-triggered. The corresponding fact command is up-timer-status."
+FactId,players-tribute,52,The amount of the given resource for the given player throughout the game. The corresponding fact command is players-tribute.
+FactId,players-tribute-memory,53,The amount of the given resource for the given player since the tribute memory has been cleared with clear-tribute-memory. The corresponding fact command is players-tribute-memory.
+FactId,treaty-time,54,"DE only. The amount of treaty time left, in seconds. There isn't a corresponding fact command, but you can also store the remaining treaty time with up-get-treaty-data. This is a global fact, meaning that it is not player-specific, and any provided PlayerNumber will be ignored."
+FactId,battle-royale-time,55,"DE only. Must be defined with a defconst. The amount of battle royale time left, in seconds. There isn't a corresponding fact command."
+FactId,idle-pasture-count,56,"DE only. Must be defined with a defconst. The amount of idle pastures, with zero herders gathering from it. You can also check the number of idle pastures with fe-idle-pasture-count."
+FindPlayerMethod,find-attacker,0,Find the last player that has attacked. An invalid player number will be returned if the current player has not been attacked.
+FindPlayerMethod,find-random,1,"Find a random player. When used with up-find-next-player the player found will not be the previously found player, but otherwise any matching player can be found. find-random will not cycle through all matching players before allowing the players to be randomly found again."
+FindPlayerMethod,find-closest,2,"Find the player with the closest building. An invalid player number will be returned if players of the given stance have not been found. When used with up-find-next-player the player found will be the next closest player number, looping back to the closest player number after the furthest matching player is found."
+FindPlayerMethod,find-ordered,3,"Find a player, ordered by player number. The player with the highest player number will be the found player. When used with up-find-next-player the player found will be the next matching player number in ascending order, looping back to player number 1 if necessary."
+Formation,-1,-1,The formation will not be changed.
+Formation,formation-line,2,Line formation. This is the standard formation.
+Formation,formation-box,4,Box formation. Strong units are placed on the outside of the box with weak units on the inside.
+Formation,formation-stagger,7,"Staggered formation. This is like Line formation, but the units are more spread out."
+Formation,formation-flank,8,Flank formation. The group of units will split into two smaller groups spaced a few tiles apart.
+GameType,random-map,0,Random Map game.
+GameType,regicide,1,Regicide game.
+GameType,death-match,2,Death Match game.
+GameType,scenario,3,A custom scenario.
+GameType,king-of-the-hill,5,King of the Hill game.
+GameType,wonder-race,6,Wonder Race game.
+GameType,defend-the-wonder,7,Defend the Wonder game.
+GameType,turbo-random-map,8,Turbo Random Map game.
+GameType,capture-the-relic,10,Capture the Relic game.
+GameType,sudden-death,11,Sudden Death game.
+GameType,battle-royale,12,Battle Royale game.
+GameType,empire-wars,13,Empire Wars game.
+GroupType,group-type-land-attack,100,"Land attack groups. Untested, but likely soldiers attacking during attack-group or attack-now attacks."
+GroupType,group-type-land-explore,101,Land units currently exploring.
+GroupType,group-type-water-attack,102,"Warship attack groups. Untested, but likely warships attacking during boat-attack-group or attack-now attacks."
+GroupType,group-type-water-explore,103,Ships currently exploring.
+GroupType,group-type-transport-ship,104,Transport Ships that aren't idle.
+GroupType,group-type-fishing-ship,105,Fishing ships.
+GroupType,group-type-water-trade,106,Trade cogs currently trading.
+GroupType,group-type-forward-builder,107,Villagers tasked to constructing forward buildings.
+GroupType,group-type-monk,108,"Monks. Untested. Likely either monks gathering relics, monks that are attacking, or both."
+GroupType,group-type-land-trade,109,Trade carts currently trading.
+GuardFlag,guard-flag-victory,1,"AI will be defeated if no TypeId objects remain. The TypeId is defined in the guard_state command used in the custom RM script, and it is stored in the first goal value returned from up-get-guard-state."
+GuardFlag,guard-flag-resource,2,"ResourceDelta/100 will slowly be added to ResourceType as long as TypeId objects remain. The ResourceDelta, ResourceType, and TypeId are defined in the guard_state command used in the custom RM script. The TypeId, ResourceDelta, and ResourceType are stored in the first three goal values returned from up-get-guard-state, respectively."
+GuardFlag,guard-flag-inverse,4,"If guard-flag-resource flag is set, resources will be added only when there are no TypeId objects left. This will not invert guard-flag-victory, only guard-flag-resource."
+IdleType,idle-type-villager,0,Idle villagers.
+IdleType,idle-type-trade-cart,1,Idle trade carts.
+IdleType,idle-type-fishing-ship,2,Idle fishing ships.
+IdleType,idle-type-trade-cog,3,Idle trade cogs.
+MapSize,miniature-map,80,Miniature map size. 80x80 tiles. Requires MORE_MAP_SIZES Steam launch parameter.
+MapSize,"tiny-map, tiny",120,Tiny (2 player) map size. 120x120 tiles.
+MapSize,"small-map, small",144,Small (3 player) map size. 144x144 tiles.
+MapSize,"medium-map, medium",168,Medium (4 player) map size. 168x168 tiles.
+MapSize,"normal-map, normal",200,Normal (6 player) map size. 200x200 tiles.
+MapSize,"large-map, large",220,Large (8 player) map size. 220x220 tiles.
+MapSize,"huge-map, giant",240,"Huge map size. 240x240 tiles. ""giant"" refers to the Huge map size for backwards compatibility with older AIs."
+MapSize,giant-map,252,Giant map size. 252x252 tiles. Requires MORE_MAP_SIZES Steam launch parameter.
+MapSize,massive-map,276,Massive map size. 276x276 tiles. Requires MORE_MAP_SIZES Steam launch parameter.
+MapSize,enormous-map,300,Enormous map size. 300x300 tiles. Requires MORE_MAP_SIZES Steam launch parameter.
+MapSize,colossal-map,320,Colossal map size. 320x320 tiles. Requires MORE_MAP_SIZES Steam launch parameter.
+MapSize,incredible-map,360,Incredible map size. 360x360 tiles. Requires MORE_MAP_SIZES Steam launch parameter.
+MapSize,monstrous-map,400,Monstrous map size. 400x400 tiles. Requires MORE_MAP_SIZES Steam launch parameter.
+MapSize,"ludicrous-map, ludicrous, ludikris",480,Ludicrous map size. 480x480 tiles for most maps.
+MapType,scenario-map,-1,Scenario map. A map created in the scenario editor.
+MapType,arabia,9,Arabia map.
+MapType,archipelago,10,Archipelago map.
+MapType,baltic,11,Baltic map.
+MapType,black-forest,12,Black Forest map.
+MapType,coastal,13,Coastal map.
+MapType,continental,14,Continental map.
+MapType,crater-lake,15,Crater Lake map.
+MapType,fortress,16,Fortress map.
+MapType,gold-rush,17,Gold Rush map.
+MapType,highland,18,Highland map.
+MapType,islands,19,Islands map.
+MapType,mediterranean,20,Mediterranean map.
+MapType,migration,21,Migration map.
+MapType,rivers,22,Rivers map.
+MapType,team-islands,23,Team Islands map.
+MapType,scandanavia,25,Scandinavia map. Notice the name is mispelled.
+MapType,mongolia,26,Mongolia map.
+MapType,yucatan,27,Yucatan map.
+MapType,salt-marsh,28,Salt Marsh map.
+MapType,arena,29,Arena map.
+MapType,king-of-the-hill,30,King of the Hill map. Likely no longer in use. Is not used in King of the Hill games.
+MapType,oasis,31,Oasis map.
+MapType,ghost-lake,32,Ghost Lake map.
+MapType,nomad,33,Nomad map.
+MapType,canals,34,Canals map. Must be defined with a defconst.
+MapType,capricious,35,Capricious map. Must be defined with a defconst.
+MapType,dingos,36,Dingos map. Must be defined with a defconst.
+MapType,graveyards,37,Graveyards map. Must be defined with a defconst.
+MapType,metropolis,38,Metropolis map. Must be defined with a defconst.
+MapType,standard-moats,39,"Moats map. Must be defined with a defconst. Note that the similar Team Moats is currently (as of November 2026) defined as ""moats"", so you must define the standard moats map as something else, like standard-moats."
+MapType,paradise-island,40,Paradise Island map. Must be defined with a defconst.
+MapType,pilgrims,41,Pilgrims map. Must be defined with a defconst.
+MapType,prairie,42,Prairie map. Must be defined with a defconst.
+MapType,seasons,43,Seasons map. Must be defined with a defconst.
+MapType,sherwood-forest,44,Sherwood Forest map. Must be defined with a defconst.
+MapType,shipwreck,46,Shipwreck map. Must be defined with a defconst.
+MapType,team-glaciers,47,Team Glaciers map. Must be defined with a defconst.
+MapType,real-world-spain,49,Iberia real world map. Defined as 34 before DE.
+MapType,real-world-england,50,Britain real world map. Defined as 35 before DE.
+MapType,real-world-midEast,51,Mideast real world map. Notice the uppercase 'E'. Defined as 36 before DE.
+MapType,real-world-texas,52,Texas real world map. Defined as 37 before DE.
+MapType,real-world-italy,53,Italy real world map. Defined as 38 before DE.
+MapType,real-world-caribbean,54,Central America real world map. Defined as 39 before DE.
+MapType,real-world-france,55,France real world map. Defined as 40 before DE.
+MapType,real-world-jutland,56,Norse Lands real world map. Defined as 41 before DE.
+MapType,real-world-nippon,57,Sea of Japan (East Sea) real world map. Defined as 42 before DE.
+MapType,real-world-byzantium,58,Byzantium real world map. Defined as 43 before DE.
+MapType,custom_map,59,A custom random map. Notice the underscore. Defined as 44 before DE.
+MapType,acropolis,67,Acropolis map.
+MapType,budapest,68,Budapest map.
+MapType,cenotes,69,Cenotes map.
+MapType,cityoflakes,70,City of Lakes map. Notice the lack of dashes in the name.
+MapType,goldenpit,71,Golden Pit map. Notice the lack of dashes in the name.
+MapType,hideout,72,Hideout map.
+MapType,hillfort,73,Hill Fort map. Notice the lack of dashes in the name.
+MapType,lombardia,74,Lombardia map.
+MapType,steppe,75,Steppe map.
+MapType,valley,76,Valley map.
+MapType,megarandom,77,Megarandom map.
+MapType,hamburger,78,Hamburger map.
+MapType,ctr-random,79,Capture the Relic random map.
+MapType,ctr-monsoon,80,Capture the Relic Monsoon map.
+MapType,ctr-pyramid-descent,81,Capture the Relic Pyramid Descent map.
+MapType,ctr-spiral,82,Capture the Relic Spiral map.
+MapType,kilimanjaro,83,Kilimanjaro map.
+MapType,mountain-pass,84,Mountain Pass map.
+MapType,nile-delta,85,Nile Delta map.
+MapType,serengeti,86,Serengeti map.
+MapType,socotra,87,Socotra map.
+MapType,real-world-amazon,88,Amazon real world map.
+MapType,real-world-china,89,China real world map.
+MapType,real-world-horn-of-africa,90,Horn of Africa real world map.
+MapType,real-world-india,91,India real world map.
+MapType,real-world-madagascar,92,Madagascar real world map.
+MapType,real-world-west-africa,93,West Africa real world map.
+MapType,real-world-bohemia,94,Bohemia real world map.
+MapType,real-world-earth,95,Earth real world map.
+MapType,special-map-canyons,96,Canyons special map.
+MapType,special-map-archipelago,97,Archipelago special map.
+MapType,special-map-enemy-islands,98,Islands special map.
+MapType,special-map-far-out,99,Far Out special map.
+MapType,special-map-front-line,100,Front Line special map.
+MapType,special-map-inner-circle,101,Inner Circle special map.
+MapType,special-map-motherland,102,Motherland special map.
+MapType,special-map-open-plains,103,Open Plains special map.
+MapType,special-map-ring-of-water,104,Ring of Water special map.
+MapType,special-map-snake-pit,105,Snake Pit special map.
+MapType,special-map-the-eye,106,The Eye special map.
+MapType,real-world-australia,107,Australia real world map. Must be defined with a defconst.
+MapType,real-world-indochina,108,Indochina real world map. Must be defined with a defconst.
+MapType,real-world-indonesia,109,Indonesia real world map. Must be defined with a defconst.
+MapType,real-world-malacca,110,Malacca real world map. Must be defined with a defconst.
+MapType,real-world-philippines,111,Philippines real world map. Must be defined with a defconst.
+MapType,bog-islands,112,Bog Islands map.
+MapType,mangrove-jungle,113,Mangrove Jungle map.
+MapType,pacific-islands,114,Pacific Islands map.
+MapType,sandbank,115,Sandbank map.
+MapType,water-nomad,116,Water Nomad map.
+MapType,special-map-jungle-islands,117,Jungle Islands special map.
+MapType,special-map-holy-line,118,Holy Line special map.
+MapType,special-map-border-stones,119,Border Stones special map.
+MapType,special-map-yin-yang,120,Yin Yang special map.
+MapType,special-map-jungle-lanes,121,Jungle Lanes special map.
+MapType,alpine-lakes,122,Alpine Lakes map. Must be defined with a defconst.
+MapType,bogland,123,Bogland map. Must be defined with a defconst.
+MapType,mountain-ridge,124,Mountain Ridge map. Must be defined with a defconst.
+MapType,ravines,125,Ravines map. Must be defined with a defconst.
+MapType,wolf-hill,126,Wolf Hill map. Must be defined with a defconst.
+MapType,special-map-swirling-river,127,Swirling River special map. Must be defined with a defconst.
+MapType,special-map-twin-forests,128,Twin Forests special map. Must be defined with a defconst.
+MapType,special-map-journey-south,129,Journey South special map. Must be defined with a defconst.
+MapType,special-map-snake-forest,130,special map. Must be defined with a defconst.
+MapType,special-map-sprawling-streams,131,Sprawling Streams special map. Must be defined with a defconst.
+MapType,real-world-antarctica,132,Antarctica real world map. Must be defined with a defconst.
+MapType,real-world-aral-sea,133,Aral Sea real world map. Must be defined with a defconst.
+MapType,real-world-black-sea,134,Black Sea real world map. Must be defined with a defconst.
+MapType,real-world-caucasus,135,Caucasus real world map. Must be defined with a defconst.
+MapType,real-world-siberia,136,Siberia real world map. Must be defined with a defconst.
+MapType,golden-swamp,139,Golden Swamp map.
+MapType,four-lakes,140,Four Lakes map.
+MapType,land-nomad,141,Land Nomad map.
+MapType,battle-on-the-ice,142,Battle on the Ice battle royale map.
+MapType,el-dorado,143,El Dorado battle royale map.
+MapType,fall-of-axum,144,Fall of Axum battle royale map.
+MapType,fall-of-rome,145,Fall of Rome battle royale map.
+MapType,the-majapahit-empire,146,The Majapahit Empire battle royale map.
+MapType,amazon-tunnel,147,Amazon Tunnel map.
+MapType,coastal-forest,148,Coastal Forest map.
+MapType,african-clearing,149,African Clearing map.
+MapType,atacama,150,Atacama map.
+MapType,seize-the-mountain,151,Seize the Mountain map.
+MapType,crater,152,Crater map.
+MapType,crossroads,153,Crossroads map.
+MapType,michi,154,Michi map.
+MapType,moats,155,Team Moats map. Notice the short name.
+MapType,volcanic-island,156,Volcanic Island map.
+MapType,acclivity,157,Acclivity map.
+MapType,eruption,158,Eruption map.
+MapType,frigid-lake,159,Frigid Lake map.
+MapType,greenland,160,Greenland map.
+MapType,lowland,161,Lowland map.
+MapType,marketplace,162,Marketplace map.
+MapType,meadow,163,Meadow map.
+MapType,mountain-range,164,Mountain Range map.
+MapType,northern-isles,165,Northern Isles map.
+MapType,ring-fortress,166,Ring Fortress map.
+MapType,runestones,167,Runestones map.
+MapType,aftermath,168,Aftermath map.
+MapType,enclosed,169,Enclosed map.
+MapType,haboob,170,Haboob map.
+MapType,kawasan,171,Kawasan map.
+MapType,land-madness,172,Land Madness map.
+MapType,sacred-springs,173,Sacred Springs map.
+MapType,wade,174,Wade map.
+MapType,morass,175,Morass map.
+MapType,shoals,176,Shoals map.
+MapType,cliffbound,177,Cliffbound map.
+MapType,isthmus,178,Isthmus map.
+MapType,dune-springs,179,Dune Springs map.
+MapType,golden-stream,180,Golden Stream map.
+MapType,mountain-dunes,181,Mountain Dunes map.
+MapType,river-divide,182,River Divide map.
+MapType,sandrift,183,Sandrift map.
+MapType,shrubland,184,Shrubland map.
+MapType,passage,185,Passage map.
+MapType,hollow-woodlands,186,Hollow Woodlands map.
+MapType,karsts,187,Karsts map.
+MapType,glade,188,Glade map.
+MapType,fortified-clearing,189,Fortified Clearing map.
+MapType,qp-arabia,190,Quick Play Arabia map.
+MapType,qp-fortified-clearing,191,Quick Play Fortified Clearing map.
+MapType,qp-glade,192,Quick Play Glade map.
+MapType,qp-nomad,193,Quick Play Nomad map.
+MapType,qp-runestones,194,Quick Play Runestones map.
+MapType,qp-arena,195,Quick Play Arena map.
+MapType,qp-black-forest,196,Quick Play Black Forest map.
+MapType,real-world-manchuria,197,Manchuria real world map. Must be defined with a defconst.
+MapType,border-dispute,198,Border Dispute map.
+MapType,graupel,199,Graupel map.
+MapType,stranded,200,Stranded map.
+MapType,sardis,201,Sardis map.
+MapType,Aquarena,202,Aquarena map. Notice the capitalized A.
+MapType,special-map-forest-breach,203,Forest Breach special map.
+MapType,chaos-pit,204,Chaos Pit map. Must be defined with a defconst.
+MapType,Mired,205,Mired map. Notice the capitalized M.
+MapType,Murkwood,206,Murkwood map. Notice the capitalized M.
+MapType,crownwood,207,Crownwood map.
+MapType,dorothea-quarry,208,Dorothea Quarry map. Must be defined with a defconst.
+MapType,glacis,209,Glacis map.
+MapType,hengehold,210,Hengehold map.
+MapType,loch-ness,211,Loch Ness map. Must be defined with a defconst.
+MapType,rampart,212,Rampart map.
+MapType,stonefront,213,Stonefront map.
+MapType,thames,214,Thames map.
+MapType,vulpine,215,Vulpine map.
+MapType,arabian-desert,216,Arabian Desert map. Must be defined with a defconst.
+ObjectData,object-data-index,-1,Use only with up-remove-objects. This will remove objects by the search index. Returns -2 for up-get-object-data and up-object-data.
+ObjectData,object-data-id,0,The object's map ID. All objects on the map will have a different map object ID in the order that the object appeared on the map. Same as the Id parameter.
+ObjectData,object-data-type,1,"The object's type, just like unit-type-count. Note: this always returns the object-data-base-type for a unit/building line in non-scenario games. For example, if the object is a man-at-arms, this will return 74 (militiaman). If you want to get the current upgraded unit type, use object-data-upgrade-type instead. In summary, this ObjectData functions just like object-data-base-type, except in scenarios where upgraded versions of units can be placed on the map from the start of the game."
+ObjectData,object-data-class,2,The object's class. See ClassId for a description and list of object classes.
+ObjectData,object-data-category,3,"The object's category. Use Advanced Genie Editor to determine an object's category (called ""Type""). Category 10 = Eye Candy and resources. Category 20 = Animated map objects. Category 30 = Dead units and fish. Category 60 = Projectiles. Category 70 = Units. Category 80 = Buildings."
+ObjectData,object-data-cmdid,4,The object's command ID. See CmdId for a description and list of object command IDs.
+ObjectData,object-data-action,5,"The object's action. See ActionId for a description and list of object action IDs. This data is NOT available for units marching in formation. When the objects is idle or marching in formation, this data returns -1."
+ObjectData,object-data-order,6,"The object's order. See OrderId for a description and list of object order IDs. This data is NOT available for units marching in formation. When the object is not executing an order or marching in formation, this data returns -1."
+ObjectData,object-data-target,7,"The object-data-class of the object that the object is targeting. This data is NOT available for units marching in formation. In UP, when the object is not targeting anything or is marching in formation toward the target, this data returns -1. In DE, when the object is not targeting anything or is marching in formation toward the target, this data returns -2."
+ObjectData,object-data-point-x,8,The x-coordinate of the tile the object is on.
+ObjectData,object-data-point-y,9,The y-coordinate of the tile the object is on.
+ObjectData,object-data-hitpoints,10,The object's current hit points. This takes into account any damage the object has suffered.
+ObjectData,object-data-maxhp,11,The object's maximum possible hit points. This includes researched technologies and civ bonuses.
+ObjectData,object-data-range,12,The object's range. This includes researched technologies and civ bonuses.
+ObjectData,object-data-speed,13,"The object's speed, multiplied by 100. This includes researched technologies and civ bonuses. In UP, deer and wolves return their walking speed, even when running. In DE, deer and wolves return different speeds depending on whether they are walking or running."
+ObjectData,object-data-dropsite,14,"The UnitId of the dropsite that belongs to the resource that is being gathered by the object. This will always be the UnitId of a mill, lumber camp, and mining camp for food, wood, and gold/stone, even if resources are being dropped off at a town center. A villager who hasn't been assigned a role (name change) will also given the result ""mill"". All villagers given a non-gathering task and all other objects will return -1."
+ObjectData,object-data-resource,15,"The object's Resource type. If the object isn't a resource, object-data-resource is -1."
+ObjectData,object-data-carry,16,"The amount of resources an object is carrying. This includes the amount of resources a villager is holding, the amount of food left in decaying animals, monk faith generation, flares, and unit corpses. It does not include resources that trade carts and trade cogs are carrying. Flares and corpses have carry because of a decay timer that controls when they are removed from the map. Objects that cannot carry resources return 0."
+ObjectData,object-data-garrisoned,17,"Returns 1 if the object is garrisoned. Otherwise, 0."
+ObjectData,object-data-garrison-count,18,The number of units garrisoned inside the object.
+ObjectData,object-data-status,19,The status of the object. See ObjectStatus for a list of possible object states.
+ObjectData,object-data-player,20,"The player number that the object belongs to, between 0 and 8."
+ObjectData,object-data-attack-stance,21,"The attack stance of the object. See AttackStance for a list of attack stances. Objects that cannot change their attack stance appear to have an attack stance of 0, the same as stance-aggressive."
+ObjectData,object-data-action-time,22,"The game time in milliseconds when the object's most recently moved. In UP, it was reported that attacking an object could reset this to 0, so it's possible that this object data works differently in UP."
+ObjectData,object-data-target-id,23,"The ID of the object that the object is targeting. This data is NOT available for units marching in formation. When an object is not targeting anything or is marching in formation, this data returns -1."
+ObjectData,object-data-formation-id,24,"The formation of the object. Unfortunately, this object data doesn't match Formation and it seems to be able to change depending on the object's action, even if the formation type isn't changed. When not marching in formation, this returns -1."
+ObjectData,object-data-patrolling,25,"Returns 1 if the object is patrolling, otherwise 0. This data is not affected by sn-enable-patrol-attack."
+ObjectData,object-data-strike-armor,26,"The object's current strike (melee) armor, including researched technologies and civ bonuses."
+ObjectData,object-data-pierce-armor,27,"The object's current pierce armor, including researched technologies and civ bonuses."
+ObjectData,object-data-base-attack,28,"The object's current base attack, including researched technologies and civ bonuses. Attack bonus amounts are not included and cannot be detected by AIs. :("
+ObjectData,object-data-locked,29,"Returns 1 if the gate object (gate or palisade gate) is locked, otherwise 0. Non-gate objects return -2."
+ObjectData,object-data-garrison-id,30,"Unknown. Doesn't seem to be the map-based Id of the building or unit the object is garrisoned inside. If the object is not garrisoned, object-data-garrison-id is -2."
+ObjectData,object-data-train-count,31,"The number of units are queued at the object for training, including the unit currently being trained. Objects that cannot train units return -2."
+ObjectData,object-data-tasks-count,32,"The number of units that are tasked to work on the object (sometimes 2+ per command, for example a lumberjack assigned to a tree may show 2 when the lumberjack is walking with a gather command/hunt command)."
+ObjectData,object-data-attacker-count,33,"The number of objects that are attacking the object. Ranged units are only counted when a projectile is actively flying through the air toward the unit. Melee units are only counted after they have caused damage and will continue to be counted as attackers until they are retasked or switch to a different target. This is not increased for certain situations, like hunting."
+ObjectData,object-data-attacker-id,34,"The map-based Id of the enemy unit or building that is attacking the object. If multiple objects are attacking, it's either the object that most recently attacked or the attacker with the lowest map-based ID. When attacked by ranged units, the ID is set when the projectile is launched, but when attacked by melee units the ID is not set until the melee unit causes damage. Not set for certain situations, like hunting. Doesn't work with villagers. If the object is not under attack, this returns -2. Once the ID is set, there appears to be about a 30 second cooldown until the ID is reset back to -2 if no other unit has attacked in that 30 second window."
+ObjectData,object-data-under-attack,35,"Returns 1 if the object is being attacked, otherwise 0. When attacked by ranged units, this data returns 1 only after the projectile is launched, but when attacked by melee units this data returns 1 only after the melee unit causes damage. It remains at 1 until the attacking unit switches its task or target. Not set for certain situations, like hunting. Doesn't work for villagers. Once set to 1, there appears to be about a 30 second cooldown until the data is reset back to 0 if no other unit has attacked in that 30 second window."
+ObjectData,object-data-attack-timer,36,"Likely a timer countdown for building objects. When a building is attacked, a 60-second timer starts and counts down toward 0. This timer is reset every time the building is attacked. Non-building objects always return 0."
+ObjectData,object-data-point-z,37,Likely get's the object's z-location. Only objects flying in the air like projectiles and birds have a z-coordinate > 0.
+ObjectData,object-data-precise-x,38,"The object's precise x-location, multiplied by 100. Precise locations are accurate to 1/100 of a tile."
+ObjectData,object-data-precise-y,39,"The object's precise y-location, multiplied by 100. Precise locations are accurate to 1/100 of a tile."
+ObjectData,object-data-precise-z,40,"The object's precise z-location, multiplied by 100. Precise locations are accurate to 1/100 of a tile. Only objects flying in the air like projectiles and birds have a z-coordinate > 0."
+ObjectData,object-data-researching,41,"Returns 1 when the object is researching a technology, otherwise 0. Objects that cannot research technologies return -2."
+ObjectData,object-data-tile-position,42,The object's position on the tile. See sn-target-point-adjustment for details on the tile positions.
+ObjectData,object-data-tile-inverse,43,"The opposite tile position of the object's position on the tile. If the object is on the top part of the tile (position 2), object-data-tile-inverse will be 4 (bottom). See sn-target-point-adjustment for details on the tile positions."
+ObjectData,object-data-distance,44,"The object's distance from the target-point. This does not take obstacles into account. It is simply a distance formula calculation between the target point's location and the object's location. Do not use object-data-distance with a precise target point. Instead, use object-data-to-precise to calculate the precise distance to a precise target point."
+ObjectData,object-data-precise-distance,45,"The object's precise distance from the target-point, x 100. This does not take obstacles into account. Precise locations are accurate to 1/100 of a tile. It is simply a distance formula calculation between the target point's location and the object's location, multiplied by 100. It assumes the target point is a normal point, so do not use object-data-precise-distance with a precise target point. Instead, use object-data-to-precise to calculate the precise distance to a precise target point."
+ObjectData,object-data-full-distance,46,"The object's precise distance from the target-point, squared. For example, if the precise distance is 41.34 tiles, object-data-full-distance will be 1709."
+ObjectData,object-data-map-zone-id,47,"The map zone that the object is on. Each landmass is assigned a different zone ID, so this is useful to determine if objects are on different islands."
+ObjectData,object-data-on-mainland,48,"Returns 1 if the object is on the same landmass as the starting landmass, otherwise 0."
+ObjectData,object-data-idling,49,"Returns 1 if the object is idle, otherwise 0. Does not work with villagers."
+ObjectData,object-data-move-x,50,"The x-coordinate of the object's most recent targeted location. Applies to move, attack, and other related commands. Automatic activities such as chasing enemy units will not set a new location because a direct command was never issued. If the object has never targeted a location, this will return -1."
+ObjectData,object-data-move-y,51,"The y-coordinate of the object's most recent targeted location. Applies to move, attack, and other related commands. Automatic activities such as chasing enemy units will not set a new location because a direct command was never issued. If the object has never targeted a location, this will return -1."
+ObjectData,object-data-precise-move-x,52,"The precise x-coordinate of the object's most recent targeted location, multiplied by 100. Precise locations are accurate to 1/100 of a tile. Applies to move, attack, and other related commands. Automatic activities such as chasing enemy units will not set a new location because a direct command was never issued. If the object has never targeted a location, this will return -100."
+ObjectData,object-data-precise-move-y,53,"The precise y-coordinate of the object's most recent targeted location, multiplied by 100. Precise locations are accurate to 1/100 of a tile. Applies to move, attack, and other related commands. Automatic activities such as chasing enemy units will not set a new location because a direct command was never issued. If the object has never targeted a location, this will return -100."
+ObjectData,object-data-reload-time,54,"The object's reload time, in milliseconds. This is the time between subsequent attacks. This includes researched technologies and civ bonuses. For the time remaining until the unit can attack again, use object-data-next-attack."
+ObjectData,object-data-next-attack,55,"The time until the object can attack again, in milliseconds. The time is a countdown that starts at the object's object-data-reload-time and counts down to 0. The countdown begins at the start of the unit's attack animation. One important thing to note is that damage is not dealt at the start of a unit's attack animation, but instead they have an attack delay. You can find the attack delays of each object with object-data-attack-delay. For example, a crossbowman's reload time without Thumb Ring is 2000 milliseconds, and their attack delay is 350 milliseconds. So, if the object-data-next-attack is below 1650 (2000 minus 350), that means that the crossbowman has shot their arrow and is waiting until they can shoot again."
+ObjectData,object-data-train-site,56,The BuildingId that can train the object.
+ObjectData,object-data-train-time,57,"The time it takes to train the object, assuming the object's train site has a ""work rate"" of 1.0. This does not take into account technologies like Conscription or civ bonuses which train units faster by increasing the building's work rate rather than modifying the train time of individual units."
+ObjectData,object-data-blast-radius,58,"The object's blast radius, multiplied by 100. This includes researched technologies and civ bonuses."
+ObjectData,object-data-blast-level,59,"The type of blast radius the object has. The blast damage for objects with level 3 or higher only damage the targeted object. The blast damage for objects with level 2 will damage nearby objects that are within the blast radius of the attack. The blast damage for objects with level 1 can damage trees. The blast damage for objects with level 0 can damage all resources. Note: many buildings and cavalry units have blast level 0, so it is wise to check if the blast radius is > 0 before checking the blast level."
+ObjectData,object-data-progress-type,60,"The type of progress the object has (training or researching). Objects that cannot train or research return -2. An object that can train or research but is doing neither will return 0. If the object is training or researching, a value from the ProgressType list will be returned: progress-type-train (a value of 102) or progress-type-research (a value of 103)."
+ObjectData,object-data-progress-value,61,The percent completion for the unit the object is training or the technology the object is researching. Objects that cannot train or research return -2.
+ObjectData,object-data-min-range,62,The minimum range of the object. This includes researched technologies and civ bonuses.
+ObjectData,object-data-target-time,63,"The amount of time, in milliseconds, that the object has been attacking its current target. Also seems to return negative amounts when a villager is herding animals for some reason. Objects that aren't attacking return -2."
+ObjectData,object-data-heresy,64,"Returns 1 if the object is benefitting from Heresy, otherwise 0."
+ObjectData,object-data-faith,65,"Returns 1 if the object is benefitting from Faith, otherwise 0."
+ObjectData,object-data-redemption,66,"Returns 1 if the object is benefitting from Redemption, otherwise 0."
+ObjectData,object-data-atonement,67,"Returns 1 if the object is benefitting from Atonement, otherwise 0."
+ObjectData,object-data-theocracy,68,"Returns 1 if the object is benefitting from Theocracy, otherwise 0."
+ObjectData,object-data-spies,69,"Returns 1 if the object is benefitting from Spies, otherwise 0. Likely is true for all player objects once Spies is researched."
+ObjectData,object-data-ballistics,70,"Returns 1 if the projectile the object fires is benefitting from Ballistics, otherwise 0."
+ObjectData,object-data-gather-type,71,"The Resource that the villager is gathering, or -1 if the object isn't gathering a resource. Trade units return 3 when they are carrying gold back to the Market or Dock. Monasteries don't return 3 when relics are garrisoned inside. In DE, object-data-gather-type won't change while villagers are carrying resources of a different type. Using sn-keystates set to 2, we can force them to drop their resources when they are reassigned and this causes object-data-gather-type to change immediately. Note that it will change immediately either way when villagers are not carrying resources of a different type. It also still ""correctly"" reset to -1 when the villager is returning from the camp after dropping off their resources. WARNING: when villagers drop resources they may instantly be reassigned by the game engine if the gatherer percentages are not met."
+ObjectData,object-data-language-id,72,The LanguageId of the object's current name. This is one way to determine the task a villager has been given.
+ObjectData,object-data-group-flag,73,"The group number that the object has been assigned with up-modify-group-flag. If the object hasn't been assigned to a group, object-data-group-flag returns -2."
+ObjectData,object-data-hero-flags,74,"The sum of hero flags set on the unit. Most of these, except for Flag 1 are set through UP effects in scenarios or random map scripts. Standard heroes return 1. Flag 1 = full hero. Flag 2 = disabled conversions. Flag 4 = enable hero heal rate. Flag 8 = set defensive attack stance as default. Flag 16 = force the unit to use a Protective Formation (maybe puts the hero in center of box formation?). Flag 32 = enables suicide attacks. Flag 64 = enable blast radius. Flag 128 = disable attack ground. Flag 256 = clear all flags."
+ObjectData,object-data-hero,75,"Returns 1 if the object is a hero (has hero flag 1 set, see object-data-hero-flags for details), otherwise 0."
+ObjectData,object-data-auto-heal,76,"Returns 1 if the object is a full hero (hero flag 1) or it has the auto-heal hero flag set (hero flag 4, see object-data-hero-flags for details). Berserks return 0 because their health regeneration is coded separately from hero health regeneration."
+ObjectData,object-data-no-convert,77,"Returns 1 if the object is a full hero (hero flag 1) or it has the no-convert flag set (hero flag 2, see object-data-hero-flags for details). Unconvertible buildings like town centers and castles return 0 because their no-convert feature is hard-coded separately from hero non-conversion."
+ObjectData,object-data-frame-delay,78,"The object's frame delay. Frame delay is the number of graphics frames between the start of the attack animation and the launch of the projectile. Unfortunately, the duration of each frame in the animation is different for each unit, so it's very difficult to calculate the precise duration of frame delay. Use object-data-attack-delay to determine the unit's attack delay."
+ObjectData,object-data-attack-count,79,"The number of times the object has tried to damage its most recent target. This number is not reset to 0 until a new target has been found. If the object has never targeted anything, this returns 0."
+ObjectData,object-data-to-precise,80,"The precise distance from the object to the target point, x 100, assuming the target point is a precise point. This does not take obstacles into account. Precise locations are accurate to 1/100 of a tile. It is simply a distance formula calculation between the target point's location and the object's location, multiplied by 100. However, it assumes the target point is a precise point, so it divides the target point's location by 100 before calculating the distance, even if the target point was set with up-set-target-point instead of up-set-precise-target-point. If the target point is a normal point, not a precise point, use object-data-precise-distance to calculate the precise distance between an object and a normal target point."
+ObjectData,object-data-base-type,81,"The ObjectId of the first unit/building in the object's line. For example, this returns 74 (militiaman) when the object is a Long Swordsman."
+ObjectData,object-data-upgrade-type,82,"The true ObjectId of the object. If the object is a man-at-arms, this will return 75 (man-at-arms). This ObjectData was needed because object-data-type functions just like object-data-base-type under in non-scenario games."
+ObjectData,object-data-ownership*,83,DE only. Must be defined with a defconst before use with (defconst object-data-ownership 83). Returns the player number that owns the object or is the most dominant player nearby. Returns -2 if the object cannot be captured. Returns -1 if it can be captured but no player units are nearby. Returns -2 on UP or WK.
+ObjectData,object-data-capture-flag*,84,"DE only. Must be defined with a defconst before use with (defconst object-data-capture-flag 84). The capture type of an object owned by gaia or another player. 0 = capture never, 1 = capture once, 2 = capture multiple times, 3 = capture livestock/artifact. Returns -2 on UP or WK."
+ObjectData,object-data-charge-attack-type*,85,DE only. Must be defined with a defconst before use with (defconst object-data-charge-attack-type 85). Gets the charge attack type. Returns -2 on UP or WK.
+ObjectData,object-data-charge-attack-max*,86,DE only. Gets the maximum charge attack value (x100). Returns -2 on UP or WK.
+ObjectData,object-data-charge-attack-amount*,87,DE only. Must be defined with a defconst before use with (defconst object-data-charge-attack-amount 87). Gets the selected object current charge attack amount (x100). Returns -2 on UP or WK.
+ObjectData,object-data-charge-attack-regeneration-rate*,88,DE only. Must be defined with a defconst before use with (defconst object-data-charge-attack-regeneration-rate 88). Gets the regeneration rate of a charge attack (x100). Returns -2 on UP or WK.
+ObjectData,object-data-charge-attack-event-type*,89,DE only. Must be defined with a defconst before use with (defconst object-data-charge-attack-event-type 89). Gets the charge attack event type. Returns -2 on UP or WK.
+ObjectData,object-data-attack-delay*,90,"DE only. The object's attack delay in milliseconds. Damage is not dealt at the start of a unit's attack animation, but instead they have an attack delay. For ranged units, the attack delay is equal to: (object-data-frame-delay / Number Attack Animation Frames) * Attack Animation Duration. For melee units, the attack delay is equal to: Attack Animation Duration / 2. For example, a crossbowman's reload time without Thumb Ring is 2000 milliseconds, and the time length of their projectile delay is 0.35 seconds, or 350 milliseconds. So, if the object-data-next-attack is below 1650 (2000 minus 350), that means that the crossbowman has shot their arrow and is waiting until they can shoot again."
+ObjectList,list-active,0,"Contains most objects, especially live objects."
+ObjectList,list-inactive,1,"Contains objects that are removed from the active list for performance optimization. Examples are fish, dead animals carrying food, and maybe house foundations. Chopped trees are usually list-active."
+ObjectStatus,status-pending,0,Incomplete buildings.
+ObjectStatus,status-ready,2,"Default. Most active objects. Also includes live animals, live trees."
+ObjectStatus,status-resource,3,"Some resources: berries, down trees, gold, and stone."
+ObjectStatus,status-down,4,Objects that are currently in their dying animation but aren't completely dead yet. Does not include building rubble or dead units.
+ObjectStatus,status-gather,5,"Dead animals carrying food, fish, corpses."
+OrderId,-1,-1,Use -1 to ignore the OrderId of the object.
+OrderId,orderid-attack,700,The object has targeted an enemy object.
+OrderId,orderid-defend,701,"The object has been ordered to defend. Occurs during guard orders, but could occur at other times. Haven't tested if this order occurs during TSA."
+OrderId,orderid-build,702,The object is currently tasked with constructing a building.
+OrderId,orderid-heal,703,The object is currently tasked with healing objects. Likely doesn't apply to buildings helping garrisoned units heal.
+OrderId,orderid-convert,704,The object is tasked to convert an object.
+OrderId,orderid-explore,705,"The object is being tasked to explore, likely through sn-number-explore-groups."
+OrderId,orderid-stop,706,The object is being ordered to stop.
+OrderId,orderid-runaway,707,Unknown? Could be non-combat units trying to get away from soldiers attacking them.
+OrderId,orderid-retreat,708,"Unknown. Probably either retreating during a up-retreat-now or up-retreat-to command, or retreating because of minimum range or ability-to-maintain-distance."
+OrderId,orderid-gather,709,The object has been ordered to gather resources.
+OrderId,orderid-move,710,The object is being tasked to move.
+OrderId,orderid-patrol,711,The object is being ordered to patrol.
+OrderId,orderid-follow,712,The object is being orderd to follow.
+OrderId,orderid-hunt,713,The object is being ordered to hunt. Untested if this also includes attacking wolves.
+OrderId,orderid-transport,714,The object is being ordered to transport units. Might also include transport ships that are on their way to picking up units.
+OrderId,orderid-trade,715,The object is being tasked with trading between markets or docks.
+OrderId,orderid-evade,716,The object is being ordered to evade. Could be units dodging missiles because of ability-to-dodge-missiles.
+OrderId,orderid-enter,717,"The object is being ordered to garrison inside a building, ram, or a transport ship. It may also include objects that are currently garrisoned."
+OrderId,orderid-repair,718,The object is tasked with repairing a building.
+OrderId,orderid-train,719,The object is tasked with training a unit.
+OrderId,orderid-research,720,The object is tasked with researching a technology.
+OrderId,orderid-unload,721,The object is being ordered to unload units.
+OrderId,orderid-relic,731,The object is ordered with picking up a relic.
+PlacementType,place-normal,0,Same placement as build.
+PlacementType,place-forward,1,"Same placement as build-forward, except that locations are affected by sn-placement-zone-size. Setting large values for sn-placement-zone-size can surround the enemy player with the forward building."
+PlacementType,place-control,2,"Allows more controlled building placement. Uses the settings from up-set-placement-data, sn-placement-zone-size, sn-placement-fail-delta, and sn-placement-to-center to control building placement. See this image for an explanation: http://i.imgur.com/FUpDF.gif"
+PlacementType,place-point,3,"Allows placement for a building at the point specified by up-set-target-point. Building placement with place-point is affected by sn-placement-zone-size, but it is not affected by up-set-placement-data, sn-placement-fail-delta, or sn-placement-to-center."
+PlayerStance,ally,0,Ally.
+PlayerStance,neutral,1,Neutral.
+PlayerStance,any,2,Any stance.
+PlayerStance,enemy,3,Enemy.
+PlayerStance,enemy-treaty,4,DE only. Must be defined with a defconst. This diplomatic stance is used while treaty mode is active for any players who will become enemies when the treaty ends.
+PositionType,position-center,0,The center of the map.
+PositionType,position-opposite,1,"The point on the opposite side of the map from position-self. It is found reflecting position-self across the center of the map. Returns the point (-1,-1) when all TCs are destroyed."
+PositionType,position-corner,2,"The location of the corner closest to position-self. Returns the point (-1,-1) when all TCs are destroyed."
+PositionType,position-enemy,3,"A random location +/- 8 tiles from the target player's nearest non-wall building. If the enemy hasn't been found, this is the same as position-opposite."
+PositionType,position-border,4,"The point on a border that is closest to position-self. Returns the point (-1,-1) when all TCs are destroyed."
+PositionType,position-mirror,5,"The expected position of the mirrored opponent on the opposite team, found by mirroring from position-self across the line that separates teams. Returns the point (-1,-1) when all TCs are destroyed."
+PositionType,position-flank,6,"The expected position where the nearest enemy flank player should be, found by evaluating all of the scout-opposite points for all members of the team and picking the closest point. Returns the point (-1,-1) when all TCs are destroyed."
+PositionType,position-zero,7,"The leftmost point on the map, where x and y are 0."
+PositionType,position-map-size,8,"The rightmost point on the map, where x and y equal the map size."
+PositionType,position-self,9,"The location of the player's oldest Town Center. When all TCs are destroyed, position-self is the location of the most-recently destroyed TC."
+PositionType,position-target,10,The location of the nearest non-wall building of the target player. Not defined if the target player is the same as my-player-number.
+PositionType,position-focus,11,The location of the nearest non-wall building of the focus player. Not defined if the focus player is the same as my-player-number.
+PositionType,position-object,12,The location of the target object.
+PositionType,position-point,13,The location of the target point.
+ProgressType,progress-type-train,102,The building is training a unit.
+ProgressType,progress-type-research,103,The building is researching a technology.
+ProjectileType,projectile-town-center,0,Town Center arrows.
+ProjectileType,projectile-castle,1,Castle arrows.
+ProjectileType,projectile-watch-tower,2,"Watch Tower, Guard Tower, or Keep arrows."
+ProjectileType,projectile-bombard-tower,3,Bombard Tower cannonballs.
+ProjectileType,projectile-ship,4,Projectiles from any warship.
+ProjectileType,projectile-siege,5,"Projectiles from any ranged siege weapon, except scorpions."
+ProjectileType,projectile-fortification,6,Projectiles from Castles or towers.
+ProjectileType,projectile-any,7,"Any projectile from soldiers, siege weapons, scorpions, ships, or buildings."
+PriorityType,priority-offense,0,Change the targeting priority for offensive units (units attacking with attack-now or attack-group methods).
+PriorityType,priority-defense,1,Change the targeting priority for defensive units (units defending the town or attacking with TSA.
+ResearchState,research-disabled,-1,"DE only. The research has been manually disabled, probably through a scenario trigger. If a tech is unavailable in a civ's tech tree, the status will be research-unavailable."
+ResearchState,research-unavailable,0,"The research is not available, either because the age or technology prerequisites haven't been met, the research is not available in the civ's tech tree, or building requirements haven't been met (for age techs only)."
+ResearchState,research-available,1,"The age, technology, building (for age techs), and civilization requirements for the research have been met, but the player hasn't started researching the research yet. Techs can still be considered research-available even if the AI doesn't have a building that can research them."
+ResearchState,research-pending,2,The research is currently being researched. Doesn't count queued techs.
+ResearchState,research-complete,3,The research has been completed.
+ResearchState,research-queued,4,DE only. The research has been queued.
+Resource,food,0,"Food. For dropsite-min-distance this includes forage, sheep, and deer but not boar."
+Resource,wood,1,Wood.
+Resource,stone,2,Stone.
+Resource,gold,3,Gold.
+Resource,hunting,4,"Boar and Deer. Only available in UP and DE. Can only be used with dropsite-min-distance. For these parameters only, invalid/not-found deer or boar returns 255 instead of -1."
+Resource,boar-hunting,5,"Live and dead boar only. Only available in UP and DE. Can only be used with dropsite-min-distance. For these parameters only, invalid/not-found boar returns 255 instead of -1."
+Resource,deer-hunting,6,"Deer only. Only available in UP and DE. Can only be used with dropsite-min-distance. For these parameters only, invalid/not-found deer returns 255 instead of -1."
+Resource,live-boar,7,"Live boar only. Only available in UP and DE. Dead boars not included. Can only be used with dropsite-min-distance. For these parameters only, invalid/not-found live boar returns 255 instead of -1."
+ResourceType,amount-food,0,"The food stockpile. ""food"" can also be used instead."
+ResourceType,amount-wood,1,"The wood stockpile. ""wood"" can also be used instead."
+ResourceType,amount-stone,2,"The stone stockpile. ""stone"" can also be used instead."
+ResourceType,amount-gold,3,"The gold stockpile. ""gold"" can also be used instead."
+ResourceType,amount-population-cap,4,This actually seems to be the population headroom. Most units decrease this by 1 when trained. Set to 1000 for Huns.
+ResourceType,amount-religion,5,Unknown.
+ResourceType,amount-current-age,6,"Sets the current age. 0 = Dark Age. 1 = Feudal Age, etc."
+ResourceType,amount-relics,7,Likely the number of relics the player has. This could also equal the Relics Captured number displayed in the achievements screen.
+ResourceType,amount-trade-bonus,8,Unused. Doesn't appear to be connected to the Spanish team bonus.
+ResourceType,amount-trade-goods,9,Probably a leftover from a trade goods feature that was discarded before release.
+ResourceType,amount-trade-production,10,Unused. Likely from a trade feature that didn't make it into the game.
+ResourceType,amount-population,11,The player's population.
+ResourceType,amount-decay,12,"The decay time of corpses (and maybe flares too). Once this decay reaches 0, the corpse is removed from the map."
+ResourceType,amount-discovery,13,This is likely a holdover resource from AoE1.
+ResourceType,amount-ruins,14,This applies to monuments. Each monument captured gives 1 of this resource.
+ResourceType,amount-meat,15,Unknown. This does not apply to dead animals.
+ResourceType,amount-berries,16,Unknown. This does not apply to forage bushes or fruit bushes.
+ResourceType,amount-fish,17,The amount of food stored in fish and fish traps.
+ResourceType,amount-kills,20,The amount of units the player has killed. Likely the Units Killed displayed in the achievements screen.
+ResourceType,amount-research-count,21,The amount of technologies the player has researched. Like the Research Count in the achievements screen.
+ResourceType,amount-exploration,22,Likely the % Map Explored in the achievements screen.
+ResourceType,amount-convert-priest,27,Set to 1 when Atonement is researched.
+ResourceType,amount-convert-building,28,"Set to 1 when Redemption is researched. If higher than 1, monks can convert buildings from range."
+ResourceType,amount-building-limit,30,Unused.
+ResourceType,amount-food-limit,31,Unused.
+ResourceType,amount-unit-limit,32,This seems to be the actual population limit resource. Affected by Goths population bonus.
+ResourceType,amount-maintenance,33,Unknown. Doesn't seem to work.
+ResourceType,amount-faith,34,Set to 1 when Faith is researched.
+ResourceType,amount-faith-recharge-rate,35,Set the faith recharge rate. Affected by Illumination.
+ResourceType,amount-farm-food,36,Set to the amount of food that each farm will hold when constructed. Affected by mill techs.
+ResourceType,amount-civilian-population,37,The civilian population. Might be equal to Villager High in the achievements screen.
+ResourceType,amount-all-techs-achieved,39,Likely set to 1 when an All Techs game is played or all techs have been researched.
+ResourceType,amount-military-population,40,The military population. Might be equal to Largest Army in the achievements screen.
+ResourceType,amount-conversions,41,Likely equal to Units Converted in the achievements screen.
+ResourceType,amount-wonder,42,The amount of wonders the player currently has standing. Likely isn't Total Wonders in the achievements screen. This is likely Resource 174 instead.
+ResourceType,amount-razings,43,Likely equal to Buildings Razed in the achievements screen.
+ResourceType,amount-kill-ratio,44,The difference between amount-kills and amount-killed-by-others.
+ResourceType,amount-player-killed,45,Likely related to Survival To Finish on the achievements screen. Untested if survival is 0 or 1.
+ResourceType,amount-tribute-inefficiency,46,The tribute fee for trading at the market.
+ResourceType,amount-gold-bonus,47,"The Mayan bonus for gold, where gold resources last longer."
+ResourceType,amount-town-center-unavailable,48,"Set to 0 in Sudden Death. Otherwise, set to 1 to allow TC construction starting in the Castle Age."
+ResourceType,amount-gold-counter,49,Unknown.
+ResourceType,amount-writing,50,Set to 1 when Cartography is researched. Writing was the name for Cartography in AoE1.
+ResourceType,amount-monasteries,52,The player's current number of monasteries.
+ResourceType,amount-tribute,53,Total amount of tributed resources. Likely is part of Tribute Sent/Rcvd in the achievements screen.
+ResourceType,amount-hold-ruins,54,Likely set to 1 if the player's team holds all Monuments.
+ResourceType,amount-hold-relics,55,Likely set to 1 if the player's team holds all relics.
+ResourceType,amount-ore,56,A hidden and unused 5th resource.
+ResourceType,amount-captured-unit,57,Unknown. Could be related to the slaver mechanic that didn't make it into the game.
+ResourceType,amount-trade-good-quality,59,Unused. Likely related to a trade mechanic that didn't make it into the game.
+ResourceType,amount-trade-market-level,60,Unused. Likely related to a trade mechanic that didn't make it into the game.
+ResourceType,amount-formations,61,Unused.
+ResourceType,amount-building-housing-rate,62,Unknown.
+ResourceType,amount-gather-tax-rate,63,Unknown.
+ResourceType,amount-gather-accumulator,64,Unknown.
+ResourceType,amount-salvage-decay-rate,65,Boat decay rate. Default is 5.
+ResourceType,amount-allow-formations,66,"Likely either always 1 to allow formations at all, or it's 0 or 1 depending on the object."
+ResourceType,amount-can-convert,67,"Set to 1 if conversion has been enabled for the player. Dark Age is the prerequisite, so it should always be 1 except in scenarios where Dark Age has been disabled specifically to disable conversion."
+ResourceType,amount-convert-resistance,77,Amount of conversion resistance an object has. Faith increases this by 3. Teutons team bonus increases this by 2.
+ResourceType,amount-trade-vig-rate,78,Sets the trading fee. Affected by Guilds and Saracens civ bonus.
+ResourceType,amount-stone-bonus,79,"The Mayan bonus for stone, where stone resources last longer."
+ResourceType,amount-queued-count,80,The total amount of units all buildings are queued (waiting to be trained but aren't currently being trained). Doesn't seem to count technologies.
+ResourceType,amount-training-count,81,"The total amount of all units the player is currently training, not including queued units."
+ResourceType,amount-raider,82,"Starts the player with Unit 444 (PWTC, a packed town center) if this is 1. This was a mechanic for Mongols, Celts, and Vikings who were originally designed as Raider civs. This changed before release of AoK, and this mechanic is not used."
+ResourceType,amount-boarding-recharge-rate,83,"Similar to monk faith regeneration, resource 35. This applies to the hidden boarding galley unit that would convert ships from 1 range away. Boarding galleys can be used in custom scenarios if a mod unhides the unit in the scenario editor, but otherwise this resource is unused."
+ResourceType,amount-starting-villagers,84,"The number of starting villagers, depending on the civilization."
+ResourceType,amount-research-cost-mod,85,"The multiplier for the current discount on technologies for the Chinese, between 0.8 and 1."
+ResourceType,amount-research-time-mod,86,"Appears to be unused, but probably still works for mods. Probably exists for a civ bonus that was removed before release that enabled faster researching technologies."
+ResourceType,amount-convert-boats,87,"Likely similar to resource 67, but enables boat conversion for boarding galleys. See resource 83. Could also simply allow the conversion of ships by monastery units. Is set to 1 from the start of the game."
+ResourceType,amount-fish-trap-food,88,"The max amount of food that fish traps store, similar to resource 36 for farms."
+ResourceType,amount-heal-rate-modifier,89,"A multiplier for heal rate, used by the Byzantines team bonus."
+ResourceType,amount-heal-range,90,Sets the monk/missionary heal range. Default is 4. Set to 8 for Teutons.
+ResourceType,amount-starting-food,91,The starting food amount. Likely is affected by StartingResources and civ bonuses.
+ResourceType,amount-starting-wood,92,The starting wood amount. Likely is affected by StartingResources and civ bonuses.
+ResourceType,amount-starting-stone,93,The starting stone amount. Likely is affected by StartingResources and civ bonuses.
+ResourceType,amount-starting-gold,94,The starting gold amount. Likely is affected by StartingResources and civ bonuses.
+ResourceType,amount-raider-ability,95,Enables the slaver kidnap ability that didn't make it into the game.
+ResourceType,amount-berserker-heal-timer,96,Set to 1 for Khmer so that farmers no longer need to drop off food from farms. Used to be for controlling berserk HP regeneration. The resource hasn't been renamed in the AI engine.
+ResourceType,amount-dominant-sheep-control,97,The Celtic sheep bonus. Set to 1 for Celts.
+ResourceType,amount-object-cost-summation,98,Likely an object's total cost. Could be used to calculate part of the player's economic score.
+ResourceType,amount-research-summation,99,Likely a technology's total cost. Could be used to calculate part of the player's economic score.
+ResourceType,amount-relic-income-summation,100,The total relic gold generated for the player. Likely is equal to Relic Gold amount in the achievements screen. Untested whether this includes feitoria gold income.
+ResourceType,amount-trade-income-summation,101,The total gold generated from trade units for the player. Likely is equal to Trade Profit in the achievements screen.
+ResourceType,amount-castle,134,Likely the number of player's castles currently standing. Probably isn't equal to Total Castles on the achievements screen. This is likely Resource 173 instead.
+ResourceType,amount-value-killed-by-others,152,"Likely either the total cost or the total military score gained by all other players from killing the current player's units. Probably isn't included in the actual military score calculations, otherwise some players would have negative military scores."
+ResourceType,amount-value-razed-by-others,153,"Likely either the total cost or the total military score gained by all other players from razing the current player's buildings. Probably isn't included in the actual military score calculations, otherwise some players would have negative military scores."
+ResourceType,amount-killed-by-others,154,The total number of the player's units killed by the player's enemies. Likely is equal to Units Lost in the achievements screen.
+ResourceType,amount-razed-by-others,155,The total number of the player's buildings by the player's enemies. Likely is equal to Buildings Lost in the achievements screen.
+ResourceType,amount-value-current-units,164,Likely either the total cost or the economy score gained from the player's current units.
+ResourceType,amount-value-current-buildings,165,Likely either the total cost or the economy score gained from the player's current buildings.
+ResourceType,amount-food-total,166,"The total amount of food gathered, including food from feitorias and food bought at the market. Food from tribute is not included. Food sold at the market is not subtracted from this total."
+ResourceType,amount-wood-total,167,"The total amount of wood gathered, including wood from feitorias and wood bought at the market. Wood from tribute is not included. Wood sold at the market is not subtracted from this total."
+ResourceType,amount-stone-total,168,"The total amount of stone gathered, including stone from feitorias and stone bought at the market. Stone from tribute is not included. Gold lost from buying resources at the market is not subtracted from this total."
+ResourceType,amount-gold-total,169,"The total amount of gold gathered, including gold from trade carts, trade cogs, relics, feitorias, and gold from selling resources at the market. Stone sold at the market is not subtracted from this total."
+ResourceType,amount-total-value-of-kills,170,Likely either the total cost or the military score gained from killing enemy units.
+ResourceType,amount-total-tribute-received,171,The total amount of tribute received.
+ResourceType,amount-total-value-of-razings,172,Likely either the total cost or the military score gained from razing enemy buildings.
+ResourceType,amount-total-castles-built,173,The total number of castles the player built. Likely equal to Total Castles in the achievements screen.
+ResourceType,amount-total-wonders-built,174,The total number of wonders the player built. Likely equal to Total Wonders in the achievements screen.
+ResourceType,amount-tribute-score,175,Likely either the score the player gained from sending tribute or the total resources tributed + tribute taxes.
+ResourceType,amount-convert-min-adj,176,An adjustment to the minimum amount of time a monastery unit must spend converting before a unit will be converted. Inquisition sets this to -1.
+ResourceType,amount-convert-max-adj,177,"An adjustment to the maximum amount of time a monastery unit must spend converting units. After this time, the unit will automatically be converted. Inquisition sets this to -1."
+ResourceType,amount-convert-resist-min-adj,178,"An adjustment to the conversion resistance of units. Likely adjusts the minimum amount of time monastery units must spend converting these units before they will be converted. Used by Faith, Devotion, and the Teutons team bonus."
+ResourceType,amount-convert-resist-max-adj,179,"An adjustment to the conversion resistance of units. Likely adjusts the maximum amount of time monastery units must spend converting these units. After this time, the unit will automatically be converted. Used by Faith, Devotion, and the Teutons team bonus."
+ResourceType,amount-convert-building-min,180,An adjustment to the minimum amount of time a monastery unit must spend converting before a building will be converted. Inquisition sets this to -5.
+ResourceType,amount-convert-building-max,181,"An adjustment to the maximum amount of time a monastery unit must spend converting buildings. After this time, the building will automatically be converted. Inquisition sets this to -5."
+ResourceType,amount-convert-building-chance,182,The percent chance a monastery unit will successfully convert a unit each second within the minimum and maximum conversion times for the object. Default is 25%. Inquisition increases this resource to 5.
+ResourceType,amount-spies,183,Likely set to 1 if Spies is researched.
+ResourceType,amount-value-wonders-castles,184,Likely either the total cost or the amount of society score gained from constructing castles and wonders.
+ResourceType,amount-food-score,185,Likely the amount of economic score gained from the player's current food stockpile.
+ResourceType,amount-wood-score,186,Likely the amount of economic score gained from the player's current wood stockpile.
+ResourceType,amount-stone-score,187,Likely the amount of economic score gained from the player's current stone stockpile.
+ResourceType,amount-gold-score,188,Likely the amount of economic score gained from the player's current gold stockpile.
+ResourceType,amount-wood-bonus,189,"The Mayan bonus for wood, where wood resources last longer."
+ResourceType,amount-food-bonus,190,"The Mayan bonus for food, where food resources last longer."
+ResourceType,amount-relic-rate,191,The rate that relics accumulate gold. Default is 30. Changed by Sultans and Aztec team bonus.
+ResourceType,amount-heresy,192,Set to 1 when the player researches Heresy.
+ResourceType,amount-theocracy,193,Set to 1 when the player researches Theocracy.
+ResourceType,amount-crenellations,194,Set to 1 when the player researches Crenellations. Probably controls whether garrisoned infantry fire arrows.
+ResourceType,amount-construction-rate-mod,195,Modifies the construction rate of buildings. Used by the Spanish.
+ResourceType,amount-hun-wonder-bonus,196,Affects the victory time of wonders. Probably also affects relic victory times. Seems to be the number of years required for victory * 10. Used for Atheism.
+ResourceType,amount-spies-discount,197,Atheism sets this to 1. Likely applies the 50% discount to Spies if this resource is set to 1.
+ResourceType,amount-feitoria-food-productivity,205,DE only. Must be defined with a defconst. The amount of food obtained from owning n number of Feitorias is given by n * amount-feitoria-food-productivity * 1.6.
+ResourceType,amount-feitoria-wood-productivity,206,DE only. Must be defined with a defconst. The amount of wood obtained from owning n number of Feitorias is given by n * amount-feitoria-wood-productivity * 0.7.
+ResourceType,amount-feitoria-stone-productivity,207,DE only. Must be defined with a defconst. The amount of stone obtained from owning n number of Feitorias is given by n * amount-feitoria-stone-productivity * 0.3.
+ResourceType,amount-feitoria-gold-productivity,208,DE only. Must be defined with a defconst. The amount of gold obtained from owning n number of Feitorias is given by n * amount-feitoria-gold-productivity * 1.0.
+ResourceType,amount-temporary-map-reveal,209,"DE only. Must be defined with a defconst. If > 0, enemy TCs are revealed. Set to 5 for Vietnamese."
+ResourceType,amount-reveal-initial-type,210,DE only. Must be defined with a defconst. Reveals relics on the map for Burmese.
+ResourceType,amount-elevation-bonus-higher,211,DE only. Must be defined with a defconst. The fraction for additional bonus damage dealt from higher elevation. 0.25 for Tatars. Damage that units on higher elevation deal to units on lower elevation is multiplied by 1.25 + amount-elevation-bonus-higher.
+ResourceType,amount-elevation-bonus-lower,212,DE only. Must be defined with a defconst. The fraction for additional bonus damage dealt from lower elevation. Not used for Tatars. Damage that units on lower elevation deal to units on higher elevation is multiplied by 0.75 + amount-elevation-bonus-lower.
+ResourceType,amount-raiding-productivity,213,DE only. Must be defined with a defconst. Used for keshik gold generation per 100 seconds. Set to 50 for Tatars.
+ResourceType,amount-mercenary-kipchak-count,214,DE only. Must be defined with a defconst. The total number of mercenary kipchaks creatable. Researching Cuman Mercenaries sets this to 5 * the number of amount-castle.
+ResourceType,amount-mercenary-kipchak-limit,215,DE only. Must be defined with a defconst. The total number of trained and/or queued mercenary kipchaks.
+ResourceType,amount-shepherd-productivity,216,DE only. Must be defined with a defconst. The Tatars bonus for sheep lasting longer.
+ResourceType,amount-shared-line-of-sight,217,DE only. Must be defined with a defconst. No longer used.
+ResourceType,amount-feudal-town-center-limit,218,DE only. Must be defined with a defconst. This is the number of extra TCs a player is allowed to build IF TCs are enabled in feudal age. Default is 1. Cumans sets this to 2.
+ResourceType,amount-fishing-productivity,219,DE only. Must be defined with a defconst. Mayan bonus for fishing lasting longer.
+ResourceType,amount-unused-0,220,Unused. Might be usable by mods.
+ResourceType,amount-monument-food-trickle,221,"Defined as ""amount-unused-1"". The monument food trickle modifier. The amount of resources obtained by owning a monument is 0.7925 * amount-monument-food-trickle."
+ResourceType,amount-monument-wood-trickle,222,"Defined as ""amount-unused-2"". The monument wood trickle modifier. The amount of resources obtained by owning a monument is 0.7925 * amount-monument-wood-trickle."
+ResourceType,amount-monument-stone-trickle,223,"Defined as ""amount-unused-3"". The monument stone trickle modifier. The amount of resources obtained by owning a monument is 0.7925 * amount-monument-stone-trickle."
+ResourceType,amount-monument-gold-trickle,224,"Defined as ""amount-unused-4"". The monument gold trickle modifier. The amount of resources obtained by owning a monument is 0.7925 * amount-monument-gold-trickle."
+ResourceType,amount-relic-food-rate,225,DE only. Must be defined with a defconst. Amount of food generated per minute per relic captured. Set to 30 for Burgundians. Affected by Atheism.
+ResourceType,amount-villagers-killed-by-gaia,226,DE only. Must be defined with a defconst. Total number of villagers lost to gaia.
+ResourceType,amount-villagers-killed-by-animal,227,DE only. Must be defined with a defconst. Total number of villagers lost to wild animals.
+ResourceType,amount-villagers-killed-by-ai-player,228,DE only. Must be defined with a defconst. Total number of villagers lost to AIs.
+ResourceType,amount-villagers-killed-by-human-player,229,DE only. Must be defined with a defconst. Total number of villagers lost to human players.
+ResourceType,amount-food-generation,230,DE only. Must be defined with a defconst. Free food trickle rate per minute. Used in Battle Royale.
+ResourceType,amount-wood-generation,231,DE only. Must be defined with a defconst. Free wood trickle rate per minute. Used in Battle Royale.
+ResourceType,amount-stone-generation,232,DE only. Must be defined with a defconst. Free stone trickle rate per minute. USed in Battle Royale.
+ResourceType,amount-gold-generation,233,DE only. Must be defined with a defconst. Free gold trickle rate per minute. Used in Battle Royale.
+ResourceType,amount-spawn-cap,234,DE only. Must be defined with a defconst. Sets the limit to the number of buildings that can spawn objects for civ bonuses. Probably affected by Nomad.
+ResourceType,amount-flemish-militia-pop,235,DE only. Must be defined with a defconst. Number of alive flemish militia.
+ResourceType,amount-gold-farming-productivity,236,DE only. Must be defined with a defconst. Farming gold production rate per 100 seconds. Burgundian Vinegards tech sets this to 2.
+ResourceType,amount-folwark-collection-amount,237,DE only. Must be defined with a defconst. The amount of food immediately collected from farms around a folwark. Affected by mill technologies and civ bonuses.
+ResourceType,amount-folwark-collection-type,238,"DE only. Must be defined with a defconst. The ID of the resource (0 = food, 1 = wood, 2 = stone, 3 = gold) that is given when a farm is constructed around a folwark. Set to 0 for Poles."
+ResourceType,amount-building-id,239,DE only. Must be defined with a defconst. The ID of the building that the folwark needs to upgrade from for the farm collection ability to work. Set to 68 (mill) for Poles.
+ResourceType,amount-units-converted,240,DE only. Must be defined with a defconst. The amount of units lost to enemy conversions.
+ResourceType,amount-stone-gold-mining-productivity,241,DE only. Must be defined with a defconst. Gold production rate while mining stone per 100 seconds. Set to 18 for Poles and is modified by stone gathering techs.
+ResourceType,amount-workshop-food-trickle,242,DE only. Must be defined with a defconst. Trade workshop food production rate multiplier. The amount of food obtained from owning n number of trade workshops (Unit 1647) is given by n * amount-workshop-food-trickle * 2.25.
+ResourceType,amount-workshop-wood-trickle,243,DE only. Must be defined with a defconst. Trade workshop wood production rate multiplier. The amount of wood obtained from owning n number of trade workshops (Unit 1647) is given by n * amount-workshop-wood-trickle * 2.25.
+ResourceType,amount-workshop-stone-trickle,244,DE only. Must be defined with a defconst. Trade workshop stone production rate multiplier. The amount of stone obtained from owning n number of trade workshops (Unit 1647) is given by n * amount-workshop-stone-trickle * 2.25.
+ResourceType,amount-workshop-gold-trickle,245,DE only. Must be defined with a defconst. Trade workshop gold production rate multiplier. The amount of gold obtained from owning n number of trade workshops (Unit 1647) is given by n * amount-workshop-gold-trickle * 2.25.
+ResourceType,amount-units-value-total,246,DE only. Must be defined with a defconst. The total cost of all units trained so far. This does not decrease when units are killed.
+ResourceType,amount-buildings-value-total,247,DE only. Must be defined with a defconst. The total cost of all buildings constructed so far. This does not decrease when buildings are destroyed.
+ResourceType,amount-villagers-created-total,248,DE only. Must be defined with a defconst. The total number of all villagers trained so far. This does not decrease when villagers are killed.
+ResourceType,amount-villagers-idle-periods-total,249,"DE only. Must be defined with a defconst. The number of villagers that entered an idle state since the game started. This is only updated every 5 physical minutes, and the starting villagers are added to this resource at the beginning of the game since they start out idle."
+ResourceType,amount-villagers-idle-seconds-total,250,DE only. Must be defined with a defconst. The amount of total seconds all villagers have been idle since the start of the game. This is only updated every 5 physical minutes. Any villagers immediately add their idle time to this resource if they die.
+ResourceType,amount-trade-food-percent,251,DE only. Must be defined with a defconst. The percentage of gold generated from trade that is also given as food. Bengalis sets this to 10.
+ResourceType,amount-trade-wood-percent,252,DE only. Must be defined with a defconst. The percentage of gold generated from trade that is also given as wood.
+ResourceType,amount-trade-stone-percent,253,DE only. Must be defined with a defconst. The percentage of stone generated from trade that is also given as food.
+ResourceType,amount-livestock-food-productivity,254,DE only. Must be defined with a defconst. Garrisoned herdable food generation rate per 60 seconds. Gurjaras sets this to 3.5.
+ResourceType,amount-speed-up-building-type,255,DE only. Must be defined with a defconst. The ID of the building to use for the speed up effect. This is set to the caravanserai by default.
+ResourceType,amount-speed-up-building-range,256,DE only. Must be defined with a defconst. This specifies the range (in tiles) of the square area created around the speed up building for the speed up effect. The speed up building is specified by amount-speed-up-building-type. Set to 8 by default.
+ResourceType,amount-speed-up-percentage,257,DE only. Must be defined with a defconst. The adjustment used when a unit matching the amount-speed-up-object-type is within the amount-speed-up-building-range of the speed up building. Set to 0.2 (20%) by default.
+ResourceType,amount-speed-up-object-type,258,DE only. Must be defined with a defconst. The class ID (900+) of units that should be affected by the speed up effect. Set to 919 (trade-cart-class) by default.
+ResourceType,amount-speed-up-effect-type,259,"DE only. Must be defined with a defconst. The type of effect caused by the speed up building. Possible values are 5 (movement speed), 13 (work rate), and 109 (regeneration). Set to 5 by default."
+ResourceType,amount-speed-up-secondary-effect-type,260,DE only. Must be defined with a defconst. This is the type of secondary effect caused by the speed up building. Uses same values as amount-speed-up-effect-type. Set to 109 (regeneration) by default.
+ResourceType,amount-speed-up-secondary-percentage,261,DE only. Must be defined with a defconst. The adjustment used for the secondary speed up effect type when a unit matching the amount-speed-up-object-type is within the amount-speed-up-building-range of the speed up building. Set to 60 by default (60 HP per minute).
+ResourceType,amount-civ-name-override,262,DE only. Must be defined with a defconst. Unknown.
+ResourceType,amount-starting-scout-id,263,DE only. Must be defined with a defconst. The unit ID of the starting scout.
+ResourceType,amount-relic-wood-rate,264,DE only. Must be defined with a defconst. The relic wood production per minute.
+ResourceType,amount-relic-stone-rate,265,DE only. Must be defined with a defconst. The relic stone production per minute.
+ResourceType,amount-chopping-gold-productivity,266,DE only. Must be defined with a defconst. Gold production while lumberjacks chop wood per 100 seconds. Affected by Paper Money.
+ResourceType,amount-foraging-wood-productivity,267,DE only. Must be defined with a defconst. Wood production while foragers gather food per 100 seconds. Set to 10.4753 for Portuguese.
+ResourceType,amount-hunting-productivity,268,DE only. Must be defined with a defconst. Gold production while hunters gather food per 100 seconds.
+ResourceType,amount-technology-reward-effect,269,DE only. Must be defined with a defconst. The ID of an additional effect which will fire when any technology is researched.
+ResourceType,amount-unit-repair-cost,270,DE only. Must be defined with a defconst. The percentage of cost required to repair siege units and ships. Set to 0.5 by default.
+ResourceType,amount-building-repair-cost,271,DE only. Must be defined with a defconst. The percentage of cost required to repair buildings. Set to 0.5 by default. Affected by Georgians team bonus.
+ResourceType,amount-elevation-damage-higher,272,DE only. Must be defined with a defconst. Damage modifier for own units when attacked from higher elevation.
+ResourceType,amount-elevation-damage-lower,273,DE only. Must be defined with a defconst. Damage modifier for own units when attacked from lower elevation. Georgians modifies this by -0.15.
+ResourceType,amount-infantry-kill-reward,274,"DE only. Must be defined with a defconst. This resource currently effectively enables/disables gold generation per second by infantry killing villagers, trade units and monks. Affected by Chieftains."
+ResourceType,amount-military-can-convert,279,DE only. Must be defined with a defconst. Military units with the conversion task can convert units if this is set to > 0 for a player.
+ResourceType,amount-military-conversion-range-adj,280,"DE only. Must be defined with a defconst. Adds to the conversion range of military units. Probably only affects military units that can convert, not monks. Set to 6 by default."
+ResourceType,amount-military-conversion-chance,281,"DE only. Must be defined with a defconst. Determines the conversion probability per monk second. Probably only affects military units that can convert, not monks. Set to 25 by default."
+ResourceType,amount-military-conversion-recharge-rate,282,"DE only. Must be defined with a defconst. Determines the faith recharge rate after successful conversions. Probably only affects military units that can convert, not monks. Set to 1.6 by default."
+ResourceType,amount-spawn-stay-inside,283,DE only. Must be defined with a defconst. Used to spawn one relic in one Armenian fortified church once constructed.
+ResourceType,amount-cavalry-kill-reward,284,DE only. Must be defined with a defconst. This resource effectively sets the gold generation rate per second by cavalry fighting other military units. Used to be used by Persians.
+ResourceType,amount-trigger-shared-visibility,285,DE only. Must be defined with a defconst. Unknown.
+ResourceType,amount-trigger-shared-exploration,286,DE only. Must be defined with a defconst. Unknown.
+ResourceType,amount-gaia-kills,300,DE only. Must be defined with a defconst. Amount of units Gaia has killed.
+ResourceType,amount-player1-kills,301,Amount of units Player 1 has killed.
+ResourceType,amount-player2-kills,302,Amount of units Player 2 has killed.
+ResourceType,amount-player3-kills,303,Amount of units Player 3 has killed.
+ResourceType,amount-player4-kills,304,Amount of units Player 4 has killed.
+ResourceType,amount-player5-kills,305,Amount of units Player 5 has killed.
+ResourceType,amount-player6-kills,306,Amount of units Player 6 has killed.
+ResourceType,amount-player7-kills,307,Amount of units Player 7 has killed.
+ResourceType,amount-player8-kills,308,Amount of units Player 8 has killed.
+ResourceType,amount-kills-by-gaia,325,DE only. Must be defined with a defconst. Likely the number of the player's own units that were killed by Gaia. Likely used to calculate Units Lost in the achievements screen.
+ResourceType,amount-kills-by-player1,326,Likely the number of the player's own units that were killed by player 1. Likely used to calculate Units Lost in the achievements screen.
+ResourceType,amount-kills-by-player2,327,Likely the number of the player's own units that were killed by player 2. Likely used to calculate Units Lost in the achievements screen.
+ResourceType,amount-kills-by-player3,328,Likely the number of the player's own units that were killed by player 3. Likely used to calculate Units Lost in the achievements screen.
+ResourceType,amount-kills-by-player4,329,Likely the number of the player's own units that were killed by player 4. Likely used to calculate Units Lost in the achievements screen.
+ResourceType,amount-kills-by-player5,330,Likely the number of the player's own units that were killed by player 5. Likely used to calculate Units Lost in the achievements screen.
+ResourceType,amount-kills-by-player6,331,Likely the number of the player's own units that were killed by player 6. Likely used to calculate Units Lost in the achievements screen.
+ResourceType,amount-kills-by-player7,332,Likely the number of the player's own units that were killed by player 7. Likely used to calculate Units Lost in the achievements screen.
+ResourceType,amount-kills-by-player8,333,Likely the number of the player's own units that were killed by player 8. Likely used to calculate Units Lost in the achievements screen.
+ResourceType,amount-gaia-razings,350,DE only. Must be defined with a defconst. The amount of buildings Gaia has destroyed.
+ResourceType,amount-player1-razings,351,The amount of buildings player 1 has destroyed.
+ResourceType,amount-player2-razings,352,The amount of buildings player 2 has destroyed.
+ResourceType,amount-player3-razings,353,The amount of buildings player 3 has destroyed.
+ResourceType,amount-player4-razings,354,The amount of buildings player 4 has destroyed.
+ResourceType,amount-player5-razings,355,The amount of buildings player 5 has destroyed.
+ResourceType,amount-player6-razings,356,The amount of buildings player 6 has destroyed.
+ResourceType,amount-player7-razings,357,The amount of buildings player 7 has destroyed.
+ResourceType,amount-player8-razings,358,The amount of buildings player 8 has destroyed.
+ResourceType,amount-razings-by-gaia,375,DE only. Must be defined with a defconst. Likely the number of the player's own buildings that were destroyed by Gaia. Likely used to calculate Buildings Lost in the achievements screen.
+ResourceType,amount-razings-by-player1,376,Likely the number of the player's own buildings that were destroyed by player 1. Likely used to calculate Buildings Lost in the achievements screen.
+ResourceType,amount-razings-by-player2,377,Likely the number of the player's own buildings that were destroyed by player 2. Likely used to calculate Buildings Lost in the achievements screen.
+ResourceType,amount-razings-by-player3,378,Likely the number of the player's own buildings that were destroyed by player 3. Likely used to calculate Buildings Lost in the achievements screen.
+ResourceType,amount-razings-by-player4,379,Likely the number of the player's own buildings that were destroyed by player 4. Likely used to calculate Buildings Lost in the achievements screen.
+ResourceType,amount-razings-by-player5,380,Likely the number of the player's own buildings that were destroyed by player 5. Likely used to calculate Buildings Lost in the achievements screen.
+ResourceType,amount-razings-by-player6,381,Likely the number of the player's own buildings that were destroyed by player 6. Likely used to calculate Buildings Lost in the achievements screen.
+ResourceType,amount-razings-by-player7,382,Likely the number of the player's own buildings that were destroyed by player 7. Likely used to calculate Buildings Lost in the achievements screen.
+ResourceType,amount-razings-by-player8,383,Likely the number of the player's own buildings that were destroyed by player 8. Likely used to calculate Buildings Lost in the achievements screen.
+ResourceType,amount-gaia-kill-value,400,"DE only. Must be defined with a defconst. The score value gained for Gaia from killing units, likely used to calculate the military score."
+ResourceType,amount-player1-kill-value,401,"The score value gained for player 1 from killing units, likely used to calculate the military score."
+ResourceType,amount-player2-kill-value,402,"The score value gained for player 2 from killing units, likely used to calculate the military score."
+ResourceType,amount-player3-kill-value,403,"The score value gained for player 3 from killing units, likely used to calculate the military score."
+ResourceType,amount-player4-kill-value,404,"The score value gained for player 4 from killing units, likely used to calculate the military score."
+ResourceType,amount-player5-kill-value,405,"The score value gained for player 5 from killing units, likely used to calculate the military score."
+ResourceType,amount-player6-kill-value,406,"The score value gained for player 6 from killing units, likely used to calculate the military score."
+ResourceType,amount-player7-kill-value,407,"The score value gained for player 7 from killing units, likely used to calculate the military score."
+ResourceType,amount-player8-kill-value,408,"The score value gained for player 8 from killing units, likely used to calculate the military score."
+ResourceType,amount-gaia-razing-value,425,"DE only. Must be defined with a defconst. The score gained for Gaia from destroying buildings, likely used to calculate military score."
+ResourceType,amount-player1-razing-value,426,"The score gained for player 1 from destroying buildings, likely used to calculate military score."
+ResourceType,amount-player2-razing-value,427,"The score gained for player 2 from destroying buildings, likely used to calculate military score."
+ResourceType,amount-player3-razing-value,428,"The score gained for player 3 from destroying buildings, likely used to calculate military score."
+ResourceType,amount-player4-razing-value,429,"The score gained for player 4 from destroying buildings, likely used to calculate military score."
+ResourceType,amount-player5-razing-value,430,"The score gained for player 5 from destroying buildings, likely used to calculate military score."
+ResourceType,amount-player6-razing-value,431,"The score gained for player 6 from destroying buildings, likely used to calculate military score."
+ResourceType,amount-player7-razing-value,432,"The score gained for player 7 from destroying buildings, likely used to calculate military score."
+ResourceType,amount-player8-razing-value,433,"The score gained for player 8 from destroying buildings, likely used to calculate military score."
+ResourceType,amount-gaia-tribute,450,DE only. Must be defined with a defconst. The total tribute sent by Gaia.
+ResourceType,amount-player1-tribute,451,The total tribute sent by player 1.
+ResourceType,amount-player2-tribute,452,The total tribute sent by player 2.
+ResourceType,amount-player3-tribute,453,The total tribute sent by player 3.
+ResourceType,amount-player4-tribute,454,The total tribute sent by player 4.
+ResourceType,amount-player5-tribute,455,The total tribute sent by player 5.
+ResourceType,amount-player6-tribute,456,The total tribute sent by player 6.
+ResourceType,amount-player7-tribute,457,The total tribute sent by player 7.
+ResourceType,amount-player8-tribute,458,The total tribute sent by player 8.
+ResourceType,amount-tribute-from-gaia,475,DE only. Must be defined with a defconst. Likely the total tribute received from Gaia.
+ResourceType,amount-tribute-from-player1,476,Likely the total tribute received from player 1.
+ResourceType,amount-tribute-from-player2,477,Likely the total tribute received from player 2.
+ResourceType,amount-tribute-from-player3,478,Likely the total tribute received from player 3.
+ResourceType,amount-tribute-from-player4,479,Likely the total tribute received from player 4.
+ResourceType,amount-tribute-from-player5,480,Likely the total tribute received from player 5.
+ResourceType,amount-tribute-from-player6,481,Likely the total tribute received from player 6.
+ResourceType,amount-tribute-from-player7,482,Likely the total tribute received from player 7.
+ResourceType,amount-tribute-from-player8,483,Likely the total tribute received from player 8.
+ScoutMethod,scout-center,0,Scout around the center of the map.
+ScoutMethod,scout-opposite,1,Scouts the point on the opposite side of the map from position-self. It is found reflecting position-self across the center of the map.
+ScoutMethod,scout-corner,2,Scouts the location of the corner closest to position-self (the location of the player's oldest Town Center).
+ScoutMethod,scout-enemy,3,"This parameter will send the scout back to the target enemy's nearest building +/- 8 tiles in any direction at random, in order to better explore the target's town. If your ally finds the enemy town, you can target it for attacks, but not for forward building, since placement rejects the black area. With scout-enemy, you can discover the terrain near the building found by your ally."
+ScoutMethod,scout-border,4,Scouts the point on a border that is closest to position-self (the location of the player's oldest Town Center).
+ScoutMethod,scout-mirror,5,"Scouts the expected position of the mirrored opponent on the opposite team, found by mirroring from position-self across the line that separates teams."
+ScoutMethod,scout-flank,6,"Scouts the expected position where the nearest enemy flank player should be, found by evaluating all of the scout-opposite points for all members of the team and picking the closest point."
+SearchOrder,search-order-none,0,Preserves the existing list order. Usually only used when removing duplicates from the search list.
+SearchOrder,search-order-asc,1,Sort the search results in ascending order.
+SearchOrder,search-order-desc,2,Sort the search results in descending order.
+SearchSource,search-local,1,The list that stores the search results from up-find-local commands. This list only contains objects from the current (local) player. The list holds a maximum of 240 objects.
+SearchSource,search-remote,2,The list that stores the search results from up-find-remote commands. This list only contains objects from the focus-player. The list holds a maximum of 40 objects.
+SetId,monk-set,970,Includes monk and monk-with-relic.
+SetId,trebuchet-set,971,Includes packed and unpacked trebuchets.
+SetId,huskarl-set,972,Includes huskarls and elite huskarls trained at either the castle or the barracks.
+SetId,villager-shepherd,973,Includes female and male shepherds.
+SetId,villager-forager,974,Includes female and male foragers.
+SetId,villager-farmer,975,Includes female and male farmers.
+SetId,villager-hunter,976,Includes female and male hunters.
+SetId,villager-fisherman,977,Includes female and male fishermen.
+SetId,villager-food,978,Includes all food gathering villagers.
+SetId,villager-wood,979,Includes female and male lumberjacks.
+SetId,villager-stone,980,Includes female and male stone miners.
+SetId,villager-gold,981,Includes female and male gold miners.
+SetId,villager-builder,982,Includes female and male builders.
+SetId,villager-repairer,983,Includes female and male repairers.
+SetId,villager-base,984,Includes female and male villagers who are attacking or who have never been given a task.
+SetId,tarkan-set,985,DE only. Includes tarkans and elite tarkans trained at either the castle or the stable.
+SetId,konnik-set,986,DE only. Includes mounted konniks and elite konniks trained at either the castle or the krepost. Untested whether it includes dismounted konniks or not.
+SetId,kipchak-set,987,"DE only. Includes kipchaks, elite kipchaks, and mercenary kipchaks (ally elite kipchaks trained with the Cuman Mercenaries technology)."
+SetId,serjeant-set,988,DE only. Includes serjeants and elite serjeants trained at either the castle or the donjon.
+SetId,flemish-pikeman-set,989,"DE only. Includes female flemish militia, male flemish militia, and flemish militia trained at the barracks."
+SetId,ratha-set,990,DE only. Includes rathas and elite rathas in either melee or ranged mode.
+SetId,spearman-set,991,"DE only. Includes spearmen, pikemen, and halberdiers trained at either the barracks or the donjon."
+StartingResources,low-resources,1,"Start with 200W, 200F, 100G, and 200S in random map games. Other game modes may have different starting resources. Same as standard resources start."
+StartingResources,medium-resources,2,"Start with 500W, 500F, 300G, and 400S in random map games. Other game modes may have different starting resources."
+StartingResources,high-resources,3,"Start with 1000W, 1000F, 700G, and 800S in random map games. Other game modes may have different starting resources."
+StartingResources,ultra-high-resources,4,"Start with 20000W, 20000F, 10000G, and 5000S in random map games, the same as a Death match game. Other game modes may have different starting resources. DE only."
+StartingResources,infinite-resources,5,All resources are infinite. DE only.
+StartingResources,random-resources,6,Start with random amounts of each resource. DE only.
+SubGameType,sub-game-type-empire-wars,1,Empire Wars sub-game type. Players start in Feudal Age with a pre-established town.
+SubGameType,sub-game-type-sudden-death,1,Sudden Death sub-game type. Players are defeated if they lose all of their town centers.
+SubGameType,sub-game-type-regicide,1,"Regicide sub-game type. Players start with a king, castle, and extra villagers and lose if their king is killed."
+SubGameType,sub-game-type-king-of-the-hill,1,King of the Hill sub-game type. There is a monument in the middle of the map that can grant victory if it is controlled by one player for a long enough time.
+Terrain,terrain-grass,0,Grass 1 terrain.
+Terrain,terrain-water,1,Shallow Water terrain.
+Terrain,terrain-water-beach,2,Beach terrain.
+Terrain,terrain-dirt3,3,Dirt 3 terrain.
+Terrain,terrain-shallows,4,Shallows terrain.
+Terrain,terrain-leaves,5,Leaves terrain.
+Terrain,terrain-dirt,6,Dirt 1 terrain.
+Terrain,terrain-farm,7,Farm terrain. Looks like normal farms.
+Terrain,terrain-farm-dead,8,Dead Farm terrain. Looks like exhausted or destroyed farms.
+Terrain,terrain-grass3,9,Grass 3 terrain.
+Terrain,terrain-forest,10,Forest terrain. Looks like Oak Forest.
+Terrain,terrain-dirt2,11,"Dirt 2 terrain. This was replaced with Mangrove Shallows in the Rajas expansion. To use the old Dirt 2 terrain, use terrain-foundation instead."
+Terrain,terrain-grass2,12,Grass 2 terrain.
+Terrain,terrain-forest-palm,13,Palm Desert terrain.
+Terrain,terrain-desert,14,Desert terrain.
+Terrain,terrain-water-old,15,Old water terrain. Probably the Shoreless Water in the editor.
+Terrain,terrain-grass-old,16,Old grass terrain. Used as the base terrain for cliffs. Replaced with Baobab Forest in the African Kingdoms expansion.
+Terrain,terrain-forest-jungle,17,Jungle terrain.
+Terrain,terrain-forest-bamboo,18,Bamboo terrain.
+Terrain,terrain-forest-pine,19,Pine Forest terrain.
+Terrain,terrain-forest-oak,20,"Oak Forest terrain. Replaced with Oak Bush in DE. To use the old Oak Forest terrain in this expansion and later, use terrain-forest instead."
+Terrain,terrain-forest-snow,21,Snow Pine Forest terrain.
+Terrain,terrain-water-deep,22,Deep Water terrain.
+Terrain,terrain-water-medium,23,Medium Water terrain.
+Terrain,terrain-road,24,Road terrain.
+Terrain,terrain-road-broken,25,Broken Road terrain.
+Terrain,terrain-ice,26,Ice terrain. This ice terrain is navigable by ships.
+Terrain,terrain-foundation,27,Foundation terrain. Terrain placed under buildings when constructed. Looks like terrain-dirt2.
+Terrain,terrain-water-bridge,28,Walkable water terrain placed under bridges.
+Terrain,terrain-farm1,29,Farm 1 terrain. Farms that are 0% planted.
+Terrain,terrain-farm2,30,Farm 2 terrain. Farms that are 33% planted.
+Terrain,terrain-farm3,31,Farm 3 terrain. Farms that are 66% planted.
+Terrain,terrain-snow,32,Snow terrain.
+Terrain,terrain-dirt-snow,33,"Snow Dirt terrain. Obsolete in DE. In DE, use terrain-foundation-snow."
+Terrain,terrain-grass-snow,34,Snow Grass terrain. Obsolete in DE.
+Terrain,terrain-ice2,35,Other Ice terrain. This ice terrain is not navigable by ships.
+Terrain,terrain-foundation-snow,36,Snow Foundation terrain. Terrain placed under buildings constructed on snowy terrains. Looks like Snow Dirt.
+Terrain,terrain-ice-beach,37,Ice Beach terrain. Ice terrain created on shorelines.
+Terrain,terrain-road-snow,38,"Snow Road. Obsolete in DE. In DE, use terrain-foundation-snow"
+Terrain,terrain-road-fungus,39,"Fungus Road terrain. Obsolete in DE. In DE, use terrain-road-fungus-de."
+Terrain,terrain-koh,40,Terrain placed under monuments in King of the Hill games.
+Terrain,terrain-savannah-dirt*,41,DE only. Must be defined with a defconst. Savannah Dirt terrain. Defconsted as terrain-unknown in UP.
+Terrain,terrain-dirt4*,42,DE only. Must be defined with a defconst. Dirt4 terrain.
+Terrain,terrain-desert-cracked*,45,DE only. Must be defined with a defconst. Desert cracked terrain.
+Terrain,terrain-desert-quicksand*,46,DE only. Must be defined with a defconst. Desert quicksand terrain.
+Terrain,terrain-black*,47,DE only. Must be defined with a defconst. Black terrain.
+Terrain,terrain-forest-dragon-tree*,48,DE only. Must be defined with a defconst. Dragon tree forest terrain.
+Terrain,terrain-forest-baobab*,49,DE only. Must be defined with a defconst. Baobab Forest terrain.
+Terrain,terrain-forest-acacia*,50,DE only. Must be defined with a defconst. Acacia Forest terrain.
+Terrain,terrain-beach-vegetation-white*,51,DE only. Must be defined with a defconst. White Beach Vegetation terrain.
+Terrain,terrain-beach-vegetation*,52,DE only. Must be defined with a defconst. Beach Vegetation terrain.
+Terrain,terrain-beach-white*,53,DE only. Must be defined with a defconst. White Beach terrain.
+Terrain,terrain-shallows-mangrove*,54,DE only. Must be defined with a defconst. Mangrove Shallows terrain.
+Terrain,terrain-forest-mangrove*,55,DE only. Must be defined with a defconst. Mangrove Forest terrain.
+Terrain,terrain-forest-rainforest*,56,DE only. Must be defined with a defconst. Rainforest Forest terrain.
+Terrain,terrain-water-deep-ocean*,57,DE only. Must be defined with a defconst. Deep Ocean Water terrain.
+Terrain,terrain-water-azure*,58,DE only. Must be defined with a defconst. Azure Water terrain.
+Terrain,terrain-shallows-azure*,59,DE only. Must be defined with a defconst. Azure Shallows terrain.
+Terrain,terrain-grass-jungle*,60,DE only. Must be defined with a defconst. Jungle Grass terrain.
+Terrain,terrain-farm-rice*,63,DE only. Must be defined with a defconst. Rice Farm terrain.
+Terrain,terrain-farm-rice-dead*,64,DE only. Must be defined with a defconst. Dead Rice Farm terrain.
+Terrain,terrain-farm-rice1*,65,DE only. Must be defined with a defconst. Rice Farms that are 0% planted.
+Terrain,terrain-farm-rice2*,66,DE only. Must be defined with a defconst. Rice Farms that are 33% planted.
+Terrain,terrain-farm-rice3*,67,DE only. Must be defined with a defconst. Rice Farms that are 66% planted.
+Terrain,terrain-corruption*,69,DE only. Must be defined with a defconst. Corruption terrain.
+Terrain,terrain-gravel*,70,DE only. Must be defined with a defconst. Gravel terrain.
+Terrain,terrain-underbrush-leaves*,71,DE only. Must be defined with a defconst. Leaves Underbrush terrain.
+Terrain,terrain-underbrush-snow*,72,DE only. Must be defined with a defconst. Snow Underbrush terrain.
+Terrain,terrain-snow-light*,73,DE only. Must be defined with a defconst. Light Snow terrain.
+Terrain,terrain-snow-strong*,74,DE only. Must be defined with a defconst. Strong Snow terrain.
+Terrain,terrain-road-fungus-de*,75,DE only. Must be defined with a defconst. Road Fungus terrain. Replaces terrain-road-fungus terrain in DE.
+Terrain,terrain-dirt-mud*,76,DE only. Must be defined with a defconst. Dirt Mud terrain.
+Terrain,terrain-underbrush-jungle*,77,DE only. Must be defined with a defconst. Jungle Underbrush terrain.
+Terrain,terrain-road-gravel*,78,DE only. Must be defined with a defconst. Gravel Road terrain.
+Terrain,terrain-beach-not-navigable*,79,DE only. Must be defined with a defconst. Non-navigable Beach terrain.
+Terrain,terrain-beach-wet-sand-not-navigable*,80,DE only. Must be defined with a defconst. Non-navigable Wet Sand Beach terrain.
+Terrain,terrain-beach-wet-gravel-not-navigable*,81,DE only. Must be defined with a defconst. Non-navigable Wet Gravel Beach terrain.
+Terrain,terrain-beach-wet-rock-not-navigable*,82,DE only. Must be defined with a defconst. Non-navigable Wet Rock Beach terrain.
+Terrain,terrain-grass-rainforest*,83,DE only. Must be defined with a defconst. Rainforest Grass terrain.
+Terrain,terrain-forest-mediterranean*,88,DE only. Must be defined with a defconst. Mediterranean Forest terrain.
+Terrain,terrain-forest-bush*,89,DE only. Must be defined with a defconst. Bush Forest terrain.
+Terrain,terrain-forest-reeds-shallows*,90,DE only. Must be defined with a defconst. Reeds Forest terrain which is placed on Shallows terrain.
+Terrain,terrain-forest-reeds-beach*,91,DE only. Must be defined with a defconst. Reeds Forest terrain which is placed on Beach terrain.
+Terrain,terrain-forest-reeds*,92,DE only. Must be defined with a defconst. Reeds Forest terrain which is placed on all terrains except Shallows and Beach.
+Terrain,terrain-water-green*,95,DE only. Must be defined with a defconst. Green Water terrain.
+Terrain,terrain-water-brown*,96,DE only. Must be defined with a defconst. Brown Water terrain.
+Terrain,terrain-grass-dry*,100,DE only. Must be defined with a defconst. Dry Grass terrain.
+Terrain,terrain-swamp-bogland*,101,DE only. Must be defined with a defconst. Bogland Swamp terrain.
+Terrain,terrain-gravel-desert*,102,DE only. Must be defined with a defconst. Desert Gravel terrain.
+Terrain,terrain-forest-autumn*,104,DE only. Must be defined with a defconst. Autumn Forest terrain.
+Terrain,terrain-forest-autumn-snow*,105,DE only. Must be defined with a defconst. Snow Autumn Forest terrain.
+Terrain,terrain-forest-dead*,106,DE only. Must be defined with a defconst. Dead Forest terrain.
+Terrain,terrain-beach-wet*,107,DE only. Must be defined with a defconst. Wet Beach terrain.
+Terrain,terrain-beach-wet-gravel*,108,DE only. Must be defined with a defconst. Wet Gravel Beach terrain.
+Terrain,terrain-beach-wet-rock*,109,DE only. Must be defined with a defconst. Wet Rock Beach terrain.
+Terrain,terrain-forest-birch*,110,DE only. Must be defined with a defconst. Birch Forest terrain.
+Terrain,terrain-swamp-shallows*,111,DE only. Must be defined with a defconst. Swamp Shallows terrain.
+Terrain,terrain-forest-palm-grass*,112,DE only. Must be defined with a defconst. Palm Grass Forest terrain.
+Terrain,terrain-forest-lush-bamboo*,113,DE only. Must be defined with a defconst. Lush Bamboo Forest terrain.
+Terrain,terrain-water-yellow*,114,DE only. Must be defined with a defconst. Yellow Water terrain.
+Terrain,terrain-shallows-yellow*,115,DE only. Must be defined with a defconst. Yellow Shallows terrain.
+Terrain,terrain-water-yellow-deep*,116,DE only. Must be defined with a defconst. Deep Yellow Water terrain.
+Terrain,terrain-pasture*,117,DE only. Must be defined with a defconst. Pasture terrain.
+Terrain,terrain-pasture-dead*,118,DE only. Must be defined with a defconst. Dead Pasture terrain.
+Terrain,terrain-pasture1*,119,DE only. Must be defined with a defconst. Pastures that are 0% planted.
+Terrain,terrain-pasture2*,120,DE only. Must be defined with a defconst. Pastures that are 33% planted.
+Terrain,terrain-pasture3*,121,DE only. Must be defined with a defconst. Pastures that are 66% planted.
+Terrain,terrain-grass-flowers1*,122,DE only. Must be defined with a defconst. Grass Flowers 1 terrain.
+Terrain,terrain-grass-flowers2*,123,DE only. Must be defined with a defconst. Grass Flowers 2 terrain.
+Terrain,terrain-snow-soft*,124,DE only. Must be defined with a defconst. Soft Snow terrain.
+Terrain,terrain-snow-soft-light*,125,DE only. Must be defined with a defconst. Light Soft Snow terrain.
+Terrain,terrain-snow-soft-strong*,126,DE only. Must be defined with a defconst. Strong Soft Snow terrain.
+Terrain,terrain-ice-soft*,127,DE only. Must be defined with a defconst. Soft Ice terrain.
+Terrain,terrain-forest-dry-south-american*,128,DE only. Must be defined with a defconst. Dry South American Forest terrain.
+Terrain,terrain-black-walkable*,129,DE only. Must be defined with a defconst. Walkable Black terrain.
+Terrain,terrain-water-weeds*,130,DE only. Must be defined with a defconst. Water Weeds terrain.
+Terrain,terrain-forest-spruce*,131,DE only. Must be defined with a defconst. Spruce Forest terrain.
+Terrain,terrain-forest-spruce-snow*,132,DE only. Must be defined with a defconst. Snow Spruce Forest terrain.
+Terrain,terrain-forest-oak-green*,133,DE only. Must be defined with a defconst. Green Oak Forest terrain.
+TimerState,timer-disabled,0,The timer is disabled.
+TimerState,timer-triggered,1,"The timer has triggered, and it hasn't been disabled yet."
+TimerState,timer-running,2,"The timer has been set, but it hasn't been triggered yet."
+VictoryCondition,standard,0,"Standard victory. Team wins by defeating all enemies, capturing all relics, or defending a wonder."
+VictoryCondition,conquest,1,Conquest victory. Team only wins by defeating all enemies.
+VictoryCondition,time-limit,2,Time Limit victory. The team with the highest score at the time limit wins.
+VictoryCondition,score,3,Score victory. The player or team to first reach the score wins.
+VictoryCondition,custom,4,Custom victory. Either Relic victory from random map game menu (like Standard but without wonder victory) or a scenario is being played that has the Custom option selected in the scenario's Global Victory section.
+WallId,palisade-wall,72,Palisade Wall.
+WallId,stone-wall,117,Stone Wall.
+WallId,fortified-wall,155,Fortified Wall.

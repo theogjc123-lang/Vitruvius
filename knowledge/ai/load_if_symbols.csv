@@ -1,0 +1,431 @@
+symbol,type,description
+DARK-AGE-START,Start/End Age,Dark Age start.
+FEUDAL-AGE-START,Start/End Age,Feudal Age start.
+CASTLE-AGE-START,Start/End Age,Castle Age start.
+IMPERIAL-AGE-START,Start/End Age,Imperial Age start.
+POST-IMPERIAL-AGE-START,Start/End Age,Post-Imperial Age start.
+DARK-AGE-END,Start/End Age,Highest available age is Dark Age.
+FEUDAL-AGE-END,Start/End Age,Highest available age is Feudal Age.
+CASTLE-AGE-END,Start/End Age,Highest available age is Castle Age.
+IMPERIAL-AGE-END,Start/End Age,Highest available age is Imperial Age.
+GAIA,AoE2 Civs,Gaia civ.
+ARMENIANS-CIV,AoE2 Civs,Armenians civ.
+AZTEC-CIV,AoE2 Civs,Aztecs civ.
+BENGALIS-CIV,AoE2 Civs,Bengalis civ.
+BERBERS-CIV,AoE2 Civs,Berbers civ.
+BRITON-CIV,AoE2 Civs,Britons civ.
+BOHEMIANS-CIV,AoE2 Civs,Bohemians civ.
+BULGARIANS-CIV,AoE2 Civs,Bulgarians civ.
+BURGUNDIANS-CIV,AoE2 Civs,Burgundians civ.
+BURMESE-CIV,AoE2 Civs,Burmese civ.
+BYZANTINE-CIV,AoE2 Civs,Byzantines civ.
+CELTIC-CIV,AoE2 Civs,Celts civ.
+CHINESE-CIV,AoE2 Civs,Chinese civ.
+CUMANS-CIV,AoE2 Civs,Cumans civ.
+DANES-CIV,AoE2 Civs,Danes civ.
+DRAVIDIANS-CIV,AoE2 Civs,Dravidians civ.
+ETHIOPIAN-CIV,AoE2 Civs,Ethiopians civ.
+FRANKISH-CIV,AoE2 Civs,Franks civ.
+GEORGIANS-CIV,AoE2 Civs,Georgians civ.
+GOTHIC-CIV,AoE2 Civs,Goths civ.
+GURJARAS-CIV,AoE2 Civs,Gurjaras civ.
+HUN-CIV,AoE2 Civs,Huns civ.
+INCAN-CIV,AoE2 Civs,Incas civ.
+INDIAN-CIV,AoE2 Civs,Indians civ. Also defined for Hindustanis civ.
+ITALIAN-CIV,AoE2 Civs,Italians civ.
+JAPANESE-CIV,AoE2 Civs,Japanese civ.
+JURCHENS-CIV,AoE2 Civs,Jurchens civ.
+KHITANS-CIV,AoE2 Civs,Khitans civ.
+KHMER-CIV,AoE2 Civs,Khmer civ.
+KOREAN-CIV,AoE2 Civs,Koreans civ.
+LITHUANIANS-CIV,AoE2 Civs,Lithuanians civ.
+MAGYAR-CIV,AoE2 Civs,Magyars civ.
+MALAY-CIV,AoE2 Civs,Malay civ.
+MALIAN-CIV,AoE2 Civs,Malians civ.
+MAPUCHE-CIV,AoE2 Civs,Mapuche civ.
+MAYAN-CIV,AoE2 Civs,Mayans civ.
+MONGOL-CIV,AoE2 Civs,Mongols civ.
+MUISCA-CIV,AoE2 Civs,Muisca civ.
+PERSIAN-CIV,AoE2 Civs,Persians civ.
+POLES-CIV,AoE2 Civs,Poles civ.
+PORTUGUESE-CIV,AoE2 Civs,Portuguese civ.
+ROMANS-CIV,AoE2 Civs,Romans civ.
+SARACEN-CIV,AoE2 Civs,Saracens civ.
+SAXONS-CIV,AoE2 Civs,Saxons civ.
+SHU-CIV,AoE2 Civs,Shu civ.
+SICILIANS-CIV,AoE2 Civs,Sicilians civ.
+SLAVIC-CIV,AoE2 Civs,Slavs civ.
+SPANISH-CIV,AoE2 Civs,Spanish civ.
+TATARS-CIV,AoE2 Civs,Tatars civ.
+TEUTONIC-CIV,AoE2 Civs,Teutons civ.
+TUPI-CIV,AoE2 Civs,Tupi civ.
+TURKISH-CIV,AoE2 Civs,Turks civ.
+VARANGIANS-CIV,AoE2 Civs,Varangians civ.
+VIETNAMESE-CIV,AoE2 Civs,Vietnamese civ.
+VIKING-CIV,AoE2 Civs,Vikings civ.
+WEI-CIV,AoE2 Civs,Wei civ.
+WU-CIV,AoE2 Civs,Wu civ.
+ACCLIVITY-MAP,AoE2 Maps,Acclivity map. Defined only in DE.
+ACROPOLIS-MAP,AoE2 Maps,Acropolis map. Defined only in DE.
+AFRICAN-CLEARING-MAP,AoE2 Maps,African Clearing map. Defined only in DE.
+AFTERMATH-MAP,AoE2 Maps,Aftermath map. Defined only in DE.
+ALPINE-LAKES-MAP,AoE2 Maps,Alpine Lakes map. Defined only in DE.
+AMAZON-TUNNEL-MAP,AoE2 Maps,Amazon Tunnel map. Defined only in DE.
+AQUARENA-MAP,AoE2 Maps,Aquarena map. Defined only in DE.
+ARABIA-MAP,AoE2 Maps,Arabia map.
+ARABIAN-DESERT-MAP,AoE2 Maps,Arabian Desert map.
+ARCHIPELAGO-MAP,AoE2 Maps,Archipelago map.
+ARENA-MAP,AoE2 Maps,Arena map.
+ATACAMA-MAP,AoE2 Maps,Acatama map. Defined only in DE.
+BALTIC-MAP,AoE2 Maps,Baltic map.
+BLACK-FOREST-MAP,AoE2 Maps,Black Forest map.
+BOG-ISLANDS-MAP,AoE2 Maps,Bog Islands map. Defined only in DE.
+BOGLAND-MAP,AoE2 Maps,Bogland map. Defined only in DE.
+BORDER-DISPUTE-MAP,AoE2 Maps,Border Dispute map. Defined only in DE.
+BUDAPEST-MAP,AoE2 Maps,Budapest map. Defined only in DE.
+CENOTES-MAP,AoE2 Maps,Cenotes map. Defined only in DE.
+CHAOS-PIT-MAP,AoE2 Maps,Chaos Pit map. Defined only in DE.
+CITYOFLAKES-MAP,AoE2 Maps,City of Lakes map. Defined only in DE.
+CLIFFBOUND-MAP,AoE2 Maps,Cliffbound map. Defined only in DE.
+COASTAL-MAP,AoE2 Maps,Coastal map.
+COASTAL-FOREST-MAP,AoE2 Maps,Coastal Forest map. Defined only in DE.
+CONTINENTAL-MAP,AoE2 Maps,Continental map.
+CRATER-MAP,AoE2 Maps,Crater map. Defined only in DE.
+CRATER-LAKE-MAP,AoE2 Maps,Crater Lake map.
+CROSSROADS-MAP,AoE2 Maps,Crossroads map. Defined only in DE.
+CROWNWOOD-MAP,AoE2 Maps,Crownwood map. Defined only in DE.
+DUNESPRINGS-MAP,AoE2 Maps,Dunesprings map. Defined only in DE.
+DOROTHEA-QUARRY-MAP,AoE2 Maps,Dorothea Quarry map. Defined only in DE.
+ENCLOSED-MAP,AoE2 Maps,Enclosed map. Defined only in DE.
+ERUPTION-MAP,AoE2 Maps,Eruption map. Defined only in DE.
+FORTIFIED-CLEARING-MAP,AoE2 Maps,Fortified Clearing map. Defined only in DE.
+FORTRESS-MAP,AoE2 Maps,Fortress map.
+FOUR-LAKES-MAP,AoE2 Maps,Four Lakes map. Defined only in DE.
+FRIGID-LAKE-MAP,AoE2 Maps,Frigid Lake map. Defined only in DE.
+GHOST-LAKE-MAP,AoE2 Maps,Ghost Lake map.
+GLACIS-MAP,AoE2 Maps,Glacis map. Defined only in DE.
+GLADE-MAP,AoE2 Maps,Glade map. Defined only in DE.
+GOLD-RUSH-MAP,AoE2 Maps,Gold Rush map.
+GOLDENPIT-MAP,AoE2 Maps,Golden Pit map. Defined only in DE.
+GOLDEN-STREAM-MAP,AoE2 Maps,Golden Stream map. Defined only in DE.
+GOLDEN-SWAMP-MAP,AoE2 Maps,Golden Swamp map. Defined only in DE.
+GRAUPEL-MAP,AoE2 Maps,Graupel map. Defined only in DE.
+GREENLAND-MAP,AoE2 Maps,Greenland map. Defined only in DE.
+HABOOB-MAP,AoE2 Maps,Haboob map. Defined only in DE.
+HAMBURGER-MAP,AoE2 Maps,Hamburger map. Defined only in DE.
+HENGEHOLD-MAP,AoE2 Maps,Hengehold map. Defined only in DE.
+HIDEOUT-MAP,AoE2 Maps,Hideout map. Defined only in DE.
+HIGHLAND-MAP,AoE2 Maps,Highland map.
+HILLFORT-MAP,AoE2 Maps,Hill Fort map. Defined only in DE.
+HOLLOW-WOODLANDS-MAP,AoE2 Maps,Hollow Woodlands map. Defined only in DE.
+ISLANDS-MAP,AoE2 Maps,Islands map.
+ISTHMUS-MAP,AoE2 Maps,Isthmus map. Defined only in DE.
+KARSTS-MAP,AoE2 Maps,Karsts map. Defined only in DE.
+KAWASAN-MAP,AoE2 Maps,Kawasan map. Defined only in DE.
+KILIMANJARO-MAP,AoE2 Maps,Kilimanjaro map. Defined only in DE.
+LAND-MADNESS-MAP,AoE2 Maps,Land Madness map. Defined only in DE.
+LAND-NOMAD-MAP,AoE2 Maps,Land Nomad map. Defined only in DE.
+LOCH-NESS-MAP,AoE2 Maps,Loch Ness map. Defined only in DE.
+LOMBARDIA-MAP,AoE2 Maps,Lombardia map. Defined only in DE.
+LOWLAND-MAP,AoE2 Maps,Lowland map. Defined only in DE.
+MANGROVE-JUNGLE-MAP,AoE2 Maps,Mangrove Jungle map. Defined only in DE.
+MARKETPLACE-MAP,AoE2 Maps,Marketplace map. Defined only in DE.
+MEADOW-MAP,AoE2 Maps,Meadow map. Defined only in DE.
+MEDITERRANEAN-MAP,AoE2 Maps,Mediterranean map.
+MEGARANDOM-MAP,AoE2 Maps,MegaRandom map. Defined only in DE.
+MICHI-MAP,AoE2 Maps,Michi map. Defined only in DE.
+MIGRATION-MAP,AoE2 Maps,Migration map.
+MIRED-MAP,AoE2 Maps,Mired map. Defined only in DE.
+MONGOLIA-MAP,AoE2 Maps,Mongolia map.
+MORASS-MAP,AoE2 Maps,Morass map. Defined only in DE.
+MOUNTAIN-DUNES-MAP,AoE2 Maps,Mountain Dunes map. Defined only in DE.
+MOUNTAIN-PASS-MAP,AoE2 Maps,Mountain Pass map. Defined only in DE.
+MOUNTAIN-RANGE-MAP,AoE2 Maps,Mountain Range map. Defined only in DE.
+MOUNTAIN-RIDGE-MAP,AoE2 Maps,Mountain Ridge map. Defined only in DE.
+MURKWOOD-MAP,AoE2 Maps,Murkwood map. Defined only in DE.
+NILE-DELTA-MAP,AoE2 Maps,Nile Delta map. Defined only in DE.
+NOMAD-MAP,AoE2 Maps,Nomad map.
+NORTHERN-ISLES-MAP,AoE2 Maps,Northern Isles map. Defined only in DE.
+OASIS-MAP,AoE2 Maps,Oasis map.
+PACIFIC-ISLANDS-MAP,AoE2 Maps,Pacific Islands map. Defined only in DE.
+PASSAGE-MAP,AoE2 Maps,Passage map. Defined only in DE.
+RAMPART-MAP,AoE2 Maps,Rampart map. Defined only in DE.
+RAVINES-MAP,AoE2 Maps,Ravines map. Defined only in DE.
+RING-FORTRESS-MAP,AoE2 Maps,Ring Fortress map. Defined only in DE.
+RIVER-DIVIDE-MAP,AoE2 Maps,River Divide map. Defined only in DE.
+RIVERS-MAP,AoE2 Maps,Rivers map.
+RUNESTONES-MAP,AoE2 Maps,Runestones map. Defined only in DE.
+SACRED-SPRINGS-MAP,AoE2 Maps,Sacred Springs map. Defined only in DE.
+SALT-MARSH-MAP,AoE2 Maps,Salt Marsh map.
+SANDBANK-MAP,AoE2 Maps,Sandbank map. Defined only in DE.
+SANDRIFT-MAP,AoE2 Maps,Sandrift map. Defined only in DE.
+SARDIS-MAP,AoE2 Maps,Sardis map. Defined only in DE.
+SCANDANAVIA-MAP,AoE2 Maps,Scandinavia map. Notice the spelling!
+SEIZE-THE-MOUNTAIN-MAP,AoE2 Maps,Seize The Mountain map. Defined only in DE.
+SERENGETI-MAP,AoE2 Maps,Serengeti map. Defined only in DE.
+SHOALS-MAP,AoE2 Maps,Shoals map. Defined only in DE.
+SHRUBLAND-MAP,AoE2 Maps,Shrubland map. Defined only in DE.
+SOCOTRO-MAP,AoE2 Maps,Socotra map. Defined only in DE. Notice the spelling!
+STEPPE-MAP,AoE2 Maps,Steppe map. Defined only in DE.
+STONEFRONT-MAP,AoE2 Maps,Stonefront map. Defined only in DE.
+STRANDED-MAP,AoE2 Maps,Stranded map. Defined only in DE.
+TEAM-ISLANDS-MAP,AoE2 Maps,Team Islands map.
+TEAM-MOATS-MAP,AoE2 Maps,Team Moats map. Defined only in DE.
+THAMES-MAP,AoE2 Maps,Thames map. Defined only in DE.
+VALLEY-MAP,AoE2 Maps,Valley map. Defined only in DE.
+VOLCANIC-ISLAND-MAP,AoE2 Maps,Volcanic Island map. Defined only in DE.
+VULPINE-MAP,AoE2 Maps,Vulpine map. Defined only in DE.
+WADE-MAP,AoE2 Maps,Wade map. Defined only in DE.
+WATER-NOMAD-MAP,AoE2 Maps,Water Nomad map. Defined only in DE.
+WOLF-HILL-MAP,AoE2 Maps,Wolf Hill map. Defined only in DE.
+YUCATAN-MAP,AoE2 Maps,Yucatan map.
+CANALS-MAP,AoE2 Maps,Canals ES map.
+CAPRICIOUS-MAP,AoE2 Maps,Capricious ES map.
+DINGOS-MAP,AoE2 Maps,Dingos ES map.
+GRAVEYARDS-MAP,AoE2 Maps,Graveyards ES map.
+METROPOLIS-MAP,AoE2 Maps,Metropolis ES map.
+MOATS-MAP,AoE2 Maps,Moats ES map.
+PARADISE-ISLAND-MAP,AoE2 Maps,Paradise Island ES map.
+PILGRIMS-MAP,AoE2 Maps,Pilgrims ES map.
+PRAIRIE-MAP,AoE2 Maps,Prairie ES map.
+SEASONS-MAP,AoE2 Maps,Seasons ES map.
+SHERWOOD-FOREST-MAP,AoE2 Maps,Sherwood Forest ES map.
+SHERWOOD-HEROES-MAP,AoE2 Maps,Sherwood Heroes ES map.
+SHIPWRECK-MAP,AoE2 Maps,Shipwreck ES map.
+TEAM-GLACIERS-MAP,AoE2 Maps,Team Glaciers ES map.
+THE-UNKNOWN-MAP,AoE2 Maps,The Unknown ES map.
+QUICKPLAY_ARABIA-MAP,AoE2 Maps,Quick Play Arabia map. Defined only in DE. Notice the underscore after QUICKPLAY.
+QUICKPLAY_ARENA-MAP,AoE2 Maps,Quick Play Arena map. Defined only in DE. Notice the underscore after QUICKPLAY.
+QUICKPLAY_BLACK-FOREST-MAP,AoE2 Maps,Quick Play Black Forest map. Defined only in DE. Notice the underscore after QUICKPLAY.
+QUICKPLAY_FORTIFIED-CLEARING-MAP,AoE2 Maps,Quick Play Fortified Clearing map. Defined only in DE. Notice the underscore after QUICKPLAY.
+QUICKPLAY_GLADE-MAP,AoE2 Maps,Quick Play Glade map. Defined only in DE. Notice the underscore after QUICKPLAY.
+QUICKPLAY_NOMAD-MAP,AoE2 Maps,Quick Play Nomad map. Defined only in DE. Notice the underscore after QUICKPLAY.
+QUICKPLAY_RUNESTONES-MAP,AoE2 Maps,Quick Play Runestones map. Defined only in DE. Notice the underscore after QUICKPLAY.
+CTR_RANDOM-MAP,AoE2 Maps,Capture the Relic random map. Notice the underscore after CTR.
+CTR_MONSOON-MAP,AoE2 Maps,Capture the Relic Monsoon map. Notice the underscore after CTR.
+CTR_PYRAMID-DESCENT-MAP,AoE2 Maps,Capture the Relic Pyramid Descent map. Notice the underscore after CTR.
+CTR_SPIRAL-MAP,AoE2 Maps,Capture the Relic Spiral map. Notice the underscore after CTR.
+BATTLE-ON-THE-ICE-MAP,AoE2 Maps,Battle on the Ice Battle Royale map.
+EL-DORADO-MAP,AoE2 Maps,El Dorado Battle Royale map.
+FALL-OF-AXUM-MAP,AoE2 Maps,Fall of Axum Battle Royale map.
+FALL-OF-ROME-MAP,AoE2 Maps,Fall of Rome Battle Royale map.
+THE-MAJAPHIT-EMPIRE-MAP,,The Majapahit Empire Battle Royale map. Notice the spelling!
+REAL-WORLD-AMAZON-MAP,AoE2 Maps,Real World Amazon map. Defined only in DE.
+REAL-WORLD-ANTARCTICA-MAP,AoE2 Maps,Real World Antarctica map. Defined only in DE.
+REAL-WORLD-ARAL-SEA-MAP,AoE2 Maps,Real World Aral Sea map. Defined only in DE.
+REAL-WORLD-AUSTRALIA-MAP,AoE2 Maps,Real World Australia map. Defined only in DE.
+REAL-WORLD-BLACK-SEA-MAP,AoE2 Maps,Real World Black Sea map. Defined only in DE.
+REAL-WORLD-BOHEMIA-MAP,AoE2 Maps,Real World Bohemia map. Defined only in DE.
+REAL-WORLD-BYZANTIUM-MAP,AoE2 Maps,Real World Byzantium map.
+REAL-WORLD-CARIBBEAN-MAP,AoE2 Maps,Real World Central America map.
+REAL-WORLD-CAUCASUS-MAP,AoE2 Maps,Real World Caucasus map. Defined only in DE.
+REAL-WORLD-CHINA-MAP,AoE2 Maps,Real World China map. Defined only in DE.
+REAL-WORLD-ENGLAND-MAP,AoE2 Maps,Real World Britain map.
+REAL-WORLD-FRANCE-MAP,AoE2 Maps,Real World France map.
+REAL-WORLD-HORN-OF-AFRICA-MAP,AoE2 Maps,Real World Horn of Africa map. Defined only in DE.
+REAL-WORLD-INDIA-MAP,AoE2 Maps,Real World India map. Defined only in DE.
+REAL-WORLD-INDOCHINA-MAP,AoE2 Maps,Real World Indochina map. Defined only in DE.
+REAL-WORLD-INDONESIA-MAP,AoE2 Maps,Real World Indonesia map. Defined only in DE.
+REAL-WORLD-ITALY-MAP,AoE2 Maps,Real World Italy map.
+REAL-WORLD-JUTLAND-MAP,AoE2 Maps,Real World Norse Lands map.
+REAL-WORLD-MADAGASCAR-MAP,AoE2 Maps,Real World Madagascar map. Defined only in DE.
+REAL-WORLD-MALACCA-MAP,AoE2 Maps,Real World Malacca map. Defined only in DE.
+REAL-WORLD-MANCHURIA-MAP,AoE2 Maps,Real World Manchuria map. Defined only in DE.
+REAL-WORLD-MIDEAST-MAP,AoE2 Maps,Real World Mideast map.
+REAL-WORLD-NIPPON-MAP,AoE2 Maps,Real World Sea of Japan (East Sea) map.
+REAL-WORLD-PHILIPPINES-MAP,AoE2 Maps,Real World Philippines map. Defined only in DE.
+REAL-WORLD-SIBERIA-MAP,AoE2 Maps,Real World Siberia map. Defined only in DE.
+REAL-WORLD-SPAIN-MAP,AoE2 Maps,Real World Iberia map.
+REAL-WORLD-STRAIT-OF-MALACCA-MAP,AoE2 Maps,Real World Strait of Malacca map. Defined only in DE.
+REAL-WORLD-TEXAS-MAP,AoE2 Maps,Real World Texas map.
+REAL-WORLD-WEST-AFRICA-MAP,AoE2 Maps,Real World West Africa map. Defined only in DE.
+REAL-WORLD-WORLD-MAP,AoE2 Maps,Real World Earth map. Defined only in DE.
+BORDER-STONES-SPECIAL-MAP,AoE2 Maps,Border Stones special map.
+CANYONS-SPECIAL-MAP,AoE2 Maps,Canyons special map.
+ENEMY-ARCHIPELAGO-SPECIAL-MAP,AoE2 Maps,Enemy Archipelago special map.
+ENEMY-ISLANDS-SPECIAL-MAP,AoE2 Maps,Enemy Islands special map.
+FAR-OUT-SPECIAL-MAP,AoE2 Maps,Far Out special map.
+FOREST-BREACH-SPECIAL-MAP,AoE2 Maps,Forest Breach special map.
+FRONT-LINE-SPECIAL-MAP,AoE2 Maps,Front Line special map.
+HOLY-LINE-SPECIAL-MAP,AoE2 Maps,Holy Line special map.
+INNER-CIRCLE-SPECIAL-MAP,AoE2 Maps,Inner Circle special map.
+JOURNEY-SOUTH-SPECIAL-MAP,AoE2 Maps,Journey South special map.
+JUNGLE-ISLANDS-SPECIAL-MAP,AoE2 Maps,Jungle Islands special map.
+JUNGLE-LANES-SPECIAL-MAP,AoE2 Maps,Jungle Lanes special map.
+MOTHERLAND-SPECIAL-MAP,AoE2 Maps,Motherland special map.
+OPEN-PLAINS-SPECIAL-MAP,AoE2 Maps,Open Plains special map.
+RING-OF-WATER-SPECIAL-MAP,AoE2 Maps,Ring of Water special map.
+SNAKE-FOREST-SPECIAL-MAP,AoE2 Maps,Snake Forest special map.
+SNAKE-PIT-SPECIAL-MAP,AoE2 Maps,Snake Pit special map.
+SPRAWLING-STREAMS-SPECIAL-MAP,AoE2 Maps,Sprawling Streams special map.
+SWIRLING-RIVER-SPECIAL-MAP,AoE2 Maps,Swirling River special map.
+THE-EYE-SPECIAL-MAP,AoE2 Maps,The Eye special map.
+TWIN-FORESTS-SPECIAL-MAP,AoE2 Maps,Twin Forests special map.
+YIN-YANG-SPECIAL-MAP,AoE2 Maps,Yin Yang special map.
+ACHAEMENIDS-CIV,Chronicles Civs,Achaemenids civ.
+ATHENIANS-CIV,Chronicles Civs,Athenians civ.
+MACEDONIANS-CIV,Chronicles Civs,Macedonians civ.
+PURU-CIV,Chronicles Civs,Puru civ.
+SPARTANS-CIV,Chronicles Civs,Spartans civ.
+THRACIANS-CIV,Chronicles Civs,Macedonians civ.
+CUSTOM-MAP,Custom RMS,Any custom random map that doesn't use ai_info_map_type.
+UP-NOMAD-STYLE,Custom RMS,Custom maps that define the map style as Nomad with ai_info_map_type.
+UP-MICHI-STYLE,Custom RMS,Custom maps that define the map style as Michi with ai_info_map_type.
+UP-NOMAD-RESOURCES,Custom RMS,Custom maps that set nomad_resources to give players extra wood and stone (extra resources in built-in Nomad is hard-coded and does not set this).
+UP-GROUPED-BY-TEAM,Custom RMS,Custom maps that set grouped_by_team to start team players in close proximity to each other.
+DIFFICULTY-EASIEST,Difficulty,Easiest difficulty.
+DIFFICULTY-EASY,Difficulty,Standard difficulty.
+DIFFICULTY-MODERATE,Difficulty,Moderate difficulty.
+DIFFICULTY-HARD,Difficulty,Hard difficulty.
+DIFFICULTY-HARDEST,Difficulty,Hardest difficulty.
+DIFFICULTY-EXTREME,Difficulty,Extreme difficulty. DE only.
+DEATH-MATCH,Game Type,Death Match game.
+RANDOM-MAP,Game Type,Random Map game.
+REGICIDE,Game Type,Regicide game.
+KING-OF-THE-HILL,Game Type,"King of the Hill game. CPSB incorrectly states ""KING""."
+WONDER-RACE,Game Type,"Wonder Race game. CPSB incorrectly states ""WONDER RACE""."
+DEFEND-WONDER,Game Type,"Defend the Wonder game. CPSB incorrectly states ""DEFEND THE WONDER""."
+TURBO-RANDOM-MAP,Game Type,Turbo random map game.
+SUDDEN-DEATH,Game Type,Sudden death game. HD/DE only.
+CAPTURE-THE-RELIC,Game Type,Capture the Relic game. HD/DE only.
+BATTLE-ROYALE,Game Type,Battle Royale game. DE only.
+EMPIRE-WARS,Game Type,Empire Wars game. DE only.
+TURBO-MODE,Game Type,A game where the Turbo Mode checkbox is checked.
+SUB-GAME-MODE-EMPIRE-WARS,Game Type,A game where the Empire Wars Mode checkbox is checked.
+SUB-GAME-MODE-SUDDEN-DEATH,Game Type,A game where the Sudden Death Mode checkbox is checked.
+SUB-GAME-MODE-REGICIDE,Game Type,A game where the Regicide Mode checkbox is checked.
+SUB-GAME-MODE-KING-OF-THE-HILL,Game Type,A game where the King of the Hill Mode checkbox is checked.
+GAME-SPEED-LOCKED,Game Type,Game speed is locked.
+ALL-TECHS-ENABLED,Game Type,All techs enabled.
+LAST-MAN-STANDING,Game Type,Last Man Standing checked.
+BATTLE-ROYALE-TIME-X-MINUTES,Game Type,"Battle Royale Time Limit, where X is the number of minutes."
+MINIATURE-MAP-SIZE,Map Size,Miniature size map. 80x80 tiles. Requires MORE_MAP_SIZES Steam launch parameter.
+TINY-MAP,Map Size,Tiny size (2 player) map. 120x120 tiles.
+TINY-MAP-SIZE,Map Size,Tiny size (2 player) map. 120x120 tiles.
+SMALL-MAP,Map Size,Small size (3 player) map. 144x144 tiles.
+SMALL-MAP-SIZE,Map Size,Small size (3 player) map. 144x144 tiles.
+MEDIUM-MAP,Map Size,Medium size (4 player) map. 168x168 tiles.
+MEDIUM-MAP-SIZE,Map Size,Medium size map. 168x168 tiles.
+NORMAL-MAP,Map Size,Normal size (6 player) map. 200x200 tiles.
+NORMAL-MAP-SIZE,Map Size,Normal size map. 200x200 tiles.
+LARGE-MAP,Map Size,Large size (8 player) map. 220x220 tiles.
+LARGE-MAP-SIZE,Map Size,Large size map. 220x220 tiles.
+GIANT-MAP,Map Size,Huge size map. 240x240 tiles. DE changed the name of 240x240 tile map to Huge. GIANT-MAP refers to the Huge map for backwards compatibility with old AIs.
+HUGE-MAP-SIZE,Map Size,Huge size map. 240x240 tiles.
+GIANT-MAP-SIZE,Map Size,Giant size map. 252x252 tiles. Requires MORE_MAP_SIZES Steam launch parameter.
+MASSIVE-MAP-SIZE,Map Size,Massive size map. 276x276 tiles. Requires MORE_MAP_SIZES Steam launch parameter.
+ENORMOUS-MAP-SIZE,Map Size,Enormous size map. 300x300 tiles. Requires MORE_MAP_SIZES Steam launch parameter.
+COLOSSAL-MAP-SIZE,Map Size,Colossal size map. 320x320 tiles. Requires MORE_MAP_SIZES Steam launch parameter.
+INCREDIBLE-MAP-SIZE,Map Size,Incredible size map. 360x360 tiles. Requires MORE_MAP_SIZES Steam launch parameter.
+MONSTROUS-MAP-SIZE,Map Size,Monstrous size map. 400x400 tiles. Requires MORE_MAP_SIZES Steam launch parameter.
+LUDIKRIS-MAP,Map Size,Ludicrous size map (notice the spelling!). 480x480 tiles.
+LUDICROUS-MAP,Map Size,Ludicrous size map. 480x480 tiles.
+LUDICROUS-MAP-SIZE,Map Size,Ludicrous size map. 480x480 tiles.
+UP-MULTIPLAYER-GAME,Other,Multiplayer game.
+UP-PROCESS-60FPS,Other,60 frames per second enabled (instead of the 20 fps in AoC).
+SCENARIO-MAP,Other,"Use UP-SCENARIO-GAME instead since scenarios have the option of setting a map type (Arabia, etc.)."
+UP-SCENARIO-GAME,Other,"Defined for custom scenario games, even if the scenario sets the AI Info Map Type."
+FE-CAMPAIGN-GAME,Other,Defined for scenarios that are part of official game campaigns that are released with the game.
+FE-CUSTOM-CAMPAIGN,Other,Defined for scenarios that are part of a custom campaign mod.
+DE-SOLID-FARMS,Other,Defined if a game version is loaded that has unwalkable farms (i.e. Return of Rome).
+TEAMS-LOCKED,Players & Teams,Locked teams.
+TEAM-TOGETHER,Players & Teams,Team Together option is selected.
+UP-PLAYER-[1-8],Players & Teams,Likely defined only if the AI's player slot number matches the [1-8].
+UP-[NAME]-CIV-ALLY,Players & Teams,"Defined if the player has an ally of the given civ at the start of the game. Replace [NAME] with a civ name, like UP-TEUTONIC-CIV-ALLY."
+UP-[NAME]-CIV-ENEMY,Players & Teams,Defined if the player has an enemy (or neutral) of the given civ at the start of the game. Replace [NAME] with a civ name. Also defined for neutral players.
+UP-[1-8]-PLAYER-GAME,Players & Teams,Total number of players in the game. Replace [1-8] with the number of players you want to specify.
+UP-[1-8]-PLAYER-TEAM,Players & Teams,Number of players on the AI's team. Replace [1-8] with the number of players you want to specify.
+UP-ALLY-IN-GAME,Players & Teams,Defined if the player has an ally at the start of the game.
+UP-MULTIPLE-ENEMIES,Players & Teams,Defined if the player has more than one enemy.
+UP-TEAM-DISADVANTAGE,Players & Teams,Defined if an enemy team is larger.
+UP-POCKET-POSITION,Players & Teams,The player is a pocket (positioned between two allied players).
+UP-HUMAN-IN-GAME,Players & Teams,Defined if there is a human player in the game.
+UP-HUMAN-ALLY,Players & Teams,Defined if the player has a human ally.
+UP-HUMAN-ENEMY,Players & Teams,Defined if the player has a human enemy.
+UP-COMPUTER-ALLY,Players & Teams,Defined if the player has a computer ally.
+UP-COMPUTER-ENEMY,Players & Teams,Defined if the player has a computer enemy.
+POPULATION-CAP-25,Pop Cap,25 population cap.
+POPULATION-CAP-50,Pop Cap,50 population cap.
+POPULATION-CAP-75,Pop Cap,75 population cap.
+POPULATION-CAP-100,Pop Cap,100 population cap.
+POPULATION-CAP-125,Pop Cap,125 population cap.
+POPULATION-CAP-150,Pop Cap,150 population cap.
+POPULATION-CAP-175,Pop Cap,175 population cap.
+POPULATION-CAP-200,Pop Cap,200 population cap or higher.
+POPULATION-CAP-X,Pop Cap,"Population cap = X, substitute X for the desired pop cap."
+POPULATION-CAP-EXTENDED,Pop Cap,Population cap > 200.
+LOW-RESOURCES-START,Starting Resources,Low resources start (Standard).
+MEDIUM-RESOURCES-START,Starting Resources,Medium resources start.
+HIGH-RESOURCES-START,Starting Resources,High resources start.
+ULTRA-RESOURCES-START,Starting Resources,Ultra resources start. DE only.
+INFINITE-RESOURCES-START,Starting Resources,Infinite resources start. DE only.
+RANDOM-RESOURCES-START,Starting Resources,Random resources start. DE only.
+REVEAL-NORMAL,Reveal Map,Normal reveal start.
+REVEAL-EXPLORED,Reveal Map,Explored reveal start.
+REVEAL-ALL-VISIBLE,Reveal Map,All Visible reveal start.
+REVEAL-NO-FOG,Reveal Map,"There is no fog of war, but the AI still has to explore the map."
+GAIA,RoR Civs,Gaia civ.
+ASSYRIAN-CIV,RoR Civs,Assyrians civ.
+BABYLONIAN-CIV,RoR Civs,Babylonians civ.
+CARTHAGIAN-CIV,RoR Civs,Carthaginians civ. Notice the spelling.
+CHOSON-CIV,RoR Civs,Choson civ.
+EGYPTIAN-CIV,RoR Civs,Egyptians civ.
+GREEK-CIV,RoR Civs,Greeks civ.
+HITTITE-CIV,RoR Civs,Hittites civ.
+LAC-VIET-CIV,RoR Civs,Lac Viet civ.
+MACEDONIAN-CIV,RoR Civs,Macedonians civ.
+MINOAN-CIV,RoR Civs,Minoans civ.
+PALMYRAN-CIV,RoR Civs,Palmyrans civ.
+PERSIAN-CIV,RoR Civs,Persians civ.
+PHOENICIAN-CIV,RoR Civs,Phoenicians civ.
+ROMAN-CIV,RoR Civs,Romans civ.
+SHANG-CIV,RoR Civs,Shang civ.
+SUMERIAN-CIV,RoR Civs,Sumerians civ.
+YAMATO-CIV,RoR Civs,Yamato civ.
+ALLIANCE-MAP,RoR Maps,Alliance map.
+CITADEL-MAP,RoR Maps,Citadel map.
+CLEARING-MAP,RoR Maps,Clearing map.
+POMPEIICOASTAL-MAP,RoR Maps,Coastal map (Return of Rome version).
+POMPEIICONTINENTAL-MAP,RoR Maps,Continental map (Return of Rome version).
+DARKFOREST-MAP,RoR Maps,Dark Forest map.
+DESERTRIDGE-MAP,RoR Maps,Desert Ridge map.
+GOLDMOUNTAIN-MAP,RoR Maps,Gold Mountain map.
+POMPEIIHIGHLAND-MAP,RoR Maps,Highland map (Return of Rome version).
+HILLCOUNTRY-MAP,RoR Maps,Hill Country map.
+INLAND-MAP,RoR Maps,Inland map.
+INSIDEOUT-MAP,RoR Maps,Inside Out map.
+POMPEIILANDNOMAD-MAP,RoR Maps,Land Nomad map (Return of Rome version).
+LARGEISLANDS-MAP,RoR Maps,Large Islands map.
+POMPEIIMEDITERRANEAN-MAP,RoR Maps,Mediterranean map (Return of Rome version).
+POMPEIIMEGARANDOM-MAP,RoR Maps,MegaRandom map (Return of Rome version).
+MUDDYWATERS-MAP,RoR Maps,Muddy Waters map.
+NARROWS-MAP,RoR Maps,Narrows map.
+POMPEIINOMAD-MAP,RoR Maps,Nomad map (Return of Rome version).
+POMPEIIOASIS-MAP,RoR Maps,Oasis map (Return of Rome version).
+OCEANCHANNEL-MAP,RoR Maps,Ocean Channel map.
+OCEANRING-MAP,RoR Maps,Ocean Ring map.
+PLATEAUS-MAP,RoR Maps,Plateaus map.
+RIVERCROSSING-MAP,RoR Maps,River Crossing map.
+POMPEIIRIVERS-MAP,RoR Maps,Rivers map (Return of Rome version).
+SAHARA-MAP,RoR Maps,Sahara map.
+SMALLISLANDS-MAP,RoR Maps,Small Islands map.
+TWINSETTLEMENTS-MAP,RoR Maps,Twin Settlements map.
+UP-GAME-[NAME],Game Version,Substitute [NAME] with the expansion name.
+UP-GAME-AGE2-X1,Game Version,The Conquerors expansion.
+UP-GAME-AGE2-X2,Game Version,The Age of Forgotten Empires mod (not the official AoF expansion).
+UP-GAME-WK,Game Version,Wololo Kingdoms expansion. Also defined for DE.
+UP-AVAILABLE,Game Version,Userpatch version 1.1 and later. Also defined for DE.
+UP-VERSION-1.5,Game Version,Userpatch version 1.5. Also defined for DE.
+UP-VERSION-1.4,Game Version,Userpatch version 1.4 and later. Also defined for DE.
+UP-VERSION-1.3,Game Version,Userpatch version 1.3 and later. Also defined for DE.
+UP-VERSION-1.2,Game Version,Userpatch version 1.2 and later. Also defined for DE.
+UP-VERSION-1.1,Game Version,Userpatch version 1.1 and later. Also defined for DE.
+DE-AVAILABLE,Game Version,Definitive Edition game version.
+DE-GAME-AGE2,Game Version,The AoE2 mode (always loaded in DE unless playing the AoE1 mode of Return of Rome).
+DE-GAME-ROME,Game Version,The AoE1 mode of the Return of Rome DLC.
+VICTORY-STANDARD,Victory,"Standard victory by Conquest, wonders, or relics."
+VICTORY-CONQUEST,Victory,Victory by Conquest only.
+VICTORY-TIME-LIMIT,Victory,Victory by having the best score by the time limit.
+VICTORY-SCORE,Victory,Victory by reaching a certain score.
+VICTORY-CUSTOM,,"Custom victories, such as scenarios. Probably"
+VICTORY-RELICS,Victory,Victory by Relics only.

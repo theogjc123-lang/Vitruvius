@@ -1,0 +1,574 @@
+id,name,game_mode,versions,ai_name,building,age,civilization,notes
+8,Town Watch,chronicles,,ri-town-watch,Town Center,2,,
+12,Crop Rotation,chronicles,,ri-crop-rotation,Mill,4,,
+13,Heavy Plow,chronicles,,ri-heavy-plow,Mill,3,,
+14,Horse Collar,chronicles,,ri-horse-collar,Mill,2,,
+15,Guilds,chronicles,,ri-guilds,Market,4,,
+17,Banking,chronicles,,ri-banking,Market,4,,
+22,Loom,chronicles,,ri-loom,Town Center,1,,
+23,Coinage,chronicles,,ri-coinage,Market,3,,
+39,Husbandry,chronicles,,ri-husbandry,Stable,3,,
+45,Exorcism,chronicles,,ri-faith,Temple,4,,
+47,Flaming Arrows,chronicles,,ri-chemistry,Academy,4,,
+48,Caravan,chronicles,,ri-caravan,Market,3,,
+50,Masonry,chronicles,,ri-masonry,Academy,3,,
+51,Architecture,chronicles,,ri-architecture,Academy,4,,
+54,Treadmill Crane,chronicles,,ri-stonecutting,Academy,3,,
+55,Gold Mining,chronicles,,ri-gold-mining,Mining Camp,2,,
+63,Bastion,chronicles,,ri-keep,Academy,4,,
+67,Forging,chronicles,,ri-forging,Blacksmith,2,,
+68,Iron Casting,chronicles,,ri-iron-casting,Blacksmith,3,,
+74,Scale Mail Armor,chronicles,,ri-scale-mail,Blacksmith,2,,
+75,Blast Furnace,chronicles,,ri-blast-furnace,Blacksmith,4,,
+76,Chain Mail Armor,chronicles,,ri-chain-mail,Blacksmith,3,,
+77,Plate Mail Armor,chronicles,,ri-plate-mail,Blacksmith,4,,
+80,Plate Barding Armor,chronicles,,ri-plate-barding,Blacksmith,4,,
+81,Scale Barding Armor,chronicles,,ri-scale-barding,Blacksmith,2,,
+82,Chain Barding Armor,chronicles,,ri-chain-barding,Blacksmith,3,,
+93,Target Practice,chronicles,,ri-ballistics,Academy,3,,
+96,Capped Ram,chronicles,,ri-capped-ram,Siege Workshop,4,,
+98,Elite Skirmisher,chronicles,,ri-elite-skirmisher,Archery Range,3,,
+100,Laminated Bowman,chronicles,,"ri-crossbow, ri-crossbowman (DE only)",Archery Range,3,,
+101,Civic Age,chronicles,,feudal-age,Town Center,1,,
+102,Classical Age,chronicles,,castle-age,Town Center,2,,
+103,Imperial Age,chronicles,,imperial-age,Town Center,3,,
+140,Guard Tower,chronicles,,ri-guard-tower,Academy,3,,
+182,Gold Shaft Mining,chronicles,,ri-gold-shaft-mining,Mining Camp,3,,
+194,Fortified Wall,chronicles,,ri-fortified-wall,Academy,3,,
+197,Guardsman,chronicles,,ri-pikeman,Barracks,3,,
+199,Fletching,chronicles,,ri-fletching,Blacksmith,2,,
+200,Bodkin Arrow,chronicles,,ri-bodkin-arrow,Blacksmith,3,,
+201,Bracer,chronicles,,ri-bracer,Blacksmith,4,,
+202,Double-Bit Axe,chronicles,,ri-double-bit-axe,Lumber Camp,2,,
+203,Bow Saw,chronicles,,ri-bow-saw,Lumber Camp,3,,
+207,Swordsman,chronicles,,ri-long-swordsman,Barracks,3,,
+209,Shock Cavalry,chronicles,,ri-cavalier,Stable,4,,
+211,Padded Archer Armor,chronicles,,ri-padded-archer-armor,Blacksmith,2,,
+212,Leather Archer Armor,chronicles,,ri-leather-archer-armor,Blacksmith,3,,
+213,Wheelbarrow,chronicles,,ri-wheel-barrow,Town Center,2,,
+215,Baggage Carriers,chronicles,,ri-squires,Barracks,3,,
+218,Heavy Cavalry Archer,chronicles,,ri-heavy-cavalry-archer,Archery Range,4,,
+219,Ring Archer Armor,chronicles,,ri-ring-archer-armor,Blacksmith,4,,
+221,Two-Man Saw,chronicles,,ri-two-man-saw,Lumber Camp,4,,
+222,Maceman,chronicles,,ri-man-at-arms,Barracks,2,,
+230,Haruspicy,chronicles,,ri-block-printing,Temple,4,,
+231,Apotropaic Magic,chronicles,,ri-sanctity,Temple,3,,
+233,Purification,chronicles,,ri-illumination,Temple,4,,
+236,Elite War Chariot,chronicles,,,Stable,4,Achaemenids,
+237,Recurve Bowman,chronicles,,"ri-arbalest, ri-arbalester (DE only)",Archery Range,4,,
+239,Heavy Scorpion,chronicles,,ri-heavy-scorpion,Siege Workshop,4,,
+249,Hand Cart,chronicles,,ri-hand-cart,Town Center,3,,
+252,Fervor,chronicles,,ri-fervor,Temple,3,,
+254,Light Cavalry,chronicles,,ri-light-cavalry,Stable,3,,
+255,Siege Ram,chronicles,,ri-siege-ram,Siege Workshop,4,,
+257,Onager,chronicles,,ri-onager,Siege Workshop,4,,
+265,Imperial Cavalry,chronicles,,ri-paladin,Stable,4,,
+278,Stone Mining,chronicles,,ri-stone-mining,Mining Camp,2,,
+279,Stone Shaft Mining,chronicles,,ri-stone-shaft-mining,Mining Camp,3,,
+280,Town Patrol,chronicles,,ri-town-patrol,Town Center,3,,
+315,Conscription,chronicles,,ri-conscription,Fort,4,,
+316,Evocatio,chronicles,,ri-redemption,Temple,3,,
+319,Syncretism,chronicles,,ri-atonement,Temple,3,,
+320,Siege Onager,chronicles,,ri-siege-onager,Siege Workshop,4,,
+321,Sappers,chronicles,,ri-sappers,Fort,4,,
+322,Murder Holes,chronicles,,ri-murder-holes,Academy,3,,
+377,Siege Engineers,chronicles,,ri-siege-engineers,Academy,4,,
+379,Hoardings,chronicles,,ri-hoardings,Fort,4,,
+380,Lighthouse,chronicles,,ri-heated-shot,Academy,3,,
+408,Spies/Treason,chronicles,,,Fort,4,,Use with spy command to research Treason
+428,Raider,chronicles,,ri-hussar,Stable,4,,
+429,Elite Guardsman,chronicles,,ri-halberdier,Barracks,4,,
+435,Bloodlines,chronicles,,ri-bloodlines,Stable,2,,
+436,Parthian Tactics,chronicles,,ri-parthian-tactics,Archery Range,4,,
+437,Thumb Ring,chronicles,,ri-thumb-ring,Archery Range,3,,
+438,Mystery Cults,chronicles,,ri-theocracy,Temple,4,,
+439,Hemlock,chronicles,,ri-heresy,Temple,3,,
+441,Herbal Medicine,chronicles,,,Temple,3,,
+602,Arson,chronicles,,ri-arson,Barracks,3,,
+608,Arrowslits,chronicles,,ri-arrowslits,Academy,4,,
+875,Gambesons,chronicles,,ri-gambesons,Barracks,3,,
+1110,Sparabaras,chronicles,,,Fort,3,Achaemenids,
+1111,Reed Arrows,chronicles,,,Fort,3,Achaemenids,
+1112,Scythed Chariots,chronicles,,,Fort,4,Achaemenids,
+1113,Karda,chronicles,,,Fort,4,Achaemenids,
+1115,Elite Immortal,chronicles,,,Fort,4,Achaemenids,can use my-unique-unit-upgrade
+1120,Taxiarchs,chronicles,,,Fort,3,Athenians,
+1121,Iphicratean Tactics,chronicles,,,Fort,3,Athenians,
+1122,Eisphora,chronicles,,,Fort,4,Athenians,
+1123,Delian League,chronicles,,,Fort,4,Athenians,
+1125,Elite Strategos,chronicles,,,Fort,4,Athenians,can use my-unique-unit-upgrade
+1130,Helot Levies,chronicles,,,Fort,3,Spartans,
+1131,Krypteia,chronicles,,,Fort,3,Spartans,
+1132,Xyphos,chronicles,,,Fort,4,Spartans,
+1133,Peloponnesian League,chronicles,,,Fort,4,Spartans,
+1135,Elite Hippeus,chronicles,,,Fort,4,Spartans,can use my-unique-unit-upgrade
+1137,Elite Hoplite,chronicles,,,Barracks,4,,
+1144,War Lembos,chronicles,,,Port,2,,
+1145,Heavy Lembos,chronicles,,,Port,3,,
+1146,Elite Lembos,chronicles,,,Port,4,,
+1148,Bireme,chronicles,,,Shipyard,3,,
+1149,Trireme,chronicles,,,Shipyard,4,,
+1151,War Galley,chronicles,,,Shipyard,3,,New tech ID because the Shipyard is a new building
+1152,Elite Galley,chronicles,,,Shipyard,4,,
+1154,Incendiary Ship,chronicles,,,Shipyard,3,,
+1154,Heavy Incendiary Ship,chronicles,,,Shipyard,4,,
+1159,Onager Ship,chronicles,,,Shipyard,4,,
+1161,Scoop Nets,chronicles,,,Port,3,,"Gillnets equivalent, but new tech ID"
+1162,Drums,chronicles,,,Port,3,,"Dry Dock equivalent, but new tech ID"
+1165,Hypozomata,chronicles,,,Shipyard,3,,Careening Equivalent
+1167,Shipwright,chronicles,,,Port,4,,New tech ID because the Port is a new building
+1173,Battle Drills,chronicles,,,Barracks,4,,Equivalent of Two-handed Swordsman upgrade
+1174,Paragon,chronicles,,,Barracks,4,,
+1195,Economic Satrapy,chronicles,,,Town Center,2,Achaemenids,
+1196,Military Satrapy,chronicles,,,Town Center,2,Achaemenids,
+1197,Defensive Satrapy,chronicles,,,Town Center,2,Achaemenids,
+1202,Economic Policy,chronicles,,,Town Center,1,Athenians,
+1203,Naval Policy,chronicles,,,Town Center,1,Athenians,
+1204,Military Policy,chronicles,,,Town Center,1,Athenians,
+1223,Ephorate,chronicles,,,Town Center,3,Spartans,
+1224,Morai,chronicles,,,Town Center,3,Spartans,
+1225,Skeuophoroi,chronicles,,,Town Center,3,Spartans,
+1226,Hippagretai,chronicles,,,Town Center,4,Spartans,
+1255,"0% wood, 100% gold",chronicles,,,Port,2,,Changes wood/gold ratio that Merchant Ships drop off at the Port
+1255,"25% wood, 75% wood",chronicles,,,Port,2,,Changes wood/gold ratio that Merchant Ships drop off at the Port
+1256,"50% wood, 50% gold",chronicles,,,Port,2,,Changes wood/gold ratio that Merchant Ships drop off at the Port
+1257,"75% wood, 25% gold",chronicles,,,Port,2,,Changes wood/gold ratio that Merchant Ships drop off at the Port
+1270,Fortified Outpost,chronicles,,,Outpost,1,Macedonians,
+1275,Barracks Balanced Doctrine,chronicles,,,Barracks,1,Macedonians,
+1276,Barracks Conscript Doctrine,chronicles,,,Barracks,1,Macedonians,
+1277,Barracks Mercenaries Doctrine,chronicles,,,Barracks,1,Macedonians,
+1278,Archery Range Balanced Doctrine,chronicles,,,Archery Range,2,Macedonians,
+1279,Archery Range Conscript Doctrine,chronicles,,,Archery Range,2,Macedonians,
+1280,Archery Range Mercenaries Doctrine,chronicles,,,Archery Range,2,Macedonians,
+1281,Stable Balanced Doctrine,chronicles,,,Stable,2,Macedonians,
+1282,Stable Conscript Doctrine,chronicles,,,Stable,2,Macedonians,
+1283,Stable Mercenaries Doctrine,chronicles,,,Stable,2,Macedonians,
+1284,Veteran Chiliarchs,chronicles,,,Fort,3,Macedonians,
+1285,Ends of the World,chronicles,,,Fort,3,Macedonians,
+1286,Pezhetairoi,chronicles,,,Fort,4,Macedonians,
+1287,Sarissophoroi,chronicles,,,Fort,4,Macedonians,
+1289,Elite Companion Cavalry,chronicles,,,Fort,4,Macedonians,can use my-unique-unit-upgrade
+1291,Elite Phalangite,chronicles,,,Barracks,4,Macedonians,
+1296,Odomantian Raiders,chronicles,,,Fort,3,Thracians,
+1297,Dii Plunderers,chronicles,,,Fort,3,Thracians,
+1298,Bessian Metalworking,chronicles,,,Fort,4,Thracians,
+1299,Peltasts,chronicles,,,Fort,4,Thracians,
+1301,Elite Rhomphaia Warrior,chronicles,,,Fort,4,Thracians,can use my-unique-unit-upgrade
+1307,Vadhavadha,chronicles,,,Fort,3,Puru,
+1308,Leaf-Headed Shafts,chronicles,,,Fort,3,Puru,
+1309,Vedic Teachings,chronicles,,,Fort,4,Puru,
+1310,Skandhavaras,chronicles,,,Fort,4,Puru,
+1323,Defensive Emplacement,chronicles,,,Fort,4,Puru,Requires Skandhavaras
+1324,Defensive Emplacement,chronicles,,,Fort,4,Puru,Requires Skandhavaras
+1326,Elite Pattiyodha Longbowman,chronicles,,,Fort,4,Puru,can use my-unique-unit-upgrade
+1328,Elite Sannahya,chronicles,,,Stable,4,Puru,
+2,Ballista Tower,return_of_rome,,,Granary,4,,Requires Ballistics
+4,Fishing Ship,return_of_rome,,,Dock,3,,
+5,War Galley,return_of_rome,,,Dock,3,,Required for Fire Galley
+6,Merchant Ship,return_of_rome,,,Dock,3,,
+7,Trireme,return_of_rome,,,Dock,4,,Required for Catapult Trireme
+8,Heavy Transport,return_of_rome,,,Dock,4,,
+9,Catapult Trireme,return_of_rome,,,Dock,4,,Requires Trireme
+11,Small Wall,return_of_rome,,,Granary,2,,
+12,Sentry Tower,return_of_rome,,,Granary,3,,
+13,Medium Wall,return_of_rome,,,Granary,3,,
+14,Fortified Wall,return_of_rome,,,Granary,4,,
+15,Guard Tower,return_of_rome,,,Granary,4,,
+16,Watch Tower,return_of_rome,,,Granary,2,,
+18,Afterlife,return_of_rome,,,Temple,4,,
+19,Writing,return_of_rome,,,Government Center,3,,
+20,Fanaticism,return_of_rome,,,Temple,4,,
+21,Mysticism,return_of_rome,,,Temple,3,,
+22,Astrology,return_of_rome,,,Temple,3,,
+23,Zealotry,return_of_rome,,,Temple,4,,
+24,Polytheism,return_of_rome,,,Temple,3,,
+25,Juggernaut,return_of_rome,,,Dock,4,,
+27,Helepolis,return_of_rome,,,Siege Workshop,4,,
+28,Wheel,return_of_rome,,,Market,3,,Required for chariots and trade carts
+30,Coinage,return_of_rome,,,Market,4,,
+31,Plow,return_of_rome,,,Market,3,,
+32,Artisanship,return_of_rome,,,Market,3,,
+34,Nobility,return_of_rome,,,Government Center,3,,
+35,Engineering,return_of_rome,,,Government Center,4,,
+36,Heavy Catapult,return_of_rome,,,Siege Workshop,4,,
+37,Alchemy,return_of_rome,,,Government Center,4,,
+38,Heavy Horse Archer,return_of_rome,,,Archery Range,4,,
+40,Infantry Leather Armor,return_of_rome,,,Storage Pit,2,,
+41,Archer Leather Armor,return_of_rome,,,Storage Pit,2,,
+42,Cavalry Leather Armor,return_of_rome,,,Storage Pit,2,,
+43,Infantry Scale Armor,return_of_rome,,,Storage Pit,3,,
+44,Archer Scale Armor,return_of_rome,,,Storage Pit,3,,
+45,Cavalry Scale Armor,return_of_rome,,,Storage Pit,3,,
+46,Toolworking,return_of_rome,,,Storage Pit,2,,
+47,Bronze Shield,return_of_rome,,,Storage Pit,3,,
+48,Infantry Chain Mail,return_of_rome,,,Storage Pit,4,,
+49,Archer Chain Mail,return_of_rome,,,Storage Pit,4,,
+50,Cavalry Chain Mail,return_of_rome,,,Storage Pit,4,,
+51,Metalworking,return_of_rome,,,Storage Pit,3,,
+52,Metallurgy,return_of_rome,,,Storage Pit,4,,
+54,Catapult,return_of_rome,,,Siege Workshop,4,,
+56,Improved Bow,return_of_rome,,,Archery Range,3,,
+57,Composite Bow,return_of_rome,,,Archery Range,3,,
+63,Battle Axe,return_of_rome,,,Barracks,2,,
+65,Broad Sword,return_of_rome,,,Barracks,3,,
+66,Long Sword,return_of_rome,,,Barracks,4,,
+71,Heavy Cavalry,return_of_rome,,,Stable,4,,
+73,Phalangite,return_of_rome,,,Academy,4,,Called Phalanx before Return of Rome
+77,Legionary,return_of_rome,,,Barracks,4,,Called Legion before DE
+78,Cataphract,return_of_rome,,,Stable,4,,
+79,Centurion,return_of_rome,,,Academy,4,,
+80,Irrigation,return_of_rome,,,Market,4,,
+81,Domestication,return_of_rome,,,Market,2,,
+101,Tool Age,return_of_rome,,,Town Center,1,,
+102,Bronze Age,return_of_rome,,,Town Center,2,,
+103,Iron Age,return_of_rome,,,Town Center,3,,
+106,Ballistics,return_of_rome,,,Government Center,4,,Required for Ballista Tower
+107,Woodworking,return_of_rome,,,Market,2,,
+108,Gold Mining,return_of_rome,,,Market,2,,
+109,Stone Mining,return_of_rome,,,Market,2,,
+110,Craftsmanship,return_of_rome,,,Market,4,,
+111,Siegecraft,return_of_rome,,,Market,4,,
+112,Architecture,return_of_rome,,,Government Center,3,,
+113,Aristocracy,return_of_rome,,,Government Center,4,,
+114,Monotheism,return_of_rome,,,Temple,4,,
+117,Iron Shield,return_of_rome,,,Storage Pit,4,,
+119,Medicine,return_of_rome,,,Temple,4,,
+120,Theocracy,return_of_rome,,,Temple,4,,Added in Return to Rome
+121,Logistics,return_of_rome,,,Government Center,3,,
+122,Tower Shield,return_of_rome,,,Storage Pit,4,,
+125,Armored Elephant,return_of_rome,,,Stable,4,,
+126,Scythe Chariot,return_of_rome,,,Stable,4,,
+128,City Watch,return_of_rome,,,Government Center,3,,Added in Return to Rome
+129,Conscription,return_of_rome,,,Government Center,4,,Added in Return of Rome
+150,Urbanization,return_of_rome,,,Government Center,4,,Added in Return of Rome
+2,Elite Tarkan,standard,AoK TC WK DE,ri-elite-tarkan,Castle,4,Huns,can use my-unique-unit-upgrade
+3,Yeomen,standard,AoK TC WK DE,,Castle,3,Britons,"can use my-second-unique-research, my-unique-research in UP/WK"
+4,Holcans/El Dorado,standard,AoK TC WK DE,,Castle,4,Mayans,can use my-unique-research
+5,Furor Celtica,standard,AoK TC WK DE,,Castle,4,Celts,can use my-unique-research
+6,Drill,standard,AoK TC WK DE,,Castle,4,Mongols,can use my-unique-research
+7,Mahouts/Citadels,standard,AoK TC WK DE,,Castle,4,Persians,can use my-unique-research
+8,Town Watch,standard,AoK TC WK DE,ri-town-watch,Town Center,2,,
+9,Zealotry,standard,AoK TC WK,,Castle,4,Saracens,"removed in DE, my-unique-research in UP/WK"
+10,Artillery,standard,AoK TC WK DE,,Castle,4,Turks,can use my-unique-research
+11,Crenellations,standard,AoK TC WK DE,,Castle,4,Teutons,can use my-unique-research
+12,Crop Rotation,standard,AoK TC WK DE,ri-crop-rotation,Mill,4,,
+13,Heavy Plow,standard,AoK TC WK DE,ri-heavy-plow,Mill,3,,
+14,Horse Collar,standard,AoK TC WK DE,ri-horse-collar,Mill,2,,
+15,Guilds,standard,AoK TC WK DE,ri-guilds,Market,4,,
+16,Anarchy,standard,AoK TC WK DE,,Castle,3,Goths,"can use my-second-unique-research, my-unique-research in UP/WK"
+17,Banking,standard,AoK TC WK DE,ri-banking,Market,3,,Imperial Age in WK/DE
+19,Cartography,standard,AoK TC,ri-cartography,Market,2,,Auto-researched with market construction in WK/DE
+21,Atheism,standard,AoK TC WK DE,,Castle,4,Huns,can use my-unique-research
+22,Loom,standard,AoK TC WK DE,ri-loom,Town Center,1,,
+23,Coinage,standard,AoK TC WK DE,ri-coinage,Market,2,,Castle Age in WK/DE
+24,Garland Wars,standard,TC WK DE,,Castle,4,Aztecs,can use my-unique-research
+27,Elite Plumed Archer,standard,AoK TC WK DE,ri-elite-plumed-archer,Castle,4,Mayans,can use my-unique-unit-upgrade
+28,Bimaristan,standard,DE,,Castle,3,Saracens,can use my-second-unique-research
+34,Medium Warships,standard,AoK TC WK DE,ri-war-galley,Dock,3,,"In DE, upgrades Galleys, Fire Galleys, and Hulks"
+35,Heavy Warships,standard,AoK TC WK DE,ri-galleon,Dock,4,,"In DE, upgrades War Galleys, Fire Ships, and War Hulks"
+37,Cannon Galleon,standard,AoK TC WK,ri-cannon-galleon,Dock,4,,Free in DE
+39,Husbandry,standard,AoK TC WK DE,ri-husbandry,Stable,3,,
+45,Faith,standard,AoK TC WK DE,ri-faith,Monastery,4,,
+46,Devotion,standard,DE,ri-devotion,Monastery,3,,
+47,Chemistry,standard,AoK TC WK DE,ri-chemistry,University,4,,
+48,Caravan,standard,TC WK DE,ri-caravan,Market,3,,
+49,Bogsveigar,standard,AoK TC WK DE,,Castle,4,Vikings,"can use my-unique-research, previously called Berserkergang"
+50,Masonry,standard,AoK TC WK DE,ri-masonry,University,3,,
+51,Architecture,standard,AoK TC WK DE,ri-architecture,University,4,,
+52,Rocketry,standard,AoK TC WK DE,,Castle,4,Chinese,can use my-unique-research
+54,Treadmill Crane,standard,AoK TC WK DE,"ri-stonecutting, ri-treadmill-crane (DE only)",University,3,,
+55,Gold Mining,standard,AoK TC WK DE,ri-gold-mining,Mining Camp,2,,
+59,Kataparuto,standard,AoK TC WK DE,,Castle,4,Japanese,can use my-unique-research
+60,Elite Conquistador,standard,AoK TC WK DE,ri-elite-conquistador,Castle,4,Spanish,can use my-unique-unit-upgrade
+61,Logistica,standard,AoK TC WK DE,,Castle,4,Byzantines,can use my-unique-research
+63,Keep,standard,AoK TC WK DE,ri-keep,University,4,,
+64,Bombard Tower,standard,AoK TC WK DE,ri-bombard-tower,University,4,,
+65,Gillnets,standard,WK DE,ri-gillnets,Dock,3,,
+67,Forging,standard,AoK TC WK DE,ri-forging,Blacksmith,2,,
+68,Iron Casting,standard,AoK TC WK DE,ri-iron-casting,Blacksmith,3,,
+74,Scale Mail Armor,standard,AoK TC WK DE,ri-scale-mail,Blacksmith,2,,
+75,Blast Furnace,standard,AoK TC WK DE,ri-blast-furnace,Blacksmith,4,,
+76,Chain Mail Armor,standard,AoK TC WK DE,ri-chain-mail,Blacksmith,3,,
+77,Plate Mail Armor,standard,AoK TC WK DE,ri-plate-mail,Blacksmith,4,,
+80,Plate Barding Armor,standard,AoK TC WK DE,ri-plate-barding,Blacksmith,4,,
+81,Scale Barding Armor,standard,AoK TC WK DE,ri-scale-barding,Blacksmith,2,,
+82,Chain Barding Armor,standard,AoK TC WK DE,ri-chain-barding,Blacksmith,3,,
+83,Bearded Axe,standard,TC WK,,Castle,3,Franks,my-unique-research in UP/WK
+85,Hand Cannon,standard,AoK,ri-hand-cannon,Archery Range,4,,
+90,Tracking,standard,AoK TC WK,ri-tracking,Barracks,2,,Auto-researched with barracks construction in Feudal Age in DE
+93,Ballistics,standard,AoK TC WK DE,ri-ballistics,University,3,,
+96,Capped Ram,standard,AoK TC WK DE,ri-capped-ram,Siege Workshop,4,,Castle Age for Cuman civilization
+98,Elite Skirmisher,standard,AoK TC WK DE,ri-elite-skirmisher,Archery Range,3,,
+100,Crossbowman,standard,AoK TC WK DE,"ri-crossbow, ri-crossbowman (DE only)",Archery Range,3,,
+101,Feudal Age,standard,AoK TC WK DE,feudal-age,Town Center,1,,
+102,Castle Age,standard,AoK TC WK DE,castle-age,Town Center,2,,
+103,Imperial Age,standard,AoK TC WK DE,imperial-age,Town Center,3,,
+140,Guard Tower,standard,AoK TC WK DE,ri-guard-tower,University,3,,
+182,Gold Shaft Mining,standard,AoK TC WK DE,ri-gold-shaft-mining,Mining Camp,3,,
+188,Bombard Cannon,standard,AoK,ri-bombard-cannon,Siege Workshop,4,,
+194,Fortified Wall,standard,AoK TC WK DE,ri-fortified-wall,University,3,,
+197,Pikeman,standard,AoK TC WK DE,ri-pikeman,Barracks,3,,
+199,Fletching,standard,AoK TC WK DE,ri-fletching,Blacksmith,2,,
+200,Bodkin Arrow,standard,AoK TC WK DE,ri-bodkin-arrow,Blacksmith,3,,
+201,Bracer,standard,AoK TC WK DE,ri-bracer,Blacksmith,4,,
+202,Double-Bit Axe,standard,AoK TC WK DE,ri-double-bit-axe,Lumber Camp,2,,
+203,Bow Saw,standard,AoK TC WK DE,ri-bow-saw,Lumber Camp,3,,
+207,Long Swordsman,standard,AoK TC WK DE,ri-long-swordsman,Barracks,3,,
+209,Cavalier,standard,AoK TC WK DE,ri-cavalier,Stable,4,,
+211,Padded Archer Armor,standard,AoK TC WK DE,ri-padded-archer-armor,Blacksmith,2,,
+212,Leather Archer Armor,standard,AoK TC WK DE,ri-leather-archer-armor,Blacksmith,3,,
+213,Wheelbarrow,standard,AoK TC WK DE,ri-wheel-barrow,Town Center,2,,
+215,Squires,standard,AoK TC WK DE,ri-squires,Barracks,3,,
+217,Two-Handed Swordsman,standard,AoK TC WK DE,ri-two-handed-swordsman,Barracks,4,,
+218,Heavy Cavalry Archer,standard,AoK TC WK DE,ri-heavy-cavalry-archer,Archery Range,4,,
+219,Ring Archer Armor,standard,AoK TC WK DE,ri-ring-archer-armor,Blacksmith,4,,
+221,Two-Man Saw,standard,AoK TC WK DE,ri-two-man-saw,Lumber Camp,4,,
+222,Man-at-Arms,standard,AoK TC WK DE,ri-man-at-arms,Barracks,2,,
+230,Block Printing,standard,AoK TC WK DE,ri-block-printing,Monastery,4,,
+231,Sanctity,standard,AoK TC WK DE,ri-sanctity,Monastery,3,,
+233,Illumination,standard,AoK TC WK DE,ri-illumination,Monastery,4,,
+236,Heavy Camel [Rider],standard,AoK TC WK DE,"ri-heavy-camel, ri-heavy-camel-rider (DE only)",Stable,4,,Renamed Heavy Camel Rider in DE
+237,Arbalest,standard,AoK TC WK DE,"ri-arbalest, ri-arbalester (DE only)",Archery Range,4,,
+239,Heavy Scorpion,standard,AoK TC WK DE,ri-heavy-scorpion,Siege Workshop,4,,
+244,Heavy Demolition Ship,standard,AoK TC WK DE,ri-heavy-demolition-ship,Dock,4,,
+246,Fast Fire Ship,standard,AoK TC WK,ri-fast-fire-ship,Dock,4,,
+249,Hand Cart,standard,AoK TC WK DE,ri-hand-cart,Town Center,3,,
+252,Fervor,standard,AoK TC WK DE,ri-fervor,Monastery,3,,
+254,Light Cavalry,standard,AoK TC WK DE,ri-light-cavalry,Stable,3,,
+255,Siege Ram,standard,AoK TC WK DE,ri-siege-ram,Siege Workshop,4,,
+257,Onager,standard,AoK TC WK DE,ri-onager,Siege Workshop,4,,
+264,Champion,standard,AoK TC WK DE,ri-champion,Barracks,4,,
+265,Paladin,standard,AoK TC WK DE,ri-paladin,Stable,4,,
+278,Stone Mining,standard,AoK TC WK DE,ri-stone-mining,Mining Camp,2,,
+279,Stone Shaft Mining,standard,AoK TC WK DE,ri-stone-shaft-mining,Mining Camp,3,,
+280,Town Patrol,standard,AoK TC WK DE,ri-town-patrol,Town Center,3,,
+315,Conscription,standard,AoK TC WK DE,ri-conscription,Castle,4,,
+316,Redemption,standard,AoK TC WK DE,ri-redemption,Monastery,3,,
+319,Atonement,standard,AoK TC WK DE,ri-atonement,Monastery,3,,
+320,Siege Onager,standard,AoK TC WK DE,ri-siege-onager,Siege Workshop,4,,
+321,Sappers,standard,AoK TC WK DE,ri-sappers,Castle,4,,
+322,Murder Holes,standard,AoK TC WK DE,ri-murder-holes,University,3,,
+360,Elite Longbowman,standard,AoK TC WK DE,ri-elite-longbowman,Castle,4,Britons,can use my-unique-unit-upgrade
+361,Elite Cataphract,standard,AoK TC WK DE,ri-elite-cataphract,Castle,4,Byzantines,can use my-unique-unit-upgrade
+362,Elite Chu Ko Nu,standard,AoK TC WK DE,ri-elite-chu-ko-nu,Castle,4,Chinese,can use my-unique-unit-upgrade
+363,Elite Throwing Axeman,standard,AoK TC WK DE,ri-elite-throwing-axeman,Castle,4,Franks,can use my-unique-unit-upgrade
+364,Elite Teutonic Knight,standard,AoK TC WK DE,ri-elite-teutonic-knight,Castle,4,Teutons,can use my-unique-unit-upgrade
+365,Elite Huskarl,standard,AoK TC WK DE,ri-elite-huskarl,Castle,4,Goths,can use my-unique-unit-upgrade
+366,Elite Samurai,standard,AoK TC WK DE,ri-elite-samurai,Castle,4,Japanese,can use my-unique-unit-upgrade
+367,Elite War Elephant,standard,AoK TC WK DE,ri-elite-war-elephant,Castle,4,Persians,can use my-unique-unit-upgrade
+368,Elite Mameluke,standard,AoK TC WK DE,ri-elite-mameluke,Castle,4,Saracens,can use my-unique-unit-upgrade
+369,Elite Janissary,standard,AoK TC WK DE,ri-elite-janissary,Castle,4,Turks,can use my-unique-unit-upgrade
+370,Elite Woad Raider,standard,AoK TC WK DE,ri-elite-woad-raider,Castle,4,Celts,can use my-unique-unit-upgrade
+371,Elite Mangudai,standard,AoK TC WK DE,ri-elite-mangudai,Castle,4,Mongols,can use my-unique-unit-upgrade
+372,Elite Longboat,standard,AoK TC WK DE,ri-elite-longboat,Dock,4,Vikings,
+373,Shipwright,standard,AoK TC WK DE,ri-shipwright,University,4,,Moved to the University in DE
+374,Careening,standard,AoK TC WK DE,ri-careening,University,3,,Moved to the University in DE
+375,Dry Dock,standard,AoK TC WK DE,ri-dry-dock,University,4,,Moved to the University in DE
+376,Elite Cannon Galleon,standard,AoK TC WK DE,"ri-deck-guns, ri-elite-cannon-galleon (DE only)",Dock,4,,
+377,Siege Engineers,standard,AoK TC WK DE,ri-siege-engineers,University,4,,
+379,Hoardings,standard,AoK TC WK DE,ri-hoardings,Castle,4,,
+380,Heated Shot,standard,AoK TC WK DE,ri-heated-shot,University,3,,
+384,Eagle Warrior,standard,WK DE,ri-eagle-warrior,Barracks,3,,
+398,Elite Berserk,standard,AoK TC WK DE,ri-elite-berserk,Castle,4,Vikings,can use my-unique-unit-upgrade
+408,Spies/Treason,standard,AoK TC WK DE,,Castle,4,,Use with spy command to research Treason
+428,Hussar,standard,TC WK DE,ri-hussar,Stable,4,,
+429,Halberdier,standard,TC WK DE,ri-halberdier,Barracks,4,,
+432,Elite Jaguar Warrior,standard,TC WK DE,"ri-elite-jaguar-man, ri-elite-jaguar-warrior (DE only)",Castle,4,Aztecs,can use my-unique-unit-upgrade
+434,Elite Eagle Warrior,standard,TC WK DE,ri-elite-eagle-warrior,Barracks,4,,
+435,Bloodlines,standard,TC WK DE,ri-bloodlines,Stable,2,,
+436,Parthian Tactics,standard,TC WK DE,ri-parthian-tactics,Archery Range,4,,
+437,Thumb Ring,standard,TC WK DE,ri-thumb-ring,Archery Range,3,,
+438,Theocracy,standard,TC WK DE,ri-theocracy,Monastery,4,,
+439,Heresy,standard,TC WK DE,ri-heresy,Monastery,3,,
+440,Supremacy,standard,TC WK DE,,Castle,4,Spanish,can use my-unique-research
+441,Herbal Medicine,standard,TC WK DE,,Monastery,3,,
+445,Shinkichon,standard,TC WK DE,,Castle,4,Koreans,can use my-unique-research
+448,Elite Turtle Ship,standard,TC WK DE,ri-elite-turtle-ship,Dock,4,Koreans,
+450,Elite War Wagon,standard,TC WK DE,ri-elite-war-wagon,Castle,4,Koreans,can use my-unique-unit-upgrade
+454,Counterweights,standard,DE,ri-counterweights,Castle,4,Saracens,can use my-unique-research
+455,Detinets,standard,DE,ri-detinets,Castle,3,Slavs,can use my-second-unique-research
+457,Perfusion,standard,TC WK DE,,Castle,4,Goths,can use my-unique-research (DE only)
+460,Atlatl,standard,WK DE,ri-atlatl,Castle,3,Aztecs,can use my-second-unique-research (DE only)
+461,Warwolf,standard,WK DE,ri-warwolf,Castle,4,Britons,can use my-unique-research (DE only)
+462,Great Wall,standard,WK DE,ri-great-wall,Castle,3,Chinese,can use my-second-unique-research (DE only)
+463,Chieftains,standard,WK DE,ri-chieftains,Castle,3,Vikings,can use my-second-unique-research (DE only)
+464,Greek Fire,standard,WK DE,ri-greek-fire,Castle,3,Byzantines,can use my-second-unique-research (DE only)
+468,Elite Genoese Crossbowman,standard,WK DE,ri-elite-genoese-crossbowman,Castle,4,Italians,can use my-unique-unit-upgrade
+472,Elite Magyar Huszar,standard,WK DE,ri-elite-magyar-huszar,Castle,4,Magyars,can use my-unique-unit-upgrade
+481,Elite Elephant Archer,standard,DE,ri-elite-elephant-archer,Archery Range,4,,"DE only, same tech ID is used for unique unit upgrade for Indians civ in HD/WK"
+481,Elite Elephant Archer,standard,WK,ri-elite-elephant-archer,Castle,4,Indians,"HD or WK only, can use my-unique-unit-upgrade, same tech ID is used for Archery Range upgrade in DE"
+482,Stronghold,standard,WK DE,ri-stronghold,Castle,3,Celts,can use my-second-unique-research (DE only)
+483,Marauders,standard,WK DE,ri-marauders,Castle,3,Huns,can use my-second-unique-research (DE only)
+484,Yasama,standard,WK DE,ri-yasama,Castle,3,Japanese,can use my-second-unique-research (DE only)
+485,Obsidian Arrows,standard,WK,,Castle,3,Mayans,removed in DE
+485,Hul'che Javelineers,standard,DE,,Castle,3,Mayans,can use my-second-unique-research
+486,Eupseong/Panokseon,standard,WK DE,ri-eupseong,Castle,3,Koreans,can use my-second-unique-research (DE only)
+487,Nomads,standard,WK DE,ri-nomads,Castle,3,Mongols,can use my-second-unique-research (DE only)
+488,Boiling Oil,standard,WK,,Castle,3,Persians,removed in DE
+488,Kamandaran,standard,DE,ri-kamandaran,Castle,3,Persians,can use my-second-unique-research
+489,Ironclad,standard,WK DE,ri-ironclad,Castle,3,Teutons,can use my-second-unique-research (DE only)
+490,Madrasah,standard,WK,,Castle,3,Saracens,Removed in DE
+491,Sipahi,standard,WK DE,ri-sipahi,Castle,3,Turks,can use my-second-unique-research (DE only)
+492,Inquisition,standard,WK DE,ri-inquisition,Castle,3,Spanish,can use my-second-unique-research (DE only)
+493,Chivalry,standard,WK DE,ri-chivalry,Castle,4,Franks,can use my-unique-research (DE only)
+494,Pavise,standard,WK,ri-pavise,Castle,3,Italians,
+499,Silk Road,standard,WK DE,ri-silk-road,Castle,3,Italians,"can use my-second-unique-research (DE only), available in imperial age in HD/WK"
+504,Elite Boyar,standard,WK DE,ri-elite-boyar,Castle,4,Slavs,can use my-unique-unit-upgrade
+506,Grand Trunk Road,standard,DE,ri-grand-trunk-road,Castle,3,Hindustanis,"DE only, called Sultans in HD/WK for Indians civ, can use my-second-unique-research"
+506,Sultans,standard,WK,ri-sultans,Castle,3,Indians,"HD or WK only, renamed to Grand Trunk Road in DE"
+507,Shatagni,standard,DE,ri-shatagni,Castle,4,Hindustanis,"can use my-unique-research, same tech ID is used for Indians tech in HD/WK"
+507,Shatagni,standard,WK,ri-shatagni,Castle,4,Indians,"HD or WK only, same tech ID is used for Hindustanis Shatagni unique tech, can use my-unique-research"
+509,Elite Kamayuk,standard,WK DE,ri-elite-kamayuk,Castle,4,Incas,can use my-unique-unit-upgrade
+512,Orthodoxy,standard,WK,,Castle,3,Slavs,Removed in DE
+513,Druzhina,standard,WK DE,ri-druzhina,Castle,4,Slavs,can use my-unique-research
+514,Corvinian Army/Mercenaries,standard,WK DE,ri-corvinian-army,Castle,3,Magyars,Renamed Corvinian Army in DE
+515,Recurve Bow,standard,WK DE,ri-recurve-bow,Castle,4,Magyars,can use my-unique-research
+516,Andean Sling,standard,WK DE,ri-andean-sling,Castle,3,Incas,can use my-second-unique-research (DE only)
+517,Fabric Shields/Couriers,standard,WK DE,ri-fabric-shields,Castle,4,Incas,"Renamed Fabric Shields in DE, can use my-unique-research"
+521,Imperial Camel [Rider],standard,WK DE,ri-imperial-camel-rider,Stable,4,Hindustanis/Indians,Renamed Imperial Camel Rider in DE
+526,Savar,standard,DE,ri-savar,Stable,4,Persians,
+563,Elite Organ Gun,standard,WK DE,ri-elite-organ-gun,Castle,4,Portuguese,can use my-unique-unit-upgrade
+565,Elite Camel Archer,standard,WK DE,ri-elite-camel-archer,Castle,4,Berbers,can use my-unique-unit-upgrade
+567,Elite Gbeto,standard,WK DE,ri-elite-gbeto,Castle,4,Malians,can use my-unique-unit-upgrade
+569,Elite Shotel Warrior,standard,WK DE,ri-elite-shotel,Castle,4,Ethiopians,can use my-unique-unit-upgrade
+572,Carrack,standard,WK,ri-carrack,Castle,3,Portuguese,Removed in DE
+573,Arquebus,standard,WK DE,ri-arquebus,Castle,4,Portuguese,can use my-unique-research
+574,Royal Heirs,standard,WK DE,ri-royal-heirs,Castle,3,Ethiopians,can use my-second-unique-research (DE only)
+575,Torsion Engines,standard,WK DE,"ri-torsion, ri-torsion-engines",Castle,4,Ethiopians,can use my-unique-research
+576,Tigui,standard,WK DE,ri-tigui,Castle,3,Malians,can use my-second-unique-research (DE only)
+577,Farimba,standard,WK DE,ri-farimba,Castle,4,Malians,can use my-unique-research
+578,Kasbah,standard,WK DE,ri-kasbah,Castle,3,Berbers,can use my-second-unique-research (DE only)
+579,Maghrebi Camels,standard,WK DE,ri-maghrebi-camels,Castle,4,Berbers,can use my-unique-research
+597,Elite Caravel,standard,WK DE,ri-elite-caravel,Dock,4,Portuguese,
+599,Elite Genitour,standard,WK DE,ri-elite-genitour,Archery Range,4,Berbers,Available for Berber allies
+602,Arson,standard,WK DE,ri-arson,Barracks,3,,
+608,Arrowslits,standard,WK DE,ri-arrowslits,University,4,,
+615,Elite Ballista Elephant,standard,WK DE,ri-elite-ballista-elephant,Castle,4,Khmer,can use my-unique-unit-upgrade
+617,Elite Karambit Warrior,standard,WK DE,ri-elite-karambit-warrior,Castle,4,Malay,can use my-unique-unit-upgrade
+619,Elite Arambai,standard,WK DE,ri-elite-arambai,Castle,4,Burmese,can use my-unique-unit-upgrade
+621,Elite Rattan Archer,standard,WK DE,ri-elite-rattan-archer,Castle,4,Vietnamese,can use my-unique-unit-upgrade
+622,Tusk Swords,standard,WK DE,ri-tusk-swords,Castle,3,Khmer,can use my-second-unique-research
+623,Double Crossbow,standard,WK DE,ri-double-crossbow,Castle,4,Khmer,can use my-unique-research
+624,Thalassocracy,standard,WK DE,ri-thalassocracy,Castle,3,Malay,can use my-second-unique-research (DE only)
+625,Forced Levy,standard,WK DE,ri-forced-levy,Castle,4,Malay,can use my-unique-research
+626,Howdah,standard,WK DE,ri-howdah,Castle,4,Burmese,can use my-unique-research in DE
+627,Manipur Cavalry,standard,WK DE,ri-manipur-cavalry,Castle,3,Burmese,"can use my-second-unique-research in DE, my-unique-research in WK"
+628,Chatras,standard,WK DE,ri-chatras,Castle,3,Vietnamese,can use my-second-unique-research (DE only)
+629,Paper Money,standard,WK DE,ri-paper-money,Castle,4,Vietnamese,can use my-unique-research
+631,Elite Battle Elephant,standard,WK DE,ri-elite-battle-elephant,Stable,4,,
+655,Imperial Skirmisher,standard,WK DE,ri-imperial-skirmisher,Archery Range,4,Vietnamese,Available for Vietnamese allies
+678,Elite Konnik,standard,DE,ri-elite-konnik,Castle,4,Bulgarians,can use my-unique-unit-upgrade
+680,Elite Keshik,standard,DE,ri-elite-keshik,Castle,4,Tatars,can use my-unique-unit-upgrade
+682,Elite Kipchak,standard,DE,ri-elite-kipchak,Castle,4,Cumans,can use my-unique-unit-upgrade
+684,Elite Leitis,standard,DE,ri-elite-leitis,Castle,4,Lithuanians,can use my-unique-unit-upgrade
+685,Stirrups,standard,DE,ri-stirrups,Castle,3,Bulgarians,can use my-second-unique-research
+686,Bagains,standard,DE,ri-bagains,Castle,4,Bulgarians,can use my-unique-research
+687,Silk Armor,standard,DE,ri-silk-armor,Castle,3,Tatars,can use my-second-unique-research
+688,Timurid Siegecraft,standard,DE,ri-timurid-siegecraft,Castle,4,Tatars,can use my-unique-research
+689,Steppe Husbandry,standard,DE,ri-steppe-husbandry,Castle,3,Cumans,can use my-second-unique-research
+690,Cuman Mercenaries,standard,DE,ri-cuman-mercenaries,Castle,4,Cumans,can use my-unique-research
+691,Hill Forts,standard,DE,ri-hill-forts,Castle,3,Lithuanians,can use my-second-unique-research
+692,Tower Shields,standard,DE,ri-tower-shields,Castle,4,Lithuanians,can use my-unique-research
+715,Elite Steppe Lancer,standard,DE,ri-elite-steppe-lancer,Stable,4,,
+716,Supplies,standard,,ri-supplies,Barracks,2,,
+751,Elite Coustillier,standard,DE,ri-elite-coustillier,Castle,4,Burgundians,can use my-unique-unit-upgrade
+753,Elite Serjeant,standard,DE,ri-elite-serjeant,Castle,4,Sicilians,can use my-unique-unit-upgrade
+754,Burgundian Vineyards,standard,DE,ri-burgundian-vineyards,Castle,3,Burgundians,can use my-second-unique-research
+755,Flemish Revolution,standard,DE,ri-flemish-revolution,Castle,4,Burgundians,can use my-unique-research
+756,First Crusade,standard,DE,ri-first-crusade,Castle,3,Sicilians,can use my-second-unique-research
+757,Hauberk,standard,DE,ri-hauberk,Castle,4,Sicilians,can use my-unique-research
+779,Elite Obuch,standard,DE,ri-elite-obuch,Castle,4,Poles,can use my-unique-unit-upgrade
+781,Elite Hussite Wagon,standard,DE,ri-elite-hussite-wagon,Castle,4,Bohemians,can use my-unique-unit-upgrade
+782,Szlachta Privileges,standard,DE,ri-szlachta-privileges,Castle,3,Poles,can use my-second-unique-research
+783,Lechitic Legacy,standard,DE,ri-lechitic-legacy,Castle,4,Poles,can use my-unique-research
+784,Wagenburg Tactics,standard,DE,ri-wagenburg-tactics,Castle,3,Bohemians,can use my-second-unique-research
+785,Hussite Reforms,standard,DE,ri-hussite-reforms,Castle,4,Bohemians,can use my-unique-research
+786,Winged Hussar,standard,DE,ri-winged-hussar,Stable,4,,
+787,Houfnice,standard,DE,ri-houfnice,Siege Workshop,4,Bohemians,
+826,Elite Urumi Swordsman,standard,DE,ri-elite-urumi-swordsman,Castle,4,Dravidians,can use my-unique-unit-upgrade
+828,Elite Ratha,standard,DE,ri-elite-ratha,Castle,4,Bengalis,can use my-unique-unit-upgrade
+830,Elite Chakram Thrower,standard,DE,ri-elite-chakram-thrower,Castle,4,Gurjaras,can use my-unique-unit-upgrade
+831,Medical Corps,standard,DE,ri-medical-corps,Castle,3,Dravidians,can use my-second-unique-research
+832,Wootz Steel,standard,DE,ri-wootz-steel,Castle,4,Dravidians,can use my-unique-research
+833,Paiks,standard,DE,ri-paiks,Castle,3,Bengalis,can use my-second-unique-research
+834,Mahayana,standard,DE,ri-mahayana,Castle,4,Bengalis,can use my-unique-research
+835,Kshatriyas,standard,DE,ri-kshatriyas,Castle,3,Gurjaras,can use my-second-unique-research
+836,Frontier Guards,standard,DE,ri-frontier-guards,Castle,4,Gurjaras,can use my-unique-research
+838,Siege Elephant,standard,DE,ri-siege-elephant,Siege Workshop,4,,
+840,Elite Ghulam,standard,DE,ri-elite-ghulam,Castle,4,Hindustanis,can use my-unique-unit-upgrade
+843,Elite Shrivamsha Rider,standard,DE,ri-elite-shrivamsha-rider,Stable,4,Gurjaras,
+875,Gambesons,standard,DE,ri-gambesons,Barracks,3,,
+882,Elite Centurion,standard,DE,ri-elite-centurion,Castle,4,Romans,can use my-unique-unit-upgrade
+883,Ballistas,standard,DE,ri-ballistas,Castle,3,Romans,can use my-second-unique-research
+884,Comitatenses,standard,DE,ri-comitatenses,Castle,4,Romans,can use my-unique-research
+885,Legionary,standard,DE,ri-legionary,Barracks,4,Romans,
+902,Pirotechnia,standard,DE,,Castle,4,Italians,can use my-unique-research
+905,Demolition Ship,standard,DE,,Dock,3,,
+906,Fishing Lines,standard,DE,,Dock,2,,
+907,Carvel Hull,standard,DE,,University,4,,
+908,Clinker Construction,standard,DE,,University,3,,
+909,Siphons,standard,DE,,University,3,,
+910,Incendiaries,standard,DE,,University,4,,
+918,Elite Composite Bowman,standard,DE,ri-elite-composite-bowman,Castle,4,Armenians,can use my-unique-unit-upgrade
+920,Elite Monaspa,standard,DE,ri-elite-monaspa,Castle,4,Georgians,can use my-unique-unit-upgrade
+921,Fereters,standard,DE,ri-fereters,Castle,4,Armenians,can use my-unique-research
+922,Cilician Fleet,standard,DE,ri-cilician-fleet,Castle,3,Armenians,can use my-second-unique-research
+923,Svan Towers,standard,DE,ri-svan-towers,Castle,3,Georgians,can use my-second-unique-research
+924,Aznauri Cavalry,standard,DE,ri-aznauri-cavalry,Castle,4,Georgians,can use my-unique-research
+980,Heavy Rocket Cart,standard,DE,,Siege Workshop,4,,
+982,Elite Fire Lancer,standard,DE,,Barracks,4,,
+991,Elite Iron Pagoda,standard,DE,,Castle,4,Jurchens,can use my-unique-unit-upgrade
+996,Fortified Bastions,standard,DE,,Castle,3,Jurchens,can use my-second-unique-research
+997,Thunderclap Bombs,standard,DE,,Castle,4,Jurchens,can use my-unique-research
+1002,Elite Liao Dao,standard,DE,,Castle,4,Khitans,can use my-unique-unit-upgrade
+1006,Lamellar Armor,standard,DE,,Castle,3,Khitans,can use my-second-unique-research
+1007,Ordo Cavalry,standard,DE,,Castle,4,Khitans,can use my-unique-research
+1010,Dragon Ship,standard,,,Dock,4,Chinese,Now is upgraded with Heavy Warships
+1012,Transhumance,standard,DE,,Mill,4,Khitans,
+1013,Pastoralism,standard,DE,,Mill,3,Khitans,
+1014,Domestication,standard,DE,,Mill,2,Khitans,
+1033,Elite Hei Guang Cavalry,standard,DE,,Stable,4,,
+1036,Elite Tiger Cavalry,standard,DE,,Castle,4,Wei,can use my-unique-unit-upgrade
+1061,Tuntian,standard,DE,,Castle,3,Wei,can use my-second-unique-research
+1062,Ming Guang Armor,standard,DE,,Castle,4,Wei,can use my-unique-research
+1064,Elite White Feather Guard,standard,DE,,Castle,4,Shu,can use my-unique-unit-upgrade
+1069,Bolt Magazine,standard,DE,,Castle,3,Shu,can use my-second-unique-research
+1070,Coiled Serpent Array,standard,DE,,Castle,4,Shu,can use my-unique-research
+1074,Elite Fire Archer,standard,DE,,Castle,4,Wu,can use my-unique-unit-upgrade
+1080,Red Cliffs Tactics,standard,DE,,Castle,3,Wu,can use my-second-unique-research
+1081,Sitting Tiger,standard,DE,,Castle,4,Wu,can use my-unique-research
+1263,"25% wood, 75% gold",standard,,,Dock,2,,No longer available
+1264,"50% wood, 50% gold",standard,DE,,Dock,2,,"Researched by trade cogs, changes wood/gold ratio that Trade Cogs drop off at the Dock"
+1265,"75% wood, 25% gold",standard,,,Dock,2,,No longer available
+1351,Champi Warrior,standard,DE,,Barracks,3,,
+1352,Elite Champi Warrior,standard,DE,,Barracks,4,,
+1359,"0% wood, 100% gold",standard,DE,,Dock,2,,"Researched by trade cogs, changes wood/gold ratio that Trade Cogs drop off at the Dock"
+1364,Elite Guecha Warrior,standard,DE,,Castle,4,Muisca,can use my-unique-unit-upgrade
+1365,Herbalism,standard,DE,,Castle,3,Muisca,can use my-second-unique-research (DE only)
+1366,Huaracas,standard,DE,,Castle,4,Muisca,can use my-unique-research
+1373,"100% wood, 0% gold",standard,DE,,Dock,2,,"Researched by trade cogs, changes wood/gold ratio that Trade Cogs drop off at the Dock"
+1376,Elite Kona,standard,DE,,Castle,4,Mapuche,can use my-unique-unit-upgrade
+1378,Elite Bolas Rider,standard,DE,,Archery Range,4,Mapuche,
+1379,Malon,standard,DE,,Castle,3,Mapuche,can use my-second-unique-research (DE only)
+1380,Butalmapu,standard,DE,,Castle,4,Mapuche,can use my-unique-research
+1387,Elite War Dog,standard,DE,,Barracks,4,,Must be enabled by scenarios to be researched
+1389,Elite Blackwood Archer,standard,DE,,Castle,4,Tupi,can use my-unique-unit-upgrade
+1391,Elite Ibirapema Warrior,standard,DE,,Barracks,4,Tupi,
+1392,Caciques,standard,DE,,Castle,3,Tupi,can use my-second-unique-research (DE only)
+1393,Curare,standard,DE,,Castle,4,Tupi,can use my-unique-research
+1401,Elite Temple Guard,standard,DE,,Barracks,4,Muisca,
+1402,Champi Runner,standard,DE,,Barracks,2,,
+1404,Circumnavigation,standard,DE,,Castle,3,Portuguese,can use my-second-unique-research
+1451,Heavy Mounted Crossbowman,standard,DE,,Archery Range,4,,
+1452,Cranequins,standard,DE,,Archery Range,4,,
+1454,Elite Varangian Guard,standard,DE,,Barracks,4,,
+1462,Elite Hearth Troop,standard,DE,,Castle,4,Saxons,can use my-unique-unit-upgrade
+1464,Shield Wall,standard,DE,,Castle,4,Saxons,can use my-unique-research
+1472,Elite Jarl,standard,DE,,Castle,4,Varangians,can use my-unique-unit-upgrade
+1473,Vendel Legacy,standard,DE,,Castle,3,Varangians,can use my-second-unique-research
+1474,Gothikon,standard,DE,,Castle,4,Varangians,can use my-unique-research
+1482,Elite Jomsviking,standard,DE,,Castle,4,Danes,can use my-unique-unit-upgrade
+1483,Northmen's Fury,standard,DE,,Castle,4,Danes,can use my-unique-research
+1484,Hamask,standard,DE,,Castle,3,Danes,can use my-second-unique-research
+1491,Clerical Recruitment,standard,DE,,Castle,3,Saxons,can use my-second-unique-research
+1496,Ordonnance Companies,standard,DE,,Castle,3,Franks,can use my-second-unique-research

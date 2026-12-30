@@ -1,0 +1,387 @@
+command,type,version,parameters,summary
+#else,Other,AoC,,Loads the code following the #else command if the previous #load-if-defined or #load-if-not-defined isn't true.
+#end-if,Other,AoC,,Ends a conditionally loaded section of code.
+#load-if-defined,Other,AoC,LoadIfSymbol,Loads the code following the #load-if-defined if the given load-if symbol is defined for the current game.
+#load-if-not-defined,Other,AoC,LoadIfSymbol,Loads the code following the #load-if-not-defined if the given load-if symbol is NOT defined for the current game.
+acknowledge-event,Action,AoC,EventType EventId,Acknowledges a received event by resetting the associated flag.
+acknowledge-taunt,Action,AoC,PlayerNumber TauntId,Acknowledges the taunt (resets the flag).
+and,Other,AoC,,Returns true if both of the facts following this command are true.
+attack-now,Action,AoC,,Forces attack with currently available attack units.
+attack-soldier-count,Fact,AoC,compareOp Value,Checks the computer player's attack soldier count.
+attack-warboat-count,Fact,AoC,compareOp Value,Checks the computer player's attack warboat count.
+build,Action,AoC,BuildingId,Builds the given building.
+build-forward,Action,AoC,BuildingId,Builds the given building close to an enemy.
+build-gate,Action,AoC,Perimeter,Builds a gate as part of the given perimeter wall.
+build-wall,Action,AoC,Perimeter WallId,Builds a wall line of the given wall type at the given perimeter.
+building-available,Fact,AoC,BuildingId,Checks that the building is available to the computer player's civ and that the tech tree prerequisites are met.
+building-count,Fact,AoC,compareOp Value,Checks the computer player's building count. Only existing buildings are included.
+building-count-total,Fact,AoC,compareOp Value,"Checks the computer player's total building count, either existing buildings or buildings under construction."
+building-type-count,Fact,AoC,BuildingId compareOp Value,Checks the computer player's building count. Only existing buildings of the given type or class are included.
+building-type-count-total,Fact,AoC,BuildingId compareOp Value,"Checks the computer player's total building count of the given type or class, either existing or being constructed."
+buy-commodity,Action,AoC,Commodity,Buys one lot of the given commodity.
+can-afford-building,Fact,AoC,BuildingId,Checks whether the computer player has enough resources to build the given building.
+can-afford-complete-wall,Fact,AoC,Perimeter WallId,Checks whether the computer player has enough resources to finish the wall at the given perimeter.
+can-afford-research,Fact,AoC,TechId,Checks whether the computer player has enough resources to perform the given research.
+can-afford-unit,Fact,AoC,UnitId,Checks whether the computer player has enough resources to train the given unit.
+can-build,Fact,AoC,BuildingId,"This fact checks whether the computer player can build the given building, not counting escrow stockpiles."
+can-build-with-escrow,Fact,AoC,BuildingId,This fact checks whether the computer player can build the given building if escrowed resources are included.
+can-build-gate,Fact,AoC,Perimeter,Checks whether construction of a gate as part of the given perimeter wall can start.
+can-build-gate-with-escrow,Fact,AoC,Perimeter,"Checks whether construction of a gate as part of the given perimeter wall can start, if escrow is used."
+can-build-wall,Fact,AoC,Perimeter WallId,Checks whether a given wall type can be built at the given perimeter.
+can-build-wall-with-escrow,Fact,AoC,Perimeter WallId,"Checks whether a given wall type can be built at the given perimeter, if escrow is used."
+can-buy-commodity,Fact,AoC,Commodity,Checks whether the computer player can buy one lot of the given commodity.
+can-research,Fact,AoC,TechId,Checks if the given research can start.
+can-research-with-escrow,Fact,AoC,TechId,"Checks if the given research can start, if escrow is used."
+can-sell-commodity,Fact,AoC,Commodity,Checks whether the computer player can sell one lot of the given commodity.
+can-spy,Fact,AoC,,Checks if the AI can research Treason without escrowed resources. Only works in Regicide games.
+can-spy-with-escrow,Fact,AoC,,"Checks if the AI can research Treason, including escrowed resources. Only works in Regicide games."
+can-train,Fact,AoC,UnitId,Checks that the training of a given unit can start.
+can-train-with-escrow,Fact,AoC,UnitId,"Checks that the training of a given unit can start, if escrow is used."
+cc-add-resource,Action,AoC,Resource Value,A cheating action that adds the given resource amount to the computer player.
+cc-players-building-count,Fact,AoC,PlayerNumber compareOp Value,A cheating version of players-building-count.
+cc-players-building-type-count,Fact,AoC,PlayerNumber BuildingId compareOp Value,A cheating version of players-building-type-count.
+cc-players-unit-count,Fact,AoC,PlayerNumber compareOp Value,A cheating version of players-unit-count.
+cc-players-unit-type-count,Fact,AoC,PlayerNumber UnitId compareOp Value,A cheating version of players-unit-type-count.
+chat-local,Action,AoC,String,Displays the given string as a local chat message to all players.
+chat-local-to-self,Action,AoC,String,Displays a given string as local chat message to self.
+chat-local-using-id,Action,AoC,LanguageId,"Displays a string, defined by a string id, as a local chat message to all players."
+chat-local-using-range,Action,AoC,LanguageId Value,Displays a random string from a given range as a local chat message to all players.
+chat-to-all,Action,AoC,String,Sends a given string as a chat message to all players.
+chat-to-all-using-id,Action,AoC,LanguageId,"Sends a string, defined by a string id, as a chat message to all players."
+chat-to-all-using-range,Action,AoC,LanguageId Value,Sends a random string from a given range as a chat message to all players.
+chat-to-allies,Action,AoC,String,Sends a given string as a chat message to allies.
+chat-to-allies-using-id,Action,AoC,LanguageId,"Sends a string, defined by a string id, as a chat message to allied players."
+chat-to-allies-using-range,Action,AoC,LanguageId Value,Sends a random string from a given range as a chat message to allies.
+chat-to-enemies,Action,AoC,String,Sends a given string as a chat message to enemies.
+chat-to-enemies-using-id,Action,AoC,LanguageId,"sends a string, defined by a string id, as a chat message to enemy players."
+chat-to-enemies-using-range,Action,AoC,LanguageId Value,Sends a random string from a given range as a chat message to enemies.
+chat-to-player,Action,AoC,PlayerNumber String,Sends a given string as a chat message to a given player.
+chat-to-player-using-id,Action,AoC,PlayerNumber LanguageId,"sends a string, defined by a string id, as a chat message to a given player."
+chat-to-player-using-range,Action,AoC,PlayerNumber LanguageId Value,Sends a random string from a given range as a chat message to a given player.
+chat-trace,Action,AoC,Value,Displays the given value to all players as a chat message. Used purely for testing to check when a rule gets executed.
+cheats-enabled,Fact,AoC,,Checks whether the cheats have been enabled.
+civilian-population,Fact,AoC,compareOp Value,Checks the computer player's civilian population.
+civ-selected,Fact,AoC,Civ,Checks the computer player's civilization.
+clear-tribute-memory,Action,AoC,PlayerNumber Resource,Clears the given player's tribute memory.
+commodity-buying-price,Fact,AoC,Commodity compareOp Value,Checks the current buying price for the given commodity.
+commodity-selling-price,Fact,AoC,Commodity compareOp Value,Checks the current selling price for the given commodity.
+current-age,Fact,AoC,compareOp Age,Checks computer player's current age.
+current-age-time,Fact,AoC,compareOp Value,Checks the computer player's current age time (time spent in the current age).
+current-score,Fact,AoC,compareOp Value,Checks the computer player's current score.
+death-match-game,Fact,AoC,,Checks if the game is a Death Match game.
+defconst,Other,AoC,Defconst Value,Creates a user-defined constant.
+defend-soldier-count,Fact,AoC,compareOp Value,Checks the computer player's defend soldier count.
+defend-warboat-count,Fact,AoC,compareOp Value,Checks the computer player's defend warboat count.
+defrule,Other,AoC,,Defines the start of a new rule.
+delete-building,Action,AoC,BuildingId,Deletes exactly one building of a given type.
+delete-unit,Action,AoC,UnitId,Deletes exactly one unit of a given type.
+difficulty,Fact,AoC,compareOp Difficulty,Checks the difficulty setting.
+disable-rule,Action,AoC,Value,Disables the given rule id. (Not Fully Implemented! Do Not Use!)
+disable-self,Action,AoC,,Disables the rule that it is part of so that the rule is never run again.
+disable-timer,Action,AoC,TimerId,Disables the given timer.
+doctrine,Fact,AoC,Value,"Checks what the current doctrine is, similar to checking the value of a goal."
+do-nothing,Action,AoC,,Does nothing. Used as a placeholder action if you don't want a rule to have any actions.
+dropsite-min-distance,Fact,AoC,Resource compareOp Value,Checks computer player's minimum dropsite walking distance for a given resource type.
+enable-rule,Action,AoC,Value,Enables the given rule id. (Not Fully Implemented! Do Not Use!)
+enable-timer,Action,AoC,TimerId Value,Enables the given timer and sets it to the given time interval.
+enable-wall-placement,Action,AoC,Perimeter,Enables wall placement for the given perimeter.
+enemy-buildings-in-town,Fact,AoC,,Returns true if there are sighted enemy buildings less than sn-maximum-town-size tiles of the computer player's home TC.
+enemy-captured-relics,Fact,AoC,,Checks if the enemy has captured all relics.
+escrow-amount,Fact,AoC,Resource compareOp Value,Checks a computer player's escrow stockpile amount for a given resource type.
+event-detected,Fact,AoC,EventType EventId,Checks if the given event has been detected.
+false,Fact,AoC,,A Fact that is always false. A rule with this fact will never execute its actions.
+food-amount,Fact,AoC,compareOp Value,Checks a computer player's food amount.
+game-time,Fact,AoC,compareOp Value,Checks the game time.
+game-type,Fact,AoC,compareOp GameType,Checks the game type.
+gate-count,Fact,AoC,Perimeter compareOp Value,Checks for the number of gates that are either being built or are completed at the given perimeter.
+generate-random-number,Action,AoC,Value,Generates a player-specific integer random number within given range.
+goal,Fact,AoC,GoalId Value,Checks the current value of the given goal.
+gold-amount,Fact,AoC,compareOp Value,Checks a computer player's gold amount.
+hold-koh-ruin,Fact,AoC,,Undocumented command that checks whether or not it (or its team) currently holds the monument in King of the Hill games.
+hold-relics,Fact,AoC,,Undocumented command that checks whether or not it (or its team) has all of the relics.
+housing-headroom,Fact,AoC,compareOp Value,"Checks computer player's housing headroom, the difference between current housing capacity and the current population."
+idle-farm-count,Fact,AoC,compareOp Value,Checks a computer player's idle farm count - the number of farms with no farmers assigned to gather from it.
+load,Other,AoC,String,Loads the code from a separate .per AI file with the given filename.
+load-random,Other,AoC,Value String,Randomly loads the code from one AI file out of a list of files.
+log,Action,AoC,String,Writes the given string to a log file. Only works in DE.
+log-trace,Action,AoC,Value,Writes the given value to a log file. Doesn't work.
+map-size,Fact,AoC,MapSize,Checks the map size.
+map-type,Fact,AoC,MapType,Checks the map type.
+military-population,Fact,AoC,compareOp Value,Check's the player's military population.
+nand,Other,AoC,,Returns true if at least one of the facts following this command is false.
+nor,Other,AoC,,Returns true if both of the facts following this command are false.
+not,Other,AoC,,Returns true if the fact following this command is false.
+or,Other,AoC,,Returns true if at least one of the facts following this command is true.
+player-computer,Fact,AoC,PlayerNumber,Checks if the given player is a computer player.
+player-human,Fact,AoC,PlayerNumber,Checks if the given player is a human player.
+player-in-game,Fact,AoC,PlayerNumber,Checks if the given player is a valid player and still playing.
+player-number,Fact,AoC,PlayerNumber,Checks computer player's player number.
+player-resigned,Fact,AoC,PlayerNumber,Checks if the given player has lost by resigning.
+player-valid,Fact,AoC,PlayerNumber,Checks if the given player is a valid player.
+players-building-count,Fact,AoC,PlayerNumber compareOp Value,Checks the given player's building count. Both existing buildings and buildings under construction are included.
+players-building-type-count,Fact,AoC,PlayerNumber BuildingId compareOp Value,Checks the given player's building count of the given type.
+players-civ,Fact,AoC,PlayerNumber Civ,Checks the given player's civilization.
+players-civilian-population,Fact,AoC,PlayerNumber compareOp Value,Checks a given player's civilian population.
+players-current-age,Fact,AoC,PlayerNumber compareOp Age,Checks the given player's current age.
+players-current-age-time,Fact,AoC,PlayerNumber compareOp Value,Checks the given player's current age time -- time spent in the current age.
+players-military-population,Fact,AoC,PlayerNumber compareOp Value,Checks the given player's military population.
+players-population,Fact,AoC,PlayerNumber compareOp Value,Checks the given player's population.
+players-score,Fact,AoC,PlayerNumber compareOp Value,Checks the given player's current score.
+players-stance,Fact,AoC,PlayerNumber PlayerStance,Checks if the given player's diplomatic stance toward the computer player matches the given stance.
+players-tribute,Fact,AoC,PlayerNumber Resource compareOp Value,Checks the player's tribute given throughout the game.
+players-tribute-memory,Fact,AoC,PlayerNumber Resource compareOp Value,Checks a player's tribute given since the player's tribute memory for the given resource was cleared.
+players-unit-count,Fact,AoC,PlayerNumber compareOp Value,Checks the given player's unit count. The computer player relies only on what it has seen - no cheating.
+players-unit-type-count,Fact,AoC,PlayerNumber UnitId compareOp Value,Checks the given player's unit count of the given type. The computer player relies only on what it has seen - no cheating.
+population,Fact,AoC,compareOp Value,Checks the computer player's population.
+population-cap,Fact,AoC,compareOp Value,Checks the population cap setting.
+population-headroom,Fact,AoC,compareOp Value,Checks the computer player's population headroom.
+random-number,Fact,AoC,compareOp Value,Checks random number value generated by generate-random-number.
+regicide-game,Fact,AoC,,Checks if the game is a regicide game.
+release-escrow,Action,AoC,Resource,Releases the computer player's escrow for a given resource type (sets the amount to 0).
+research,Action,AoC,TechId,Researches the given item.
+research-available,Fact,AoC,TechId,"Checks that the given research is available to the computer player's civ, and that the research is available at this time."
+research-completed,Fact,AoC,TechId,Checks that the given research is completed.
+resign,Action,AoC,,Causes the computer player to resign.
+resource-found,Fact,AoC,Resource,Checks whether the computer player has found the given resource.
+sell-commodity,Action,AoC,Commodity,Sells one lot of a given commodity.
+set-author-email,Action,AoC,,The game does not use it for anything.
+set-author-name,Action,AoC,,The game does not use it for anything.
+set-author-version,Action,AoC,,The game does not use it for anything.
+set-difficulty-parameter,Action,AoC,DiffParameterId Value,Sets a given difficulty parameter to a given value.
+set-doctrine,Action,AoC,Value,Sets the doctrine to the given value.
+set-escrow-percentage,Action,AoC,Resource Value,Sets the computer player's escrow percentage for a given resource type.
+set-goal,Action,AoC,GoalId Value,Sets a given goal to a given value.
+set-shared-goal,Action,AoC,SharedGoalId Value,Sets a given shared goal (a goal that is shared among all computer players) to a given value.
+set-signal,Action,AoC,SignalId,Sets a given signal value that can be checked by the AI Signal trigger condition in the scenario editor.
+set-stance,Action,AoC,PlayerNumber PlayerStance,Sets the diplomatic stance toward a given player to the specified stance.
+set-strategic-number,Action,AoC,SnId Value,Sets a given strategic number to a given value.
+shared-goal,Fact,AoC,SharedGoalId Value,Checks a given shared goal (a goal that is shared among all computer players).
+sheep-and-forage-too-far,Fact,AoC,,Checks whether the computer player has any forage site(s) and/or sheep nearby.
+soldier-count,Fact,AoC,compareOp Value,Checks the computer player's soldier count. A soldier is a land-based military unit.
+spy,Action,AoC,,Executes a spy command. Only works in Regicide games.
+stance-toward,Fact,AoC,PlayerNumber PlayerStance,Checks if the computer player's diplomatic stance toward a given player matches the given stance.
+starting-age,Fact,AoC,compareOp Age,Checks the game's starting age.
+starting-resources,Fact,AoC,compareOp StartingResources,Checks the starting resources level.
+stone-amount,Fact,AoC,compareOp Value,Checks a computer player's stone amount.
+strategic-number,Fact,AoC,SnId compareOp Value,Checks a strategic number's value.
+taunt,Action,AoC,TauntId,Triggers the taunt associated with the given value.
+taunt-detected,Fact,AoC,PlayerNumber TauntId,Detects a given taunt from the given player.
+taunt-using-range,Action,AoC,TauntId Value,Triggers a random taunt that is picked from a given taunt range.
+timer-triggered,Fact,AoC,TimerId,Checks whether a given timer has triggered (the time on the timer has run out).
+town-under-attack,Fact,AoC,,Set to true when a computer player's town is under attack.
+trace-fact,Action,AoC,,Undocumented action that doesn't work. Probably only for debugging purposes originally.
+train,Action,AoC,UnitId,Trains the given unit if possible.
+tribute-to-player,Action,AoC,PlayerNumber Resource Value,Tributes the given amount of the given resource type to the player defined by the PlayerNumber parameter.
+true,Fact,AoC,,A Fact that is always true.
+unit-available,Fact,AoC,UnitId,"Checks that the unit is available to the computer player's civ, and that the tech tree prerequisites for training the unit are met."
+unit-count,Fact,AoC,compareOp Value,Checks the computer player's unit count. Only trained units are included.
+unit-count-total,Fact,AoC,compareOp Value,Checks the computer player's total unit count. The total includes trained and queued units.
+unit-type-count,Fact,AoC,UnitId compareOp Value,Checks the computer player's unit count of the given type.
+unit-type-count-total,Fact,AoC,UnitId compareOp Value,"Checks the computer player's unit count of the given type, including queued units."
+victory-condition,Fact,AoC,VictoryCondition,Checks the game victory condition.
+wall-completed-percentage,Fact,AoC,Perimeter compareOp Value,Checks the completion percentage for a given wall perimeter.
+wall-invisible-percentage,Fact,AoC,Perimeter compareOp Value,Checks what percentage of the potential wall placement is covered with fog.
+warboat-count,Fact,AoC,compareOp Value,Checks the computer player's warboat count. A warboat is a boat capable of attacking.
+wood-amount,Fact,AoC,compareOp Value,Checks the computer player's wood amount.
+xnor,Other,AoC,,Returns true if one of the facts following this command is true and the other is false.
+xor,Other,AoC,,Returns true if one of the facts following this command is true and the other is false.
+up-add-cost-data,Action,UP,GoalId typeOp Value,Add or subtract another set of cost data to the current cost data.
+up-add-object-by-id,Fact/Action,UP,SearchSource typeOp Id,Add an object to the search results by id.
+up-add-object-cost,Action,UP,typeOp ObjectId typeOp Value,Add or subtract objects of a specific type to the current cost data.
+up-add-point,Action,UP,Point Point typeOp Value,Add or subtract two point goal pairs together.
+up-add-research-cost,Action,UP,typeOp TechId typeOp Value,Add or subtract techs of a specific type to the current cost data.
+up-allied-goal,Fact,UP,PlayerNumber GoalId compareOp Value,Perform a comparison with an allied AI's goal variable.
+up-allied-resource-amount,Fact,UP,PlayerNumber ResourceType compareOp Value,Perform a comparison with an ally's internal resource value.
+up-allied-resource-percent,Fact,UP,PlayerNumber ResourceType compareOp Value,Perform a comparison with an ally's internal resource value * 100.
+up-allied-sn,Fact,UP,PlayerNumber SnId compareOp Value,Perform a comparison with an allied AI's strategic number.
+up-assign-builders,Action,UP,typeOp BuildingId typeOp Value,Assign a specific number of builders to a building type or class.
+up-attacker-class,Fact,UP,compareOp ClassId,Check the class of the last enemy object to trigger town-under-attack.
+up-bound-point,Action,UP,Point Point,Copy a point goal pair and shift it into the map bounds.
+up-bound-precise-point,Action,UP,Point Option typeOp Value,Bound a point goal pair inside the map with additional control.
+up-build,Action,UP,PlacementType EscrowGoalId typeOp BuildingId,Add a building to the construction queue with dynamic values.
+up-build-line,Action,UP,Point Point typeOp BuildingId,Place a line of buildings between two point goal pairs.
+up-building-type-in-town,Fact,UP,typeOp BuildingId compareOp Value,Check the number of a specific enemy building type in town.
+up-buy-commodity,Action,UP,typeOp ResourceType typeOp Value,Buy a variable amount of resources at the market.
+up-can-build,Fact,UP,EscrowGoalId typeOp BuildingId,Check if a building can be constructed with dynamic values.
+up-can-build-line,Fact,UP,EscrowGoalId Point typeOp BuildingId,Check if a building can be constructed at a point goal pair.
+up-can-research,Fact,UP,EscrowGoalId typeOp TechId,Check if a technology can be researched with dynamic values.
+up-can-search,Fact,UP,SearchSource,Check the status for either the local or remote search.
+up-can-train,Fact,UP,EscrowGoalId typeOp UnitId,Check if a unit can be trained with dynamic values.
+up-cc-add-resource,Action,UP,typeOp ResourceType typeOp Value,Add resources dynamically to the player stockpile.
+up-cc-send-cheat,Action,UP,String,Send a message in order to execute a cheat code.
+up-change-name,Action,UP,String,Change the name of the AI during gameplay.
+up-chat-data-to-all,Action,UP,String typeOp Value,Send a chat message with a formatted value to everyone.
+up-chat-data-to-player,Action,UP,PlayerNumber String typeOp Value,Send a chat message with a formatted value to a player.
+up-chat-data-to-self,Action,UP,String typeOp Value,Send a chat message with a formatted value locally.
+up-clean-search,Action,UP,SearchSource ObjectData SearchOrder,Removes duplicate ids or sorts the search results.
+up-compare-const,Fact,UP,Defconst compareOp Value,Perform a comparison with a constant value.
+up-compare-flag,Fact,UP,GoalId compareOp Flag,Perform a bitwise flag test with a goal variable.
+up-compare-goal,Fact,UP,GoalId compareOp Value,Perform a comparison with a goal variable.
+up-compare-sn,Fact,UP,GoalId compareOp Value,Perform a comparison with a strategic number.
+up-compare-text,Fact,UP,typeOp Defconst compareOp Value,Perform a string comparison with the stored text.
+up-copy-point,Action,UP,Point Point,Copy one point goal pair into another pair of extended goals.
+up-create-group,Action,UP,GoalId GoalId typeOp GroupId,Reset the group and create a search group from the local search results.
+up-cross-tiles,Action,UP,Point Point typeOp Value,Get a point perpendicular to two point goal pairs.
+up-defender-count,Fact,UP,compareOp Value,Check the number of units actively defending in town.
+up-delete-distant-farms,Action,UP,typeOp Value,Delete all farms that exist outside the specified drop distance.
+up-delete-idle-units,Action,UP,IdleType,Delete all idle units of the specified type.
+up-delete-objects,Action,UP,typeOp UnitId typeOp Value,Delete all objects with less hitpoints than the specified Value.
+up-disband-group-type,Action,UP,GroupType,Disband all internal groups of the specified type.
+up-drop-resources,Action,UP,Resource typeOp Value,Request a drop by gatherers carrying a specific number of a resource.
+up-enemy-buildings-in-town,Fact,UP,compareOp Value,Check the number of targetable enemy buildings in town.
+up-enemy-units-in-town,Fact,UP,compareOp Value,Check the number of targetable enemy units in town.
+up-enemy-villagers-in-town,Fact,UP,compareOp Value,Check the number of targetable enemy villagers in town.
+up-filter-distance,Action,UP,typeOp MinDistance typeOp MaxDistance,Set distance parameters for the direct targeting system.
+up-filter-exclude,Action,UP,CmdId ActionId OrderId ClassId,Set exclude parameters for the direct targeting system.
+up-filter-garrison,Action,UP,typeOp MinGarrison typeOp MaxGarrison,Set garrison parameters for the direct targeting system.
+up-filter-include,Action,UP,CmdId ActionId OrderId OnMainland,Set include parameters for the direct targeting system.
+up-filter-range,Action,UP,MinGarrison MaxGarrison MinDistance MaxDistance,Set range parameters for the direct targeting system.
+up-filter-status,Action,UP,typeOp ObjectStatus typeOp ObjectList,"Set the object status value for use with up-find-status-local, up-find-status-remote, or up-find-resource."
+up-find-flare,Action,UP,Point,"Read the (x,y) position of an allied flare into an extended goal pair."
+up-find-local,Fact/Action,UP,typeOp UnitId typeOp Value,Find objects owned by the local player for direct targeting.
+up-find-next-player,Action,UP,PlayerStance FindPlayerMethod OutputGoalId,Find the next active player based on the provided information.
+up-find-player,Action,UP,PlayerStance FindPlayerMethod OutputGoalId,Find the first active player based on the provided information.
+up-find-player-flare,Action,UP,PlayerNumber Point,"Read the (x,y) position of any visible flare into an extended goal pair."
+up-find-remote,Fact/Action,UP,typeOp UnitId typeOp Value,Find objects owned by the focus player for direct targeting.
+up-find-resource,Fact/Action,UP,typeOp Resource typeOp Value,Find gatherable resource objects for direct targeting.
+up-find-status-local,Fact/Action,UP,typeOp UnitId typeOp Value,Find objects owned by the local player filtered by status.
+up-find-status-remote,Fact/Action,UP,typeOp UnitId typeOp Value,Find objects owned by the focus player for direct targeting.
+up-full-reset-search,Action,UP,,Reset all search and filter states for direct unit targeting.
+up-gaia-type-count,Fact,UP,typeOp Resource compareOp Value,Check the current sighted resource count from gaia.
+up-gaia-type-count-total,Fact,UP,typeOp Resource compareOp Value,Check the total sighted resource count from gaia.
+up-garrison,Action,UP,ObjectId typeOp UnitId,Garrison all units of the specified type into another object.
+up-gather-inside,Action,UP,typeOp BuildingId typeOp Option,Set all existing buildings of a specific type to hold units inside.
+up-get-attacker-class,Action,UP,ThreatSource,Get the class of the last enemy object to trigger town-under-attack.
+up-get-cost-delta,Action,UP,OutputGoalId,Get the difference between player resources and the current cost data.
+up-get-event,Action,UP,typeOp EventId Value,Get the value of a scenario trigger event.
+up-get-fact,Fact/Action,UP,FactId FactParameter OutputGoalId,Read a fact for my-player-number into a goal.
+up-get-fact-max,Fact/Action,UP,PlayerNumber FactId FactParameter OutputGoalId,Read the maximum value of the facts for specific players into a goal.
+up-get-fact-min,Fact/Action,UP,PlayerNumber FactId FactParameter OutputGoalId,Read the minimum value of the facts for specific players into a goal.
+up-get-fact-sum,Fact/Action,UP,PlayerNumber FactId FactParameter OutputGoalId,Read the sum of facts for specific players into a goal.
+up-get-focus-fact,Fact/Action,UP,FactId FactParameter OutputGoalId,Read a fact for the focus-player into a goal.
+up-get-group-size,Action,UP,typeOp GroupId OutputGoalId,Get the current number of units in a search group.
+up-get-guard-state,Action,UP,OutputGoalId,Get the guard state into 4 consecutive extended goals.
+up-get-indirect-goal,Action,UP,typeOp GoalId OutputGoalId,Get the value of a goal indirectly by reference.
+up-get-object-data,Fact/Action,UP,ObjectData OutputGoalId,Get specific information about the selected target object.
+up-get-object-target-data,Fact/Action,UP,ObjectData OutputGoalId,Get specific information about the target object's target.
+up-get-object-type-data,Action,UP,typeOp TypeId ObjectData OutputGoalId,Get generic information about an object type.
+up-get-path-distance,Action,UP,Point Option OutputGoalId,Get the distance from the target object to a specified point goal pair.
+up-get-player-color,Action,UP,PlayerNumber ColorId,Get the color id and store the name in the internal buffer.
+up-get-player-fact,Fact/Action,UP,PlayerNumber FactId FactParameter OutputGoalId,Read a fact for a specific player into a goal.
+up-get-point,Action,UP,PositionType Point,"Read a specific (x,y) position into an extended goal pair."
+up-get-point-contains,Fact/Action,UP,Point OutputGoalId typeOp ObjectId,Get the id if an object exists at a point goal pair position.
+up-get-point-distance,Action,UP,Point Point OutputGoalId,Get the distance between two point goal pairs.
+up-get-point-elevation,Action,UP,Point OutputGoalId,Get the elevation for a tile with a point goal pair.
+up-get-point-terrain,Action,UP,Point Terrain,Get the terrain id at a specific point goal pair position.
+up-get-point-zone,Action,UP,Point OutputGoalId,Get the zone for a tile with a point goal pair.
+up-get-precise-time,Action,UP,OptionGoalId OutputGoalId,Get a system timestamp or the elapsed time into a goal.
+up-get-projectile-player,Action,UP,ProjectileType OutputGoalId,Get the enemy player that last attacked with a specific type of projectile.
+up-get-rule-id,Action,UP,GoalId,Get the zero-based id for the current rule within the rule set.
+up-get-search-state,Action,UP,OutputGoalId,Get the search state into 4 consecutive extended goals.
+up-get-shared-goal,Action,UP,typeOp SharedGoalId OutputGoalId,Get the value of a shared goal.
+up-get-signal,Action,UP,typeOp SignalId Value,Get the value of a scenario trigger signal.
+up-get-target-fact,Fact/Action,UP,FactId FactParameter OutputGoalId,Read a fact for the target-player into a goal.
+up-get-threat-data,Action,UP,ThreatTime ThreatPlayer ThreatSource ThreatTarget,"Get the elapsed time, player, source, and target of the last threat."
+up-get-timer,Action,UP,typeOp TimerId OutputGoalId,Get the trigger time for a timer in milliseconds.
+up-get-treaty-data,Action,DE,OutputGoalId,DE only. Stores the remaining treaty time in seconds into a goal.
+up-get-upgrade-id,Action,UP,PlayerNumber Option GoalId OutputGoalId,Get the upgrade type id for an object into a goal.
+up-get-victory-data,Action,UP,VictoryPlayer VictoryType VictoryTime,Get standard victory status information into the provided goals.
+up-get-victory-limit,Action,UP,OutputGoalId,Get the time or score victory limit into the provided goal.
+up-group-size,Fact,UP,typeOp GroupId compareOp Value,Check the current number of units in a search group.
+up-guard-unit,Action,UP,ObjectId typeOp UnitId,Set a single unit of a specific type to protect a random instance of another.
+up-idle-unit-count,Fact,UP,IdleType compareOp Value,Check the number of idle units for the specified type.
+up-jump-direct,Action,UP,typeOp RuleId,Jump directly within the current rule set.
+up-jump-dynamic,Action,UP,typeOp RuleDelta,Jump dynamically within the current rule set.
+up-jump-rule,Action,UP,RuleDelta,Jump forward or backward within the current rule set.
+up-lerp-percent,Action,UP,Point Point typeOp Percent,Interpolate a point by percentage between two point goal pairs.
+up-lerp-tiles,Action,UP,Point Point typeOp Value,Interpolate a point by tiles between two point goal pairs.
+up-log-data,Action,UP,Option String typeOp Value,Write a formatted text line to aoelog.txt.
+up-modify-escrow,Action,UP,Resource mathOp Value,Perform math operations to adjust escrowed resources.
+up-modify-flag,Action,UP,GoalId mathOp Flag,Modify a bitwise flag on the value stored in a goal variable.
+up-modify-goal,Fact/Action,UP,GoalId mathOp Value,Perform math operations on the value stored in a goal variable.
+up-modify-group-flag,Action,UP,Option typeOp GroupId,Modify the control group flag for units in a search group.
+up-modify-sn,Fact/Action,UP,SnId mathOp Value,Perform math operations on a strategic number.
+up-object-data,Fact,UP,ObjectData compareOp Value,Check specific information about the selected target object.
+up-object-target-data,Fact,UP,ObjectData compareOp Value,Check specific information about the target object's target.
+up-object-type-count,Fact,UP,typeOp ObjectId compareOp Value,Combine unit-type-count and building-type-count checks.
+up-object-type-count-total,Fact,UP,typeOp ObjectId compareOp Value,Combine unit-type-count-total and building-type-count-total checks.
+up-path-distance,Fact,UP,Point Option compareOp Value,Check the distance from the target object to a specified point goal pair.
+up-pending-objects,Fact,UP,typeOp ObjectId compareOp Value,Perform a comparison with the pending count of an object.
+up-pending-placement,Fact,UP,typeOp BuildingId,Check if a specific type of building is waiting for placement.
+up-player-distance,Fact,UP,PlayerNumber compareOp Value,Check the distance in tiles to the nearest building of another player.
+up-players-in-game,Fact,UP,PlayerStance compareOp Value,Check the number of active players in the game of the specified stance.
+up-point-contains,Fact,UP,Point typeOp ObjectId,Check if an object exists at a point goal pair position.
+up-point-distance,Fact,UP,Point Point compareOp Value,Perform a distance check between two point goal pairs.
+up-point-elevation,Fact,UP,Point compareOp Value,Check the elevation for a tile with a point goal pair.
+up-point-explored,Fact,UP,Point compareOp ExploredState,Check if a point on the map has been explored.
+up-point-terrain,Fact,UP,Point compareOp Terrain,Perform a terrain id check at a point goal pair position.
+up-point-zone,Fact,UP,Point compareOp Value,Check the zone for a tile with a point goal pair.
+up-projectile-detected,Fact,UP,ProjectileType compareOp Value,Check the elapsed time in milliseconds since a type of projectile was fired at the AI.
+up-projectile-target,Fact,UP,ProjectileType compareOp ClassId,Check the class of the target of a projectile that was fired at the AI.
+up-release-escrow,Action,UP,,Set all escrow amounts to 0 with a single command.
+up-remaining-boar-amount,Fact,UP,compareOp Value,Check the amount of food remaining on the current boar.
+up-remove-objects,Action,UP,SearchSource ObjectData compareOp Value,Removes objects from the search results based on specific data.
+up-request-hunters,Action,UP,typeOp Value,Attempt to request support hunters for the active boar lure.
+up-research,Action,UP,EscrowGoalId typeOp TechId,Add a technology to the research queue with dynamic values.
+up-research-status,Fact,UP,typeOp TechId compareOp ResearchState,Check the research status of a specific technology.
+up-reset-attack-now,Action,UP,,Reset the infinite targeting loop flag set by attack-now.
+up-reset-building,Action,UP,Option typeOp BuildingId,Halt the activity and research of all buildings of a specific type.
+up-reset-cost-data,Action,UP,GoalId,Reset 4 consecutive goals storing cost data to 0.
+up-reset-filters,Action,UP,,Reset search indices and filter states for direct unit targeting.
+up-reset-group,Action,UP,typeOp GroupId,Clear all units in a search group.
+up-reset-placement,Action,UP,typeOp BuildingId,Clear the placement list for the specified building type when blocked.
+up-reset-scouts,Action,UP,,Halt and disband all soldier explore groups on land.
+up-reset-search,Action,UP,LocalIndex LocalList RemoteIndex RemoteList,Reset the search state for the direct unit targeting system.
+up-reset-target-priorities,Action,UP,PriorityType Option,Reset or clear offensive or defensive targeting priorities.
+up-reset-unit,Action,UP,typeOp UnitId,Halt the activity of all units of a specific type.
+up-resource-amount,Fact,UP,ResourceType compareOp Value,Perform a comparison with an internal resource value.
+up-resource-percent,Fact,UP,ResourceType compareOp Value,Perform a comparison with an internal resource value * 100.
+up-retask-gatherers,Action,UP,Resource typeOp Value,Retask a specific number of villagers gathering from a resource.
+up-retreat-now,Action,UP,,Retreat all military units to the home town center.
+up-retreat-to,Action,UP,ObjectId typeOp UnitId,Retreat all units of a specific type to a random instance of another.
+up-sell-commodity,Action,UP,typeOp ResourceType typeOp Value,Sell a variable amount of resources at the market.
+up-send-flare,Action,UP,Point,Send a flare to allies from a point goal pair.
+up-send-scout,Action,UP,GroupType ScoutMethod,Send a land or water scout to a specific location.
+up-set-attack-stance,Action,UP,UnitId typeOp AttackStance,Set the attack stance for all units of a specific type.
+up-set-defense-priority,Action,UP,typeOp BuildingId typeOp Value,Set the defensive (TSA) targeting priority for a building.
+up-set-event,Action,UP,typeOp EventId typeOp Value,Set the value of a scenario trigger event.
+up-set-group,Action,UP,SearchSource typeOp GroupId,Set the local or remote search results to a search group.
+up-set-indirect-goal,Action,UP,typeOp GoalId typeOp Value,Set the value of a goal indirectly by reference.
+up-set-offense-priority,Action,UP,typeOp ObjectId typeOp Value,Set the offensive targeting priority for an object.
+up-set-placement-data,Action,UP,PlayerNumber ObjectId typeOp Value,Specify placement information for managed construction.
+up-set-precise-target-point,Action,UP,Point,Set the target point with an unchecked extended goal pair.
+up-set-shared-goal,Action,UP,typeOp SharedGoalId typeOp Value,Set the value of a shared goal.
+up-set-signal,Action,UP,typeOp SignalId typeOp Value,Set the value of a scenario trigger signal.
+up-set-target-by-id,Fact/Action,UP,typeOp Id,Set the target object for other commands by id.
+up-set-target-object,Fact/Action,UP,SearchSource typeOp Index,Set the target object for other commands from your search.
+up-set-target-point,Action,UP,Point,Set the target point for other commands with an extended goal pair.
+up-set-timer,Action,UP,typeOp TimerId typeOp Value,Disable or enable a timer by interval.
+up-setup-cost-data,Action,UP,Option GoalId,"Set the goals to store cost data for food, wood, stone, and gold."
+up-store-map-name,Action,UP,Option,Store the current map name in the internal buffer.
+up-store-object-name,Action,UP,,Store the target object's type name in the internal buffer.
+up-store-player-chat,Action,UP,PlayerNumber,Store a player chat message in the internal buffer.
+up-store-player-name,Action,UP,PlayerNumber,Store a player name in the internal buffer.
+up-store-tech-name,Action,UP,typeOp TechId,Store a research tech name in the internal buffer.
+up-store-text,Action,UP,typeOp LanguageId,Store a language string in the internal buffer.
+up-store-type-name,Action,UP,typeOp TypeId,Store an object type name in the internal buffer.
+up-target-objects,Action,UP,Option DUCAction Formation AttackStance,Direct local search results against remote search results.
+up-target-point,Action,UP,Point DUCAction Formation AttackStance,Direct local search results to a specific point on the map.
+up-timer-status,Fact,UP,TimerId compareOp TimerState,"Check whether a timer is disabled, triggered, running, or a combination."
+up-train,Action,UP,EscrowGoalId typeOp UnitId,Add a unit to the training queue with dynamic values.
+up-train-site-ready,Fact,UP,typeOp UnitId,Check if a unit's training site is ready and available.
+up-tribute-to-player,Action,UP,PlayerNumber ResourceType typeOp Value,Tribute a variable amount of resources to other players.
+up-ungarrison,Action,UP,typeOp ObjectId,Request all objects of the specified type to ungarrison units.
+up-unit-type-in-town,Fact,UP,typeOp UnitId compareOp Value,Check the number of a specific enemy unit type in town.
+up-update-targets,Action,UP,,Perform an immediate update for objects in town size.
+up-villager-type-in-town,Fact,UP,typeOp UnitId compareOp Value,Check the number of a specific enemy villager type in town.
+fe-break-point,Action,DE,Value compareOp Value OptionGoalId,DE only. Add a break point to force the AI debugger interface to display.
+fe-cc-effect-amount,Action,DE,EffectId ItemId AttrId Value,DE only. Apply a research-style effect with an integer value for the AI player.
+fe-cc-effect-percent,Action,DE,EffectId ItemId AttrId Percent,DE only. Apply a research-style effect with a percentage for the AI player.
+fe-exclude-from-attack-group,Action,DE,typeOp UnitId,DE only. Removes the given unit type from attack-now and attack-groups attacks.
+fe-filter-garrisoned,Action,DE,typeOp Option,DE only. Filters whether garrisoned and/or ungarrisoned units are found in DUC searches.
+fe-idle-pasture-count,Fact,DE,compareOp Value,DE only. Checks the number of pastures with zero herders gathering from it.
+fe-reset-attack-group-exclusion-list,Action,DE,,DE only. Clears the list of unit types excluded from attack-now and attack-groups attacks.
+fe-set-signal,Action,DE,typeOp SignalId typeOp Value,DE only. Set the value of a multiplayer scenario trigger signal.
+fe-sub-game-type,Fact,DE,compareOp SubGameType,DE only. Checks if game matches the specified sub-game type.
+include,Other,UP,String,DE only. Loads an XS file.
+xs-script-call,Fact/Action,DE,String,DE only. Call an XS script function from an .xs file.
