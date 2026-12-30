@@ -54,12 +54,14 @@ if outcome.unexpected_keys: raise SystemExit("What he learned does not fit this 
 FastLanguageModel.for_inference(model)
 print(len(learned), "pieces of learning are in place.")
 
-def ask(messages, most=1500):
+from transformers import TextStreamer
+def ask(messages, most=1500, aloud=False):
     inputs = tokenizer.apply_chat_template(messages, tokenize=True, add_generation_prompt=True, return_tensors="pt", return_dict=True).to(model.device)
     room = TRY[0] - inputs["input_ids"].shape[1]
     if room < 200: return ""          # no room left for an answer
     with torch.no_grad():
-        out = model.generate(**inputs, max_new_tokens=min(most, room), do_sample=False, use_cache=True, pad_token_id=tokenizer.pad_token_id)
+        out = model.generate(**inputs, max_new_tokens=min(most, room), do_sample=False, use_cache=True, pad_token_id=tokenizer.pad_token_id,
+                             streamer=TextStreamer(tokenizer, skip_prompt=True, skip_special_tokens=True) if aloud else None)
     return tokenizer.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True).strip()"""),
 ("code", """#@title 4. The exam with the library open (once; it is saved as it goes)
 sit_the_exam = True #@param {type:"boolean"}
@@ -82,11 +84,16 @@ question = "Hello, Vitruvius! How are you today?" #@param {type:"string"}
 start_afresh = False #@param {type:"boolean"}
 show_the_notes = False #@param {type:"boolean"}
 if start_afresh or "talk" not in globals(): talk = []
-got = library.reply(ask, talk[-6:], question)       # he remembers the last three exchanges
+def aloud(messages):
+    if len(messages) > 2 and messages[-1]["content"].startswith("Our checker read this"): print("\\n--- Our checker found a fault. He writes it again: ---\\n")
+    return ask(messages, aloud=True)
+print("He is thinking. A map can take several minutes. Do not press the button again: that stops him.\\n")
+try: got = library.reply(aloud, talk[-6:], question)       # he remembers the last three exchanges
+except KeyboardInterrupt: raise SystemExit("\\nHe was stopped before he had finished. Press the button once to ask again.")
 talk += [{"role": "user", "content": question}, {"role": "assistant", "content": got["answer"]}]
-print(got["answer"])
+if got["mended"]: print("\\n--- His best answer: ---\\n\\n" + got["answer"])
 if got["faults"]: print("\\n---\\nOur checker still finds:\\n" + "\\n".join("- " + f for f in got["faults"]))
-elif got["mended"]: print("\\n---\\nOur checker found faults in his first attempt. He mended them.")
+elif got["mended"]: print("\\n---\\nOur checker finds no more faults.")
 if show_the_notes: print("\\n---\\nWhat lay before him:\\n\\n" + (got["notes"] or "Nothing: this was only talk."))
 with open(PLACE / "conversations.md", "a", encoding="utf-8") as f: f.write(f"**You:** {question}\\n\\n**Vitruvius:** {got['answer']}\\n\\n---\\n\\n")"""),
 ]
