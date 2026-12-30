@@ -33,3 +33,7 @@ That is why `real_world_italy.rms` has no `<LAND_GENERATION>` section.
 
 - The scenario editor can generate only the script half of a `ZR@` map, so the full map must be tested in a game.
 - The 32 `ZR@` packages in `Reference/` contain no `.scx`, so none is a worked example of a real-world map.
+
+## Definitive Edition
+
+Zetnus's guide lists zipped `ZR@` maps as UserPatch only. In DE, use `direct_placement` and many `create_land` pieces with `land_position`; `Stranded.rms` and `ZN@Sheepfold.rms` draw shapes this way. Not tested in the game by this project.

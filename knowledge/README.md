@@ -8,6 +8,8 @@ Built by `scripts/build_id_dictionary.py`, then `scripts/build_userpatch_tables.
 | `units/conquerors_2000_unit_ids.csv` | The Conquerors unit list of December 2000, including projectiles, dead bodies and scenery |
 | `technologies/technologies.csv` | Technologies |
 | `rms/object_constants.csv` | Names usable with `create_object`, with a trust status |
+| `rms/de_commands.csv` | Definitive Edition map-script commands: section, arguments, versions. From Zetnus's guide by `scripts/extract_de_commands.py` |
+| `rms/de_constants.csv` | 679 constants listed in the same guide |
 | `rms/userpatch_commands.csv` | 13 map-script commands documented by UserPatch, with ranges and examples |
 | `rms/userpatch_constants.csv` | Constants published with UserPatch |
 | `rms/custom_real_world_maps.md` | How a map such as Italy gets its shape |
@@ -54,3 +56,4 @@ All are community references, not publications of the game's makers.
 - **adex** ID tables, `Tools/adex-master/res/halfon-data/halfon-de.json` (MIT).
 - **Updated New RMS Guide v1.7.0** (2015), for classic terrain names.
 - **AoE2ScenarioParser** terrain list (GPL v3), for DE terrain names.
+- **Definitive Random Map Scripting Guide** by Zetnus, read December 2026, [published document](https://docs.google.com/document/d/e/2PACX-1vR_I1I9u-hI2FFm-EYyjoM_-9dNJFOfTaIgr05wXNbdpv9tI18b6r18ARULy3Jqyvlq6-lc2VjX6xP4/pub). Names, arguments and versions only; its text is not copied.
