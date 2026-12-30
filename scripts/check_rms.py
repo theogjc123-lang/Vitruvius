@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 Token = namedtuple('Token', 'text line')
 GLOBAL = {'if': 1, 'elseif': 1, 'else': 0, 'endif': 0, 'start_random': 0, 'percent_chance': 1,
           'end_random': 0, '#define': 1, '#undefine': 1, '#const': 2, '#include': 1,
-          '#include_drs': 1, '#includeXS': 1}
+          '#include_drs': 1, '#includeXS': 1, '#includexs': 1}   # both spellings: check() looks in small letters
 
 
 def tokenise(text):
