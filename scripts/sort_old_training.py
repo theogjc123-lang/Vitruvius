@@ -188,6 +188,13 @@ def probes_of(a):
 def in_corpus(p): return p in CORPUS
 
 
+KNOWN_WRONG = {      # words from an old answer -> what a test or reference showed
+    'PER format is version-dependent binary': 'says .per files are binary; they are plain text',
+    '# Save as current version': 'saving with the library keeps the old scenario version; tested',
+    '-soxr_precision 20': 'FFmpeg refuses this command; tested',
+    'Opacity: uint32': 'SLD header has two other fields before this one; see openage sld-files.md'}
+
+
 def judge(q, a, seen, lib, copied):
     bad, dead, ran = [], [], []
     key = squash(q + a)
@@ -202,6 +209,8 @@ def judge(q, a, seen, lib, copied):
         elif lang in ('per', 'lisp') or (lang in ('', 'text') and re.search(r'\(def(rule|const)', c)): ran.append('ai'); check_per(c, bad, dead)
         elif lang in ('rms', '') and re.search(r'<[A-Z_]+_(GENERATION|SETUP)>|\bcreate_(object|terrain|land|player_lands|elevation)\b', strip(c)) and not re.search(r'\b(void|int) \w+\(', c): ran.append('map'); check_map(c, bad, dead)
         elif lang in ('xs', '') and re.search(r'\bxs[A-Z]\w+\s*\(|\bc[A-Z][a-z]\w+', strip(c)): ran.append('xs'); check_xs(c, bad, dead, a); check_object_ids(c, bad)
+    for words, reason in KNOWN_WRONG.items():
+        if words in a: ran.append('tested claim'); bad.append(reason)
     if a.count('```') % 2: ran.append('complete'); bad.append('code block is never closed: the answer is cut off')
     if 'map' in ran and re.search(r'land_position|_border\b', a) and re.search(r'\b(north|south|east|west)(ern)?\b|latitude', q + a, re.I):
         bad.append('links compass directions to positions: 0 0 is the west corner, 99 0 north, 99 99 east, 0 99 south; check by hand')

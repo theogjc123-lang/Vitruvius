@@ -1,0 +1,22 @@
+; Besiegers: the computer player holds its posts, so that the scenario's own marching
+; orders are not overridden. build.py puts this text inside the scenario.
+
+(defrule
+	(true)
+=>
+	(set-strategic-number sn-percent-attack-soldiers 0)
+	(set-strategic-number sn-number-attack-groups 0)
+	(set-strategic-number sn-number-explore-groups 0)
+	(set-strategic-number sn-total-number-explorers 0)
+	(set-strategic-number sn-task-ungrouped-soldiers 0)
+	(disable-self)
+)
+
+; The "Alarm" trigger sends event 1 to this AI.
+(defrule
+	(event-detected trigger 1)
+=>
+	(chat-to-all "To arms! Someone is on the wall!")
+	(acknowledge-event trigger 1)
+	(disable-self)
+)

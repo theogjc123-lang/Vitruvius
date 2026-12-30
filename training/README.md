@@ -5,6 +5,7 @@
 - `techniques_v1.jsonl`: map-making techniques, each with the reason it works. The first is round maps.
 - `erudition_v1.jsonl`: how ground shapes war, in history and in the game. Quotations are checked word for word by `scripts/build_warfare_training.py`.
 - `sieges_v1.jsonl`: walls, towers, engines and blockades. The numbers of blows are calculated from the game data in `scripts/siege_lessons.py`, not typed in.
+- `files_v1.jsonl`: every kind of game file, and converting one into another. The programs are the tested ones in `projects/converters`; built by `scripts/file_lessons.py`.
 - `old_sorted/`: the earlier `VitruviusAI.jsonl`, sorted by `scripts/sort_old_training.py`.
   - `keep.jsonl`: at least one check applied and found no fault. This does not prove every statement is true.
   - `repair.jsonl`: a specific fault was found.
