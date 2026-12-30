@@ -23,6 +23,9 @@ Built by `scripts/build_id_dictionary.py`, then `scripts/build_userpatch_tables.
 | `ai/*.csv` | AI (`.per`) commands, parameters and their values, strategic numbers, load-if symbols, unit lines, known bugs |
 | `ai/de_ignored.csv` | Strategic numbers airef says DE does not use. `ignored` means the number exists and the game pays it no mind. `absent` means it is not in DE at all. No command and no fact is marked that way: in `commands.csv` the version is the version that added it |
 | `rms/expanded/Arabia.medium.other_resources.other_game.rms` | Official Arabia object list after `GeneratingObjects.inc` is expanded, medium map, ordinary resources, ordinary game type |
+| `rms/expanded/Arabia.medium.other_resources.empire_wars.rms` | The same, for Empire Wars |
+| `rms/expanded/Arabia.medium.other_resources.regicide.rms` | The same, for Regicide |
+| `rms/expanded/nomad.medium.other_resources.other_game.rms` | The same extract for the map named nomad. The object list still contains a town center. The land script is not included |
 
 ## Rules for using IDs
 
