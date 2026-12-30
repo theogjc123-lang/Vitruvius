@@ -3,6 +3,11 @@
 Usage: python3 scripts/check_rms.py FILE.rms [...]
 Reports; never changes a file. A clean report means the words, blocks and names are
 recognised. It does NOT prove the map plays well: only the game can show that.
+
+A name finding means the name is not in the tables and not defined with #const in
+this file. #include and #include_drs are not opened, so a name that lives in an
+included file is reported even when the map works. Command words are matched
+without regard to case, as the game does.
 """
 import csv, re, sys
 from collections import namedtuple
@@ -47,7 +52,7 @@ def table_rows(name):
 def load_commands():
     table = {}
     for r in table_rows('knowledge/rms/de_commands.csv'):
-        table.setdefault(r['name'], []).append(r)
+        table.setdefault(r['name'].lower(), []).append(r)
     return table
 
 
@@ -61,7 +66,7 @@ def load_names():
         for r in table_rows(f):
             for v in r.values():
                 names.update(re.findall(r'\b[A-Z][A-Z0-9_]{2,}\b', v or ''))
-    return names
+    return {n.lower() for n in names if n}
 
 
 def is_number(s):
@@ -74,13 +79,13 @@ def check(text, commands=None, names=None):
     found = []
     say = lambda level, line, msg: found.append((level, line, msg))
     if unclosed: say('error', unclosed, 'comment opened here is never closed')
-    local = {toks[i + 1].text for i, t in enumerate(toks[:-1]) if t.text == '#const'}
+    local = {toks[i + 1].text.lower() for i, t in enumerate(toks[:-1]) if t.text.lower() == '#const'}
     stack, section, command, block, i = [], None, None, None, 0
     while i < len(toks):
         w, line = toks[i]; i += 1
-        if re.fullmatch(r'<[A-Z_]+>', w):
+        if re.fullmatch(r'<[A-Z_]+>', w, flags=re.I):
             if block: say('error', line, f'{w} starts inside an open {{ block'); block = None
-            section, command = w[1:-1], None; continue
+            section, command = w[1:-1].upper(), None; continue
         if w == '{':
             if block: say('error', line, 'a { block opens inside another')
             if not command: say('error', line, '{ without a command before it')
@@ -88,15 +93,26 @@ def check(text, commands=None, names=None):
         if w == '}':
             if not block: say('error', line, '} without a matching {')
             block = None; continue
-        if w in GLOBAL:
-            if w in ('if', 'start_random'): stack.append((w, line))
-            elif w in ('elseif', 'else', 'endif') and (not stack or stack[-1][0] != 'if'):
+        key = w.lower()
+        if key in GLOBAL:
+            if key in ('if', 'start_random'): stack.append((key, line))
+            elif key in ('elseif', 'else', 'endif') and (not stack or stack[-1][0] != 'if'):
                 say('error', line, f'{w} without a matching if')
-            elif w in ('percent_chance', 'end_random') and (not stack or stack[-1][0] != 'start_random'):
+            elif key in ('percent_chance', 'end_random') and (not stack or stack[-1][0] != 'start_random'):
                 say('error', line, f'{w} without a matching start_random')
-            if w in ('endif', 'end_random') and stack: stack.pop()
-            i += GLOBAL[w]; continue
-        rows = commands.get(w)
+            if key in ('endif', 'end_random') and stack: stack.pop()
+            i += GLOBAL[key]; continue
+        if key in ('set_loose', 'set_tight') and i < len(toks) and toks[i].text.lower() == 'grouping':
+            say('error', line, f'{w} grouping is two words; the command is {key}_grouping')
+            i += 1
+            continue
+        if w.isupper() and len(w) > 1 and key in commands:
+            if key not in local and key not in names:
+                say('name', line, f'{w} is not a name this check knows')
+            else:
+                say('misplaced', line, f'{w} where a command was expected')
+            continue
+        rows = commands.get(key)
         if not rows:
             say('unknown', line, w); continue
         inside = [r for r in rows if r['kind'] == 'attribute' and block in r['belongs_to'].split()]
@@ -104,15 +120,19 @@ def check(text, commands=None, names=None):
         row = (inside or [None])[0] if block else (outside or [None])[0]
         if not row:
             say('misplaced', line, f'{w} in {block or section}'); row = rows[0]
-        if not block: command = w
+        if not block: command = key
         types = row['arguments'].split()
         required = len(types) - int(row['optional_arguments'])
         for k, kind in enumerate(types):
-            if i >= len(toks) or toks[i].text in commands or toks[i].text in GLOBAL or toks[i].text in '{}':
+            if i >= len(toks):
+                if k < required: say('argument', line, f'{w} has {k} of {len(types)} arguments')
+                break
+            nxt = toks[i].text
+            if nxt in '{}' or nxt.startswith('<') or nxt.lower() in GLOBAL or (nxt.lower() in commands and not nxt.isupper()):
                 if k < required: say('argument', line, f'{w} has {k} of {len(types)} arguments')
                 break
             v = toks[i].text; i += 1
-            if not is_number(v) and v not in local and v not in names:
+            if not is_number(v) and v.lower() not in local and v.lower() not in names:
                 say('name', line, f'{v} (used by {w}) is not a name this check knows')
     if block: say('error', toks[-1].line, 'a { block is never closed')
     for w, line in stack: say('error', line, f'{w} is never closed')

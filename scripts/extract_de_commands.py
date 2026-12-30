@@ -49,7 +49,10 @@ for i in range(end, len(lines)):
 for r in rows:
     if r['name'] == 'group_placement_radius': r['arguments'] = 'N'
 # The guide says these may be written without their last argument.
-OPTIONAL = {'set_avoid_player_start_areas': 1, 'avoid_forest_zone': 1, 'circle_radius': 1}
+# ai_info_map_type's last argument, ShowType, does nothing in DE. Arabia.rms and
+# 40 other scripts in rms/misc omit it, including Canals.rms (Forgotten Empires, 2025).
+OPTIONAL = {'set_avoid_player_start_areas': 1, 'avoid_forest_zone': 1, 'circle_radius': 1,
+            'ai_info_map_type': 1}
 seen = {}
 for r in rows:
     r['optional_arguments'] = OPTIONAL.get(r['name'], 0)
