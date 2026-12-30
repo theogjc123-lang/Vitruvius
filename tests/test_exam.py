@@ -16,6 +16,11 @@ class Exam(unittest.TestCase):
             self.assertFalse(any(exam.mark_one('', checks)), i)
             for poor in ('Yes, certainly! That is a fine idea, and it works perfectly.', q): self.assertFalse(all(exam.mark_one(poor, checks)), (i, poor[:40]))
 
+    def test_no_arguments_is_not_a_denial(self):
+        checks = {i: c for i, _, c, _ in exam.AUTO}
+        self.assertEqual(exam.mark_one('`create_river` goes in `<CONNECTION_GENERATION>`. It takes no arguments.', checks['B1'])[0], False)
+        self.assertEqual(exam.mark_one('`create_river` takes no arguments. It is not old.', checks['B1'])[0], False)
+
     def test_invented_code_is_caught(self):
         self.assertFalse(exam.names_exist('per', '(defrule (true) => (stand-still))'))
         self.assertFalse(exam.names_exist('xs', 'void a() { xsSpawnArmy(1); }'))
