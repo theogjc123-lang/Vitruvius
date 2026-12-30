@@ -30,7 +30,15 @@ The first run taught him the right languages, but he answered greetings with map
 - He reads everything twice.
 - The report also counts the maps that nobody asked for, and shows the first run beside the second.
 
-Lessons longer than 4,096 tokens are still left out whole, never cut: the free computer has too little memory for them. That includes all 36 longest maps and 11 of the 12 projects. **So this run cannot teach him to build whole projects.**
+- The first run took no lesson above 4,096 tokens, which was a cautious guess. Now box 4 measures the computer with one real step at each length and keeps the longest that fits:
+
+| Longest lesson | Lessons that fit | Projects, of 12 |
+|---|---|---|
+| 4,096 tokens | 2,174 | 1 |
+| 8,192 | 2,242 | 7 |
+| 12,288 | 2,281 | 11 |
+
+Longer ones are left out whole, never cut. The 36 longest maps fit at none of these.
 
 The results are in Google Drive, folder `Vitruvius/second_run`: `report.md` has the marks and every answer, `vitruvius_lora` is what he learned.
 

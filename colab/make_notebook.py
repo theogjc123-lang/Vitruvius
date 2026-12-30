@@ -17,7 +17,7 @@ Keep this page open and the screen awake. If Google stops it, open it again and 
 
 What is new: lessons on conversation, on saying "that does not exist", and on prices; fewer maps; and he reads everything twice, so this run takes longer than the first.
 
-**He still cannot learn whole projects from it**, because the long lessons do not fit into the free computer's memory. They are left out, never cut."""),
+Box 4 measures how long a lesson this computer can carry. Whatever is longer is left out whole, never cut. At 12,288 tokens he would read 11 of our 12 projects; at 4,096 only one."""),
 ("code", """#@title 1. Install (a few minutes)
 %%capture
 !pip install sentencepiece protobuf "datasets==4.3.0" "huggingface_hub>=0.34.0" hf_transfer
@@ -28,7 +28,7 @@ What is new: lessons on conversation, on saying "that does not exist", and on pr
 !pip install --no-deps trl==0.22.2"""),
 ("code", """#@title 2. Settings, lessons and a place for the results
 MODEL = "unsloth/Qwen2.5-Coder-7B-Instruct"   # 7 billion numbers, good at code, free to use
-LONGEST = 4096        # tokens; a longer lesson is left out. Higher needs more memory
+TRY = [12288, 10240, 8192, 6144, 4096]   # tokens: box 4 finds the longest lesson this computer can carry
 TIMES = 2             # how often he reads every lesson
 SAVE_EVERY = 25       # steps between two saved points
 AT_MOST = {"maps_v1": 25}      # only so many lessons from this file, or he answers everything with a map
@@ -62,16 +62,63 @@ print("Results go to", PLACE)"""),
 from unsloth import FastLanguageModel
 from unsloth.chat_templates import get_chat_template, train_on_responses_only
 
-model, tokenizer = FastLanguageModel.from_pretrained(model_name=MODEL, max_seq_length=LONGEST, dtype=None, load_in_4bit=True)
+model, tokenizer = FastLanguageModel.from_pretrained(model_name=MODEL, max_seq_length=TRY[0], dtype=None, load_in_4bit=True)
 tokenizer = get_chat_template(tokenizer, chat_template="qwen-2.5")
 model = FastLanguageModel.get_peft_model(
     model, r=16, lora_alpha=16, lora_dropout=0, bias="none",
     target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
     use_gradient_checkpointing="unsloth", random_state=3407)"""),
-("code", """#@title 4. Choose the lessons that fit whole
+("code", """#@title 4. Find how long a lesson can be, then choose the lessons
+import gc
+from datasets import Dataset
+from transformers import DataCollatorForSeq2Seq
+from trl import SFTConfig, SFTTrainer
+
 as_text = lambda talk: tokenizer.apply_chat_template(talk, tokenize=False, add_generation_prompt=False).rstrip("\\n")
 count = lambda talk: len(tokenizer(as_text(talk), add_special_tokens=False)["input_ids"])
-kept, left_out = helpers.choose_lessons(count, LONGEST)
+everything, _ = helpers.choose_lessons(count, 10**9)
+
+def make_trainer(lessons, longest, **settings):
+    trainer = SFTTrainer(
+        model=model, processing_class=tokenizer, train_dataset=Dataset.from_list([{"text": as_text(x["conversations"])} for x in lessons]),
+        data_collator=DataCollatorForSeq2Seq(tokenizer=tokenizer),
+        args=SFTConfig(
+            dataset_text_field="text", packing=False,
+            max_length=longest,       # without this line the usual limit is 1,024 tokens
+            per_device_train_batch_size=1, optim="adamw_8bit", weight_decay=0.001, lr_scheduler_type="linear", seed=3407, report_to="none", **settings))
+    return train_on_responses_only(trainer, instruction_part="<|im_start|>user\\n", response_part="<|im_start|>assistant\\n")   # he learns from the answers only
+
+def fits(longest):
+    \"\"\"One real step on the longest lesson of that length. The learning rate is 0, so nothing is learned from it.\"\"\"
+    lesson = max((x for x in everything if x["tokens"] <= longest), key=lambda x: x["tokens"])
+    torch.cuda.reset_peak_memory_stats()
+    try:
+        FastLanguageModel.for_training(model)
+        make_trainer([lesson], longest, learning_rate=0.0, max_steps=1, save_strategy="no", output_dir="/tmp/measure").train()
+        used = torch.cuda.max_memory_allocated() / torch.cuda.get_device_properties(0).total_memory
+        good = used < 0.9             # leave some room, for memory grows untidy in a long run
+    except torch.OutOfMemoryError:
+        used, good = 1, False
+    model.zero_grad(set_to_none=True)
+    print(f"Lessons of {lesson['tokens']} tokens: {used:.0%} of the memory.", "They fit." if good else "Too much.")
+    return good
+
+chosen = PLACE / "longest.json"       # kept, so that an interrupted run goes on with the same lessons
+if chosen.exists():
+    LONGEST = json.loads(chosen.read_text())
+elif any((PLACE / "saved_points").glob("checkpoint-*")) or (PLACE / "vitruvius_lora").exists():
+    LONGEST = 4096                    # begun before this box could measure
+else:
+    for LONGEST in TRY:
+        good = fits(LONGEST)
+        gc.collect(); torch.cuda.empty_cache()
+        if good: break
+    else: raise SystemExit("Even the shortest length does not fit. Choose Runtime, Restart session and run all.")
+    chosen.write_text(json.dumps(LONGEST))
+print("Longest lesson:", LONGEST, "tokens")
+
+kept = [x for x in everything if x["tokens"] <= LONGEST]
+left_out = [x for x in everything if x["tokens"] > LONGEST]
 print(len(left_out), "lessons are too long and are left out whole.")
 kept, aside = helpers.balance(kept, AT_MOST, TWICE)
 lessons_table = helpers.table(kept, left_out + aside).replace("Too long", "Not used")
@@ -101,10 +148,6 @@ if not (PLACE / "before.jsonl").exists() and finished: raise SystemExit("before.
 sit_exam("before.jsonl")          # the training layers still do nothing, so this is the model as it came
 print(helpers.marks(PLACE / "before.jsonl").splitlines()[-1])"""),
 ("code", """#@title 6. Train (the long part; a bar shows the time that is left)
-from datasets import Dataset
-from transformers import DataCollatorForSeq2Seq
-from trl import SFTConfig, SFTTrainer
-
 if finished:
     print("Already trained. The saved result is loaded.")
     from safetensors.torch import load_file
@@ -112,19 +155,9 @@ if finished:
     set_peft_model_state_dict(model, load_file(PLACE / "vitruvius_lora" / "adapter_model.safetensors"))
 else:
     FastLanguageModel.for_training(model)
-    dataset = Dataset.from_list([{"text": as_text(x["conversations"])} for x in kept])
-    trainer = SFTTrainer(
-        model=model, processing_class=tokenizer, train_dataset=dataset,
-        data_collator=DataCollatorForSeq2Seq(tokenizer=tokenizer),
-        args=SFTConfig(
-            dataset_text_field="text", packing=False,
-            max_length=LONGEST,       # without this line the usual limit is 1,024 tokens
-            per_device_train_batch_size=1, gradient_accumulation_steps=8, num_train_epochs=TIMES, warmup_steps=5,
-            learning_rate=2e-4, optim="adamw_8bit", weight_decay=0.001, lr_scheduler_type="linear", seed=3407,
-            logging_steps=5, save_strategy="steps", save_steps=SAVE_EVERY, save_total_limit=2,
-            output_dir=str(PLACE / "saved_points"), report_to="none"))
-    trainer = train_on_responses_only(trainer, instruction_part="<|im_start|>user\\n", response_part="<|im_start|>assistant\\n")
-
+    trainer = make_trainer(
+        kept, LONGEST, learning_rate=2e-4, num_train_epochs=TIMES, gradient_accumulation_steps=8, warmup_steps=5, logging_steps=5,
+        save_strategy="steps", save_steps=SAVE_EVERY, save_total_limit=2, output_dir=str(PLACE / "saved_points"))
     # Nothing may be cut: every lesson must still have its full length and its closing mark.
     end = tokenizer.convert_tokens_to_ids("<|im_end|>")
     sizes = sorted(len(row) for row in trainer.train_dataset["input_ids"])
@@ -133,7 +166,12 @@ else:
         raise SystemExit("Some lessons were cut or lost. Stopped before training.")
     print(f"{len(sizes)} lessons, all whole. The longest has {sizes[-1]} tokens.")
 
-    trainer.train(resume_from_checkpoint=helpers.last_saved_point(PLACE / "saved_points"))
+    try:
+        trainer.train(resume_from_checkpoint=helpers.last_saved_point(PLACE / "saved_points"))
+    except torch.OutOfMemoryError:
+        shorter = [n for n in TRY if n < LONGEST]
+        if shorter: chosen.write_text(json.dumps(shorter[0]))
+        raise SystemExit("The memory ran full. Shorter lessons will be used now. Choose Runtime, Restart session and run all: it goes on from the last saved point.")
     losses = [x["loss"] for x in trainer.state.log_history if "loss" in x]
     (PLACE / "losses.json").write_text(json.dumps(losses))
     model.save_pretrained(str(PLACE / "vitruvius_lora"))
