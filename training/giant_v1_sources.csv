@@ -1,73 +1,249 @@
 line,kind,map
-1,drawing,The Frozen Volga
-2,drawing,The Severn
-3,more layouts,giant 6
-4,more layouts,giant 5
-5,drawing,The Fens
-6,drawing,Zama
-7,drawing,Black Pines
-8,drawing,The Yellow River
-9,drawing,The Fjord
-10,drawing,The Iron Gate
-11,drawing,The Bamboo End
-12,layouts,giant 9
-13,more layouts,giant 9
-14,drawing,Skerries
-15,drawing,The Frozen Lake
-16,more layouts,giant 7
-17,drawing,The Causeway
-18,drawing,The Crossroads
-19,drawing,The Old Road
-20,drawing,The Brown River
-21,layouts,giant 2
-22,drawing,The Moving Sands
-23,drawing,Broken Woods
-24,drawing,The Danube
-25,drawing,The Oasis Road
-26,drawing,The Temple Clearing
-27,drawing,Four Ponds
-28,drawing,The Salt Lake
-29,drawing,The Saddle
-30,drawing,The Gates of Capua
-31,drawing,The High Falls
-32,drawing,The Thorn Ring
-33,drawing,Lake Trasimene
-34,drawing,The Moat
-35,drawing,The Inland Sea
-36,more layouts,giant 2
-37,more layouts,giant 1
-38,drawing,The Nile
-39,layouts,giant 8
-40,layouts,giant 4
-41,layouts,giant 6
-42,drawing,The Ice Bridge
-43,drawing,The Longship Coast
-44,more layouts,giant 8
-45,drawing,The River Bend
-46,drawing,The Drowned Forest
-47,more layouts,giant 4
-48,drawing,Cannae
-49,drawing,Stepping Stones
-50,drawing,Green Walls
-51,drawing,Plain Grass
-52,drawing,The Ticinus
-53,layouts,giant 7
-54,drawing,The White Cliffs
-55,drawing,Two Oases
-56,drawing,The Green Heart
-57,drawing,Twin Isles
-58,drawing,The Strait
-59,drawing,The Channel
-60,drawing,The Dry Stream
-61,drawing,The Long Hill
-62,drawing,The Mekong Delta
-63,drawing,Two Rivers
-64,more layouts,giant 3
-65,drawing,The Double Wall
-66,drawing,The Lagoon
-67,layouts,giant 3
-68,drawing,The Greenwood
-69,layouts,giant 1
-70,drawing,The High Pass
-71,layouts,giant 5
-72,drawing,The Scottish Border
+1,drawing,The Sandbar
+2,drawing,Black Pines
+3,drawing,The Salt Lake
+4,plan,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM_Map_Pack_v2.rms (CM_TEAM_ISLANDS)
+5,layouts,giant 1
+6,drawing,The Oracle
+7,drawing,The Salt Caravans
+8,drawing,The Bend of the Niger
+9,drawing,The Last Bridge
+10,compass,The Straight Way
+11,compass,The Pair
+12,drawing,The Watering Place
+13,layouts,giant 8
+14,drawing,The Severn
+15,more layouts,giant 11
+16,more layouts,giant 16
+17,drawing,The Four Provinces
+18,compass,The Drawn Sword
+19,compass,The Shepherd's Hill
+20,layouts,giant 20
+21,drawing,The Iron Gate
+22,drawing,The Horns
+23,layouts,giant 15
+24,plan,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM_Map_Pack_v2.rms (CM_SCANDINAVIA)
+25,compass,The Deep Arm
+26,drawing,Spring Flood
+27,compass,The King's Wood
+28,plan,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC_Map_Pack_v4.rms (TEAM_CONTINENTS)
+29,drawing,The Mekong Delta
+30,drawing,Marcus Aurelius
+31,drawing,The Snail
+32,drawing,Lake Trasimene
+33,plan,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC_Map_Pack_v4.rms (TRIBAL_WARS)
+34,plan,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Turk Map Pack.rms (TURK_OASIS)
+35,plan,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC_Map_Pack_v4.rms (TEAM_MIGRATION)
+36,drawing,The Longship Coast
+37,plan,Reference/aoc-reference-data-master/data/rms/ecl/ECL_Americas_Map_Pack.rms (ECL_AMERICAS_MAP_PACKRMS_ECL_GOLD_RUSHRMS)
+38,drawing,Skerries
+39,compass,Land's End
+40,drawing,The Green Bar
+41,plan,Reference/aoc-reference-data-master/data/rms/ecl/DA_Map_Pack.rms (DA_MAP_PACKRMS_ECL_CARIBBEANRMS)
+42,drawing,Twin Isles
+43,drawing,The Hourglass
+44,drawing,Augustus
+45,more layouts,giant 2
+46,plan,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Turk Map Pack.rms (TURK_ATACAMA)
+47,drawing,The Ice Bridge
+48,plan,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Water Map Pack.rms (ISLANDS_)
+49,drawing,The Crossroads
+50,layouts,giant 12
+51,plan,Reference/aoc-reference-data-master/data/rms/ecl/ECL_Americas_Map_Pack.rms (ECL_AMERICAS_MAP_PACKRMS_ECL_MESASRMS)
+52,drawing,Market Day
+53,compass,The Fishers' Side
+54,compass,The Broken Hedge
+55,drawing,The White Waste
+56,drawing,The Three Gates
+57,plan,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC_Map_Pack_v4.rms (SHORELANDS)
+58,drawing,The Frozen Ford
+59,compass,The Last Harbour
+60,compass,The Sisters
+61,drawing,The Oasis Road
+62,plan,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Water Map Pack.rms (GREATLAKE)
+63,drawing,The Double Wall
+64,layouts,giant 3
+65,plan,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM_Map_Pack_v2.rms (CM_SEIZE_THE_HUMP)
+66,more layouts,giant 7
+67,drawing,Trajan
+68,plan,Reference/aoc-reference-data-master/data/rms/ecl/DA_Map_Pack.rms (DA_MAP_PACKRMS_ECL_TEAM_ISLANDSRMS)
+69,plan,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY_Map_Pack_v5.rms (SY_HIDEOUT)
+70,more layouts,giant 19
+71,compass,The Post Road
+72,layouts,giant 4
+73,plan,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY_Map_Pack_v5.rms (SY_DESERTFOX)
+74,compass,The Second River
+75,compass,The Gull's Corner
+76,drawing,The Rope Bridge
+77,drawing,Deep Winter
+78,compass,The Cut
+79,drawing,The Terraces
+80,drawing,The Causeway
+81,drawing,The Drowned Forest
+82,drawing,The Sea of Grass
+83,drawing,The Hot Gates
+84,compass,The Long Ditch
+85,compass,The Old Border
+86,compass,The Date Palms
+87,drawing,The Mirror Pond
+88,more layouts,giant 3
+89,drawing,The Harbour of Acre
+90,drawing,The Old Road
+91,layouts,giant 18
+92,drawing,The Inland Sea
+93,compass,The Corner Sea
+94,plan,Reference/aoc-reference-data-master/data/rms/nac1/NAC_Mappack.rms (NACELDORADO)
+95,drawing,The Chambers
+96,layouts,giant 17
+97,drawing,The Elven Wood
+98,drawing,The Jordan
+99,plan,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SLU_Map_Pack_v2.rms (LR_BIGFOOT)
+100,plan,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Turk Map Pack.rms (TURK_GHOSTLAKE)
+101,compass,The Watchman
+102,drawing,The Dry Stream
+103,more layouts,giant 15
+104,layouts,giant 6
+105,drawing,The Greenwood
+106,layouts,giant 16
+107,compass,The Stopped Wall
+108,compass,The Side Wood
+109,plan,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY_Map_Pack_v5.rms (SY_DRY_ARABIA)
+110,drawing,The Temple Clearing
+111,layouts,giant 19
+112,layouts,giant 11
+113,drawing,Green Walls
+114,compass,The Long Bay
+115,drawing,The Cyclades
+116,drawing,Broken Woods
+117,drawing,Claudius
+118,compass,The Charcoal Wood
+119,plan,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SLU_Map_Pack_v2.rms (SY_SEIZE_THE_HUMP)
+120,compass,The Half Belt
+121,drawing,The Bamboo Gate
+122,drawing,The Blue Lake
+123,drawing,The Vale of Sparta
+124,compass,Twin Lakes
+125,plan,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC_Map_Pack_v4.rms (TEAM_ISLANDS_)
+126,compass,The Ship Road
+127,drawing,The Autumn Ring
+128,compass,The Legion's Road
+129,drawing,The Thicket
+130,drawing,The High Falls
+131,drawing,The Ticinus
+132,drawing,The Yellow River
+133,drawing,The Frozen Lake
+134,plan,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM_Map_Pack_v2.rms (CM_ARABIA)
+135,drawing,The Long Hill
+136,drawing,The Brown River
+137,drawing,Two Rivers
+138,more layouts,giant 12
+139,more layouts,giant 5
+140,drawing,The Fjord
+141,drawing,The Dust Bowl
+142,drawing,The Two Horns
+143,drawing,Late Autumn
+144,plan,Reference/aoc-reference-data-master/data/rms/ecl/ECL_Americas_Map_Pack.rms (ECL_AMERICAS_MAP_PACKRMS_ECL_CARIBBEANRMS)
+145,compass,The Salt Wind
+146,plan,Reference/aoc-reference-data-master/data/rms/ecl/DA_Map_Pack.rms (DA_MAP_PACKRMS_ECL_STEPPERMS)
+147,drawing,The Flat Green
+148,drawing,The Green Heart
+149,compass,The Long Beach
+150,drawing,The White Cliffs
+151,drawing,Zama
+152,drawing,The Acacia Belt
+153,drawing,The Dark Gate
+154,plan,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SLU_Map_Pack_v2.rms (LR_SAND_MAZE)
+155,compass,The Resting Place
+156,drawing,The Gulf
+157,compass,The Lone Hill
+158,drawing,The Lost City
+159,more layouts,giant 17
+160,drawing,The Windward Chain
+161,plan,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY_Map_Pack_v5.rms (SY_CLIFFY_ARENA)
+162,more layouts,giant 1
+163,drawing,The Granite Domes
+164,more layouts,giant 4
+165,drawing,The Isthmus
+166,drawing,The Moat
+167,more layouts,giant 18
+168,drawing,The Long Stair
+169,plan,Reference/aoc-reference-data-master/data/rms/ecl/ECL_Americas_Map_Pack.rms (ECL_AMERICAS_MAP_PACKRMS_ECL_CENOTESRMS)
+170,drawing,Plain Grass
+171,plan,Reference/aoc-reference-data-master/data/rms/ecl/DA_Map_Pack.rms (DA_MAP_PACKRMS_ECL_MONGOLIARMS)
+172,drawing,Cannae
+173,plan,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC_Map_Pack_v4.rms (RESERVOIR)
+174,compass,The Forester's Line
+175,drawing,The Bamboo End
+176,layouts,giant 7
+177,drawing,The Pilgrim Road
+178,compass,The Old Fort
+179,more layouts,giant 6
+180,drawing,The Thorn Ring
+181,plan,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SLU_Map_Pack_v2.rms (LR_ATACAMA)
+182,drawing,The High Pass
+183,drawing,The Nile
+184,compass,The Two Eyes
+185,drawing,The Burnt Valley
+186,drawing,The Gates of Capua
+187,drawing,The Saddle
+188,drawing,The Dry Cistern
+189,drawing,The Strait
+190,drawing,The Olive Hills
+191,compass,The Oasis Side
+192,drawing,The Burial Mounds
+193,compass,The Dark Side
+194,compass,The Green Well
+195,compass,The Miller's Stream
+196,drawing,The Frozen Volga
+197,drawing,The Edge of the Desert
+198,drawing,The Fens
+199,drawing,Four Ponds
+200,more layouts,giant 9
+201,drawing,The River Bend
+202,compass,The Near Island
+203,drawing,The Moving Sands
+204,drawing,Two Oases
+205,drawing,Dead Man's Rocks
+206,drawing,The Atoll
+207,plan,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM_Map_Pack_v2.rms (CM_BALTIC)
+208,more layouts,giant 13
+209,compass,The Road Home
+210,plan,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Water Map Pack.rms (STARDOM)
+211,drawing,The Narrow Pass
+212,drawing,The Channel
+213,plan,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Turk Map Pack.rms (TURK_DUOPOLY)
+214,drawing,Hadrian
+215,drawing,The Dwarf Halls
+216,more layouts,giant 14
+217,layouts,giant 13
+218,compass,The Landing
+219,compass,The Ferry
+220,plan,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY_Map_Pack_v5.rms (SY_BOARDS_OF_CANADA)
+221,compass,The Low Shore
+222,plan,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY_Map_Pack_v5.rms (SY_ZERO)
+223,layouts,giant 2
+224,compass,The Side Door
+225,drawing,The Scottish Border
+226,layouts,giant 5
+227,drawing,Stepping Stones
+228,drawing,The Inland Strait
+229,drawing,Tiberius
+230,compass,The Sail in Sight
+231,plan,Reference/aoc-reference-data-master/data/rms/hc2/HC2_Mappack.rms (HC2_BAY)
+232,plan,Reference/aoc-reference-data-master/data/rms/hc2/HC2_Mappack.rms (HC2_HIDEOUT)
+233,drawing,The Hidden Bay
+234,layouts,giant 10
+235,more layouts,giant 20
+236,compass,The Straight River
+237,layouts,giant 14
+238,more layouts,giant 10
+239,drawing,The Khan's Road
+240,plan,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Water Map Pack.rms (CRATERLAKE)
+241,drawing,The Dead Marsh
+242,drawing,The Danube
+243,drawing,The High Lake
+244,layouts,giant 9
+245,drawing,The Lagoon
+246,drawing,High Summer
+247,compass,The Finger
+248,more layouts,giant 8

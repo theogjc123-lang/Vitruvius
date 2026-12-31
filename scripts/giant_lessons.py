@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / 'colab'), str(ROOT / 'scripts')]
 import drawing as D, giant as G, giant_wishes, library, plan_lessons as P, workshop as W
 
-SOIL = {'GRASS': 'grass', 'DIRT': 'dry earth', 'DESERT': 'desert', 'SNOW': 'snow', 'GRASS_SNOW': 'thin snow on grass', 'WATER': 'water'}
+SOIL = {'GRASS': 'grass', 'DIRT': 'dry earth', 'DESERT': 'desert', 'SNOW': 'snow', 'GRASS_SNOW': 'thin snow on grass', 'WATER': 'water', 'GRASS3': 'long grass', 'LEAVES': 'fallen leaves', 'DLC_SAVANNAH': 'savannah'}
 PACKS = [      # end of the file's name | the wish, by hand | what the names of its layouts begin with
  ('CM_Map_Pack_v2.rms', 'One map file for our tournament, with two dozen different lands in it.', 'CM_'),
  ('SLU_Map_Pack_v2.rms', 'We are a small league and want all our maps in one, so nobody knows what comes.', '(?:SY|LR|COT)_'),
@@ -18,8 +18,13 @@ PACKS = [      # end of the file's name | the wish, by hand | what the names of 
  ('WiC_Map_Pack_v4.rms', 'I want one map that can be anything: islands, forests, nomads, gold hills.', ''),
  ('HC2_Mappack.rms', 'Maps for a hidden cup. Eleven or so, all fair, all different.', 'HC2_'),
  ('SY_Map_Pack_v5.rms', 'As many layouts as you can fit, and please keep every one playable.', 'SY_'),
- ('Water Map Pack.rms', 'All the water you have, in one file.', '')]
-TAKE = {'lands': 7, 'heights': 4, 'forests': 5, 'ground': 5, 'far': 5, 'near': 4, 'wild': 5}
+ ('Water Map Pack.rms', 'All the water you have, in one file.', ''),
+ ('WiC Contest Map Pack v1.0.rms', 'We held a contest for the best map. Put all the entries into one.', ''),
+ ('ECL_Americas_Map_Pack.rms', 'The two Americas in one map: deserts, jungles, gold, cenotes.', r'ECL_AMERICAS_MAP_PACKRMS_ECL_'),
+ ('ECL_Map_Pack.rms', 'A whole league season in a single file, please. Open maps, closed maps, water, everything.', r'ECL_MAP_PACKRMS_ECL_'),
+ ('DA_Map_Pack.rms', 'Every kind of land in one map, and gold in different places each time.', r'DA_MAP_PACKRMS_ECL_'),
+ ('NAC_Mappack.rms', 'Eleven good maps for a national championship, behind one name.', 'NAC')]
+TAKE = {'lands': 24, 'heights': 12, 'forests': 18, 'ground': 18, 'far': 18, 'near': 10, 'wild': 16, 'roads': 6}
 
 
 def lot(text):
@@ -31,13 +36,19 @@ def lot(text):
 
 def pack_layouts():
     """[(file, layout, its wish, its name, parts)]"""
-    out, files = [], {str(f.relative_to(ROOT)): f for top in ('rms', 'Reference') for f in sorted((ROOT / top).rglob('*.rms'))}
-    for ends, wish, prefix in PACKS:
-        name = next(n for n in files if n.endswith('/' + ends)); text = files[name].read_text(encoding='utf-8', errors='replace'); (a, b), labels = lot(text)
+    from concurrent.futures import ProcessPoolExecutor
+    files = {str(f.relative_to(ROOT)): f for top in ('rms', 'Reference') for f in sorted((ROOT / top).rglob('*.rms'))}
+    with ProcessPoolExecutor(4) as pool: return [x for got in pool.map(one_pack, [(pack, files) for pack in PACKS]) for x in got]
+
+
+def one_pack(task):
+    ((ends, wish, prefix), files), out = task, []
+    for name in [next(n for n in files if n.endswith('/' + ends))]:
+        text = files[name].read_text(encoding='utf-8', errors='replace'); (a, b), labels = lot(text)
         for label in labels:
             try: p = P.parts(text[:a] + f'#define {label}\n' + text[b:], random.Random(name + label))
             except IndexError: continue
-            title = re.sub(rf'^{prefix}|_?(?:V\d+)?_?$', '', label).strip('_').replace('_', ' ').title()
+            title = re.sub(rf'^{prefix}|_?(?:V\d+)?(?:_?(?:RMS|WIC))?_?$', '', label).strip('_').replace('_', ' ').title()
             if 'lands' in p and len(p) > 4: out.append((name, label, wish, title, p))
     return out
 
@@ -72,6 +83,9 @@ def build():
             if not bad or done == 2: continue
             wrong, found = bad[(i + done) % len(bad)]; done += 1
             mending.append((name, 'drawing', talk(drawing_talk(wish, name, looks, ground, drawing), f'```draw\n{wrong}\n```', G.send_back(found), f'```draw\n{drawing}\n```')))
+    for wish, name, looks, ground, drawing in giant_wishes.turned():
+        assert not D.faults(drawing, ground, name), name
+        lists.append((name, 'compass', talk(drawing_talk(wish, name, looks, ground, drawing), f'```draw\n{drawing}\n```')))
     old = ''.join((ROOT / f'training/{f}.jsonl').read_text(encoding='utf-8') for f in ('part_v1', 'mending_v3')); had = {P.squeeze(b[1]) for l in old.splitlines() for t in json.loads(l)['contents'][-1:] for b in W.BLOCK.finditer(t['parts'][0]['text'])}
     exam = [{P.squeeze(b[1]) for b in W.BLOCK.finditer(t['model_answer'])} for t in map(json.loads, (ROOT / 'exam/workshop.jsonl').read_text(encoding='utf-8').splitlines()) if t['kind'] == 'part']
     parts, count, seen, per = [], {}, set(), {}
@@ -79,12 +93,19 @@ def build():
     for name, label, wish, title, p in layouts:
         for n, job in sorted(enumerate(W.JOBS, 1), key=lambda x: count.get(x[1][0], 0) - TAKE.get(x[1][0], 0)):
             key = job[0]
-            if key not in p or count.get(key, 0) >= TAKE.get(key, 0) or per.get(label, 0) == 2 or per.get(name, 0) == 8: continue
+            if key not in p or count.get(key, 0) >= TAKE.get(key, 0) or per.get(label, 0) == 2 or per.get(name, 0) == 16: continue
             code, line, before = p[key]; blocks = {P.squeeze(b[1]) for b in W.BLOCK.finditer(code)}; shape = re.sub(r'\d+', '', line)
             here = f"{wish}\nThis layout is {title}: {p['lands'][1]}"; plan = P.plan_of(p, title)
             if not blocks or len(blocks & had) * 2 > len(blocks) or any(len(blocks & e) * 2 > len(blocks) for e in exam) or shape in seen or len(code) > 3500 or W.part_faults(job, code, before, plan): continue
             seen.add(shape); had |= blocks; count[key] = count.get(key, 0) + 1; per[label] = per.get(label, 0) + 1; per[name] = per.get(name, 0) + 1
             parts.append((f'{name} ({label})', key, talk(P.question(n, job, here, plan, before, code), f'```rms\n{code}\n```')))
+    shapes, plans = set(), {}
+    for name, label, wish, title, p in layouts:                 # from one layout to its whole plan
+        shape = re.sub(r'\d+', '', p['lands'][1])
+        if len(p) < 7 or shape in shapes or plans.get(name, 0) == 6 or sum(plans.values()) == 40: continue
+        shapes.add(shape); plans[name] = plans.get(name, 0) + 1; ask = []
+        W.make_plan(lambda m: ask.append(m[-1]['content']) or '', f"{wish}\nThis layout is {title}: {p['lands'][1]}")
+        lists.append((f'{name} ({label})', 'plan', talk(ask[0], W.show_plan(P.plan_of(p, f'{title}, one land among many')))))
     for file, rows in (('giant_v1', lists), ('part_v2', parts), ('mending_v4', mending)):
         rng.shuffle(rows)
         (ROOT / f'training/{file}.jsonl').write_text(''.join(json.dumps(t, ensure_ascii=False) + '\n' for *_, t in rows), encoding='utf-8')

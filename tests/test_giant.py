@@ -78,11 +78,20 @@ class Giant(unittest.TestCase):
 
 class Lessons(unittest.TestCase):
     def test_drawings(self):
-        rows = {n: (g, d) for _, ls in giant_wishes.giants() for n, _, g, d in ls}; self.assertEqual(len(rows), 54); taught = [t for t in talks('giant_v1') if t[1].startswith('```draw')]; self.assertEqual(len(taught), 54)
+        rows = {n: (g, d) for _, ls in giant_wishes.giants() for n, _, g, d in ls} | {n: (g, d) for _, n, _, g, d in giant_wishes.turned()}; self.assertEqual(len(rows), 168); taught = [t for t in talks('giant_v1') if t[1].startswith('```draw')]; self.assertEqual(len(taught), 168)
         for t in taught:
             name = re.search(r'This layout is ([^:]+):', t[0])[1]; ground, drawing = rows[name]; self.assertEqual(t[1], f'```draw\n{drawing}\n```'); self.assertEqual(D.faults(drawing, ground, name), [], name)
             shown = t[0].split('```draw\n')[1].split('\n```')[0]; self.assertNotEqual(shown, drawing)
         for q, wrong, back, right in talks('mending_v4'): self.assertIn('cannot draw', back); self.assertNotEqual(wrong, right)
+
+    def test_turning(self):
+        row = {n: (looks, d) for _, n, looks, _, d in giant_wishes.turned()}
+        self.assertIn('from the north corner to the south corner', row['The Old Border'][0]); self.assertTrue(row['The Old Border'][1].startswith('line WATER width 4 through 99 0, 49 50, 0 99'), row['The Old Border'][1])
+        self.assertIn('along the northeast side', row['The Salt Wind'][0]); self.assertIn('from northeast', row['The Salt Wind'][1])
+
+    def test_plans(self):
+        plans = [a for q, a in talks('giant_v1') if 'Plan a random map' in q]; self.assertEqual(len(plans), 40)
+        for a in plans: self.assertEqual(list(W.read_plan(a)), W.PLAN)
 
     def test_parts(self):
         exam = [json.loads(l) for l in (ROOT / 'exam/workshop.jsonl').read_text(encoding='utf-8').splitlines()]; answers = {re.sub(r'\s+', ' ', W.bare(t.get('model_answer', ''))) for t in exam}
