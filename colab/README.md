@@ -1,10 +1,11 @@
 # Training on Google Colab
 
-A phone is enough. There are six notebooks:
+A phone is enough. There are seven notebooks:
 
-- **[The fourth training run](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/fourth_run.ipynb)**: good sense. This is the next one to run.
+- **[The fifth training run](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/fifth_run.ipynb)**: the workshop. This is the next one to run.
+- **[The fourth training run](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/fourth_run.ipynb)**: good sense. He came out worse than the third (54 of 93), so the other notebooks pass him over.
 - [The third training run](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/third_run.ipynb): done on 30 December 2026. 64 of 93.
-- **[Talk with Vitruvius, his library open](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/vitruvius.ipynb)**: uses the newest trained Vitruvius in your Drive. Nothing is trained.
+- **[Talk with Vitruvius, his library open](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/vitruvius.ipynb)**: uses the best trained Vitruvius in your Drive. Nothing is trained.
 - **[The workshop](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/workshop.ipynb)**: he builds a long map in ten parts, from a plan that you can change. Nothing is trained.
 - [The second training run](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/second_run.ipynb): done on 30 December 2026.
 - [Put him on Hugging Face](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/publish.ipynb): copies the trained Vitruvius there, in public. It needs no GPU.
@@ -51,6 +52,13 @@ The trained Vitruvius then sat the same exam with his library: facts 17 of 23, r
 ## How the workshop builds a long map
 
 `colab/workshop.py` holds the plan and the finished parts, so that he need only write one part at a time. For each part he sees the plan, the ground and the land numbers that already exist, the words of that section, and pieces of real maps. The checker reads each part, and also holds it against the plan: islands need water beneath them, "4 sheep" must be four, far gold must be far. What he does not mend in two tries is taken out, or replaced by a plain spare part, and `report.md` says so. Nobody but the game can say whether the map is good.
+
+## What the fifth run changes
+
+- **He learns the workshop** (`plan_v1`, `part_v1`, `mending_v3`), with fewer of the old lessons and none of the "good sense" ones (`sense_v1`, `sense_v2`, `mending_v2`). Every lesson is read twice, at half the old pace.
+- **Two exams.** The old one, and `exam/workshop.jsonl`. He sits both at half and at full strength; the untrained one and Tertius sit the workshop's too.
+- **A crown must be earned.** Only if he earns more than 67 of 93 and beats both others in the workshop is he saved in `fifth_run/vitruvius_lora`, at the strength that won, where the other notebooks look for him. What he learned stays in `fifth_run/full_strength` in any case.
+- **The chosen lessons are kept in Drive**, so that changes here cannot disturb a run that has begun.
 
 ## What the fourth run changes
 

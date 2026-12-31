@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / 'colab'), str(ROOT / 'scripts')]
-import class_notes, library, plan_lessons as P, workshop as W, workshop_exam
+import class_notes, library, make_notebook, make_fifth_notebook as fifth, plan_lessons as P, workshop as W, workshop_exam
 
 read = lambda name: [[t['parts'][0]['text'] for t in json.loads(l)['contents']] for l in (ROOT / f'training/{name}.jsonl').read_text(encoding='utf-8').splitlines()]
 origin = lambda name: [r['map'] for r in csv.DictReader(open(ROOT / f'training/{name}_sources.csv', encoding='utf-8'))]
@@ -77,6 +77,13 @@ class PlanLessons(unittest.TestCase):
         self.assertEqual(workshop_exam.mark([], lines.append)[0], 0)
         t = next(t for t in tasks if t['kind'] == 'plan'); sample = W.SAMPLES[list(W.SAMPLES)[W.nearest_sample(t['wish'])]]
         self.assertEqual(workshop_exam.grade(t, W.show_plan(sample))[0], 1); self.assertEqual(workshop_exam.grade(t, W.show_plan({k: v + ' and more' for k, v in sample.items()}))[0], 2)
+
+    def test_the_fifth_notebook(self):
+        self.assertEqual(json.loads((ROOT / 'colab/fifth_run.ipynb').read_text(encoding='utf-8')), make_notebook.notebook(fifth.CELLS))
+        for kind, text in fifth.CELLS:
+            if kind == 'code' and '%%capture' not in text: compile(text.replace('!git', 'pass #'), 'cell', 'exec')
+        files = {f.stem for f in (ROOT / 'training').glob('*.jsonl')}; self.assertLessEqual(set(fifth.AT_MOST), files)
+        self.assertFalse(set(fifth.AT_MOST) & {'plan_v1', 'part_v1', 'mending_v3'})
 
     def test_they_go_without_notes(self):
         lesson = {'file': 'part_v1', 'conversations': [{'role': 'system', 'content': 's'}, {'role': 'user', 'content': 'q'}, {'role': 'assistant', 'content': 'a'}]}

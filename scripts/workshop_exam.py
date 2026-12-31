@@ -49,6 +49,24 @@ def mark(answers, say=print):
     say(f'Total: {sum(got.values())} of {sum(most.values())}'); return sum(got.values()), sum(most.values())
 
 
+def report(sets):
+    """(table of marks, every answer) for [(name, file of answers)]; files that are not there are passed over."""
+    given = {n: {r['id']: r['answer'] for r in map(json.loads, Path(f).read_text(encoding='utf-8').splitlines())} for n, f in sets if Path(f).exists()}
+    lines, totals = {}, {}
+    for n, answers in given.items():
+        said = []; totals[n] = mark([{'id': i, 'answer': a} for i, a in answers.items()], said.append)
+        lines[n] = dict(s.split(': ', 1) for s in said if not s.startswith('  '))
+    kinds = list(next(iter(lines.values())))
+    out = ['| | ' + ' | '.join(given) + ' |', '|---' * (len(given) + 1) + '|'] + [f'| {k} | ' + ' | '.join(lines[n][k] for n in given) + ' |' for k in kinds]
+    every = []
+    for t in tasks():
+        every += [f"### {t['id']}", '', '> ' + (t['wish'] if t['kind'] == 'plan' else 'The plan says: ' + t['plan'][W.JOBS[t['part'] - 1][2]]), '']
+        for n in given:
+            a = given[n].get(t['id'], '(not asked)'); m, missed = grade(t, a)
+            every += [f'**{n}: {m} of 2.** ' + '; '.join(missed[:3]), '', a if t['kind'] == 'part' else '\n'.join('- ' + x for x in a.splitlines() if x.strip()), '']
+    return '\n'.join(out), '\n'.join(every), {n: totals[n][0] for n in given}
+
+
 if __name__ == '__main__':
     if sys.argv[1:] == ['model']: mark([{'id': t['id'], 'answer': f"```rms\n{t['model_answer']}\n```"} for t in tasks() if t['kind'] == 'part'])
     elif sys.argv[1:2] == ['mark']: mark([json.loads(l) for l in Path(sys.argv[2]).read_text(encoding='utf-8').splitlines()])

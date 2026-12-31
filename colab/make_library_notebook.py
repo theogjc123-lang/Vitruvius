@@ -17,7 +17,7 @@ If you would rather talk at once, take the tick out of box 4 first."""),
 INSTALL,
 ("code", """#@title 2. Find the trained Vitruvius and his library
 MODEL = "unsloth/Qwen2.5-Coder-7B-Instruct"
-RUN = "the newest"    # or the name of a folder in Drive, such as "second_run"
+RUN = "the best"    # or the name of a folder in Drive, such as "second_run"
 TRY = [12288]         # tokens he can hold at once: notes, conversation and answer together
 
 import json, os, sys
@@ -35,8 +35,8 @@ import helpers, library
 from google.colab import drive
 drive.mount("/content/drive")
 DRIVE = Path("/content/drive/MyDrive/Vitruvius")
-if RUN == "the newest":
-    RUN = next((r for r in ("fourth_run", "third_run", "second_run") if (DRIVE / r / "vitruvius_lora/adapter_model.safetensors").exists()), "second_run")
+if RUN == "the best":
+    RUN = next((r for r in ("fifth_run", "third_run", "fourth_run", "second_run") if (DRIVE / r / "vitruvius_lora/adapter_model.safetensors").exists()), "second_run")
 TRAINED = DRIVE / RUN / "vitruvius_lora"
 if not (TRAINED / "adapter_model.safetensors").exists():
     raise SystemExit(f"I do not find the trained Vitruvius in {TRAINED}. Is this the Google account you trained him with?")
@@ -82,7 +82,7 @@ if sit_the_exam:
     print()
     print(helpers.compare(PLACE / f"report_{library.VERSION}.md", "Vitruvius with his library",
         [("Untrained", DRIVE / "second_run/before.jsonl"), ("Second run, from memory", DRIVE / "second_run/after.jsonl"),
-         ("Second run, with his library", PLACE / "after_1.jsonl")] + ([("Third run, with his library", file)] if RUN != "second_run" else [])))
+         ("Second run, with his library", PLACE / "after_1.jsonl")] + ([(RUN.replace("_", " ").capitalize() + ", with his library", file)] if RUN != "second_run" else [])))
     print("The whole report, with every answer:", PLACE / f"report_{library.VERSION}.md")
 else: print("Left for another day.")"""),
 ("code", """#@title 5. Talk to him. Write, then press the round button on the left
