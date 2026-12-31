@@ -54,13 +54,19 @@ if outcome.unexpected_keys: raise SystemExit("What he learned does not fit this 
 FastLanguageModel.for_inference(model)
 print(len(learned), "pieces of learning are in place.")
 
-from transformers import TextStreamer
+from transformers import StoppingCriteria, StoppingCriteriaList, TextStreamer
+class InCircles(StoppingCriteria):          # he stops as soon as he begins to repeat himself
+    def __init__(self, start): self.start = start
+    def __call__(self, ids, scores, **kw):
+        if (ids.shape[1] - self.start) % 48: return False
+        said = tokenizer.decode(ids[0][self.start:], skip_special_tokens=True).strip()
+        return library.once(said) != said
 def ask(messages, most=1500, aloud=False):
     inputs = tokenizer.apply_chat_template(messages, tokenize=True, add_generation_prompt=True, return_tensors="pt", return_dict=True).to(model.device)
     room = TRY[0] - inputs["input_ids"].shape[1]
     if room < 200: return ""          # no room left for an answer
     with torch.no_grad():
-        out = model.generate(**inputs, max_new_tokens=min(most, room), do_sample=False, use_cache=True, pad_token_id=tokenizer.pad_token_id,
+        out = model.generate(**inputs, max_new_tokens=min(most, room), do_sample=False, use_cache=True, pad_token_id=tokenizer.pad_token_id, stopping_criteria=StoppingCriteriaList([InCircles(inputs["input_ids"].shape[1])]),
                              streamer=TextStreamer(tokenizer, skip_prompt=True, skip_special_tokens=True) if aloud else None)
     return tokenizer.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True).strip()"""),
 ("code", """#@title 4. The exam with the library open (once; it is saved as it goes)

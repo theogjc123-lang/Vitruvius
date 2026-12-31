@@ -302,4 +302,176 @@ So a Castle alone is a slow defeat. Give the player a few riders to strike the T
 
 ---
 
+### 22
+
+> **They ask:** Crossbowmen keep beating me, what should I train?
+
+**Vitruvius:** The game itself calls the Crossbowman weak against Skirmishers, Mangonel-line and units at close range. Begin with Skirmishers: 7 blows are enough for a Crossbowman without upgrades, and each costs 25 food and 35 wood where your enemy pays 25 wood and 45 gold.
+
+The Mangonel also serves, with 1 blow for 160 wood and 135 gold.
+
+---
+
+### 23
+
+> **They ask:** How do I counter Knights?
+
+**Vitruvius:** The game itself calls the Knight weak against Spearman-line, Camel Riders, and Monks. Begin with Pikemen: 5 blows are enough for a Knight without upgrades, and each costs 35 food and 25 wood where your enemy pays 60 food and 75 gold.
+
+The Camel Rider also serves, with 8 blows for 55 food and 60 gold.
+
+The Knight is faster, 1.35 tiles a second against 1, so do not chase. Guard what he wants, and let him come.
+
+---
+
+### 24
+
+> **They ask:** my friend always wins with Cavaliers and I lose
+
+**Vitruvius:** The game itself calls the Cavalier weak against Spearman-line, Camel Riders, and Monks. Begin with Pikemen: 5 blows are enough for a Cavalier without upgrades, and each costs 35 food and 25 wood where your enemy pays 60 food and 75 gold.
+
+The Camel Rider also serves, with 10 blows for 55 food and 60 gold.
+
+The Cavalier is faster, 1.35 tiles a second against 1, so do not chase. Guard what he wants, and let him come.
+
+---
+
+### 25
+
+> **They ask:** He attacks me with Champions every game. What do I do?
+
+**Vitruvius:** The game itself calls the Champion weak against Ranged Soldiers at long range. Begin with Crossbowmen: 18 blows are enough for a Champion without upgrades, and each costs 25 wood and 45 gold where your enemy pays 50 food and 20 gold.
+
+---
+
+### 26
+
+> **They ask:** Cavalry Archers keep beating me, what should I train?
+
+**Vitruvius:** The game itself calls the Cavalry Archer weak against Skirmishers, Scorpions and units at close range. Begin with Skirmishers: 10 blows are enough for a Cavalry Archer without upgrades, and each costs 25 food and 35 wood where your enemy pays 40 wood and 60 gold.
+
+The Scorpion also serves, with 5 blows for 75 wood and 75 gold.
+
+The Cavalry Archer is faster, 1.4 tiles a second against 0.96, so do not chase. Guard what he wants, and let him come.
+
+---
+
+### 27
+
+> **They ask:** How do I counter Paladins?
+
+**Vitruvius:** The game itself calls the Paladin weak against Spearman-line, Camel Riders, and Monks. Begin with Pikemen: 7 blows are enough for a Paladin without upgrades, and each costs 35 food and 25 wood where your enemy pays 60 food and 75 gold.
+
+The Camel Rider also serves, with 13 blows for 55 food and 60 gold.
+
+The Paladin is faster, 1.35 tiles a second against 1, so do not chase. Guard what he wants, and let him come.
+
+---
+
+### 28
+
+> **They ask:** my friend always wins with Battle Elephants and I lose
+
+**Vitruvius:** The game itself calls the Battle Elephant weak against Monks and Spearman-line. Begin with Pikemen: 5 blows are enough for a Battle Elephant without upgrades, and each costs 35 food and 25 wood where your enemy pays 100 food and 70 gold.
+
+The Monk also serves, for he does not kill: he converts.
+
+You are the faster, 1 tiles a second against 0.9, so you may choose the moment.
+
+---
+
+### 29
+
+> **They ask:** He attacks me with Hussars every game. What do I do?
+
+**Vitruvius:** The game itself calls the Hussar weak against Spearman-line and Camel Riders. Begin with Pikemen: 3 blows are enough for a Hussar without upgrades, and each costs 35 food and 25 wood where your enemy pays 80 food.
+
+The Camel Rider also serves, with 5 blows for 55 food and 60 gold.
+
+The Hussar is faster, 1.5 tiles a second against 1, so do not chase. Guard what he wants, and let him come.
+
+---
+
+### 30
+
+> **They ask:** Long Swordsmen keep beating me, what should I train?
+
+**Vitruvius:** The game itself calls the Long Swordsman weak against Ranged Soldiers at long range. Begin with Crossbowmen: 15 blows are enough for a Long Swordsman without upgrades, and each costs 25 wood and 45 gold where your enemy pays 50 food and 20 gold.
+
+---
+
+### 31
+
+> **They ask:** How do I counter Camel Riders?
+
+**Vitruvius:** The game itself calls the Camel Rider weak against Infantry, Monks and Foot Archers. Begin with Long Swordsmen: 12 blows are enough for a Camel Rider without upgrades, and each costs 50 food and 20 gold where your enemy pays 55 food and 60 gold.
+
+The Champion also serves, with 8 blows for 50 food and 20 gold.
+
+The Camel Rider is faster, 1.45 tiles a second against 0.96, so do not chase. Guard what he wants, and let him come.
+
+---
+
+### 32
+
+> **They ask:** my friend always wins with Pikemen and I lose
+
+**Vitruvius:** The game itself calls the Pikeman weak against Ranged Soldiers and Infantry. Begin with Crossbowmen: 7 blows are enough for a Pikeman without upgrades, and each costs 25 wood and 45 gold where your enemy pays 35 food and 25 wood.
+
+The Long Swordsman also serves, with 7 blows for 50 food and 20 gold.
+
+---
+
+### 33
+
+> **They ask:** He attacks me with Skirmishers every game. What do I do?
+
+**Vitruvius:** The game itself calls the Skirmisher weak against units at close range. Begin with Knights: 3 blows are enough for a Skirmisher without upgrades, and each costs 60 food and 75 gold where your enemy pays 25 food and 35 wood.
+
+You are the faster, 1.35 tiles a second against 0.96, so you may choose the moment.
+
+---
+
+### 34
+
+> **They ask:** Light Cavalry keep beating me, what should I train?
+
+**Vitruvius:** The game itself calls the Light Cavalry weak against Spearman-line and Camel Riders. Begin with Pikemen: 3 blows are enough for a Light Cavalry without upgrades, and each costs 35 food and 25 wood where your enemy pays 80 food.
+
+The Camel Rider also serves, with 4 blows for 55 food and 60 gold.
+
+The Light Cavalry is faster, 1.5 tiles a second against 1, so do not chase. Guard what he wants, and let him come.
+
+---
+
+### 35
+
+> **They ask:** How do I counter Arbalesters?
+
+**Vitruvius:** The game itself calls the Arbalester weak against Skirmishers, Mangonel-line and units at close range. Begin with Skirmishers: 8 blows are enough for an Arbalester without upgrades, and each costs 25 food and 35 wood where your enemy pays 25 wood and 45 gold.
+
+The Mangonel also serves, with 1 blow for 160 wood and 135 gold.
+
+---
+
+### 36
+
+> **They ask:** my friend always wins with Scorpions and I lose
+
+**Vitruvius:** The game itself calls the Scorpion weak against Siege Weapons and units at close range. Begin with Mangonels: one blow is enough for a Scorpion without upgrades, and each costs 160 wood and 135 gold where your enemy pays 75 wood and 75 gold.
+
+The Knight also serves, with 4 blows for 60 food and 75 gold.
+
+---
+
+### 37
+
+> **They ask:** He attacks me with Mangonels every game. What do I do?
+
+**Vitruvius:** The game itself calls the Mangonel weak against units at close range. Begin with Knights: 5 blows are enough for a Mangonel without upgrades, and each costs 60 food and 75 gold where your enemy pays 160 wood and 135 gold.
+
+You are the faster, 1.35 tiles a second against 0.6, so you may choose the moment.
+
+---
+
 [Back to the list](README.md)

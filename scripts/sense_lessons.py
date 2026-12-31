@@ -190,6 +190,24 @@ def judgement():
     ]
 
 
+def play():
+    """What to bring against what: the counters, prices and speeds are the ones that the library lays beside the question."""
+    asked = ['{X} keep beating me, what should I train?', 'How do I counter {X}?', 'my friend always wins with {X} and I lose', 'He attacks me with {X} every game. What do I do?']
+    out = []
+    for i, name in enumerate(('Crossbowman', 'Knight', 'Cavalier', 'Champion', 'Cavalry Archer', 'Paladin', 'Battle Elephant', 'Hussar', 'Long Swordsman', 'Camel Rider', 'Pikeman', 'Skirmisher', 'Light Cavalry', 'Arbalester', 'Scorpion', 'Mangonel')):
+        many = costs.plural(name); q = asked[i % len(asked)].format(X=many)
+        words, found = library.weak_against(name)
+        men = [f for f in found if f[1]]
+        if not men: continue
+        first, n = men[0]; other = [f for f in found if f[0] not in (first, 'Elite ' + first, 'Halberdier')][:1]
+        a = f"The game itself calls the {name} weak against {words}. Begin with {costs.plural(first)}: {'one blow is' if n == 1 else f'{n} blows are'} enough for {costs.an(name)} without upgrades, and each costs {price(first)} where your enemy pays {price(name)}."
+        if other: a += f"\n\nThe {other[0][0]} also serves" + (', for he does not kill: he converts.' if other[0][1] is None else f", with {other[0][1]} blow{'s' * (other[0][1] > 1)} for {price(other[0][0])}.")
+        u, v = T(first)['Speed'], T(name)['Speed']
+        a += f"\n\nThe {name} is faster, {v} tiles a second against {u}, so do not chase. Guard what he wants, and let him come." if v > u + .05 else f"\n\nYou are the faster, {u} tiles a second against {v}, so you may choose the moment." if u > v + .05 else ''
+        out.append([q, a])
+    print('play', len(out)); return out
+
+
 def write(name, talks):
     lines = [json.dumps({'contents': [{'role': ('user', 'model')[i % 2], 'parts': [{'text': t}]} for i, t in enumerate(talk)]}, ensure_ascii=False) for talk in talks]
     (ROOT / f'training/{name}.jsonl').write_text('\n'.join(lines) + '\n', encoding='utf-8')
@@ -197,5 +215,5 @@ def write(name, talks):
 
 
 if __name__ == '__main__':
-    write('sense_v1', judgement()); write('sense_v2', pasted(9) + accounts(30))
+    write('sense_v1', judgement() + play()); write('sense_v2', pasted(9) + accounts(30))
     write('mending_v2', mended(9))

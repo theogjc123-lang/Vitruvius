@@ -253,6 +253,43 @@ def portrait(n, kind, v):
     return f"{n}: {'; '.join(facts)}. Before technologies and civilization bonuses." + (f" The game says of it: {v['about']}" if v.get('about') else '')
 
 
+# the game's own words for what a unit is weak against -> units of that sort
+SORTS = {'Spearman-line': ('Pikeman', 'Halberdier'), 'Pikemen': ('Pikeman',), 'Camel Riders': ('Camel Rider',), 'Archery Units': ('Crossbowman',), 'Foot Archers': ('Crossbowman',), 'Ranged Soldiers': ('Crossbowman',),
+         'Skirmishers': ('Skirmisher', 'Elite Skirmisher'), 'Mangonel-line': ('Mangonel',), 'Scorpions': ('Scorpion',), 'Siege Weapons': ('Mangonel',), 'Monks': ('Monk',), 'Cavalry': ('Knight',), 'units at close range': ('Knight',),
+         'melee units': ('Knight',), 'Scout Cavalry-line': ('Light Cavalry',), 'Militia-line': ('Long Swordsman', 'Champion'), 'Infantry': ('Long Swordsman', 'Champion'), 'Gunners': ('Hand Cannoneer',), 'Eagle Warriors': ('Eagle Warrior',),
+         'Mounted Archers': ('Cavalry Archer',), 'Fire Ships': ('Fire Ship',), 'Galleys': ('Galley',), 'Galley-line': ('Galley', 'War Galley'), 'Hulk-line': (), 'Demolition Ships': ('Demolition Ship',), 'other units': ()}
+
+
+def weak_against(name):
+    """(the game's words, [(unit, blows for one, or None for a Monk, who converts)])"""
+    t = things()[name.lower()][2]
+    words = re.search(r'Weak vs\.? ([^.]*)', t.get('about', ''))
+    if not words: return '', []
+    found = []
+    for w in re.split(r', and |, | and ', words[1]):
+        for n in SORTS.get(w.replace(' at long range', '').strip(), ()):
+            v = things().get(n.lower())
+            if v and n != name and n not in [f[0] for f in found]: found.append((n, None if n == 'Monk' else -(-t['HP'] // damage(v[2], t))))
+    return words[1], found
+
+
+def counter_notes(question):
+    """For questions of play: what the game says a named unit is weak against, and what breaks a wall."""
+    out, civs = [], costs.D['civs']
+    targets = list(dict.fromkeys((n, k) for _, (n, k, v) in things_in(question) if k in ('units', 'buildings')))
+    if re.search(r'\bwalls?\b', FENCE.sub(' ', question), re.I) and not any('Wall' in n for n, _ in targets): targets.append(('Stone Wall', 'buildings'))
+    for name, kind in targets[:2]:
+        t = things()[name.lower()][2]
+        if kind == 'buildings':
+            common = [(n, v) for n, k, v in things().values() if k == 'units' and sum(v['ID'] in c['Unit'] for c in civs.values()) > len(civs) / 4]
+            best = sorted((-(-t['HP'] // damage(v, t)), n) for n, v in common if v.get('Attacks') and not any(a['Class'] == 16 for a in v['Armours']))[:7]
+            out.append(f"What breaks a {name} with the fewest blows, among units that many civilizations have: " + ', '.join(f'{n} {b}' for b, n in best) + '. Villagers and foot soldiers need hundreds.' * (best[0][0] < 30 and 'Wall' in name))
+            continue
+        words, found = weak_against(name)
+        if words: out.append(f"Advise this against the {name}, for the game says it is weak against {words}." + (' For example: ' + '; '.join(f"{n} ({'converts it' if b is None else f'{b} blows for one {name}'}, costs {costs.money({k: a for k, a in things()[n.lower()][2]['Cost'].items() if a})})" for n, b in found) + '.' if found else ''))
+    return out
+
+
 def civ_notes(question):
     """The bonuses of a civilization that is named, and what it lacks."""
     text, civs, out = FENCE.sub(' ', question), costs.D['civs'], []
@@ -411,7 +448,7 @@ def languages(question):
     return out
 
 
-PLAYS = re.compile(r"\b(beat|beating|counter|lose|losing|lost|wins?|too strong|too fast|attacks? me|attacking me|rush(?:es|ed)? me|defend against|kills? (?:me|my)|(?:his|her|their|enemy) (?:walls?|castles?|army|knights|archers|towers?))\b", re.I)
+PLAYS = re.compile(r"\b(beats?|beating|counters?|lose|losing|lost|wins?|too strong|too fast|attacks? me|attacking me|rush(?:es|ed)? me|defend against|kills? (?:me|my)|(?:his|her|their|enemy) (?:walls?|castles?|army|knights|archers|towers?))\b", re.I)
 WANTS_WORK = re.compile(r'\b(write|make|build|mend|fix|add|create|script|rule|function|code)\b', re.I)
 FORM = {
  'rms': 'Form of a map script: `<PLAYER_SETUP>`, `<LAND_GENERATION>`, `<ELEVATION_GENERATION>`, `<TERRAIN_GENERATION>`, `<CONNECTION_GENERATION>`, `<OBJECTS_GENERATION>`, in that order. Remarks are written `/* so */`; `//` is not a remark.',
@@ -433,17 +470,19 @@ def look_up(question, most_letters=7000, own=False):
         elif not is_real(w) and not re.search(rf'(?<![\w-]){re.escape(w)}\s*(=|\()', code):
             near = nearest(w, kind_of(w))
             out.append(f"`{w}`: NOT in our tables, which list every {LANGUAGE[kind_of(w)]} name we know. Say that you know of no such name." + (f" Real names that look like it: {', '.join(f'`{n}`' for n in near)}." if near else ''))
-    out += thing_notes(question) + rank_notes(question) + civ_notes(question) + number_notes(question)
+    play = not (code or WANTS_WORK.search(question) or languages(question)) and PLAYS.search(question)
+    advice = counter_notes(question) if play else []
+    if play: out += ['This is about playing the game, not about making something. Give advice in plain words, and no script.'] + advice
+    if not (advice and len(things_in(question)) < 2): out += thing_notes(question)      # else he copies the table and forgets the advice
+    out += rank_notes(question) + civ_notes(question) + number_notes(question)
     about = languages(question)
     broken = faults(question, asked=True) if code else []
     if broken: out.append('Our checker read the script in the question and found:\n' + '\n'.join('- ' + f for f in broken))
     work = WANTS_WORK.search(FENCE.sub(' ', question)) or code
     if work:
         for k in about: out.append(FORM[k] + ('' if k == 'rms' else ' ' + daily_bread(k)))
-    play = not (work or about) and PLAYS.search(question)
-    if play: out.append('This is about playing the game, not about making something. Give advice in plain words, and no script.')
     invented = any('NOT in our tables' in n for n in out)
-    lessons = [] if invented else [(s, k) for s, k in lesson_shelf().find(FENCE.sub(' ', question), 2, fits=lambda s: not (play and '```' in s) and (not code or re.search(r'```|create_\w+|\(defrule|\bxs[A-Z]', s)) and not (own and s.startswith(f'Asked: {question}\n')) and (not about or set(about) & set(languages(s)))) if k >= .5]
+    lessons = [] if invented or (play and any(n.startswith(('Advise', 'What breaks')) for n in out)) else [(s, k) for s, k in lesson_shelf().find(FENCE.sub(' ', question), 2, fits=lambda s: not (play and '```' in s) and (not code or re.search(r'```|create_\w+|\(defrule|\bxs[A-Z]', s)) and not (own and s.startswith(f'Asked: {question}\n')) and (not about or set(about) & set(languages(s)))) if k >= .5]
     for show, _ in lessons: out.append('From our lessons.\n' + show)
     if work or not out:
         for k in about or []:
@@ -609,12 +648,14 @@ def xs_sense(code, question=''):
     return out
 
 
-BOAST = re.compile(r"\bI(?:'ve| have)? (?:have )?(?:(?:already|also|just|personally|myself) )?(?:tested|tried|run|ran|playtested|played|watched|seen) (?:it|this|them|both|the (?:map|script|scenario|rule|file))\b[^.!?\n]*", re.I)
+BOAST = re.compile(r"\bI(?:'ve| have)? (?:have )?(?:(?:already|also|just|personally|myself) )?(?:tested|tried|run|ran|playtested|played|watched|seen) (?:it|this|them|both|(?:the|my|these|your) (?:maps?|scripts?|scenarios?|rules?|files?))\b[^.!?\n]*", re.I)
 NOT_SO = re.compile(r"\b(?:if|when|once|until|as though|as if|wish|not|never|cannot|before|say(?:ing)?|claim(?:ed)?|that)\b[^.!?\n]{0,30}$", re.I)
 
 
 def prose_sense(prose):
-    out = [f'you say "{m[0].strip()}", but you cannot run the game: say that you have only read it' for m in BOAST.finditer(prose) if not NOT_SO.search(prose[:m.start()][-60:]) and not re.search(r'\bnot (?:run|tested|tried)|through for|program|checker|with (?:our|the) check|in python', m[0], re.I)]
+    out = [f'you say "{m[0].strip()}", but you cannot run the game: say that you have only read it' for m in BOAST.finditer(prose) if not NOT_SO.search(prose[:m.start()][-60:]) and not re.search(r'\bnot (?:run|tested|tried)|through for|(?:our|the) (?:program|checker)|with (?:our|the) check|in python', m[0], re.I)]
+    said = [re.sub(r'\W+', ' ', s).strip().lower() for s in re.split(r'[.!?\n]+', prose)]
+    if any(said.count(s) >= 3 and len(s) > 25 for s in set(said)): out.append('you say the same sentence three times: say each thing once, and stop')
     if re.search(r"\bI(?: am|'m) not (?:a|an) (?:program|machine|AI|computer)\b(?! that)", prose): out.append('you say that you are not a program, but you are one')
     return out
 
@@ -673,15 +714,26 @@ def take_out(answer):
     return FENCE.sub(clean, answer), taken
 
 
+def once(answer):
+    """If he begins to go round in circles, his answer ends where the circle begins."""
+    seen, last, script = {}, 0, FENCE.sub(lambda m: '#' * len(m[0]), answer)
+    for m in re.finditer(r'[^.!?\n]+[.!?\n]*\s*', script):
+        s = re.sub(r'\W+', ' ', m[0]).strip().lower()
+        if len(s) <= 25: continue
+        seen.setdefault(s, []).append(m.start())
+        if len(seen[s]) == 3: return answer[:min(p[1] for p in seen.values() if len(p) > 1)].rstrip()
+    return answer
+
+
 def reply(ask, talk, question, tries=2):
     """talk is the conversation so far, without notes. He answers, the checkers read it, and he may mend it `tries` times."""
     notes = look_up(question)
     start = [{'role': 'system', 'content': SYSTEM}] + list(talk) + [{'role': 'user', 'content': with_notes(question, notes)}]
-    answer = ask(start); found = faults(answer, question)
+    answer = once(ask(start)); found = faults(answer, question)
     best, rounds = (len(found), answer, found), 0
     while found and rounds < tries:
         rounds += 1
-        answer = ask(start + [{'role': 'assistant', 'content': answer}, {'role': 'user', 'content': sent_back(found)}])
+        answer = once(ask(start + [{'role': 'assistant', 'content': answer}, {'role': 'user', 'content': sent_back(found)}]))
         found = faults(answer, question)
         if len(found) < best[0] and answer.strip(): best = (len(found), answer, found)
     answer, taken = take_out(best[1]) if best[2] else (best[1], [])
