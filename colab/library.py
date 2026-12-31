@@ -470,6 +470,22 @@ def sent_back(found):
     return f'Our checker read this and found:\n{listing}\n\nWrite the whole answer again with these faults mended. Do not mention the checker or the first attempt.'
 
 
+def take_out(answer):
+    """When he will not do it himself: remove from his map scripts the lines that stand in a block where they do nothing.
+    Returns the answer and the lines removed."""
+    taken = []
+    def clean(m):
+        if guess(m[1], m[2]) != 'rms': return m[0]
+        lines = m[2].split('\n')
+        wrong = {n: msg.split()[0].lower() for level, n, msg in check_rms.check(m[2]) if level == 'misplaced' and not msg.endswith(' in None')}
+        for n, word in wrong.items():
+            line = lines[n - 1].strip()
+            if line.lower().split()[:1] == [word] and not set(line) & set('{}*'):      # a line of its own, not one that opens a block
+                taken.append(line); lines[n - 1] = None
+        return m[0].replace(m[2], '\n'.join(l for l in lines if l is not None))
+    return FENCE.sub(clean, answer), taken
+
+
 def reply(ask, talk, question, tries=2):
     """talk is the conversation so far, without notes. He answers, the checkers read it, and he may mend it `tries` times."""
     notes = look_up(question)
@@ -481,7 +497,11 @@ def reply(ask, talk, question, tries=2):
         answer = ask(start + [{'role': 'assistant', 'content': answer}, {'role': 'user', 'content': sent_back(found)}])
         found = faults(answer, question)
         if len(found) < best[0] and answer.strip(): best = (len(found), answer, found)
-    return {'answer': best[1], 'faults': best[2], 'notes': notes, 'mended': rounds}
+    answer, taken = take_out(best[1]) if best[2] else (best[1], [])
+    left = faults(answer, question) if taken else best[2]
+    if taken and len(left) < best[0]: best = (len(left), answer, left)
+    else: taken = []
+    return {'answer': best[1], 'faults': best[2], 'notes': notes, 'mended': rounds, 'taken_out': taken}
 
 
 if __name__ == '__main__':

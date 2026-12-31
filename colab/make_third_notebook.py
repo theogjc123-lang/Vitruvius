@@ -87,6 +87,7 @@ try: got = library.reply(aloud, talk[-6:], question)       # he remembers the la
 except KeyboardInterrupt: raise SystemExit("\\nHe was stopped before he had finished. Press the button once to ask again.")
 talk += [{"role": "user", "content": question}, {"role": "assistant", "content": got["answer"]}]
 if got["mended"]: print("\\n--- His best answer: ---\\n\\n" + got["answer"])
+if got["taken_out"]: print("\\n---\\nOur checker took out lines that do nothing where he put them: " + "; ".join(got["taken_out"]))
 if got["faults"]: print("\\n---\\nOur checker still finds:\\n" + "\\n".join("- " + f for f in got["faults"]))
 with open(PLACE / "conversations.md", "a", encoding="utf-8") as f: f.write(f"**You:** {question}\\n\\n**Vitruvius:** {got['answer']}\\n\\n---\\n\\n")"""),
 ]
