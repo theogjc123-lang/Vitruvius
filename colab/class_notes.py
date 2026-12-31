@@ -4,7 +4,10 @@ import random, re
 import library
 
 FACTS = ("vitruvius_v1", "denials_v1")     # the numbers in their answers must stand in the notes
-LAST_ONLY = ("mending_v1", "mending_v2")                                          # the first answer is wrong on purpose and must not be learned
+LAST_ONLY = ("mending_v1", "mending_v2", "mending_v3")                                       # the first answer is wrong on purpose and must not be learned
+
+
+WORKSHOP = ("plan_v1", "part_v1", "mending_v3")     # the workshop asks these without notes, for its question holds all he needs
 
 
 def numbers(text):
@@ -19,6 +22,7 @@ def grounded(answer, seen):
 
 def lay_out(lesson):
     """The lesson with notes, or None if the notes and the answer do not agree. A lesson that is only talk stays as it is."""
+    if lesson["file"] in WORKSHOP: return {**lesson, "notes": 0}
     talk = [dict(t) for t in lesson["conversations"]]
     asked = 1 if lesson["file"] in LAST_ONLY else len(talk) - 2
     question, answer = talk[asked]["content"], talk[-1]["content"]

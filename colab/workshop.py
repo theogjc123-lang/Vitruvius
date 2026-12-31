@@ -159,7 +159,7 @@ def cut(answer, section, line=''):
         pieces = [p for p in re.split(r'(?=^[ \t]*<[A-Z_]+>)', code, flags=re.M) if re.match(rf'\s*<{section}>', p)]
         if not pieces and not re.search(rf'<{section}>', code): return ''
         code = '\n'.join(re.sub(rf'^\s*<{section}>[^\n]*\n?', '', p) for p in pieces)
-    code = re.sub(r'(\d),(?=\s+\d)', r'\1', code)                       # the game writes 50 50, not 50, 50
+    code = '\n'.join(l if '/*' in l else re.sub(r'(\d),(?=\s+\d)', r'\1', l) for l in code.split('\n'))                       # the game writes 50 50, not 50, 50
     if section == 'PLAYER_SETUP' and 'random_placement' in bare(code) and 'grouped_by_team' in bare(code):      # they exclude each other, and the plan decides
         code = re.sub(r'^[^\n]*\b' + ('random_placement' if re.search(r'\bteams?\b', line) else 'grouped_by_team') + r'\b[^\n]*\n?', '', code, flags=re.M)
     code = re.sub(r'\n{3,}', '\n\n', code).strip()
@@ -170,6 +170,10 @@ def cut(answer, section, line=''):
 GIVEN = re.compile(r'(?:TINY|SMALL|MEDIUM|LARGE|HUGE|GIGANTIC|LUDIKRIS|MAPSIZE_\w+)(?:_MAP)?|\d_(?:PLAYER|TEAM)_GAME|TEAM\d_SIZE\d|PLAYER\d_TEAM\d|REGICIDE|DEATH_MATCH|DEATHMATCH|EMPIRE_WARS|KING_OT_HILL|CAPTURE_THE_RELIC|DEFEND_WONDER|INFINITE_RESOURCES|(?:LOW|MEDIUM|HIGH)_RESOURCES|FIXED_POSITIONS|DE_AVAILABLE|UP_AVAILABLE|UP_EXTENSION')
 SEA = re.compile(r'\b(?:islands?|archipelago|water everywhere|sea everywhere|ocean)\b', re.I)
 CALLED = {'berries': 'FORAGE', 'berry': 'FORAGE', 'gold': 'GOLD', 'stone': 'STONE', 'boars': 'BOAR', 'boar': 'BOAR', 'deer': 'DEER', 'sheep': 'SHEEP'}
+
+
+NUMBER = {w: str(i) for i, w in enumerate('one two three four five six seven eight nine ten eleven twelve'.split(), 1)}
+def digits(line): return re.sub(r'\b(?:' + '|'.join(NUMBER) + r')\b', lambda m: NUMBER[m[0]], line)
 
 
 def against_plan(key, code, plan):
@@ -189,7 +193,18 @@ def against_plan(key, code, plan):
             made = sum(int((re.search(r'\bnumber_of_objects\s+(\d+)', b) or [0, 1])[1]) * int((re.search(r'\bnumber_of_groups\s+(\d+)', b) or [0, 1])[1]) for b in mine)
             if mine and any('every_player' in b and 'gaia_object_only' not in b for b in mine): out.append(f'{CALLED[word]} needs the line `set_gaia_object_only`')
             if mine and made != int(n): out.append(f'the plan gives every player {n} {word}, but {CALLED[word]} here gives {made}: write `number_of_objects {n}`')
+    if key == 'heights':
+        want = [int(n) for n in re.findall(r'\b(\d+) (?:\w+ )?hills?\b', digits(plan['Heights']))]
+        here = [int(n) for n in re.findall(r'\bnumber_of_clumps\s+(\d+)', text)] or [1]
+        if want and sum(want) != sum(here): out.append(f"the plan has {' and '.join(map(str, want))} hills, but `number_of_clumps` here gives {' and '.join(map(str, here))}: write the numbers of the plan")
     if key == 'far':
+        line = digits(plan['Far resources']); names = [name for name, _ in blocks]
+        for word, name in (('gold', 'GOLD'), ('stone', 'STONE'), ('relics?', 'RELIC')):
+            if re.search(rf'\b{word}\b', line) and name not in names: out.append(f'the plan speaks of {name.lower()} here, but there is no `create_object {name}`')
+        relics = re.findall(r'\b(\d+) relics?\b(?! in each)', re.sub(r'\d+ groups of \d+ relics?', '', line)); mine = [b for name, b in blocks if name == 'RELIC']
+        if relics and mine and 'in each of' not in line:
+            made = sum(int((re.search(r'\bnumber_of_objects\s+(\d+)', b) or [0, 1])[1]) * int((re.search(r'\bnumber_of_groups\s+(\d+)', b) or [0, 1])[1]) for b in mine)
+            if made != sum(map(int, relics)): out.append(f'the plan has {sum(map(int, relics))} relics, but here are {made}')
         for name, b in blocks:
             if 'land_id' in b and 'max_distance_to_players' in b: out.append(f'{name} lies on its own land, so take out `max_distance_to_players`: it would tie {name} to a town')
             near = re.search(r'\bmin_distance_to_players\s+(\d+)', b)

@@ -1,6 +1,6 @@
 # The lessons of Vitruvius, for reading
 
-All 3,085 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
+All 3,588 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
 
 ## Facts: units, technologies, terrain, commands
 
@@ -111,6 +111,58 @@ All 3,085 lessons, as pages that fit a phone. Where a map or script is long, its
 - [Lessons 1 to 20](mending_v2_01.md)
 - [Lessons 21 to 39](mending_v2_02.md)
 - [Lessons 40 to 52](mending_v2_03.md)
+
+## The workshop: from a wish to a plan
+
+88 lessons.
+
+- [Lessons 1 to 19](plan_v1_01.md)
+- [Lessons 20 to 34](plan_v1_02.md)
+- [Lessons 35 to 52](plan_v1_03.md)
+- [Lessons 53 to 70](plan_v1_04.md)
+- [Lessons 71 to 88](plan_v1_05.md)
+
+## The workshop: from the plan to a part of the map
+
+373 lessons.
+
+- [Lessons 1 to 12](part_v1_01.md)
+- [Lessons 13 to 27](part_v1_02.md)
+- [Lessons 28 to 41](part_v1_03.md)
+- [Lessons 42 to 55](part_v1_04.md)
+- [Lessons 56 to 68](part_v1_05.md)
+- [Lessons 69 to 82](part_v1_06.md)
+- [Lessons 83 to 95](part_v1_07.md)
+- [Lessons 96 to 107](part_v1_08.md)
+- [Lessons 108 to 122](part_v1_09.md)
+- [Lessons 123 to 135](part_v1_10.md)
+- [Lessons 136 to 148](part_v1_11.md)
+- [Lessons 149 to 161](part_v1_12.md)
+- [Lessons 162 to 174](part_v1_13.md)
+- [Lessons 175 to 187](part_v1_14.md)
+- [Lessons 188 to 201](part_v1_15.md)
+- [Lessons 202 to 214](part_v1_16.md)
+- [Lessons 215 to 227](part_v1_17.md)
+- [Lessons 228 to 239](part_v1_18.md)
+- [Lessons 240 to 254](part_v1_19.md)
+- [Lessons 255 to 269](part_v1_20.md)
+- [Lessons 270 to 283](part_v1_21.md)
+- [Lessons 284 to 298](part_v1_22.md)
+- [Lessons 299 to 312](part_v1_23.md)
+- [Lessons 313 to 323](part_v1_24.md)
+- [Lessons 324 to 336](part_v1_25.md)
+- [Lessons 337 to 348](part_v1_26.md)
+- [Lessons 349 to 362](part_v1_27.md)
+- [Lessons 363 to 373](part_v1_28.md)
+
+## The workshop: a part that breaks the plan, and the mended part
+
+42 lessons.
+
+- [Lessons 1 to 12](mending_v3_01.md)
+- [Lessons 13 to 24](mending_v3_02.md)
+- [Lessons 25 to 36](mending_v3_03.md)
+- [Lessons 37 to 42](mending_v3_04.md)
 
 ## Good sense and advice
 

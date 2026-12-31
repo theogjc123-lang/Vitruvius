@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / 'colab'), str(ROOT / 'scripts')]
 import library, make_notebook, make_workshop_notebook as maker, workshop as W
 
-GOOD = {**W.SPARE, 'heights': '<ELEVATION_GENERATION>\ncreate_elevation 4 {\n  base_terrain GRASS\n  number_of_tiles 900\n  number_of_clumps 8\n}',
+GOOD = {**W.SPARE, 'far': W.SPARE['far'] + ''.join(f'\ncreate_object {x} {{\n  number_of_objects 4\n  set_gaia_object_only\n  min_distance_to_players 30\n}}' for x in ('GOLD', 'STONE')), 'heights': '<ELEVATION_GENERATION>\ncreate_elevation 4 {\n  base_terrain GRASS\n  number_of_tiles 900\n  number_of_clumps 10\n}',
         'ground': '<TERRAIN_GENERATION>\ncreate_terrain DIRT {\n  base_terrain GRASS\n  land_percent 5\n  number_of_clumps 9\n}',
         'roads': '<CONNECTION_GENERATION>\ncreate_connect_all_players_land {\n  replace_terrain WATER SHALLOW\n}', 'wild': '<OBJECTS_GENERATION>\ncreate_object WOLF {\n  number_of_objects 3\n  set_gaia_object_only\n  min_distance_to_players 30\n}'}
 KEY = {j[3][:40]: j[0] for j in W.JOBS}
@@ -72,6 +72,9 @@ class Workshop(unittest.TestCase):
         lands = said('lands', '<LAND_GENERATION>\nbase_terrain WATER\ncreate_land {\n  terrain_type SHALLOW\n  land_percent 100\n  land_id 11\n}')
         self.assertIn('swallows', lands); self.assertEqual('land_position' in lands, 'middle' in plan['Lands'])
         self.assertIn('own land', said('far', '<OBJECTS_GENERATION>\ncreate_object GOLD {\n  place_on_specific_land_id 11\n  max_distance_to_players 20\n}'))
+        self.assertIn('6 hills', ' '.join(W.against_plan('heights', GOOD['heights'], {**plan, 'Heights': 'six gentle hills'}))); self.assertEqual(W.against_plan('heights', GOOD['heights'], {**plan, 'Heights': 'ten steep hills'}), [])
+        far = {**plan, 'Far resources': 'two gold mines for each player and 5 relics'}
+        self.assertIn('create_object GOLD', ' '.join(W.against_plan('far', W.SPARE['far'], far))); self.assertEqual(W.against_plan('far', GOOD['far'], far), [])
         self.assertIn('4 sheep', said('town', W.SPARE['town'].replace('  number_of_objects 4\n', ''))); self.assertIn('far from the towns', said('far', '<OBJECTS_GENERATION>\ncreate_object GOLD {\n  min_distance_to_players 10\n}'))
         self.assertIn('nothing on this map defines', ' '.join(W.part_faults(W.JOBS[9], GOOD['wild'].replace('  min_dis', '  if FRONT_GOLD\n  endif\n  min_dis'), ''))); self.assertNotIn('defines', ' '.join(W.part_faults(W.JOBS[9], GOOD['wild'].replace('  min_dis', '  if TINY_MAP\n  endif\n  min_dis'), '')))
         self.assertIn('land_position 50 50', W.cut('```rms\n<LAND_GENERATION>\nland_position 50, 50\n```', 'LAND_GENERATION'))
