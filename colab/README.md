@@ -1,10 +1,11 @@
 # Training on Google Colab
 
-A phone is enough. There are five notebooks:
+A phone is enough. There are six notebooks:
 
 - **[The fourth training run](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/fourth_run.ipynb)**: good sense. This is the next one to run.
 - [The third training run](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/third_run.ipynb): done on 30 December 2026. 64 of 93.
 - **[Talk with Vitruvius, his library open](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/vitruvius.ipynb)**: uses the newest trained Vitruvius in your Drive. Nothing is trained.
+- **[The workshop](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/workshop.ipynb)**: he builds a long map in ten parts, from a plan that you can change. Nothing is trained.
 - [The second training run](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/second_run.ipynb): done on 30 December 2026.
 - [Put him on Hugging Face](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/publish.ipynb): copies the trained Vitruvius there, in public. It needs no GPU.
 
@@ -46,6 +47,10 @@ The first run taught him the right languages, but he answered greetings with map
 A trial on 30 December 2026 with the *untrained* model (Qwen2.5-Coder-7B-Instruct in a 4-bit GGUF file, run without a GPU): facts 16 of 23, refusing to invent 12 of 15, mending 13 of 21, writing 25 of 34, total **66 of 93**, against 13 from memory. The two were run with different 4-bit versions of the model. The exam was not used to choose the notes, but whoever wrote the library had read it. Two checks were added to the library after this trial had begun.
 
 The trained Vitruvius then sat the same exam with his library: facts 17 of 23, refusing to invent 11 of 15, mending 13 of 21, writing 25 of 34, total **66 of 93**, against 31 from memory. He gave 1 map that nobody asked for, in 26 questions. The library therefore does most of the work, and his training adds the voice. His weak place is now the explanation around the script: he invents reasons, reports faults that were not there, and twice claimed to have tested something in the game.
+
+## How the workshop builds a long map
+
+`colab/workshop.py` holds the plan and the finished parts, so that he need only write one part at a time. For each part he sees the plan, the ground and the land numbers that already exist, the words of that section, and pieces of real maps. The checker reads each part, and also holds it against the plan: islands need water beneath them, "4 sheep" must be four, far gold must be far. What he does not mend in two tries is taken out, or replaced by a plain spare part, and `report.md` says so. Nobody but the game can say whether the map is good.
 
 ## What the fourth run changes
 
