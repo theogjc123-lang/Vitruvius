@@ -18,3 +18,7 @@
 Save his answers as `{"id": "A1", "answer": "..."}`, one on each line, then run `python scripts/exam.py mark answers.jsonl`.
 
 **Limits.** The marker looks for facts and checks the code against our tables. It cannot run the game. It can miss a right answer in unusual words, and pass a wrong one that contains the right words, so read the answers too. The model answers have not been run in the game either.
+
+## The second paper: the workshop
+
+`workshop.jsonl` holds 38 tasks: 6 wishes that must become plans, and 32 parts of maps to write from a plan. The parts come from real maps that no workshop lesson uses. `python scripts/workshop_exam.py mark answers.jsonl` marks the first answers, without any mending: one mark if the work is sound, one more if it keeps to its plan (or, for a plan, if it is not copied from the sample). The real maps' own answers earn full marks. **Never teach these tasks either.**

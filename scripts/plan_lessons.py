@@ -335,6 +335,24 @@ def build():
         kinds = {}
         for _, kind, _ in rows: kinds[kind] = kinds.get(kind, 0) + 1
         print(file, len(rows), kinds)
+    paper(maps, {name for rows in out.values() for name, *_ in rows}, {squeeze(b[1]) for *_, code, plan, before, job in lessons for b in W.BLOCK.finditer(code)}, asked)
+
+
+def paper(maps, used, known, asked):
+    """exam/workshop.jsonl: tasks from maps that no workshop lesson uses. Never teach them."""
+    import plan_wishes
+    rng = random.Random(5); rows = [{'id': f'W{i}', 'kind': 'plan', 'wish': w} for i, w in enumerate(plan_wishes.UNTAUGHT, 1)]
+    for n, job in enumerate(W.JOBS, 1):
+        names, taken = [m for m in maps if m not in used and job[0] in maps[m]], set(); rng.shuffle(names)
+        for name in names:
+            code, line, before = maps[name][job[0]]; shape = re.sub(r'\d+|every|each|another', '', line)
+            blocks = {squeeze(b[1]) for b in W.BLOCK.finditer(code)}
+            if job[0] == 'players' or shape in taken or len(line) < 25 or (len(blocks & known) * 2 > len(blocks) if job[0] not in ('near', 'town') else blocks <= known): continue
+            wish = asked.get(name) or plain_wish(maps[name], rng); plan = plan_of(maps[name], 'As the wish says')
+            if W.part_faults(job, code, before, plan): continue
+            taken.add(shape); rows.append({'id': f'{job[0]}{len(taken)}', 'kind': 'part', 'part': n, 'map': name, 'before': before, 'plan': plan, 'question': question(n, job, wish, plan, before, code), 'model_answer': code})
+            if len(taken) == 4: break
+    (ROOT / 'exam/workshop.jsonl').write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in rows), encoding='utf-8'); print('exam/workshop.jsonl', len(rows))
 
 
 if __name__ == '__main__': build()

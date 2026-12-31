@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / 'colab'), str(ROOT / 'scripts')]
-import class_notes, library, plan_lessons as P, plan_wishes, workshop as W
+import class_notes, library, plan_lessons as P, workshop as W, workshop_exam
 
 read = lambda name: [[t['parts'][0]['text'] for t in json.loads(l)['contents']] for l in (ROOT / f'training/{name}.jsonl').read_text(encoding='utf-8').splitlines()]
 origin = lambda name: [r['map'] for r in csv.DictReader(open(ROOT / f'training/{name}_sources.csv', encoding='utf-8'))]
@@ -67,6 +67,16 @@ class PlanLessons(unittest.TestCase):
     def test_one_path(self):
         words, own = P.one_path('#define A\n#const N 5\nif A x elseif B y else z endif start_random percent_chance 50 one percent_chance 50 two end_random if B p else q endif number_of_objects N', lambda n: 1)
         self.assertEqual(words, ['x', 'two', 'q', 'number_of_objects', '5'])
+
+    def test_the_paper_is_kept_apart(self):
+        tasks = workshop_exam.tasks(); taught = {n for f in ('part_v1', 'plan_v1', 'mending_v3') for n in origin(f)}; lessons = ''.join(f.read_text(encoding='utf-8') for f in (ROOT / 'training').glob('*.jsonl'))
+        self.assertFalse(taught & {t.get('map') for t in tasks}); self.assertGreater(len(tasks), 30)
+        for t in tasks: self.assertNotIn(json.dumps(t.get('wish') or t['question'])[1:-1], lessons)
+        good = [{'id': t['id'], 'answer': f"```rms\n{t['model_answer']}\n```" if t['kind'] == 'part' else 'x'} for t in tasks]; lines = []
+        got, most = workshop_exam.mark(good, lines.append); self.assertEqual(most - got, 2 * sum(t['kind'] == 'plan' for t in tasks), lines)
+        self.assertEqual(workshop_exam.mark([], lines.append)[0], 0)
+        t = next(t for t in tasks if t['kind'] == 'plan'); sample = W.SAMPLES[list(W.SAMPLES)[W.nearest_sample(t['wish'])]]
+        self.assertEqual(workshop_exam.grade(t, W.show_plan(sample))[0], 1); self.assertEqual(workshop_exam.grade(t, W.show_plan({k: v + ' and more' for k, v in sample.items()}))[0], 2)
 
     def test_they_go_without_notes(self):
         lesson = {'file': 'part_v1', 'conversations': [{'role': 'system', 'content': 's'}, {'role': 'user', 'content': 'q'}, {'role': 'assistant', 'content': 'a'}]}

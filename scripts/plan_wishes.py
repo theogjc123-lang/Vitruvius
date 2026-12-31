@@ -64,3 +64,7 @@ Fewer berries, let's say five. | Near resources | \\b6 berries | 5 berries
 Lower hills please, my units get stuck behind them. | Heights | up to (7) steps | up to 3 steps
 '''
 CHANGES = [tuple(x.strip() for x in l.split(' | ')) for l in CHANGES.strip().splitlines()]
+
+# Wishes for the exam. NEVER teach them.
+UNTAUGHT = ["A volcano in the middle, ash all round it, and very little wood.", "My grandmother's village in the Alps: high meadows, a lake, goats.", "four teams of two, each team on its own peninsula",
+            "I want a map where nobody can wall easily and gold is right in the open", "Swamp. Reeds, crocodiles, dead trees, narrow dry paths.", "A long war between two shores, with fish enough for both"]
