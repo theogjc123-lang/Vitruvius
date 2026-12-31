@@ -8,9 +8,9 @@ from pathlib import Path
 from siege_lessons import blows
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = ROOT / 'Reference/aoe2techtree-master/data'
+SOURCE = ROOT / 'knowledge/game'
 D = json.loads((SOURCE / 'data.json').read_text(encoding='utf-8'))['data']
-WORDS = json.loads((SOURCE / 'locales/en/strings.json').read_text(encoding='utf-8'))
+WORDS = json.loads((SOURCE / 'names.json').read_text(encoding='utf-8'))
 ORDER = ('Food', 'Wood', 'Gold', 'Stone')
 CAVEAT = ('That is before any civilization bonus.', 'Civilization discounts are not counted.',
           'Balance patches change such figures, so trust the game if it disagrees.', '', '', '')

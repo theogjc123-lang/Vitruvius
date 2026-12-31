@@ -516,7 +516,7 @@
 
 > **They ask:** Hit points of a Transport Ship with no upgrades?
 
-**Vitruvius:** 100, before upgrades.
+**Vitruvius:** 70, before upgrades.
 
 ---
 
@@ -540,7 +540,7 @@
 
 > **They ask:** Hit points of a War Galley with no upgrades?
 
-**Vitruvius:** 135, before upgrades.
+**Vitruvius:** 125, before upgrades.
 
 ---
 
@@ -572,7 +572,7 @@
 
 > **They ask:** how much does a Demolition Ship cost
 
-**Vitruvius:** 70 wood and 50 gold for one Demolition Ship. Civilization discounts are not counted.
+**Vitruvius:** 45 wood and 80 gold for one Demolition Ship. Civilization discounts are not counted.
 
 ---
 
@@ -748,7 +748,7 @@
 
 > **They ask:** I keep forgetting what a Conquistador costs.
 
-**Vitruvius:** A Conquistador: 70 food and 60 gold. Balance patches change such figures, so trust the game if it disagrees.
+**Vitruvius:** A Conquistador: 75 food and 60 gold. Balance patches change such figures, so trust the game if it disagrees.
 
 ---
 

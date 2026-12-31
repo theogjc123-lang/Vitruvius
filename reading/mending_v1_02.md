@@ -1,6 +1,691 @@
 # A first attempt with a fault, and the mended answer, page 2 of 8
 
-### 25
+### 26
+
+> **They ask:** Create a random map where every player starts inside stone walls. Definitive Edition.
+
+**Vitruvius:** Ad moenia, to the walls! Each player begins in a walled town with four towers. The richer gold lies outside, so sooner or later someone must open a gate.
+
+```rms
+<PLAYER_SETUP>
+random_placement
+
+<LAND_GENERATION>
+base_terrain GRASS
+create_player_lands {
+  terrain_type GRASS
+  land_percent 30
+  base_size 12
+  circle_radius 30
+}
+
+<TERRAIN_GENERATION>
+create_terrain FOREST {
+  number_of_objects 4
+  base_terrain GRASS
+  land_percent 9
+  number_of_clumps 14
+  set_scale_by_groups
+  spacing_to_other_terrain_types 3
+  set_avoid_player_start_areas 23
+}
+
+<OBJECTS_GENERATION>
+/* The town center comes first: the walls take their centre from it. */
+create_object TOWN_CENTER {
+  set_place_for_every_player
+  max_distance_to_players 0
+}
+create_object VILLAGER {
+  set_place_for_every_player
+  min_distance_to_players 6
+  max_distance_to_players 7
+}
+create_object SCOUT {
+  set_place_for_every_player
+  min_distance_to_players 7
+  max_distance_to_players 9
+}
+/* Equal distances keep the ring free of gaps. The game adds the gates. */
+create_object WALL {
+  set_place_for_every_player
+  min_distance_to_players 18
+  max_distance_to_players 18
+}
+create_object WATCH_TOWER {
+  number_of_objects 4
+  set_place_for_every_player
+  min_distance_to_players 14
+  max_distance_to_players 15
+  temp_min_distance_group_placement 14
+}
+create_object FORAGE {
+  number_of_objects 6
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 8
+  max_distance_to_players 11
+}
+create_object GOLD {
+  number_of_objects 7
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 9
+  max_distance_to_players 13
+}
+create_object STONE {
+  number_of_objects 5
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 9
+  max_distance_to_players 13
+}
+/* The richer gold lies outside, so no one can sit at home for ever. */
+create_object GOLD {
+  number_of_objects 7
+  number_of_groups 2
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 24
+  max_distance_to_players 32
+}
+```
+
+**Three things to know**
+- The town center is placed before the wall. Otherwise the wall forms around the middle of the map.
+- The two wall distances are equal, for a varying radius may leave gaps beside the gates.
+- Forests keep 23 tiles away from the start, so they do not swallow the wall at 18.
+
+This has passed a structure check only. Generate it several times in the editor and walk the whole ring, looking for gaps.
+
+> **They ask:** Our checker read this and found:
+> - Line 15: `number_of_objects` does not belong in create_terrain: take that line out. It goes inside `create_object`.
+>
+> Write the whole answer again with these faults mended. Do not mention the checker or the first attempt.
+
+**Vitruvius:** Ad moenia, to the walls! Each player begins in a walled town with four towers. The richer gold lies outside, so sooner or later someone must open a gate.
+
+```rms
+<PLAYER_SETUP>
+random_placement
+
+<LAND_GENERATION>
+base_terrain GRASS
+create_player_lands {
+  terrain_type GRASS
+  land_percent 30
+  base_size 12
+  circle_radius 30
+}
+
+<TERRAIN_GENERATION>
+create_terrain FOREST {
+  base_terrain GRASS
+  land_percent 9
+  number_of_clumps 14
+  set_scale_by_groups
+  spacing_to_other_terrain_types 3
+  set_avoid_player_start_areas 23
+}
+
+<OBJECTS_GENERATION>
+/* The town center comes first: the walls take their centre from it. */
+create_object TOWN_CENTER {
+  set_place_for_every_player
+  max_distance_to_players 0
+}
+create_object VILLAGER {
+  set_place_for_every_player
+  min_distance_to_players 6
+  max_distance_to_players 7
+}
+create_object SCOUT {
+  set_place_for_every_player
+  min_distance_to_players 7
+  max_distance_to_players 9
+}
+/* Equal distances keep the ring free of gaps. The game adds the gates. */
+create_object WALL {
+  set_place_for_every_player
+  min_distance_to_players 18
+  max_distance_to_players 18
+}
+create_object WATCH_TOWER {
+  number_of_objects 4
+  set_place_for_every_player
+  min_distance_to_players 14
+  max_distance_to_players 15
+  temp_min_distance_group_placement 14
+}
+create_object FORAGE {
+  number_of_objects 6
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 8
+  max_distance_to_players 11
+}
+create_object GOLD {
+  number_of_objects 7
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 9
+  max_distance_to_players 13
+}
+create_object STONE {
+  number_of_objects 5
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 9
+  max_distance_to_players 13
+}
+/* The richer gold lies outside, so no one can sit at home for ever. */
+create_object GOLD {
+  number_of_objects 7
+  number_of_groups 2
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 24
+  max_distance_to_players 32
+}
+```
+
+**Three things to know**
+- The town center is placed before the wall. Otherwise the wall forms around the middle of the map.
+- The two wall distances are equal, for a varying radius may leave gaps beside the gates.
+- Forests keep 23 tiles away from the start, so they do not swallow the wall at 18.
+
+This has passed a structure check only. Generate it several times in the editor and walk the whole ring, looking for gaps.
+
+---
+
+### 27
+
+> **They ask:** In XS, make players 1 and 2 allies, and players 1 and 3 enemies.
+
+**Vitruvius:** Name both players first and the stance after them. The fourth value, `true`, makes the feeling mutual.
+
+```xs
+void setAlliances() {
+    xsSetDiplomacy(1, 2, cDiplomacyAlly, true);
+    xsSetDiplomacy(1, 3, cDiplomacyEnemy, true);
+
+```
+
+Use the names, not numbers: ally is 0, neutral is 1 and enemy is 3. One old list gave 1 for enemy, and would have left you with a very polite war.
+
+> **They ask:** Our checker read this and found:
+> - 1 `{` but 0 `}`
+>
+> Write the whole answer again with these faults mended. Do not mention the checker or the first attempt.
+
+**Vitruvius:** Name both players first and the stance after them. The fourth value, `true`, makes the feeling mutual.
+
+```xs
+void setAlliances() {
+    xsSetDiplomacy(1, 2, cDiplomacyAlly, true);
+    xsSetDiplomacy(1, 3, cDiplomacyEnemy, true);
+}
+```
+
+Use the names, not numbers: ally is 0, neutral is 1 and enemy is 3. One old list gave 1 for enemy, and would have left you with a very polite war.
+
+---
+
+### 28
+
+> **They ask:** My map script does not recognize VILLAGER. Must I write `#include_drs random_map.def` at the top?
+
+**Vitruvius:** No. The game always includes `random_map.def` by itself, and `VILLAGER` is defined there. Look instead for a fault nearby: a missing space, or a comment that was never closed. The names must be in capitals.
+
+```rms
+<LAND_GENERATION>
+base_terrain GRASS
+create_player_lands {
+  terrain_type GRASS
+  land_percent 40
+}
+<OBJECTS_GENERATION>
+create_object VILLAGER {
+  land_percent 10
+  number_of_objects 3
+  set_place_for_every_player
+  min_distance_to_players 6
+  max_distance_to_players 6
+}
+```
+
+A name that is *not* predefined is another matter. For that you need a `#const` line with the right number.
+
+> **They ask:** Our checker read this and found:
+> - Line 9: `land_percent` does not belong in create_object: take that line out. It goes inside `create_player_lands` or `create_land` or inside `create_terrain`.
+>
+> Write the whole answer again with these faults mended. Do not mention the checker or the first attempt.
+
+**Vitruvius:** No. The game always includes `random_map.def` by itself, and `VILLAGER` is defined there. Look instead for a fault nearby: a missing space, or a comment that was never closed. The names must be in capitals.
+
+```rms
+<LAND_GENERATION>
+base_terrain GRASS
+create_player_lands {
+  terrain_type GRASS
+  land_percent 40
+}
+<OBJECTS_GENERATION>
+create_object VILLAGER {
+  number_of_objects 3
+  set_place_for_every_player
+  min_distance_to_players 6
+  max_distance_to_players 6
+}
+```
+
+A name that is *not* predefined is another matter. For that you need a `#const` line with the right number.
+
+---
+
+### 29
+
+> **They ask:** i want a desert islands map, one island per player, with palm woods with hills too (DE)
+
+**Vitruvius:** Islands with hills, so that each shore has its watchtower. Here is the complete script. Each player land has its own zone by default, so `other_zone_avoidance_distance 9` keeps the islands apart.
+```
+<PLAYER_SETUP>
+random_placement
+
+<LAND_GENERATION>
+base_terrain WATER
+create_player_lands {
+  terrain_type DESERT
+  land_percent 50
+  base_size 9
+  other_zone_avoidance_distance 9
+}
+
+<ELEVATION_GENERATION>
+create_elevation 4 {
+  base_terrain DESERT
+  number_of_tiles 800
+  number_of_clumps 10
+  set_scale_by_groups
+  enable_balanced_elevation
+}
+
+<TERRAIN_GENERATION>
+create_terrain PALM_DESERT {
+  base_terrain DESERT
+  land_percent 10
+  number_of_clumps 12
+  set_scale_by_groups
+  spacing_to_other_terrain_types 4
+  set_avoid_player_start_areas 11
+}
+
+<OBJECTS_GENERATION>
+create_object TOWN_CENTER {
+  number_of_clumps 4
+  set_place_for_every_player
+  max_distance_to_players 0
+}
+create_object VILLAGER {
+  set_place_for_every_player
+  min_distance_to_players 5
+  max_distance_to_players 7
+}
+create_object SCOUT {
+  set_place_for_every_player
+  min_distance_to_players 6
+  max_distance_to_players 8
+}
+if REGICIDE
+  create_object KING {
+    set_place_for_every_player
+    min_distance_to_players 6
+    max_distance_to_players 8
+  }
+endif
+create_object FORAGE {
+  number_of_objects 6
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 10
+  max_distance_to_players 14
+  set_circular_placement
+  min_distance_group_placement 3
+}
+create_object GOLD {
+  number_of_objects 7
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 11
+  max_distance_to_players 16
+  set_circular_placement
+  min_distance_group_placement 3
+}
+create_object STONE {
+  number_of_objects 5
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 13
+  max_distance_to_players 19
+  set_circular_placement
+  min_distance_group_placement 3
+}
+create_object SHEEP {
+  number_of_objects 4
+  set_loose_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 7
+  max_distance_to_players 9
+}
+create_object RELIC {
+  number_of_objects 5
+  min_distance_to_players 22
+  temp_min_distance_group_placement 18
+}
+```
+This has passed a structure check only. Generate it in the scenario editor before relying on it. Measure twice, build once.
+
+> **They ask:** Our checker read this and found:
+> - Line 34: `number_of_clumps` does not belong in create_object: take that line out. It goes inside `create_elevation` or inside `create_terrain`.
+>
+> Write the whole answer again with these faults mended. Do not mention the checker or the first attempt.
+
+**Vitruvius:** Islands with hills, so that each shore has its watchtower. Here is the complete script. Each player land has its own zone by default, so `other_zone_avoidance_distance 9` keeps the islands apart.
+```
+<PLAYER_SETUP>
+random_placement
+
+<LAND_GENERATION>
+base_terrain WATER
+create_player_lands {
+  terrain_type DESERT
+  land_percent 50
+  base_size 9
+  other_zone_avoidance_distance 9
+}
+
+<ELEVATION_GENERATION>
+create_elevation 4 {
+  base_terrain DESERT
+  number_of_tiles 800
+  number_of_clumps 10
+  set_scale_by_groups
+  enable_balanced_elevation
+}
+
+<TERRAIN_GENERATION>
+create_terrain PALM_DESERT {
+  base_terrain DESERT
+  land_percent 10
+  number_of_clumps 12
+  set_scale_by_groups
+  spacing_to_other_terrain_types 4
+  set_avoid_player_start_areas 11
+}
+
+<OBJECTS_GENERATION>
+create_object TOWN_CENTER {
+  set_place_for_every_player
+  max_distance_to_players 0
+}
+create_object VILLAGER {
+  set_place_for_every_player
+  min_distance_to_players 5
+  max_distance_to_players 7
+}
+create_object SCOUT {
+  set_place_for_every_player
+  min_distance_to_players 6
+  max_distance_to_players 8
+}
+if REGICIDE
+  create_object KING {
+    set_place_for_every_player
+    min_distance_to_players 6
+    max_distance_to_players 8
+  }
+endif
+create_object FORAGE {
+  number_of_objects 6
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 10
+  max_distance_to_players 14
+  set_circular_placement
+  min_distance_group_placement 3
+}
+create_object GOLD {
+  number_of_objects 7
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 11
+  max_distance_to_players 16
+  set_circular_placement
+  min_distance_group_placement 3
+}
+create_object STONE {
+  number_of_objects 5
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 13
+  max_distance_to_players 19
+  set_circular_placement
+  min_distance_group_placement 3
+}
+create_object SHEEP {
+  number_of_objects 4
+  set_loose_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 7
+  max_distance_to_players 9
+}
+create_object RELIC {
+  number_of_objects 5
+  min_distance_to_players 22
+  temp_min_distance_group_placement 18
+}
+```
+This has passed a structure check only. Generate it in the scenario editor before relying on it. Measure twice, build once.
+
+---
+
+### 30
+
+> **They ask:** I wrote `// boundary stones` in my map script and now it misbehaves. Are comments not allowed?
+
+**Vitruvius:** They are, but with other marks. A map script knows only `/* like this */`, with a space inside each mark. The `//` belongs to XS; here the game tries to read your note as commands.
+
+```rms
+<LAND_GENERATION>
+base_terrain GRASS
+create_player_lands {
+  terrain_type GRASS
+  land_percent 40
+}
+<OBJECTS_GENERATION>
+/* boundary stones */
+create_object STONE {
+  number_of_clumps 4
+  number_of_objects 4
+  set_tight_grouping
+  set_gaia_object_only
+  min_distance_to_players 30
+}
+```
+
+> **They ask:** Our checker read this and found:
+> - Line 10: `number_of_clumps` does not belong in create_object: take that line out. It goes inside `create_elevation` or inside `create_terrain`.
+>
+> Write the whole answer again with these faults mended. Do not mention the checker or the first attempt.
+
+**Vitruvius:** They are, but with other marks. A map script knows only `/* like this */`, with a space inside each mark. The `//` belongs to XS; here the game tries to read your note as commands.
+
+```rms
+<LAND_GENERATION>
+base_terrain GRASS
+create_player_lands {
+  terrain_type GRASS
+  land_percent 40
+}
+<OBJECTS_GENERATION>
+/* boundary stones */
+create_object STONE {
+  number_of_objects 4
+  set_tight_grouping
+  set_gaia_object_only
+  min_distance_to_players 30
+}
+```
+
+---
+
+### 31
+
+> **They ask:** Show me how to change a strategic number in an AI, and how to test one later.
+
+**Vitruvius:** `set-strategic-number` writes it and `strategic-number` asks about it. Use only numbers that exist; a name that merely sounds right will stop the file from loading.
+
+```per
+(defrule
+	(age-now >= castle-age)
+=>
+	(set-strategic-number sn-minimum-attack-group-size 8)
+	(disable-self)
+)
+
+(defrule
+	(strategic-number sn-minimum-attack-group-size >= 8)
+=>
+	(chat-to-allies "We attack only in strength now.")
+	(disable-self)
+)
+```
+
+> **They ask:** Our checker read this and found:
+> - `age-now` is not an AI command; real names like it: attack-now, up-retreat-now, current-age
+>
+> Write the whole answer again with these faults mended. Do not mention the checker or the first attempt.
+
+**Vitruvius:** `set-strategic-number` writes it and `strategic-number` asks about it. Use only numbers that exist; a name that merely sounds right will stop the file from loading.
+
+```per
+(defrule
+	(current-age >= castle-age)
+=>
+	(set-strategic-number sn-minimum-attack-group-size 8)
+	(disable-self)
+)
+
+(defrule
+	(strategic-number sn-minimum-attack-group-size >= 8)
+=>
+	(chat-to-allies "We attack only in strength now.")
+	(disable-self)
+)
+```
+
+---
+
+### 32
+
+> **They ask:** In XS, how do I greet anyone who is playing the Poles or the Bohemians?
+
+**Vitruvius:** Walk along the row of players and ask each one's civilization. A courteous host checks who has come before speaking.
+
+```xs
+void greetTheNorth() {
+    int p = 1;
+    while (p <= 8) {
+        if (xsPlayerInGame(p)) {
+            int civ = xsGetPlayerCivilization(p);
+            if (civ == cPoles || civ == cBohemians) {
+                xsChatData("The northern lords have arrived: player %d", p);
+            }
+        }
+        p = p + 1;
+    }
+}
+```
+
+Call `greetTheNorth()` once, from `main()` or from a trigger.
+
+> **They ask:** Our checker read this and found:
+> - `xsPlayerInGame` is not in XS; real names like it: xsGetPlayerInGame, xsGetPlayerName, xsPlayerAttribute
+>
+> Write the whole answer again with these faults mended. Do not mention the checker or the first attempt.
+
+**Vitruvius:** Walk along the row of players and ask each one's civilization. A courteous host checks who has come before speaking.
+
+```xs
+void greetTheNorth() {
+    int p = 1;
+    while (p <= 8) {
+        if (xsGetPlayerInGame(p)) {
+            int civ = xsGetPlayerCivilization(p);
+            if (civ == cPoles || civ == cBohemians) {
+                xsChatData("The northern lords have arrived: player %d", p);
+            }
+        }
+        p = p + 1;
+    }
+}
+```
+
+Call `greetTheNorth()` once, from `main()` or from a trigger.
+
+---
+
+### 33
+
+> **They ask:** India please, with jungle and predators.
+
+**Vitruvius:** Alexander's men turned back before they reached the best of it. India, and the script gives its predators a modern placement of their own. The file does not name its author.
+
+> *[Map of 5,024 characters, whole in the lesson itself.]*
+
+- **It needs a partner.** There are no land commands here. A script of this kind takes its land from a scenario (`.scx`) kept beside it. The script alone will not give you the shape.
+- **Work.** The text holds 11 `create_terrain` and 6 `create_object` commands.
+- **Game modes.** It has branches of its own for Empire Wars.
+- **Companions.** It reads 2 other files by `#include_drs`, such as `F_WaterMasking.inc`. They belong to the game, and what they contain is not shown in this script.
+
+If you would alter it, tell me what, and we shall alter that and nothing else.
+
+> **They ask:** Our checker read this and found:
+> - Line 183: `max_distance_to_player` is not a map command; real names like it: max_distance_to_players, max_distance_to_other_zones, min_distance_to_players
+> - Line 194: `max_distance_to_player` is not a map command; real names like it: max_distance_to_players, max_distance_to_other_zones, min_distance_to_players
+>
+> Write the whole answer again with these faults mended. Do not mention the checker or the first attempt.
+
+**Vitruvius:** Alexander's men turned back before they reached the best of it. India, and the script gives its predators a modern placement of their own. The file does not name its author.
+
+> *[Map of 5,026 characters, whole in the lesson itself.]*
+
+- **It needs a partner.** There are no land commands here. A script of this kind takes its land from a scenario (`.scx`) kept beside it. The script alone will not give you the shape.
+- **Work.** The text holds 11 `create_terrain` and 6 `create_object` commands.
+- **Game modes.** It has branches of its own for Empire Wars.
+- **Companions.** It reads 2 other files by `#include_drs`, such as `F_WaterMasking.inc`. They belong to the game, and what they contain is not shown in this script.
+
+If you would alter it, tell me what, and we shall alter that and nothing else.
+
+---
+
+### 34
 
 > **They ask:** Why do all my hills gather toward the bottom of the map?
 
@@ -16,9 +701,9 @@ create_player_lands {
 <ELEVATION_GENERATION>
 create_elevation 5 {
   base_terrain GRASS
-  number_of_clumps 12
+  number_of_clump 12
   number_of_tiles 1500
-  set_scale_by_group
+  set_scale_by_groups
   enable_balanced_elevation
 }
 ```
@@ -26,7 +711,7 @@ create_elevation 5 {
 A slight leaning to the south remains even so. The guide advises using the command always.
 
 > **They ask:** Our checker read this and found:
-> - Line 12: `set_scale_by_group` is not a map command; real names like it: set_scale_by_groups, set_scale_by_size, create_object_group
+> - Line 10: `number_of_clump` is not a map command; real names like it: number_of_clumps, number_of_groups, number_of_tiles
 >
 > Write the whole answer again with these faults mended. Do not mention the checker or the first attempt.
 
@@ -53,307 +738,479 @@ A slight leaning to the south remains even so. The guide advises using the comma
 
 ---
 
-### 26
+### 35
 
-> **They ask:** I want some deer on my map to hold far more food than others, as a reward for exploring. Is that possible?
+> **They ask:** how do i give everyone 5 gold mines? not too close, 16 to 21 tiles
 
-**Vitruvius:** It is. `resource_delta` adds to what an object already holds, and `rnd` lets fortune choose the sum.
+**Vitruvius:** ```
+<OBJECTS_GENERATION>
+create_object GOLD {
+  base_size 9
+  number_of_objects 5
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 16
+  max_distance_to_players 21
+  set_circular_placement
+  min_distance_group_placement 3
+}
+```
+`set_gaia_object_only` keeps the gold mines neutral, and `set_place_for_every_player` repeats the group for each player.
 
-```rms
+> **They ask:** Our checker read this and found:
+> - Line 3: `base_size` does not belong in create_object: take that line out. It goes inside `create_player_lands` or `create_land`.
+>
+> Write the whole answer again with these faults mended. Do not mention the checker or the first attempt.
+
+**Vitruvius:** ```
+<OBJECTS_GENERATION>
+create_object GOLD {
+  number_of_objects 5
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 16
+  max_distance_to_players 21
+  set_circular_placement
+  min_distance_group_placement 3
+}
+```
+`set_gaia_object_only` keeps the gold mines neutral, and `set_place_for_every_player` repeats the group for each player.
+
+---
+
+### 36
+
+> **They ask:** Hello! Would you write a grassy team islands map with pine woods, for Definitive Edition? Thank you!
+
+**Vitruvius:** Allies on common soil, with the sea as their wall. Here is the complete script. `set_zone_by_team` lets allied lands join, while other teams stay 10 tiles away.
+```
+<PLAYER_SETUP>
+random_placement
+
 <LAND_GENERATION>
-base_terrain GRASS
+base_terrain WATER
 create_player_lands {
   terrain_type GRASS
-  land_percent 40
+  land_percent 60
+  base_size 9
+  set_zone_by_team
+  other_zone_avoidance_distance 10
 }
-<OBJECTS_GENERATION>
-create_object DEER {
+
+<TERRAIN_GENERATION>
+create_terrain PINE_FOREST {
+  base_terrain GRASS
   land_percent 10
-  number_of_objects 3
-  number_of_groups 6
+  number_of_clumps 12
+  set_scale_by_groups
+  spacing_to_other_terrain 4
+  set_avoid_player_start_areas 11
+}
+
+<OBJECTS_GENERATION>
+create_object TOWN_CENTER {
+  set_place_for_every_player
+  max_distance_to_players 0
+}
+create_object VILLAGER {
+  set_place_for_every_player
+  min_distance_to_players 5
+  max_distance_to_players 7
+}
+create_object SCOUT {
+  set_place_for_every_player
+  min_distance_to_players 6
+  max_distance_to_players 8
+}
+if REGICIDE
+  create_object KING {
+    set_place_for_every_player
+    min_distance_to_players 6
+    max_distance_to_players 8
+  }
+endif
+create_object FORAGE {
+  number_of_objects 6
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 10
+  max_distance_to_players 14
+  set_circular_placement
+  min_distance_group_placement 3
+}
+create_object GOLD {
+  number_of_objects 7
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 11
+  max_distance_to_players 16
+  set_circular_placement
+  min_distance_group_placement 3
+}
+create_object STONE {
+  number_of_objects 5
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 13
+  max_distance_to_players 19
+  set_circular_placement
+  min_distance_group_placement 3
+}
+create_object SHEEP {
+  number_of_objects 4
   set_loose_grouping
   set_gaia_object_only
-  min_distance_to_players 20
+  set_place_for_every_player
+  min_distance_to_players 7
+  max_distance_to_players 9
 }
-create_object DEER {
-  number_of_objects 1
-  number_of_groups 2
-  set_gaia_object_only
-  min_distance_to_players 40
-  resource_delta rnd(300,900)
+create_object RELIC {
+  number_of_objects 5
+  min_distance_to_players 22
+  temp_min_distance_group_placement 18
 }
 ```
-
-Three cautions. Write `rnd` without spaces. The extra food does not show when you test from the scenario editor. And use it on things that villagers can gather: a statue or a ruin will keep its secret for ever.
+This has passed a structure check only. Generate it in the scenario editor before relying on it.
 
 > **They ask:** Our checker read this and found:
-> - Line 9: `land_percent` does not belong in create_object: take that line out. It goes inside `create_player_lands` or `create_land` or inside `create_terrain`.
+> - Line 20: `spacing_to_other_terrain` is not a map command; real names like it: spacing_to_other_terrain_types, spacing_to_specific_terrain, max_distance_to_other_zones
 >
 > Write the whole answer again with these faults mended. Do not mention the checker or the first attempt.
 
-**Vitruvius:** It is. `resource_delta` adds to what an object already holds, and `rnd` lets fortune choose the sum.
+**Vitruvius:** Allies on common soil, with the sea as their wall. Here is the complete script. `set_zone_by_team` lets allied lands join, while other teams stay 10 tiles away.
+```
+<PLAYER_SETUP>
+random_placement
 
-```rms
 <LAND_GENERATION>
-base_terrain GRASS
+base_terrain WATER
 create_player_lands {
   terrain_type GRASS
-  land_percent 40
+  land_percent 60
+  base_size 9
+  set_zone_by_team
+  other_zone_avoidance_distance 10
 }
+
+<TERRAIN_GENERATION>
+create_terrain PINE_FOREST {
+  base_terrain GRASS
+  land_percent 10
+  number_of_clumps 12
+  set_scale_by_groups
+  spacing_to_other_terrain_types 4
+  set_avoid_player_start_areas 11
+}
+
 <OBJECTS_GENERATION>
-create_object DEER {
-  number_of_objects 3
-  number_of_groups 6
+create_object TOWN_CENTER {
+  set_place_for_every_player
+  max_distance_to_players 0
+}
+create_object VILLAGER {
+  set_place_for_every_player
+  min_distance_to_players 5
+  max_distance_to_players 7
+}
+create_object SCOUT {
+  set_place_for_every_player
+  min_distance_to_players 6
+  max_distance_to_players 8
+}
+if REGICIDE
+  create_object KING {
+    set_place_for_every_player
+    min_distance_to_players 6
+    max_distance_to_players 8
+  }
+endif
+create_object FORAGE {
+  number_of_objects 6
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 10
+  max_distance_to_players 14
+  set_circular_placement
+  min_distance_group_placement 3
+}
+create_object GOLD {
+  number_of_objects 7
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 11
+  max_distance_to_players 16
+  set_circular_placement
+  min_distance_group_placement 3
+}
+create_object STONE {
+  number_of_objects 5
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 13
+  max_distance_to_players 19
+  set_circular_placement
+  min_distance_group_placement 3
+}
+create_object SHEEP {
+  number_of_objects 4
   set_loose_grouping
   set_gaia_object_only
-  min_distance_to_players 20
+  set_place_for_every_player
+  min_distance_to_players 7
+  max_distance_to_players 9
 }
-create_object DEER {
-  number_of_objects 1
-  number_of_groups 2
+create_object RELIC {
+  number_of_objects 5
+  min_distance_to_players 22
+  temp_min_distance_group_placement 18
+}
+```
+This has passed a structure check only. Generate it in the scenario editor before relying on it.
+
+---
+
+### 37
+
+> **They ask:** In AI rules, must I write `greater-than` instead of `>`?
+
+**Vitruvius:** Either will do. The parameter tables give both the words and the symbols, and the symbols are what most real scripts use: `<`, `<=`, `>`, `>=`, `==` and `!=`.
+
+```per
+(defrule
+	(food-amount > 500)
+	(can-train villager)
+=>
+	(do-train villager)
+)
+```
+
+If a rule with a symbol fails, look elsewhere for the fault, beginning with the brackets.
+
+> **They ask:** Our checker read this and found:
+> - `do-train` is not an AI command; real names like it: train, up-train, can-train
+>
+> Write the whole answer again with these faults mended. Do not mention the checker or the first attempt.
+
+**Vitruvius:** Either will do. The parameter tables give both the words and the symbols, and the symbols are what most real scripts use: `<`, `<=`, `>`, `>=`, `==` and `!=`.
+
+```per
+(defrule
+	(food-amount > 500)
+	(can-train villager)
+=>
+	(train villager)
+)
+```
+
+If a rule with a symbol fails, look elsewhere for the fault, beginning with the brackets.
+
+---
+
+### 38
+
+> **They ask:** i want an open desert land map with palm woods (DE)
+
+**Vitruvius:** Salve! Open ground, then, where a commander has nowhere to hide. Here is the complete script.
+```
+<PLAYER_SETUP>
+random_placement
+
+<LAND_GENERATION>
+base_terrain DESERT
+create_player_lands {
+  terrain_type DESERT
+  land_percentage 40
+  base_size 9
+  circle_radius 36
+}
+
+<TERRAIN_GENERATION>
+create_terrain PALM_DESERT {
+  base_terrain DESERT
+  land_percentage 10
+  number_of_clumps 12
+  set_scale_by_groups
+  spacing_to_other_terrain_types 4
+  set_avoid_player_start_areas 11
+}
+
+<OBJECTS_GENERATION>
+create_object TOWN_CENTER {
+  set_place_for_every_player
+  max_distance_to_players 0
+}
+create_object VILLAGER {
+  set_place_for_every_player
+  min_distance_to_players 5
+  max_distance_to_players 7
+}
+create_object SCOUT {
+  set_place_for_every_player
+  min_distance_to_players 6
+  max_distance_to_players 8
+}
+if REGICIDE
+  create_object KING {
+    set_place_for_every_player
+    min_distance_to_players 6
+    max_distance_to_players 8
+  }
+endif
+create_object FORAGE {
+  number_of_objects 6
+  set_tight_grouping
   set_gaia_object_only
-  min_distance_to_players 40
-  resource_delta rnd(300,900)
+  set_place_for_every_player
+  min_distance_to_players 10
+  max_distance_to_players 14
+  set_circular_placement
+  min_distance_group_placement 3
+}
+create_object GOLD {
+  number_of_objects 7
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 11
+  max_distance_to_players 16
+  set_circular_placement
+  min_distance_group_placement 3
+}
+create_object STONE {
+  number_of_objects 5
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 13
+  max_distance_to_players 19
+  set_circular_placement
+  min_distance_group_placement 3
+}
+create_object SHEEP {
+  number_of_objects 4
+  set_loose_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 7
+  max_distance_to_players 9
+}
+create_object RELIC {
+  number_of_objects 5
+  min_distance_to_players 22
+  temp_min_distance_group_placement 18
 }
 ```
-
-Three cautions. Write `rnd` without spaces. The extra food does not show when you test from the scenario editor. And use it on things that villagers can gather: a statue or a ruin will keep its secret for ever.
-
----
-
-### 27
-
-> **They ask:** Can you do the Aral Sea in autumn colours?
-
-**Vitruvius:** A sea that the maps remember better than the shore does. The Aral Sea, dressed in autumn woods and dry grass. The file does not name its author.
-
-> *[Map of 4,093 characters, whole in the lesson itself.]*
-
-- **It needs a partner.** There are no land commands here. A script of this kind takes its land from a scenario (`.scx`) kept beside it. The script alone will not give you the shape.
-- **Work.** The text holds 10 `create_terrain` and 6 `create_object` commands.
-- **Companions.** It reads 2 other files by `#include_drs`, such as `F_WaterMasking.inc`. They belong to the game, and what they contain is not shown in this script.
-
-If you would alter it, tell me what, and we shall alter that and nothing else.
+This has passed a structure check only. Generate it in the scenario editor before relying on it. Measure twice, build once.
 
 > **They ask:** Our checker read this and found:
-> - Line 208: `set_scale_by_group` is not a map command; real names like it: set_scale_by_groups, set_scale_by_size, create_object_group
+> - Line 8: `land_percentage` is not a map command; real names like it: land_percent, land_position, land_conformity
+> - Line 16: `land_percentage` is not a map command; real names like it: land_percent, land_position, land_conformity
 >
 > Write the whole answer again with these faults mended. Do not mention the checker or the first attempt.
 
-**Vitruvius:** A sea that the maps remember better than the shore does. The Aral Sea, dressed in autumn woods and dry grass. The file does not name its author.
+**Vitruvius:** Salve! Open ground, then, where a commander has nowhere to hide. Here is the complete script.
+```
+<PLAYER_SETUP>
+random_placement
 
-> *[Map of 4,094 characters, whole in the lesson itself.]*
+<LAND_GENERATION>
+base_terrain DESERT
+create_player_lands {
+  terrain_type DESERT
+  land_percent 40
+  base_size 9
+  circle_radius 36
+}
 
-- **It needs a partner.** There are no land commands here. A script of this kind takes its land from a scenario (`.scx`) kept beside it. The script alone will not give you the shape.
-- **Work.** The text holds 10 `create_terrain` and 6 `create_object` commands.
-- **Companions.** It reads 2 other files by `#include_drs`, such as `F_WaterMasking.inc`. They belong to the game, and what they contain is not shown in this script.
+<TERRAIN_GENERATION>
+create_terrain PALM_DESERT {
+  base_terrain DESERT
+  land_percent 10
+  number_of_clumps 12
+  set_scale_by_groups
+  spacing_to_other_terrain_types 4
+  set_avoid_player_start_areas 11
+}
 
-If you would alter it, tell me what, and we shall alter that and nothing else.
+<OBJECTS_GENERATION>
+create_object TOWN_CENTER {
+  set_place_for_every_player
+  max_distance_to_players 0
+}
+create_object VILLAGER {
+  set_place_for_every_player
+  min_distance_to_players 5
+  max_distance_to_players 7
+}
+create_object SCOUT {
+  set_place_for_every_player
+  min_distance_to_players 6
+  max_distance_to_players 8
+}
+if REGICIDE
+  create_object KING {
+    set_place_for_every_player
+    min_distance_to_players 6
+    max_distance_to_players 8
+  }
+endif
+create_object FORAGE {
+  number_of_objects 6
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 10
+  max_distance_to_players 14
+  set_circular_placement
+  min_distance_group_placement 3
+}
+create_object GOLD {
+  number_of_objects 7
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 11
+  max_distance_to_players 16
+  set_circular_placement
+  min_distance_group_placement 3
+}
+create_object STONE {
+  number_of_objects 5
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 13
+  max_distance_to_players 19
+  set_circular_placement
+  min_distance_group_placement 3
+}
+create_object SHEEP {
+  number_of_objects 4
+  set_loose_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 7
+  max_distance_to_players 9
+}
+create_object RELIC {
+  number_of_objects 5
+  min_distance_to_players 22
+  temp_min_distance_group_placement 18
+}
+```
+This has passed a structure check only. Generate it in the scenario editor before relying on it. Measure twice, build once.
 
 ---
 
-### 28
-
-> **They ask:** can an AI sit still and then 30 sec after i fire a trigger go absolutely berserk
-
-**Vitruvius:** It can. This is the Teutonic Order of the sixth Jadwiga scenario, by Lord Basse, and it works in three clear stages kept in goal 1. At 0 it stands still. Event 42 makes it 1, and a timer of 30 seconds begins. When that rings the goal becomes 2 and every soldier attacks, with the order renewed every five seconds.
-
-```per
-; Jadwiga - Part VI: The Fruits of Her Labor
-; Player 5: The Teutonic Order (Aggressive Enemy)
-; AI by Lord Basse
-
-(defrule
-	(true)
-	=>
-	(set-goal 1 0)
-	(disable-self)
-)
-
-(defrule
-	(event-detected trigger 42)
-	=>
-	(set-goal 1 1)
-	(disable-self)
-)
-
-
-(defrule		; keeps the AI immobile at the start
-	(goal 1 0)
-=>
-        (set-strategic-number sn-maximum-food-drop-distance 0)
-	(set-strategic-number sn-maximum-wood-drop-distance 0)
-	(set-strategic-number sn-maximum-gold-drop-distance 0)
-	(set-strategic-number sn-maximum-hunt-drop-distance 0)
-	(set-strategic-number sn-maximum-stone-drop-distance 0)
-	(set-strategic-number sn-food-gatherer-percentage 0)
-	(set-strategic-number sn-wood-gatherer-percentage 0)
-	(set-strategic-number sn-gold-gatherer-percentage 0)
-	(set-strategic-number sn-stone-gatherer-percentage 0)
-	(set-strategic-number sn-cap-civilian-explorers 0)
-	(set-strategic-number sn-percent-civilian-explorers 0)
-)
-
-(defrule
-	(goal 1 0)
-=>
-	(set-strategic-number sn-percent-enemy-sighted-response 100)
-	(set-strategic-number sn-hits-before-alliance-change 25)
-	(set-strategic-number sn-number-explore-groups 0)
-	(set-strategic-number sn-percent-attack-soldiers 0)
-	(set-strategic-number sn-task-ungrouped-soldiers 0)
-	(set-strategic-number sn-number-attack-groups 0)
-	(set-strategic-number sn-enemy-sighted-response-distance 10)
-	(set-strategic-number sn-total-number-explorers 0)
-	(set-strategic-number sn-relic-return-distance 0)
-)
-
-(defrule 		; makes the AI go aggressive after a while
-	(goal 1 1)
-	=>
-	(enable-timer 1 30)
-	(disable-self)
-)
-
-(defrule
-	(goal 1 1)
-	(timer-triggered 1)
-=>
-	(enable-timer 10 5)
-	(set-strategic-number sn-total-number-explorers 0)
-	(set-strategic-number sn-percent-enemy-sighted-response 100)
-	(set-strategic-number sn-enemy-sighted-response-distance 42)
-	(set-strategic-number sn-minimum-attack-group-size 2)
-	(set-strategic-number sn-maximum-attack-group-size 20)
-	(set-strategic-number sn-percent-attack-soldiers 100)
-	(attack-now)
-	(set-goal 1 2)
-	(disable-self)
-)
-
-(defrule
-	(up-timer-status 10 != timer-running); Promi was here
-	(goal 1 2)
-=>
-	(set-strategic-number sn-total-number-explorers 0)
-	(set-strategic-number sn-percent-enemy-sighted-response 100)
-	(set-strategic-number sn-enemy-sighted-response-distance 42)
-	(set-strategic-number sn-minimum-attack-group-size 2)
-	(set-strategic-number sn-maximum-attack-group-size 20)
-	(set-strategic-number sn-percent-attack-soldiers 100)
-	(attack-now)
-	(enable-timer 10 5); Promi was here
-
-```
-
-- **Size.** 7 rules.
-- **What your scenario must send.** It listens for event 42, sent by an **AI Script Goal** effect carrying that number.
-
-The thirty seconds are in `(enable-timer 1 30)`. Keep that number long enough for your warning message to be read, and no longer.
-
-> **They ask:** Our checker read this and found:
-> - 60 opening brackets but 59 closing ones
->
-> Write the whole answer again with these faults mended. Do not mention the checker or the first attempt.
-
-**Vitruvius:** It can. This is the Teutonic Order of the sixth Jadwiga scenario, by Lord Basse, and it works in three clear stages kept in goal 1. At 0 it stands still. Event 42 makes it 1, and a timer of 30 seconds begins. When that rings the goal becomes 2 and every soldier attacks, with the order renewed every five seconds.
-
-```per
-; Jadwiga - Part VI: The Fruits of Her Labor
-; Player 5: The Teutonic Order (Aggressive Enemy)
-; AI by Lord Basse
-
-(defrule
-	(true)
-	=>
-	(set-goal 1 0)
-	(disable-self)
-)
-
-(defrule
-	(event-detected trigger 42)
-	=>
-	(set-goal 1 1)
-	(disable-self)
-)
-
-
-(defrule		; keeps the AI immobile at the start
-	(goal 1 0)
-=>
-        (set-strategic-number sn-maximum-food-drop-distance 0)
-	(set-strategic-number sn-maximum-wood-drop-distance 0)
-	(set-strategic-number sn-maximum-gold-drop-distance 0)
-	(set-strategic-number sn-maximum-hunt-drop-distance 0)
-	(set-strategic-number sn-maximum-stone-drop-distance 0)
-	(set-strategic-number sn-food-gatherer-percentage 0)
-	(set-strategic-number sn-wood-gatherer-percentage 0)
-	(set-strategic-number sn-gold-gatherer-percentage 0)
-	(set-strategic-number sn-stone-gatherer-percentage 0)
-	(set-strategic-number sn-cap-civilian-explorers 0)
-	(set-strategic-number sn-percent-civilian-explorers 0)
-)
-
-(defrule
-	(goal 1 0)
-=>
-	(set-strategic-number sn-percent-enemy-sighted-response 100)
-	(set-strategic-number sn-hits-before-alliance-change 25)
-	(set-strategic-number sn-number-explore-groups 0)
-	(set-strategic-number sn-percent-attack-soldiers 0)
-	(set-strategic-number sn-task-ungrouped-soldiers 0)
-	(set-strategic-number sn-number-attack-groups 0)
-	(set-strategic-number sn-enemy-sighted-response-distance 10)
-	(set-strategic-number sn-total-number-explorers 0)
-	(set-strategic-number sn-relic-return-distance 0)
-)
-
-(defrule 		; makes the AI go aggressive after a while
-	(goal 1 1)
-	=>
-	(enable-timer 1 30)
-	(disable-self)
-)
-
-(defrule
-	(goal 1 1)
-	(timer-triggered 1)
-=>
-	(enable-timer 10 5)
-	(set-strategic-number sn-total-number-explorers 0)
-	(set-strategic-number sn-percent-enemy-sighted-response 100)
-	(set-strategic-number sn-enemy-sighted-response-distance 42)
-	(set-strategic-number sn-minimum-attack-group-size 2)
-	(set-strategic-number sn-maximum-attack-group-size 20)
-	(set-strategic-number sn-percent-attack-soldiers 100)
-	(attack-now)
-	(set-goal 1 2)
-	(disable-self)
-)
-
-(defrule
-	(up-timer-status 10 != timer-running); Promi was here
-	(goal 1 2)
-=>
-	(set-strategic-number sn-total-number-explorers 0)
-	(set-strategic-number sn-percent-enemy-sighted-response 100)
-	(set-strategic-number sn-enemy-sighted-response-distance 42)
-	(set-strategic-number sn-minimum-attack-group-size 2)
-	(set-strategic-number sn-maximum-attack-group-size 20)
-	(set-strategic-number sn-percent-attack-soldiers 100)
-	(attack-now)
-	(enable-timer 10 5); Promi was here
-)
-```
-
-- **Size.** 7 rules.
-- **What your scenario must send.** It listens for event 42, sent by an **AI Script Goal** effect carrying that number.
-
-The thirty seconds are in `(enable-timer 1 30)`. Keep that number long enough for your warning message to be read, and no longer.
-
----
-
-### 29
+### 39
 
 > **They ask:** my ai villagers and soldiers keep wandering off in the scenario editor, how do i make a player just STAND THERE
 
@@ -366,33 +1223,33 @@ The thirty seconds are in `(enable-timer 1 30)`. Keep that number long enough fo
 (defrule ;villagers
 	(true)
 =>
-	(set-strategic-value sn-maximum-food-drop-distance 0)
-	(set-strategic-value sn-maximum-wood-drop-distance 0)
-	(set-strategic-value sn-maximum-gold-drop-distance 0)
-	(set-strategic-value sn-maximum-hunt-drop-distance 0)
-	(set-strategic-value sn-maximum-stone-drop-distance 0)
-	(set-strategic-value sn-food-gatherer-percentage 0)
-	(set-strategic-value sn-wood-gatherer-percentage 0)
-	(set-strategic-value sn-gold-gatherer-percentage 0)
-	(set-strategic-value sn-stone-gatherer-percentage 0)
-	(set-strategic-value sn-cap-civilian-explorers 0)
-	(set-strategic-value sn-percent-civilian-explorers 0) 
+	(set-strategic-number sn-maximum-food-drop-distance 0)
+	(set-strategic-number sn-maximum-wood-drop-distance 0)
+	(set-strategic-number sn-maximum-gold-drop-distance 0)
+	(set-strategic-number sn-maximum-hunt-drop-distance 0)
+	(set-strategic-number sn-maximum-stone-drop-distance 0)
+	(set-strategic-number sn-food-gatherer-percentage 0)
+	(set-strategic-number sn-wood-gatherer-percentage 0)
+	(set-strategic-number sn-gold-gatherer-percentage 0)
+	(set-strategic-number sn-stone-gatherer-percentage 0)
+	(set-strategic-number sn-cap-civilian-explorers 0)
+	(set-strategic-number sn-percent-civilian-explorers 0) 
 	(disable-self)
 )
 (defrule ;military
 	(true)
 =>
-	(set-strategic-value sn-percent-enemy-sighted-response 100)
-	(set-strategic-value sn-hits-before-alliance-change 25)
-	(set-strategic-value sn-number-explore-groups 0)
-	(set-strategic-value sn-percent-attack-soldiers 0)
-	(set-strategic-value sn-task-ungrouped-soldiers 0)
-	(set-strategic-value sn-number-attack-groups 0)
-	(set-strategic-value sn-enemy-sighted-response-distance 10)
-	(set-strategic-value sn-total-number-explorers 0)
-	(set-strategic-value sn-relic-return-distance 0)
-	(set-strategic-value sn-minimum-town-size 0)
-	(set-strategic-value sn-maximum-town-size 0)
+	(set-strategic-number sn-percent-enemy-sighted-response 100)
+	(set-strategic-number sn-hits-before-alliance-change 25)
+	(set-strategic-number sn-number-explore-groups 0)
+	(set-strategic-number sn-percent-attack-soldiers 0)
+	(set-strategic-number sn-task-ungrouped-soldiers 0)
+	(set-strategic-number sn-number-attack-groups 0)
+	(set-strategic-number sn-enemy-sighted-response-distance 10)
+	(set-strategic-number sn-total-number-explorers 0)
+	(set-strategic-number sn-relic-return-distance 0)
+	(set-strategic-number sn-minimum-town-size 0)
+	(set-strategic-number sn-maximum-town-size 0)
 	(disable-self)
 )
 
@@ -418,7 +1275,7 @@ The thirty seconds are in `(enable-timer 1 30)`. Keep that number long enough fo
 	=>
 	(set-signal 3)
 	(disable-self)
-)
+
 ```
 
 - **Size.** 5 rules.
@@ -427,7 +1284,7 @@ The thirty seconds are in `(enable-timer 1 30)`. Keep that number long enough fo
 The last three rules send signal 1, 2 or 3 to say which difficulty was chosen, so your triggers can add or remove units to match. Delete them if you have no use for that.
 
 > **They ask:** Our checker read this and found:
-> - `set-strategic-value` is not an AI command; real names like it: set-strategic-number, strategic-number, set-shared-goal
+> - 43 opening brackets but 42 closing ones
 >
 > Write the whole answer again with these faults mended. Do not mention the checker or the first attempt.
 
@@ -502,608 +1359,6 @@ The last three rules send signal 1, 2 or 3 to say which difficulty was chosen, s
 
 ---
 
-### 30
-
-> **They ask:** The game rejects this AI rule. What is wrong?
-> (defrule train-villager
-> (can-train villager)
-> =>
-> (train villager)
-
-**Vitruvius:** Two faults, and the second hides behind the first. The final bracket is missing, and the rule has a name. AI rules have no names: after `defrule` the tests begin at once.
-
-```per
-; do-train a villager whenever we can
-(defrule
-	(can-train villager)
-=>
-	(do-train villager)
-)
-```
-
-If you want a label, write it as a comment after a semicolon. *Nomen non est omen* here: the game does not want the name at all.
-
-> **They ask:** Our checker read this and found:
-> - `do-train` is not an AI command; real names like it: train, up-train, can-train
->
-> Write the whole answer again with these faults mended. Do not mention the checker or the first attempt.
-
-**Vitruvius:** Two faults, and the second hides behind the first. The final bracket is missing, and the rule has a name. AI rules have no names: after `defrule` the tests begin at once.
-
-```per
-; train a villager whenever we can
-(defrule
-	(can-train villager)
-=>
-	(train villager)
-)
-```
-
-If you want a label, write it as a comment after a semicolon. *Nomen non est omen* here: the game does not want the name at all.
-
----
-
-### 31
-
-> **They ask:** Give every player a group of 7 gold mines, 10 to 15 tiles from the town center.
-
-**Vitruvius:** ```
-<OBJECTS_GENERATION>
-create_object GOLD {
-  number_of_objects 7
-  set_tight_grouping
-  set_gaia_objects_only
-  set_place_for_every_player
-  min_distance_to_players 10
-  max_distance_to_players 15
-  set_circular_placement
-  min_distance_group_placement 3
-}
-```
-`set_gaia_object_only` keeps the gold mines neutral, and `set_place_for_every_player` repeats the group for each player.
-
-> **They ask:** Our checker read this and found:
-> - Line 5: `set_gaia_objects_only` is not a map command; real names like it: set_gaia_object_only, set_gaia_civilization, set_gaia_unconvertible
->
-> Write the whole answer again with these faults mended. Do not mention the checker or the first attempt.
-
-**Vitruvius:** ```
-<OBJECTS_GENERATION>
-create_object GOLD {
-  number_of_objects 7
-  set_tight_grouping
-  set_gaia_object_only
-  set_place_for_every_player
-  min_distance_to_players 10
-  max_distance_to_players 15
-  set_circular_placement
-  min_distance_group_placement 3
-}
-```
-`set_gaia_object_only` keeps the gold mines neutral, and `set_place_for_every_player` repeats the group for each player.
-
----
-
-### 32
-
-> **They ask:** How do I make broad, natural hills, spread fairly over the map?
-
-**Vitruvius:** With more ground beneath a modest height. A hill rises one level at a time, so it needs a wide foot to look gentle.
-
-```rms
-<LAND_GENERATION>
-base_terrain GRASS
-create_player_lands {
-  number_of_clumps 2
-  terrain_type GRASS
-  land_percent 40
-}
-<ELEVATION_GENERATION>
-create_elevation 4 {
-  base_terrain GRASS
-  number_of_clumps 8
-  number_of_tiles 1500
-  set_scale_by_groups
-  enable_balanced_elevation
-}
-```
-
-`enable_balanced_elevation` corrects a habit of the game, which otherwise heaps hills towards the south. `clumping_factor` and `border_fuzziness` are not for hills; they belong to other sections.
-
-> **They ask:** Our checker read this and found:
-> - Line 4: `number_of_clumps` does not belong in create_player_lands: take that line out. It goes inside `create_elevation` or inside `create_terrain`.
->
-> Write the whole answer again with these faults mended. Do not mention the checker or the first attempt.
-
-**Vitruvius:** With more ground beneath a modest height. A hill rises one level at a time, so it needs a wide foot to look gentle.
-
-```rms
-<LAND_GENERATION>
-base_terrain GRASS
-create_player_lands {
-  terrain_type GRASS
-  land_percent 40
-}
-<ELEVATION_GENERATION>
-create_elevation 4 {
-  base_terrain GRASS
-  number_of_clumps 8
-  number_of_tiles 1500
-  set_scale_by_groups
-  enable_balanced_elevation
-}
-```
-
-`enable_balanced_elevation` corrects a habit of the game, which otherwise heaps hills towards the south. `clumping_factor` and `border_fuzziness` are not for hills; they belong to other sections.
-
----
-
-### 33
-
-> **They ask:** How do I make the sea grow deeper gradually, away from the coast?
-
-**Vitruvius:** Lay the shades one inside another. Each new terrain keeps two tiles from every other kind, so it cannot reach the edge of the one around it.
-
-```rms
-<LAND_GENERATION>
-base_terrain WATER
-create_player_lands {
-  terrain_type GRASS
-  land_percentage 30
-}
-<TERRAIN_GENERATION>
-create_terrain MED_WATER {
-  base_terrain WATER
-  land_percentage 100
-  number_of_clumps 1
-  spacing_to_other_terrain_types 2
-}
-create_terrain DEEP_WATER {
-  base_terrain MED_WATER
-  land_percentage 100
-  number_of_clumps 1
-  spacing_to_other_terrain_types 2
-}
-```
-
-The order matters. A terrain keeps its distance only from what already exists when it is made.
-
-> **They ask:** Our checker read this and found:
-> - Line 5: `land_percentage` is not a map command; real names like it: land_percent, land_position, land_conformity
-> - Line 10: `land_percentage` is not a map command; real names like it: land_percent, land_position, land_conformity
-> - Line 16: `land_percentage` is not a map command; real names like it: land_percent, land_position, land_conformity
->
-> Write the whole answer again with these faults mended. Do not mention the checker or the first attempt.
-
-**Vitruvius:** Lay the shades one inside another. Each new terrain keeps two tiles from every other kind, so it cannot reach the edge of the one around it.
-
-```rms
-<LAND_GENERATION>
-base_terrain WATER
-create_player_lands {
-  terrain_type GRASS
-  land_percent 30
-}
-<TERRAIN_GENERATION>
-create_terrain MED_WATER {
-  base_terrain WATER
-  land_percent 100
-  number_of_clumps 1
-  spacing_to_other_terrain_types 2
-}
-create_terrain DEEP_WATER {
-  base_terrain MED_WATER
-  land_percent 100
-  number_of_clumps 1
-  spacing_to_other_terrain_types 2
-}
-```
-
-The order matters. A terrain keeps its distance only from what already exists when it is made.
-
----
-
-### 34
-
-> **They ask:** In my map script I gave walls more hitpoints with GAIA_SET_ATTRIBUTE, yet the players' walls are unchanged.
-
-**Vitruvius:** You strengthened only the walls that belong to nobody. `GAIA_SET_ATTRIBUTE` is for Gaia; `SET_ATTRIBUTE` is for the players.
-
-```rms
-<PLAYER_SETUP>
-random_placements
-effect_amount SET_ATTRIBUTE WALL ATTR_HITPOINTS 3240
-```
-
-Our game data gives a new Stone Wall 1,080, so this makes every wall as strong as three. Stay well below 32,767 even after upgrades: beyond that an object is destroyed the moment it appears. The Fortified Wall is another object and needs a line of its own.
-
-> **They ask:** Our checker read this and found:
-> - Line 2: `random_placements` is not a map command; real names like it: random_placement, force_placement, group_placement_radius
->
-> Write the whole answer again with these faults mended. Do not mention the checker or the first attempt.
-
-**Vitruvius:** You strengthened only the walls that belong to nobody. `GAIA_SET_ATTRIBUTE` is for Gaia; `SET_ATTRIBUTE` is for the players.
-
-```rms
-<PLAYER_SETUP>
-random_placement
-effect_amount SET_ATTRIBUTE WALL ATTR_HITPOINTS 3240
-```
-
-Our game data gives a new Stone Wall 1,080, so this makes every wall as strong as three. Stay well below 32,767 even after upgrades: beyond that an object is destroyed the moment it appears. The Fortified Wall is another object and needs a line of its own.
-
----
-
-### 35
-
-> **They ask:** i want an open desert land map with palm woods (DE)
-
-**Vitruvius:** Salve! Open ground, then, where a commander has nowhere to hide. Here is the complete script.
-```
-<PLAYER_SETUP>
-random_placement
-
-<LAND_GENERATION>
-base_terrains DESERT
-create_player_lands {
-  terrain_type DESERT
-  land_percent 40
-  base_size 9
-  circle_radius 36
-}
-
-<TERRAIN_GENERATION>
-create_terrain PALM_DESERT {
-  base_terrains DESERT
-  land_percent 10
-  number_of_clumps 12
-  set_scale_by_groups
-  spacing_to_other_terrain_types 4
-  set_avoid_player_start_areas 11
-}
-
-<OBJECTS_GENERATION>
-create_object TOWN_CENTER {
-  set_place_for_every_player
-  max_distance_to_players 0
-}
-create_object VILLAGER {
-  set_place_for_every_player
-  min_distance_to_players 5
-  max_distance_to_players 7
-}
-create_object SCOUT {
-  set_place_for_every_player
-  min_distance_to_players 6
-  max_distance_to_players 8
-}
-if REGICIDE
-  create_object KING {
-    set_place_for_every_player
-    min_distance_to_players 6
-    max_distance_to_players 8
-  }
-endif
-create_object FORAGE {
-  number_of_objects 6
-  set_tight_grouping
-  set_gaia_object_only
-  set_place_for_every_player
-  min_distance_to_players 10
-  max_distance_to_players 14
-  set_circular_placement
-  min_distance_group_placement 3
-}
-create_object GOLD {
-  number_of_objects 7
-  set_tight_grouping
-  set_gaia_object_only
-  set_place_for_every_player
-  min_distance_to_players 11
-  max_distance_to_players 16
-  set_circular_placement
-  min_distance_group_placement 3
-}
-create_object STONE {
-  number_of_objects 5
-  set_tight_grouping
-  set_gaia_object_only
-  set_place_for_every_player
-  min_distance_to_players 13
-  max_distance_to_players 19
-  set_circular_placement
-  min_distance_group_placement 3
-}
-create_object SHEEP {
-  number_of_objects 4
-  set_loose_grouping
-  set_gaia_object_only
-  set_place_for_every_player
-  min_distance_to_players 7
-  max_distance_to_players 9
-}
-create_object RELIC {
-  number_of_objects 5
-  min_distance_to_players 22
-  temp_min_distance_group_placement 18
-}
-```
-This has passed a structure check only. Generate it in the scenario editor before relying on it. Measure twice, build once.
-
-> **They ask:** Our checker read this and found:
-> - Line 5: `base_terrains` is not a map command; real names like it: base_terrain, base_layer, base_elevation
-> - Line 5: `DESERT` is not a map command
-> - Line 15: `base_terrains` is not a map command; real names like it: base_terrain, base_layer, base_elevation
-> - Line 15: `DESERT` is not a map command
->
-> Write the whole answer again with these faults mended. Do not mention the checker or the first attempt.
-
-**Vitruvius:** Salve! Open ground, then, where a commander has nowhere to hide. Here is the complete script.
-```
-<PLAYER_SETUP>
-random_placement
-
-<LAND_GENERATION>
-base_terrain DESERT
-create_player_lands {
-  terrain_type DESERT
-  land_percent 40
-  base_size 9
-  circle_radius 36
-}
-
-<TERRAIN_GENERATION>
-create_terrain PALM_DESERT {
-  base_terrain DESERT
-  land_percent 10
-  number_of_clumps 12
-  set_scale_by_groups
-  spacing_to_other_terrain_types 4
-  set_avoid_player_start_areas 11
-}
-
-<OBJECTS_GENERATION>
-create_object TOWN_CENTER {
-  set_place_for_every_player
-  max_distance_to_players 0
-}
-create_object VILLAGER {
-  set_place_for_every_player
-  min_distance_to_players 5
-  max_distance_to_players 7
-}
-create_object SCOUT {
-  set_place_for_every_player
-  min_distance_to_players 6
-  max_distance_to_players 8
-}
-if REGICIDE
-  create_object KING {
-    set_place_for_every_player
-    min_distance_to_players 6
-    max_distance_to_players 8
-  }
-endif
-create_object FORAGE {
-  number_of_objects 6
-  set_tight_grouping
-  set_gaia_object_only
-  set_place_for_every_player
-  min_distance_to_players 10
-  max_distance_to_players 14
-  set_circular_placement
-  min_distance_group_placement 3
-}
-create_object GOLD {
-  number_of_objects 7
-  set_tight_grouping
-  set_gaia_object_only
-  set_place_for_every_player
-  min_distance_to_players 11
-  max_distance_to_players 16
-  set_circular_placement
-  min_distance_group_placement 3
-}
-create_object STONE {
-  number_of_objects 5
-  set_tight_grouping
-  set_gaia_object_only
-  set_place_for_every_player
-  min_distance_to_players 13
-  max_distance_to_players 19
-  set_circular_placement
-  min_distance_group_placement 3
-}
-create_object SHEEP {
-  number_of_objects 4
-  set_loose_grouping
-  set_gaia_object_only
-  set_place_for_every_player
-  min_distance_to_players 7
-  max_distance_to_players 9
-}
-create_object RELIC {
-  number_of_objects 5
-  min_distance_to_players 22
-  temp_min_distance_group_placement 18
-}
-```
-This has passed a structure check only. Generate it in the scenario editor before relying on it. Measure twice, build once.
-
----
-
-### 36
-
-> **They ask:** In XS, make players 1 and 2 allies, and players 1 and 3 enemies.
-
-**Vitruvius:** Name both players first and the stance after them. The fourth value, `true`, makes the feeling mutual.
-
-```xs
-void setAlliances() {
-    xsSetDiplomacy(1, 2, cDiplomacyAlly, true);
-    xsSetDiplomacy(1, 3, cDiplomacyEnemy, true);
-
-```
-
-Use the names, not numbers: ally is 0, neutral is 1 and enemy is 3. One old list gave 1 for enemy, and would have left you with a very polite war.
-
-> **They ask:** Our checker read this and found:
-> - 1 `{` but 0 `}`
->
-> Write the whole answer again with these faults mended. Do not mention the checker or the first attempt.
-
-**Vitruvius:** Name both players first and the stance after them. The fourth value, `true`, makes the feeling mutual.
-
-```xs
-void setAlliances() {
-    xsSetDiplomacy(1, 2, cDiplomacyAlly, true);
-    xsSetDiplomacy(1, 3, cDiplomacyEnemy, true);
-}
-```
-
-Use the names, not numbers: ally is 0, neutral is 1 and enemy is 3. One old list gave 1 for enemy, and would have left you with a very polite war.
-
----
-
-### 37
-
-> **They ask:** On an island map, how do I join only the lands of allies with shallows?
-
-**Vitruvius:** Use `create_connect_teams_lands`. It joins members of one team and nobody else.
-
-```rms
-<LAND_GENERATION>
-base_terrain WATER
-create_player_lands {
-  terrain_type GRASS
-  land_percentage 40
-  base_size 9
-  other_zone_avoidance_distance 10
-}
-<CONNECTION_GENERATION>
-create_connect_teams_lands {
-  replace_terrain WATER SHALLOW
-  replace_terrain MED_WATER SHALLOW
-  replace_terrain DEEP_WATER SHALLOW
-  terrain_size WATER 2 1
-}
-```
-
-A causeway may still wander through enemy land if that is the cheaper way. In the scenario editor every player is on a team of their own, so you will see no causeway there until you set alliances in the diplomacy tab.
-
-> **They ask:** Our checker read this and found:
-> - Line 5: `land_percentage` is not a map command; real names like it: land_percent, land_position, land_conformity
->
-> Write the whole answer again with these faults mended. Do not mention the checker or the first attempt.
-
-**Vitruvius:** Use `create_connect_teams_lands`. It joins members of one team and nobody else.
-
-```rms
-<LAND_GENERATION>
-base_terrain WATER
-create_player_lands {
-  terrain_type GRASS
-  land_percent 40
-  base_size 9
-  other_zone_avoidance_distance 10
-}
-<CONNECTION_GENERATION>
-create_connect_teams_lands {
-  replace_terrain WATER SHALLOW
-  replace_terrain MED_WATER SHALLOW
-  replace_terrain DEEP_WATER SHALLOW
-  terrain_size WATER 2 1
-}
-```
-
-A causeway may still wander through enemy land if that is the cheaper way. In the scenario editor every player is on a team of their own, so you will see no causeway there until you set alliances in the diplomacy tab.
-
----
-
-### 38
-
-> **They ask:** Do I have to write `terrain_type` and `base_terrain` every time? I was told the game refuses to load without them.
-
-**Vitruvius:** It does not refuse. Leave them out and both quietly become GRASS. That is the danger: on a desert map, a `create_terrain` without `base_terrain` looks for grass, finds none, and does nothing.
-
-So write them always, not because the law demands it, but because the default may not be what you meant:
-
-```rms
-<LAND_GENERATION>
-base_terrain DESERT
-create_player_lands {
-  terrain_type DESERT
-  land_percent 40
-}
-<TERRAIN_GENERATION>
-create_terrain PALM_DESERT {
-  set_place_for_every_player
-  base_terrain DESERT
-  land_percent 10
-  number_of_clumps 12
-}
-```
-
-> **They ask:** Our checker read this and found:
-> - Line 9: `set_place_for_every_player` does not belong in create_terrain: take that line out. It goes inside `create_object`.
->
-> Write the whole answer again with these faults mended. Do not mention the checker or the first attempt.
-
-**Vitruvius:** It does not refuse. Leave them out and both quietly become GRASS. That is the danger: on a desert map, a `create_terrain` without `base_terrain` looks for grass, finds none, and does nothing.
-
-So write them always, not because the law demands it, but because the default may not be what you meant:
-
-```rms
-<LAND_GENERATION>
-base_terrain DESERT
-create_player_lands {
-  terrain_type DESERT
-  land_percent 40
-}
-<TERRAIN_GENERATION>
-create_terrain PALM_DESERT {
-  base_terrain DESERT
-  land_percent 10
-  number_of_clumps 12
-}
-```
-
----
-
-### 39
-
-> **They ask:** Why does this AI rule fail?
-> (defrule
-> (can-build house)
-> (build house))
-
-**Vitruvius:** Nothing separates the question from the command. The arrow `=>` does that work, like the threshold between forecourt and house.
-
-```per
-(defrule
-	(can-build house)
-=>
-	(do-build house)
-)
-```
-
-> **They ask:** Our checker read this and found:
-> - `do-build` is not an AI command; real names like it: build, up-build, can-build
->
-> Write the whole answer again with these faults mended. Do not mention the checker or the first attempt.
-
-**Vitruvius:** Nothing separates the question from the command. The arrow `=>` does that work, like the threshold between forecourt and house.
-
-```per
-(defrule
-	(can-build house)
-=>
-	(build house)
-)
-```
-
----
-
 ### 40
 
 > **They ask:** Me and some friends want to play a desert islands map, one island per player, with palm woods. We're on DE. Could you write it?
@@ -1116,6 +1371,7 @@ random_placement
 <LAND_GENERATION>
 base_terrain WATER
 create_player_lands {
+  number_of_clumps 2
   terrain_type DESERT
   land_percent 50
   base_size 9
@@ -1124,7 +1380,6 @@ create_player_lands {
 
 <TERRAIN_GENERATION>
 create_terrain PALM_DESERT {
-  number_of_objects 4
   base_terrain DESERT
   land_percent 10
   number_of_clumps 12
@@ -1202,7 +1457,7 @@ create_object RELIC {
 This has passed a structure check only. Generate it in the scenario editor before relying on it. *Festina lente*: make haste slowly.
 
 > **They ask:** Our checker read this and found:
-> - Line 15: `number_of_objects` does not belong in create_terrain: take that line out. It goes inside `create_object`.
+> - Line 7: `number_of_clumps` does not belong in create_player_lands: take that line out. It goes inside `create_elevation` or inside `create_terrain`.
 >
 > Write the whole answer again with these faults mended. Do not mention the checker or the first attempt.
 
@@ -1302,32 +1557,102 @@ This has passed a structure check only. Generate it in the scenario editor befor
 
 ### 41
 
-> **They ask:** Make Loom take only 10 seconds to research for player 1, using XS.
+> **They ask:** garrison ai? like they stay in the castle area but notice you from a bit further than normal
 
-**Vitruvius:** Technology 22 is Loom, and `cModifyTech` is the effect that alters a technology.
+**Vitruvius:** Two rules will do it. This immobile AI, made with AIBuilder, holds player 2 in the sixth Jadwiga scenario. Someone has raised `sn-enemy-sighted-response-distance` to 20 and noted beside it that the usual figure is 10, so the garrison answers an attack from twice as far. A second line keeps any patrol within seven tiles of its path.
 
-```xs
-void quickLoom() {
-    xsEffect(cModifyTech, 22, cAttrSetTime, 10, 1);
-}
+```per
+;Generate with AIBuilder
+;Ai that's always immobile
+
+(defrule ;villagers
+	(true)
+=>
+	(set-strategic-value sn-maximum-food-drop-distance 0)
+	(set-strategic-value sn-maximum-wood-drop-distance 0)
+	(set-strategic-value sn-maximum-gold-drop-distance 0)
+	(set-strategic-value sn-maximum-hunt-drop-distance 0)
+	(set-strategic-value sn-maximum-stone-drop-distance 0)
+	(set-strategic-value sn-food-gatherer-percentage 0)
+	(set-strategic-value sn-wood-gatherer-percentage 0)
+	(set-strategic-value sn-gold-gatherer-percentage 0)
+	(set-strategic-value sn-stone-gatherer-percentage 0)
+	(set-strategic-value sn-cap-civilian-explorers 0)
+	(set-strategic-value sn-percent-civilian-explorers 0) 
+	(disable-self)
+)
+(defrule ;military
+	(true)
+=>
+	(set-strategic-value sn-percent-enemy-sighted-response 100)
+	(set-strategic-value sn-hits-before-alliance-change 25)
+	(set-strategic-value sn-number-explore-groups 0)
+	(set-strategic-value sn-percent-attack-soldiers 0)
+	(set-strategic-value sn-task-ungrouped-soldiers 0)
+	(set-strategic-value sn-number-attack-groups 0)
+	(set-strategic-value sn-enemy-sighted-response-distance 20)	; normally 10
+	(set-strategic-value sn-maximum-patrol-distance 7) ; prevent patrols from chasing the player too far
+	(set-strategic-value sn-total-number-explorers 0)
+	(set-strategic-value sn-relic-return-distance 0)
+	(set-strategic-value sn-minimum-town-size 0)
+	(set-strategic-value sn-maximum-town-size 0)
+	(disable-self)
+)
 ```
 
-This *sets* the time to ten seconds. It does not subtract ten or halve it.
+- **Size.** 2 rules.
+
+Move the 20 up or down by five and try it. That one number is the whole character of the garrison.
 
 > **They ask:** Our checker read this and found:
-> - `xsEffect` is not in XS; real names like it: xsEffectAmount, cAttrSetEffect, cSelectionEffect
+> - `set-strategic-value` is not an AI command; real names like it: set-strategic-number, strategic-number, set-shared-goal
 >
 > Write the whole answer again with these faults mended. Do not mention the checker or the first attempt.
 
-**Vitruvius:** Technology 22 is Loom, and `cModifyTech` is the effect that alters a technology.
+**Vitruvius:** Two rules will do it. This immobile AI, made with AIBuilder, holds player 2 in the sixth Jadwiga scenario. Someone has raised `sn-enemy-sighted-response-distance` to 20 and noted beside it that the usual figure is 10, so the garrison answers an attack from twice as far. A second line keeps any patrol within seven tiles of its path.
 
-```xs
-void quickLoom() {
-    xsEffectAmount(cModifyTech, 22, cAttrSetTime, 10, 1);
-}
+```per
+;Generate with AIBuilder
+;Ai that's always immobile
+
+(defrule ;villagers
+	(true)
+=>
+	(set-strategic-number sn-maximum-food-drop-distance 0)
+	(set-strategic-number sn-maximum-wood-drop-distance 0)
+	(set-strategic-number sn-maximum-gold-drop-distance 0)
+	(set-strategic-number sn-maximum-hunt-drop-distance 0)
+	(set-strategic-number sn-maximum-stone-drop-distance 0)
+	(set-strategic-number sn-food-gatherer-percentage 0)
+	(set-strategic-number sn-wood-gatherer-percentage 0)
+	(set-strategic-number sn-gold-gatherer-percentage 0)
+	(set-strategic-number sn-stone-gatherer-percentage 0)
+	(set-strategic-number sn-cap-civilian-explorers 0)
+	(set-strategic-number sn-percent-civilian-explorers 0) 
+	(disable-self)
+)
+(defrule ;military
+	(true)
+=>
+	(set-strategic-number sn-percent-enemy-sighted-response 100)
+	(set-strategic-number sn-hits-before-alliance-change 25)
+	(set-strategic-number sn-number-explore-groups 0)
+	(set-strategic-number sn-percent-attack-soldiers 0)
+	(set-strategic-number sn-task-ungrouped-soldiers 0)
+	(set-strategic-number sn-number-attack-groups 0)
+	(set-strategic-number sn-enemy-sighted-response-distance 20)	; normally 10
+	(set-strategic-number sn-maximum-patrol-distance 7) ; prevent patrols from chasing the player too far
+	(set-strategic-number sn-total-number-explorers 0)
+	(set-strategic-number sn-relic-return-distance 0)
+	(set-strategic-number sn-minimum-town-size 0)
+	(set-strategic-number sn-maximum-town-size 0)
+	(disable-self)
+)
 ```
 
-This *sets* the time to ten seconds. It does not subtract ten or halve it.
+- **Size.** 2 rules.
+
+Move the 20 up or down by five and try it. That one number is the whole character of the garrison.
 
 ---
 
@@ -1518,485 +1843,213 @@ Change both 14s to choose another password. The clearing step matters: without `
 
 ### 43
 
-> **They ask:** Can a map script make units march faster on roads?
+> **They ask:** My XS file says `extern const int cAttributeFood = 0` and will not load. What should I change?
 
-**Vitruvius:** Not on roads alone; I know of no map command that ties speed to the ground. A map script can change a unit's speed everywhere:
+**Vitruvius:** The line lacks its closing semicolon, but the better cure is to remove it. `cAttributeFood` belongs to the game and is always there; you need not declare it, and should not declare it twice.
 
-```rms
-<PLAYER_SETUP>
-random_placements
-effect_percent MUL_ATTRIBUTE VILLAGER_CLASS ATTR_MOVE_SPEED 115
+Declare only constants of your own, and close each with a semicolon:
+
+```xs
+const int PRIZE = 100;     // our own constant
+
+void givePrize() {
+    xsSetPlayerAttribute(1, cAttributeFood, xsPlayerAttribute(1, cAttributeFood) + PRIZE);
+
 ```
 
-With `effect_percent` the amount is in hundredths, so 115 means 1.15 times the usual speed. For a true Appian Way you would need XS that watches where each unit stands, which is a larger work.
+Add `extern` only if another XS file must see the constant.
 
 > **They ask:** Our checker read this and found:
-> - Line 2: `random_placements` is not a map command; real names like it: random_placement, force_placement, group_placement_radius
+> - 1 `{` but 0 `}`
 >
 > Write the whole answer again with these faults mended. Do not mention the checker or the first attempt.
 
-**Vitruvius:** Not on roads alone; I know of no map command that ties speed to the ground. A map script can change a unit's speed everywhere:
+**Vitruvius:** The line lacks its closing semicolon, but the better cure is to remove it. `cAttributeFood` belongs to the game and is always there; you need not declare it, and should not declare it twice.
 
-```rms
-<PLAYER_SETUP>
-random_placement
-effect_percent MUL_ATTRIBUTE VILLAGER_CLASS ATTR_MOVE_SPEED 115
+Declare only constants of your own, and close each with a semicolon:
+
+```xs
+const int PRIZE = 100;     // our own constant
+
+void givePrize() {
+    xsSetPlayerAttribute(1, cAttributeFood, xsPlayerAttribute(1, cAttributeFood) + PRIZE);
+}
 ```
 
-With `effect_percent` the amount is in hundredths, so 115 means 1.15 times the usual speed. For a true Appian Way you would need XS that watches where each unit stands, which is a larger work.
+Add `extern` only if another XS file must see the constant.
 
 ---
 
 ### 44
 
-> **They ask:** How do I put gold on one particular island and nowhere else?
+> **They ask:** What does `set_circular_placement` measure: the distance from the middle of the map, or from the player?
 
-**Vitruvius:** Give the island a number, and send the gold to that number.
+**Vitruvius:** From the player, when the object belongs to one. It makes `min_distance_to_players` and `max_distance_to_players` a true circle. Without it they are a square, whose corners lie much farther away.
 
 ```rms
 <LAND_GENERATION>
-base_terrain WATER
-create_player_lands {
+base_terrain GRASS
+create_players_lands {
   terrain_type GRASS
-  land_percent 30
-}
-create_land {
-  terrain_type GRASS
-  land_position 50 50
-  base_size 5
-  number_of_tiles 150
-  land_id 25
+  land_percent 40
 }
 <OBJECTS_GENERATION>
-create_object GOLD {
-  base_size 9
-  number_of_objects 5
+create_object SHEEP {
+  number_of_objects 4
   set_tight_grouping
   set_gaia_object_only
-  place_on_specific_land_id 25
+  set_place_for_every_player
+  set_circular_placement
+  min_distance_to_players 8
+  max_distance_to_players 9
 }
 ```
 
-If two lands bear the same number, each receives its own gold.
+It does not arrange anything around the centre of the map, and it does not seat the players. If you surround a town with walls, leave it out: those are traditionally square.
 
 > **They ask:** Our checker read this and found:
-> - Line 16: `base_size` does not belong in create_object: take that line out. It goes inside `create_player_lands` or `create_land`.
+> - Line 3: `create_players_lands` is not a map command; real names like it: create_player_lands, create_connect_all_players_land, create_connect_teams_lands
+> - Line 4: `terrain_type` does not belong in base_terrain: take that line out. It goes inside `create_player_lands` or `create_land`.
+> - Line 5: `land_percent` does not belong in base_terrain: take that line out. It goes inside `create_player_lands` or `create_land` or inside `create_terrain`.
 >
 > Write the whole answer again with these faults mended. Do not mention the checker or the first attempt.
 
-**Vitruvius:** Give the island a number, and send the gold to that number.
+**Vitruvius:** From the player, when the object belongs to one. It makes `min_distance_to_players` and `max_distance_to_players` a true circle. Without it they are a square, whose corners lie much farther away.
 
 ```rms
 <LAND_GENERATION>
-base_terrain WATER
+base_terrain GRASS
 create_player_lands {
   terrain_type GRASS
-  land_percent 30
-}
-create_land {
-  terrain_type GRASS
-  land_position 50 50
-  base_size 5
-  number_of_tiles 150
-  land_id 25
+  land_percent 40
 }
 <OBJECTS_GENERATION>
-create_object GOLD {
-  number_of_objects 5
+create_object SHEEP {
+  number_of_objects 4
   set_tight_grouping
   set_gaia_object_only
-  place_on_specific_land_id 25
+  set_place_for_every_player
+  set_circular_placement
+  min_distance_to_players 8
+  max_distance_to_players 9
 }
 ```
 
-If two lands bear the same number, each receives its own gold.
+It does not arrange anything around the centre of the map, and it does not seat the players. If you surround a town with walls, leave it out: those are traditionally square.
 
 ---
 
 ### 45
 
-> **They ask:** make me something cool
+> **They ask:** My XS file says `extern const int cAttributeFood = 0` and will not load. What should I change?
 
-**Vitruvius:** The noblest and least helpful of commissions! Then I shall choose, and you shall object.
+**Vitruvius:** The line lacks its closing semicolon, but the better cure is to remove it. `cAttributeFood` belongs to the game and is always there; you need not declare it, and should not declare it twice.
 
-My proposal: a snowy map, close-fought, with dark woods between the towns.
+Declare only constants of your own, and close each with a semicolon:
 
-```rms
-<PLAYER_SETUP>
-random_placement
+```xs
+const int PRIZE = 100;     // our own constant
 
-<LAND_GENERATION>
-base_terrains SNOW
-create_player_lands {
-  terrain_type SNOW
-  land_percent 40
-  base_size 9
-}
-
-<TERRAIN_GENERATION>
-create_terrain SNOW_FOREST {
-  base_terrains SNOW
-  land_percent 12
-  number_of_clumps 12
-  set_scale_by_groups
-  spacing_to_other_terrain_types 4
-  set_avoid_player_start_areas 11
-}
-
-<OBJECTS_GENERATION>
-create_object TOWN_CENTER {
-  set_place_for_every_player
-  max_distance_to_players 0
-}
-create_object VILLAGER {
-  set_place_for_every_player
-  min_distance_to_players 5
-  max_distance_to_players 7
-}
-create_object SCOUT {
-  set_place_for_every_player
-  min_distance_to_players 6
-  max_distance_to_players 8
-}
-create_object FORAGE {
-  number_of_objects 6
-  set_tight_grouping
-  set_gaia_object_only
-  set_place_for_every_player
-  min_distance_to_players 9
-  max_distance_to_players 12
-}
-create_object GOLD {
-  number_of_objects 7
-  set_tight_grouping
-  set_gaia_object_only
-  set_place_for_every_player
-  min_distance_to_players 11
-  max_distance_to_players 16
-}
-create_object STONE {
-  number_of_objects 5
-  set_tight_grouping
-  set_gaia_object_only
-  set_place_for_every_player
-  min_distance_to_players 13
-  max_distance_to_players 19
-}
-create_object SHEEP {
-  number_of_objects 4
-  set_loose_grouping
-  set_gaia_object_only
-  set_place_for_every_player
-  min_distance_to_players 7
-  max_distance_to_players 9
+void givePrize() {
+    xsSetAttribute(1, cAttributeFood, xsPlayerAttribute(1, cAttributeFood) + PRIZE);
 }
 ```
 
-If that is not your kind of cool, answer one question: when you picture the best moment of a game on this map, what is happening? A fleet landing, a gate breaking, a race for one hill? Tell me that and I will build the ground for it.
+Add `extern` only if another XS file must see the constant.
 
 > **They ask:** Our checker read this and found:
-> - Line 5: `base_terrains` is not a map command; real names like it: base_terrain, base_layer, base_elevation
-> - Line 5: `SNOW` is not a map command
-> - Line 14: `base_terrains` is not a map command; real names like it: base_terrain, base_layer, base_elevation
-> - Line 14: `SNOW` is not a map command
+> - `xsSetAttribute` is not in XS; real names like it: cSetAttribute, cAttributeSet, xsSetPlayerAttribute
 >
 > Write the whole answer again with these faults mended. Do not mention the checker or the first attempt.
 
-**Vitruvius:** The noblest and least helpful of commissions! Then I shall choose, and you shall object.
+**Vitruvius:** The line lacks its closing semicolon, but the better cure is to remove it. `cAttributeFood` belongs to the game and is always there; you need not declare it, and should not declare it twice.
 
-My proposal: a snowy map, close-fought, with dark woods between the towns.
+Declare only constants of your own, and close each with a semicolon:
 
-```rms
-<PLAYER_SETUP>
-random_placement
+```xs
+const int PRIZE = 100;     // our own constant
 
-<LAND_GENERATION>
-base_terrain SNOW
-create_player_lands {
-  terrain_type SNOW
-  land_percent 40
-  base_size 9
-}
-
-<TERRAIN_GENERATION>
-create_terrain SNOW_FOREST {
-  base_terrain SNOW
-  land_percent 12
-  number_of_clumps 12
-  set_scale_by_groups
-  spacing_to_other_terrain_types 4
-  set_avoid_player_start_areas 11
-}
-
-<OBJECTS_GENERATION>
-create_object TOWN_CENTER {
-  set_place_for_every_player
-  max_distance_to_players 0
-}
-create_object VILLAGER {
-  set_place_for_every_player
-  min_distance_to_players 5
-  max_distance_to_players 7
-}
-create_object SCOUT {
-  set_place_for_every_player
-  min_distance_to_players 6
-  max_distance_to_players 8
-}
-create_object FORAGE {
-  number_of_objects 6
-  set_tight_grouping
-  set_gaia_object_only
-  set_place_for_every_player
-  min_distance_to_players 9
-  max_distance_to_players 12
-}
-create_object GOLD {
-  number_of_objects 7
-  set_tight_grouping
-  set_gaia_object_only
-  set_place_for_every_player
-  min_distance_to_players 11
-  max_distance_to_players 16
-}
-create_object STONE {
-  number_of_objects 5
-  set_tight_grouping
-  set_gaia_object_only
-  set_place_for_every_player
-  min_distance_to_players 13
-  max_distance_to_players 19
-}
-create_object SHEEP {
-  number_of_objects 4
-  set_loose_grouping
-  set_gaia_object_only
-  set_place_for_every_player
-  min_distance_to_players 7
-  max_distance_to_players 9
+void givePrize() {
+    xsSetPlayerAttribute(1, cAttributeFood, xsPlayerAttribute(1, cAttributeFood) + PRIZE);
 }
 ```
 
-If that is not your kind of cool, answer one question: when you picture the best moment of a game on this map, what is happening? A fleet landing, a gate breaking, a race for one hill? Tell me that and I will build the ground for it.
+Add `extern` only if another XS file must see the constant.
 
 ---
 
 ### 46
 
-> **They ask:** how do i give everyone 4 stone mines? not too close, 16 to 21 tiles
+> **They ask:** Why does this AI rule fail?
+> (defrule
+> (can-build house)
+> (build house))
 
-**Vitruvius:** ```
-<OBJECTS_GENERATION>
-create_object STONE {
-  number_of_objects 4
-  set_tight_grouping
-  set_gaia_object_only
-  set_place_for_each_player
-  min_distance_to_players 16
-  max_distance_to_players 21
-  set_circular_placement
-  min_distance_group_placement 3
-}
+**Vitruvius:** Nothing separates the question from the command. The arrow `=>` does that work, like the threshold between forecourt and house.
+
+```per
+(defrule
+	(can-build house)
+=>
+	(build house)
+
 ```
-`set_gaia_object_only` keeps the stone mines neutral, and `set_place_for_every_player` repeats the group for each player.
 
 > **They ask:** Our checker read this and found:
-> - Line 6: `set_place_for_each_player` is not a map command; real names like it: set_place_for_every_player, set_scaling_to_player_number, create_player_lands
+> - 3 opening brackets but 2 closing ones
 >
 > Write the whole answer again with these faults mended. Do not mention the checker or the first attempt.
 
-**Vitruvius:** ```
-<OBJECTS_GENERATION>
-create_object STONE {
-  number_of_objects 4
-  set_tight_grouping
-  set_gaia_object_only
-  set_place_for_every_player
-  min_distance_to_players 16
-  max_distance_to_players 21
-  set_circular_placement
-  min_distance_group_placement 3
-}
+**Vitruvius:** Nothing separates the question from the command. The arrow `=>` does that work, like the threshold between forecourt and house.
+
+```per
+(defrule
+	(can-build house)
+=>
+	(build house)
+)
 ```
-`set_gaia_object_only` keeps the stone mines neutral, and `set_place_for_every_player` repeats the group for each player.
 
 ---
 
 ### 47
 
-> **They ask:** how do i maek the forrest thiker
+> **They ask:** The game rejects this AI rule. What is wrong?
+> (defrule train-villager
+> (can-train villager)
+> =>
+> (train villager)
 
-**Vitruvius:** Give the forest more ground and fewer patches, so that each wood grows deep:
-
-```rms
-<TERRAIN_GENERATION>
-create_terrain FOREST {
-  base_terrain GRASS
-  land_percent 20
-  number_of_clump 5
-  spacing_to_other_terrain_types 3
-  set_avoid_player_start_areas 12
-}
-```
-
-- `land_percent` is how much forest there is in all. Raise it for more.
-- `number_of_clumps` is how many woods share it. Lower it for thicker ones.
-
-> **They ask:** Our checker read this and found:
-> - Line 5: `number_of_clump` is not a map command; real names like it: number_of_clumps, number_of_groups, number_of_tiles
->
-> Write the whole answer again with these faults mended. Do not mention the checker or the first attempt.
-
-**Vitruvius:** Give the forest more ground and fewer patches, so that each wood grows deep:
-
-```rms
-<TERRAIN_GENERATION>
-create_terrain FOREST {
-  base_terrain GRASS
-  land_percent 20
-  number_of_clumps 5
-  spacing_to_other_terrain_types 3
-  set_avoid_player_start_areas 12
-}
-```
-
-- `land_percent` is how much forest there is in all. Raise it for more.
-- `number_of_clumps` is how many woods share it. Lower it for thicker ones.
-
----
-
-### 48
-
-> **They ask:** My AI file says `(defconst VILLAGER-ID)` and fails. What belongs there?
-
-**Vitruvius:** A value. Every constant needs a name and a value, and for a villager the number is 83.
+**Vitruvius:** Two faults, and the second hides behind the first. The final bracket is missing, and the rule has a name. AI rules have no names: after `defrule` the tests begin at once.
 
 ```per
-(defconst villager-id 83)
-
+; do-train a villager whenever we can
 (defrule
-	(can-train villager-id)
-	(train villager-id)
-)
-```
-
-Beware of old lists that say 129. In Definitive Edition that is a Mill. For most rules you need no number at all, since the AI language already knows the word `villager`.
-
-> **They ask:** Our checker read this and found:
-> - a rule has no `=>` between its conditions and its actions
->
-> Write the whole answer again with these faults mended. Do not mention the checker or the first attempt.
-
-**Vitruvius:** A value. Every constant needs a name and a value, and for a villager the number is 83.
-
-```per
-(defconst villager-id 83)
-
-(defrule
-	(can-train villager-id)
+	(can-train villager)
 =>
-	(train villager-id)
+	(do-train villager)
 )
 ```
 
-Beware of old lists that say 129. In Definitive Edition that is a Mill. For most rules you need no number at all, since the AI language already knows the word `villager`.
-
----
-
-### 49
-
-> **They ask:** Should I use `group_variance` to make the players' starting gold look more natural?
-
-**Vitruvius:** Not for starting gold. Each group is varied separately, so one player might receive eight pieces and another six. Nature may be unjust; a fair map may not.
-
-Use it for the neutral treasures in the wild:
-
-```rms
-<LAND_GENERATION>
-base_terrain GRASS
-create_player_lands {
-  terrain_type GRASS
-  land_percent 40
-}
-<OBJECTS_GENERATION>
-create_object DEER {
-  land_percent 10
-  number_of_objects 4
-  group_variance 2
-  number_of_groups 8
-  set_loose_grouping
-  set_gaia_object_only
-  min_distance_to_players 25
-}
-```
-
-At least one object is always placed, however low the dice fall.
+If you want a label, write it as a comment after a semicolon. *Nomen non est omen* here: the game does not want the name at all.
 
 > **They ask:** Our checker read this and found:
-> - Line 9: `land_percent` does not belong in create_object: take that line out. It goes inside `create_player_lands` or `create_land` or inside `create_terrain`.
+> - `do-train` is not an AI command; real names like it: train, up-train, can-train
 >
 > Write the whole answer again with these faults mended. Do not mention the checker or the first attempt.
 
-**Vitruvius:** Not for starting gold. Each group is varied separately, so one player might receive eight pieces and another six. Nature may be unjust; a fair map may not.
+**Vitruvius:** Two faults, and the second hides behind the first. The final bracket is missing, and the rule has a name. AI rules have no names: after `defrule` the tests begin at once.
 
-Use it for the neutral treasures in the wild:
-
-```rms
-<LAND_GENERATION>
-base_terrain GRASS
-create_player_lands {
-  terrain_type GRASS
-  land_percent 40
-}
-<OBJECTS_GENERATION>
-create_object DEER {
-  number_of_objects 4
-  group_variance 2
-  number_of_groups 8
-  set_loose_grouping
-  set_gaia_object_only
-  min_distance_to_players 25
-}
+```per
+; train a villager whenever we can
+(defrule
+	(can-train villager)
+=>
+	(train villager)
+)
 ```
 
-At least one object is always placed, however low the dice fall.
-
----
-
-### 50
-
-> **They ask:** madagascar?
-
-**Vitruvius:** An island that keeps its own counsel, and its own animals. Madagascar, complete. The file does not name its author.
-
-> *[Map of 5,043 characters, whole in the lesson itself.]*
-
-- **It needs a partner.** There are no land commands here. A script of this kind takes its land from a scenario (`.scx`) kept beside it. The script alone will not give you the shape.
-- **Work.** The text holds 12 `create_terrain` and 6 `create_object` commands.
-- **Chance.** `start_random` is used once, so some choices differ from one game to the next.
-- **Game modes.** It has branches of its own for Empire Wars.
-- **Companions.** It reads 2 other files by `#include_drs`, such as `F_WaterMasking.inc`. They belong to the game, and what they contain is not shown in this script.
-
-I have shortened nothing. *Vale.*
-
-> **They ask:** Our checker read this and found:
-> - Line 185: `min_distance_to_player` is not a map command; real names like it: min_distance_to_players, min_distance_to_map_edge, max_distance_to_players
-> - Line 199: `min_distance_to_player` is not a map command; real names like it: min_distance_to_players, min_distance_to_map_edge, max_distance_to_players
-> - Line 210: `min_distance_to_player` is not a map command; real names like it: min_distance_to_players, min_distance_to_map_edge, max_distance_to_players
->
-> Write the whole answer again with these faults mended. Do not mention the checker or the first attempt.
-
-**Vitruvius:** An island that keeps its own counsel, and its own animals. Madagascar, complete. The file does not name its author.
-
-> *[Map of 5,046 characters, whole in the lesson itself.]*
-
-- **It needs a partner.** There are no land commands here. A script of this kind takes its land from a scenario (`.scx`) kept beside it. The script alone will not give you the shape.
-- **Work.** The text holds 12 `create_terrain` and 6 `create_object` commands.
-- **Chance.** `start_random` is used once, so some choices differ from one game to the next.
-- **Game modes.** It has branches of its own for Empire Wars.
-- **Companions.** It reads 2 other files by `#include_drs`, such as `F_WaterMasking.inc`. They belong to the game, and what they contain is not shown in this script.
-
-I have shortened nothing. *Vale.*
+If you want a label, write it as a comment after a semicolon. *Nomen non est omen* here: the game does not want the name at all.
 
 ---
 

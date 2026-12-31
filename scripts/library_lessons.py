@@ -194,15 +194,19 @@ def sums():
         if hits < 2: continue
         q = pick([f'How many blows does one {x[0]} need against {a(y)}, and how long does that take?', f'One {x[0]} attacks {a(y)}. How long until it falls?', f'How fast can a single {x[0]} bring down {a(y)}?'])
         out.append([q, f"**{hits:,} blows, about {long:,} seconds.** Each blow does {d}, and {y[2]['HP']:,} ÷ {d} {'is' if y[2]['HP'] % d == 0 else 'must be rounded up to'} {hits:,}. From the first blow to the last there are {hits - 1:,} pauses of {wait} seconds. That supposes no technologies and nobody repairing."])
-    asked = [('How fast does the {} walk?', 'its speed'), ('How long does it take to train one {}?', 'its training time'), ('How far can the {} see?', 'its line of sight'),
-             ('What is the pierce armour of the {}?', 'its armour'), ('How accurate is the {}?', 'its accuracy'), ('In which patch was the {} last changed?', 'its history in the patches')]
-    for x in rng.sample(units, 24):
-        q, what = pick(asked)
-        out.append([q.format(x[0]), pick([
-            f"I do not have {what} at hand, and I will not guess. What I can give you: {costs.money(goods(x[2]))}, and {x[2]['HP']} hit points. For the rest, open the unit in the Advanced Genie Editor.",
-            f"That figure I do not have: {what} is not in what I keep. The Advanced Genie Editor will show it, if you open the {x[0]} there.",
-            f"I would only be guessing at {what}. I know its price, {costs.money(goods(x[2]))}, and its {x[2]['HP']} hit points; the Advanced Genie Editor has the rest."]) if 'patches' not in what else
-            f'I do not know. I keep what the {x[0]} costs today, not {what}. The official patch notes are the place to look.'])
+    told = [('How fast does the {} walk?', lambda v: f"{v['Speed']} tiles a second, before any technology."),
+            ('How long does it take to train one {}?', lambda v: f"{v['TrainTime']} seconds, before any bonus."),
+            ('How far can the {} see?', lambda v: f"{v['LineOfSight']} tiles, before any technology."),
+            ('What is the pierce armour of the {}?', lambda v: f"{v['PierceArmor']}, before the Blacksmith improves it. Its melee armour is {v['MeleeArmor']}."),
+            ('What are the stats of the {}?', lambda v: f"Before technologies and bonuses:\n\n- Cost: {costs.money(goods(v))}\n- Hit points: {v['HP']}\n- Armour: {v['MeleeArmor']} melee, {v['PierceArmor']} pierce\n- Speed: {v['Speed']} tiles a second\n- Sight: {v['LineOfSight']} tiles\n- Training: {v['TrainTime']} seconds")]
+    for i, x in enumerate(rng.sample(units, 20)): q, say = told[i % len(told)]; out.append([q.format(x[0]), say(x[2])])
+    for i, x in enumerate(rng.sample(units, 10)):
+        q, what = (('In which patch was the {} last changed?', 'its history in the patches'), ('How often do players pick the {} in ranked games?', 'how often it is picked'))[i % 2]
+        out.append([q.format(x[0]), pick([f"I do not have {what}, and I will not guess. What I can give you is the {x[0]} as it stands in my notes: {costs.money(goods(x[2]))}, and {x[2]['HP']} hit points.",
+                                          f"That I do not know: {what} is not in what I keep."])])
+    for x, y in rng.sample([(x, y) for x in units for y in units if x[2]['Speed'] != y[2]['Speed']], 10):
+        hi, lo = sorted((x, y), key=lambda e: -e[2]['Speed'])
+        out.append([f'Can the {y[0]} outrun the {x[0]}?', f"{'Yes' if hi is y else 'No'}. The {hi[0]} makes {hi[2]['Speed']} tiles a second and the {lo[0]} {lo[2]['Speed']}, before technologies."])
     return out
 
 

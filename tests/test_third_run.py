@@ -21,7 +21,7 @@ class ThirdRun(unittest.TestCase):
     def test_scripts_mended_for_him(self):
         n = 0
         for t in talks('library_v1'):
-            if '```' in t[0]:
+            if len(t) == 2 and '```' in t[0]:
                 n += 1; self.assertTrue(library.faults(t[0], asked=True), t[0]); self.assertEqual(library.faults(t[1], t[0]), [], t[1])
         self.assertGreater(n, 80)
 

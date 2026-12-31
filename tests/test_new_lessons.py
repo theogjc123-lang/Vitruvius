@@ -17,7 +17,7 @@ class NewLessons(unittest.TestCase):
         for t in talk.TALKS: self.assertNotIn('```', ''.join(t)); self.assertNotIn('create_', ''.join(t))
 
     def test_prices_agree_with_a_second_reading(self):
-        data = json.loads((ROOT / 'Reference/aoe2techtree-master/data/data.json').read_text(encoding='utf-8'))['data']
+        data = json.loads((ROOT / 'knowledge/game/data.json').read_text(encoding='utf-8'))['data']
         for name, number, kind in (('Knight', '38', 'units'), ('Battering Ram', '1258', 'units'), ('Castle', '82', 'buildings')):
             real = {k: v for k, v in data[kind][number]['Cost'].items() if v}
             self.assertEqual({**costs.UNITS, **costs.BUILDINGS}[name]['cost'], real)

@@ -41,7 +41,7 @@ class Exam(unittest.TestCase):
             self.assertNotRegex((ROOT / f).read_text(encoding='utf-8'), r'create_river|xsSpawnArmy|sn-hill-preference')
 
     def test_facts_match_the_game_data(self):
-        d = json.loads((ROOT / 'Reference/aoe2techtree-master/data/data.json').read_text(encoding='utf-8'))['data']
+        d = json.loads((ROOT / 'knowledge/game/data.json').read_text(encoding='utf-8'))['data']
         ram, treb, u, b = d['units']['1258'], d['units']['42'], d['units'], d['buildings']
         self.assertEqual((ram['Cost']['Wood'] * 3, ram['Cost']['Gold'] * 3, ram['ReloadTime'], treb['ReloadTime'], treb['MinRange']), (480, 225, 5, 10, 4))
         self.assertEqual(b['117']['Cost']['Stone'] * 40 + b['82']['Cost']['Stone'] * 2, 1500)

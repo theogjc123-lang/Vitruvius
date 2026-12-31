@@ -4,7 +4,7 @@
 import json
 from pathlib import Path
 
-DATA = Path(__file__).resolve().parent.parent / 'Reference/aoe2techtree-master/data/data.json'
+DATA = Path(__file__).resolve().parent.parent / 'knowledge/game/data.json'
 UNITS = {'ram': '1258', 'siegeram': '548', 'treb': '42', 'petard': '440', 'mangonel': '280', 'cannon': '36', 'knight': '38'}
 BUILDINGS = {'palisade': '72', 'stone': '117', 'fortified': '155', 'tower': '79', 'keep': '235', 'castle': '82', 'tc': '109'}
 

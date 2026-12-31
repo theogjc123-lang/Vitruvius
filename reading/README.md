@@ -1,6 +1,6 @@
 # The lessons of Vitruvius, for reading
 
-All 2,897 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
+All 2,912 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
 
 ## Facts: units, technologies, terrain, commands
 
@@ -85,24 +85,24 @@ All 2,897 lessons, as pages that fit a phone. Where a map or script is long, its
 
 ## Sums, mending, and honest answers
 
-287 lessons.
+302 lessons.
 
-- [Lessons 1 to 96](library_v1_01.md)
-- [Lessons 97 to 226](library_v1_02.md)
-- [Lessons 227 to 287](library_v1_03.md)
+- [Lessons 1 to 111](library_v1_01.md)
+- [Lessons 112 to 231](library_v1_02.md)
+- [Lessons 232 to 302](library_v1_03.md)
 
 ## A first attempt with a fault, and the mended answer
 
 188 lessons.
 
-- [Lessons 1 to 24](mending_v1_01.md)
-- [Lessons 25 to 50](mending_v1_02.md)
-- [Lessons 51 to 75](mending_v1_03.md)
-- [Lessons 76 to 101](mending_v1_04.md)
-- [Lessons 102 to 125](mending_v1_05.md)
-- [Lessons 126 to 150](mending_v1_06.md)
-- [Lessons 151 to 173](mending_v1_07.md)
-- [Lessons 174 to 188](mending_v1_08.md)
+- [Lessons 1 to 25](mending_v1_01.md)
+- [Lessons 26 to 47](mending_v1_02.md)
+- [Lessons 48 to 73](mending_v1_03.md)
+- [Lessons 74 to 99](mending_v1_04.md)
+- [Lessons 100 to 122](mending_v1_05.md)
+- [Lessons 123 to 151](mending_v1_06.md)
+- [Lessons 152 to 176](mending_v1_07.md)
+- [Lessons 177 to 188](mending_v1_08.md)
 
 ## Whole maps
 

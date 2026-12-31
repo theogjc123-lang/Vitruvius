@@ -193,18 +193,114 @@ def damage(attacker, target):
     return max(1, sum(max(0, a['Amount'] - armour[a['Class']]) for a in attacker['Attacks'] if a['Class'] in armour))
 
 
+@functools.lru_cache(None)
+def armour_classes(): return {int(r['number']): r['name'] for r in rows('knowledge/game/armour_classes.csv')}
+
+
+@functools.lru_cache(None)
+def namesakes(kind):
+    out = collections.defaultdict(list)
+    for v in costs.D[kind].values(): out[costs.WORDS[str(v['LanguageNameId'])]].append(v)
+    return out
+
+
+def exact(x): return f'{round(x, 3):,}'
+
+
+@functools.lru_cache(None)
+def who_has(kind, numbers):
+    """In words: which civilizations have it."""
+    civs, tree = costs.D['civs'], {'units': 'Unit', 'buildings': 'Building', 'techs': 'Tech'}[kind]
+    have = [c for c in civs if set(numbers) & set(civs[c][tree])]; lack = [c for c in civs if c not in have]
+    if not have: return ''
+    if not lack: return 'every civilization has it'
+    if len(have) <= 12: return 'only for the ' + ', '.join(have)
+    if len(lack) <= 20: return 'every civilization has it except the ' + ', '.join(lack)
+    return f'{len(have)} of {len(civs)} civilizations have it'
+
+
+def portrait(n, kind, v):
+    """Everything the game's table says about one unit, building or technology, in one line."""
+    cost = {k: a for k, a in v['Cost'].items() if a and k in costs.ORDER}
+    facts = [f'costs {costs.money(cost)}'] if cost else []
+    same = namesakes(kind)[n]
+    def seconds(field, words):
+        t = sorted({x[field] for x in same if x.get(field) and not (n == 'Town Center' and x['ID'] != 621)})      # 621 is the one that villagers build
+        if t: facts.append(words + ' ' + ' or '.join(map(exact, t)) + ' seconds')
+    if v.get('HP'): facts.append(f"{v['HP']:,} hit points")
+    if kind != 'techs': facts.append(f"armour {v.get('MeleeArmor', 0)} melee and {v.get('PierceArmor', 0)} pierce")
+    blow = {a['Class']: a['Amount'] for a in v.get('Attacks', [])}
+    plain = [f'{blow[c]} {w}' for c, w in ((4, 'melee'), (3, 'pierce'), (31, 'that ignores armour')) if blow.get(c, 0) > 0]
+    if plain: facts.append('attack ' + ' and '.join(plain))
+    extra = [f'+{a} against {armour_classes()[c]}' for c, a in blow.items() if c not in (3, 4, 31) and a > 0 and c in armour_classes()]
+    if extra: facts.append('bonus attack ' + ', '.join(extra))
+    if v.get('Range'): facts.append(f"range {exact(v['Range'])}" + (f", minimum range {v['MinRange']}: it cannot hit anything nearer" if v.get('MinRange') else ''))
+    if v.get('Range') and kind == 'units' and v.get('AccuracyPercent'): facts.append(f"accuracy {v['AccuracyPercent']} percent")
+    if (kind == 'units' or blow) and v.get('ReloadTime') and any(a > 0 for a in blow.values()): facts.append(f"strikes every {round(v['ReloadTime'], 2)} seconds")
+    if kind == 'units':
+        fast = sorted({x['Speed'] for x in same}, reverse=True)
+        if n == 'Trebuchet': facts.append(f'speed {fast[0]} tiles a second when packed; it cannot move when unpacked')
+        elif fast[0]: facts.append(f'speed {exact(fast[0])} tiles a second')
+    if v.get('LineOfSight'): facts.append(f"sees {exact(v['LineOfSight'])} tiles")
+    if v.get('GarrisonCapacity'): facts.append(f"holds {v['GarrisonCapacity']} inside")
+    if kind != 'techs': seconds('TrainTime', 'trained in' if kind == 'units' else 'built by one villager in')
+    else: seconds('ResearchTime', 'researched in')
+    up = costs.D['unit_upgrades'].get(str(v['ID'])) if kind == 'units' else None
+    if up: facts.append(f"the upgrade to it costs {costs.money({k: a for k, a in up['Cost'].items() if a})} and takes {up['ResearchTime']} seconds")
+    who = who_has(kind, tuple(x['ID'] for x in same))
+    if who: facts.append(who)
+    if object_numbers()[n.lower()] == {str(v['ID'])}: facts.append(f"{'technology' if kind == 'techs' else 'object'} number {v['ID']}")
+    return f"{n}: {'; '.join(facts)}. Before technologies and civilization bonuses." + (f" The game says of it: {v['about']}" if v.get('about') else '')
+
+
+def civ_notes(question):
+    """The bonuses of a civilization that is named, and what it lacks."""
+    text, civs, out = FENCE.sub(' ', question), costs.D['civs'], []
+    named = [c for c in civs if re.search(rf"\b(?:{c}|{re.sub('(?<=[a-z]{4})s$', '', c)})\b", text)]
+    if not re.search(r'\b(civs?|civili[sz]ations?|bonus(es)?|unique|teams?|tech\w*|play\w*|good|strong|weak|best|better|have|get|counter|against|vs|about)\b', text, re.I): return out
+    if not named: named = [c for c in civs if re.search(rf'\b{c}\b', text, re.I)]
+    for c in named[:3]:
+        out.append(f"The {c}, in the game's own words: " + civs[c]['about'].replace('\n', ' '))
+        lacks = []
+        for tree, kind in (('Unit', 'units'), ('Building', 'buildings'), ('Tech', 'techs')):
+            for v in costs.D[kind].values():
+                if v['ID'] not in civs[c][tree] and sum(v['ID'] in x[tree] for x in civs.values()) > .6 * len(civs): lacks.append(costs.WORDS[str(v['LanguageNameId'])])
+        if lacks: out.append(f"The {c} do not have: {', '.join(sorted(set(lacks)))}.")
+    return out
+
+
+RANKS = (('Speed', r'fast\w*|slow\w*|quick\w*|speeds?', r'slow', 'speed in tiles a second'), ('HP', r'hit ?points|hp|toughest|health', r'fewest|least|lowest', 'hit points'),
+         ('Range', r'range|farthest|furthest', r'shortest|least|lowest', 'range'), ('LineOfSight', r'line of sight|sees?', r'shortest|least|lowest', 'line of sight'),
+         ('Attack', r'attack|strongest', r'weakest|least|lowest', 'attack shown on its card'), ('PierceArmor', r'pierce armou?r', r'least|lowest', 'pierce armour'), ('MeleeArmor', r'melee armou?r', r'least|lowest', 'melee armour'),
+         ('TrainTime', r'train\w*', r'fastest|quickest|shortest|least', 'seconds to train'))
+
+
+def rank_notes(question):
+    """For "which unit is the fastest": the first eight of the game's table."""
+    q = FENCE.sub(' ', question).lower()
+    if not re.search(r'\b(units?|ships?|soldiers?)\b', q) or not re.search(r'\b(\w{3,}est|most|least|best|top)\b', q): return []
+    hits = [r for r in RANKS if re.search(rf'\b({r[1]})\b', q)]
+    for want in ('TrainTime', 'PierceArmor', 'MeleeArmor', 'LineOfSight'):
+        if any(r[0] == want for r in hits): hits = [r for r in hits if r[0] == want]
+    out = []
+    sort, what = next(((c, w) for r, c, w in ((r'ships?', (16,), 'ships'), (r'infantry', (1,), 'infantry units'), (r'cavalry|mounted', (8, 30), 'mounted units'), (r'archers?', (15,), 'archers'), (r'siege', (20,), 'siege units')) if re.search(rf'\b({r})\b', q)), ((), 'units'))
+    for field, _, low, words in hits[:1]:
+        up = not re.search(low, q); best = {}
+        for name, vs in namesakes('units').items():
+            if sort and not any(a['Class'] in sort for v in vs for a in v.get('Armours', [])): continue
+            x = max(v.get(field) or 0 for v in vs)
+            if x: best[name] = x
+        order = sorted(best.items(), key=lambda e: (-e[1] if up else e[1], e[0]))[:8]
+        out.append(f"Of all {what} in the game's table, by {words}, {'highest' if up else 'lowest'} first: " + ', '.join(f'{n} {exact(x)}' for n, x in order) + '. Before technologies and civilization bonuses. The heroes of the scenario editor are not counted.')
+    return out
+
+
 def thing_notes(question):
     out, seen, found = [], set(), things_in(question)
     for _, (n, kind, v) in found:
         if n in seen: continue
         seen.add(n)
-        cost = {k: a for k, a in v['Cost'].items() if a and k in costs.ORDER}
-        facts = [f'costs {costs.money(cost)}'] if cost else []
-        if v.get('HP'): facts.append(f"{v['HP']:,} hit points")
-        if v.get('Range'): facts.append(f"range {v['Range']}" + (f", minimum range {v['MinRange']}: it cannot hit anything nearer" if v.get('MinRange') else ''))
-        if kind == 'units' and v.get('ReloadTime'): facts.append(f"strikes every {round(v['ReloadTime'], 2)} seconds")
-        if object_numbers()[n.lower()] == {str(v['ID'])}: facts.append(f"{'technology' if kind == 'techs' else 'object'} number {v['ID']}")
-        out.append(f"{n}: {'; '.join(facts)}. Before technologies and civilization bonuses.")
+        out.append(portrait(n, kind, v))
     bought = [(c, n, v) for c, (n, kind, v) in found if c]
     if bought:
         bill = [(c, n, costs.times(c, {k: a for k, a in v['Cost'].items() if a and k in costs.ORDER})) for c, n, v in bought]
@@ -215,6 +311,10 @@ def thing_notes(question):
         for t, w in dict(walls).items():
             d = damage(v, w); hits = -(-w['HP'] // d)
             out.append(f"{n} against {t}: {d} damage a blow, so {hits} blows. Between the first blow and the last lie {hits - 1} pauses.")
+    if not walls and len(dict(fighters)) == 2:
+        (a, v), (b, w) = dict(fighters).items()
+        for n, x, m, y in ((a, v, b, w), (b, w, a, v)):
+            d = damage(x, y); out.append(f"{n} against {m}: {d} damage a blow, so {-(-y['HP'] // d)} blows.")
     return out
 
 
@@ -332,7 +432,7 @@ def look_up(question, most_letters=7000, own=False):
         elif not is_real(w) and not re.search(rf'(?<![\w-]){re.escape(w)}\s*(=|\()', code):
             near = nearest(w, kind_of(w))
             out.append(f"`{w}`: NOT in our tables, which list every {LANGUAGE[kind_of(w)]} name we know. Say that you know of no such name." + (f" Real names that look like it: {', '.join(f'`{n}`' for n in near)}." if near else ''))
-    out += thing_notes(question) + number_notes(question)
+    out += thing_notes(question) + rank_notes(question) + civ_notes(question) + number_notes(question)
     about = languages(question)
     broken = faults(question, asked=True) if code else []
     if broken: out.append('Our checker read the script in the question and found:\n' + '\n'.join('- ' + f for f in broken))

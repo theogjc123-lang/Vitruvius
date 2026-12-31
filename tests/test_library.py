@@ -48,6 +48,13 @@ class Library(unittest.TestCase):
         notes = library.look_up('elite war elephant object id?')
         self.assertIn('object number 558', notes); self.assertIn('technology number 367', notes)
 
+    def test_he_knows_the_game(self):
+        for q, *facts in (('How fast does a Paladin move?', 'speed 1.35 tiles', 'armour 2 melee and 3 pierce', 'trained in 30 seconds', 'Franks'),
+                          ('What bonuses do the Danes have?', 'Loot 25%', 'Jomsviking', 'do not have'), ('Which ship is the fastest?', 'Of all ships', 'highest first'),
+                          ('Knight or Pikeman, who wins?', 'Knight against Pikeman: 10 damage a blow, so 6 blows'), ('how fast is a Trebuchet', 'when packed'), ('how long does a Town Center take', 'in 150 seconds')):
+            for f in facts: self.assertIn(f, library.look_up(q), q)
+        self.assertNotIn('own words', library.look_up('What did Caesar write of the Franks and the Danes?'))
+
     def test_a_stubborn_line_is_taken_out(self):
         bad = 'Here.\n```rms\n<TERRAIN_GENERATION>\ncreate_terrain FOREST {\n  number_of_objects 4\n  land_percent 9\n}\n```\nThe end.'
         got = library.reply(lambda m: bad, [], 'Make me a forest map.')

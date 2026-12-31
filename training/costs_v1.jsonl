@@ -62,14 +62,14 @@
 {"contents": [{"role": "user", "parts": [{"text": "Trade Cog hp?"}]}, {"role": "model", "parts": [{"text": "80 hit points, with no technologies."}]}]}
 {"contents": [{"role": "user", "parts": [{"text": "Fishing Ship price?"}]}, {"role": "model", "parts": [{"text": "A Fishing Ship costs 75 wood. Civilization discounts are not counted."}]}]}
 {"contents": [{"role": "user", "parts": [{"text": "What resources do I need for a Transport Ship?"}]}, {"role": "model", "parts": [{"text": "A Transport Ship costs 125 wood."}]}]}
-{"contents": [{"role": "user", "parts": [{"text": "Hit points of a Transport Ship with no upgrades?"}]}, {"role": "model", "parts": [{"text": "100, before upgrades."}]}]}
+{"contents": [{"role": "user", "parts": [{"text": "Hit points of a Transport Ship with no upgrades?"}]}, {"role": "model", "parts": [{"text": "70, before upgrades."}]}]}
 {"contents": [{"role": "user", "parts": [{"text": "What resources do I need for a Galley?"}]}, {"role": "model", "parts": [{"text": "A Galley costs 90 wood and 30 gold. Civilization discounts are not counted."}]}]}
 {"contents": [{"role": "user", "parts": [{"text": "I keep forgetting what a War Galley costs."}]}, {"role": "model", "parts": [{"text": "90 wood and 30 gold. That is before any civilization bonus."}]}]}
-{"contents": [{"role": "user", "parts": [{"text": "Hit points of a War Galley with no upgrades?"}]}, {"role": "model", "parts": [{"text": "135, before upgrades."}]}]}
+{"contents": [{"role": "user", "parts": [{"text": "Hit points of a War Galley with no upgrades?"}]}, {"role": "model", "parts": [{"text": "125, before upgrades."}]}]}
 {"contents": [{"role": "user", "parts": [{"text": "How expensive is a Galleon?"}]}, {"role": "model", "parts": [{"text": "A Galleon: 90 wood and 30 gold. Balance patches change such figures, so trust the game if it disagrees."}]}]}
 {"contents": [{"role": "user", "parts": [{"text": "Remind me: the price of a Fire Ship?"}]}, {"role": "model", "parts": [{"text": "75 wood and 45 gold."}]}]}
 {"contents": [{"role": "user", "parts": [{"text": "What are the hit points of a Fire Ship?"}]}, {"role": "model", "parts": [{"text": "120 hit points, with no technologies."}]}]}
-{"contents": [{"role": "user", "parts": [{"text": "how much does a Demolition Ship cost"}]}, {"role": "model", "parts": [{"text": "70 wood and 50 gold for one Demolition Ship. Civilization discounts are not counted."}]}]}
+{"contents": [{"role": "user", "parts": [{"text": "how much does a Demolition Ship cost"}]}, {"role": "model", "parts": [{"text": "45 wood and 80 gold for one Demolition Ship. Civilization discounts are not counted."}]}]}
 {"contents": [{"role": "user", "parts": [{"text": "How expensive is a Cannon Galleon?"}]}, {"role": "model", "parts": [{"text": "200 wood and 150 gold."}]}]}
 {"contents": [{"role": "user", "parts": [{"text": "Cannon Galleon hp?"}]}, {"role": "model", "parts": [{"text": "A Cannon Galleon has 120 hit points before any technology."}]}]}
 {"contents": [{"role": "user", "parts": [{"text": "What resources do I need for a Longbowman?"}]}, {"role": "model", "parts": [{"text": "35 wood and 40 gold for one Longbowman. That is before any civilization bonus."}]}]}
@@ -91,7 +91,7 @@
 {"contents": [{"role": "user", "parts": [{"text": "Remind me: the price of a Chu Ko Nu?"}]}, {"role": "model", "parts": [{"text": "A Chu Ko Nu costs 40 wood and 35 gold. Balance patches change such figures, so trust the game if it disagrees."}]}]}
 {"contents": [{"role": "user", "parts": [{"text": "Chu Ko Nu hp?"}]}, {"role": "model", "parts": [{"text": "45, before upgrades."}]}]}
 {"contents": [{"role": "user", "parts": [{"text": "Mameluke price?"}]}, {"role": "model", "parts": [{"text": "A Mameluke: 55 food and 85 gold."}]}]}
-{"contents": [{"role": "user", "parts": [{"text": "I keep forgetting what a Conquistador costs."}]}, {"role": "model", "parts": [{"text": "A Conquistador: 70 food and 60 gold. Balance patches change such figures, so trust the game if it disagrees."}]}]}
+{"contents": [{"role": "user", "parts": [{"text": "I keep forgetting what a Conquistador costs."}]}, {"role": "model", "parts": [{"text": "A Conquistador: 75 food and 60 gold. Balance patches change such figures, so trust the game if it disagrees."}]}]}
 {"contents": [{"role": "user", "parts": [{"text": "how much hp does a Conquistador have"}]}, {"role": "model", "parts": [{"text": "55 hit points, with no technologies."}]}]}
 {"contents": [{"role": "user", "parts": [{"text": "What does a War Wagon cost in Definitive Edition?"}]}, {"role": "model", "parts": [{"text": "A War Wagon: 200 wood and 60 gold."}]}]}
 {"contents": [{"role": "user", "parts": [{"text": "how much does a Centurion cost"}]}, {"role": "model", "parts": [{"text": "A Centurion costs 75 food and 85 gold."}]}]}

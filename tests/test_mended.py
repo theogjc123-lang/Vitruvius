@@ -163,7 +163,7 @@ class Mended(unittest.TestCase):
             os.chdir(here)
 
     def test_damage_tables(self):
-        units = json.load(open(ROOT / 'Reference/aoe2techtree-master/data/data.json'))['data']['units']
+        units = json.load(open(ROOT / 'knowledge/game/data.json'))['data']['units']
         table = lambda n, key: {x['Class']: x['Amount'] for x in units[n][key]}
         def damage(a, b): return sum(max(v - table(b, 'Armours')[k], 0) for k, v in table(a, 'Attacks').items() if k in table(b, 'Armours'))
         self.assertEqual([damage('359', n) for n in ('239', '38', '40', '553')], [65, 36, 24, 20])

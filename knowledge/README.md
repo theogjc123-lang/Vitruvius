@@ -64,6 +64,7 @@ All are community references, not publications of the game's makers.
 
 - **airef**, the AoE2 AI Scripting Encyclopedia, https://airef.github.io, from https://github.com/airef/airef.github.io at commit `2ebcdc2` (3 December 2026). No licence file was found. Only facts and one-line summaries are copied here; the full explanations and guides are on the site. `known_bugs.csv` does carry its descriptions in full.
 - **The Conquerors Unit ID List** by CAT, 3 December 2000, https://userpatch.aiscripters.net/unit.ids.html. Its author allows it to be reproduced and published. Seven of its rows have no single ID and are left out: mostly mangonel stones (369/656, 468/658) and Town Center parts (618 to 620). Of 268 IDs it shares with airef, 262 have the same class.
+- **aoe2techtree** by HSZemi and others (MIT), https://github.com/SiegeEngineers/aoe2techtree, read 31 December 2026: everything in `game/`: prices, hit points, armour, attack, speed, sight, times and civilization bonuses. Built by `scripts/game_data.py`; run it again after a patch. The older copy in `Reference/` is kept as it was and no longer used.
 - **UserPatch 1.5** reference documents (28 February 2019), https://userpatch.aiscripters.net. The installer was not run or copied.
 - **adex** ID tables, `Tools/adex-master/res/halfon-data/halfon-de.json` (MIT).
 - **Updated New RMS Guide v1.7.0** (2015), for classic terrain names.
