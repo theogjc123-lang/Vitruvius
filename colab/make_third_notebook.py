@@ -30,7 +30,7 @@ Your present Vitruvius is not touched. This one is saved beside him, in `Vitruvi
 ("code", INSTALL),
 ("code", change(SETTINGS,
     ('AT_MOST = {"maps_v1": 25}      # only so many lessons from this file, or he answers everything with a map',
-     'AT_MOST = {"maps_v1": 25, "vitruvius_v1": 150, "costs_v1": 60, "denials_v1": 90, "mending_v1": 90, "features_v1": 0, "plan_v1": 0, "part_v1": 0, "mending_v3": 0}   # only so many lessons from these files'),
+     'AT_MOST = {"maps_v1": 25, "vitruvius_v1": 150, "costs_v1": 60, "denials_v1": 90, "mending_v1": 90, "features_v1": 0, "plan_v1": 0, "part_v1": 0, "mending_v3": 0, "giant_v1": 0, "part_v2": 0, "mending_v4": 0}   # only so many lessons from these files'),
     ('TWICE = ["talk_v1"]            # these count double\n', ''),
     ("import helpers\n", "import helpers, library, class_notes\n"),
     ("Vitruvius/second_run", "Vitruvius/third_run"), ("/content/second_run", "/content/third_run"),

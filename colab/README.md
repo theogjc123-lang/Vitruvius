@@ -1,7 +1,8 @@
 # Training on Google Colab
 
-A phone is enough. There are seven notebooks:
+A phone is enough. There are eight notebooks:
 
+- **[The giant workshop](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/giant.ipynb)**: one wish becomes a map with up to 30 layouts, drawn point by point, with a picture of each. Nothing is trained.
 - **[The fifth training run](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/fifth_run.ipynb)**: the workshop. This is the next one to run.
 - **[The fourth training run](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/fourth_run.ipynb)**: good sense. He came out worse than the third (54 of 93), so the other notebooks pass him over.
 - [The third training run](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/third_run.ipynb): done on 30 December 2026. 64 of 93.
@@ -52,6 +53,10 @@ The trained Vitruvius then sat the same exam with his library: facts 17 of 23, r
 ## How the workshop builds a long map
 
 `colab/workshop.py` holds the plan and the finished parts, so that he need only write one part at a time. For each part he sees the plan, the ground and the land numbers that already exist, the words of that section, and pieces of real maps. The checker reads each part, and also holds it against the plan: islands need water beneath them, "4 sheep" must be four, far gold must be far. What he does not mend in two tries is taken out, or replaced by a plain spare part, and `report.md` says so. Nobody but the game can say whether the map is good.
+
+## How a giant map is built
+
+`giant.py` asks for a list of layouts, and builds each as a map of its own with the workshop's parts. `drawing.py` turns a few lines, such as `line WATER width 4 through 0 30, 50 50, 99 70`, into hundreds of small lands. It lays them so that no gap opens on any size of map in our model, finds eight places for the towns, gives each of two teams its own side, and refuses a drawing in which water parts the players and no ford joins them. The layouts then stand in one file, each inside its own `if`, as in the real map packs. **Not yet tried in the game.**
 
 ## What the fifth run changes
 

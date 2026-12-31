@@ -1,6 +1,6 @@
 # The lessons of Vitruvius, for reading
 
-All 3,588 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
+All 3,709 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
 
 ## Facts: units, technologies, terrain, commands
 
@@ -154,6 +154,28 @@ All 3,588 lessons, as pages that fit a phone. Where a map or script is long, its
 - [Lessons 337 to 348](part_v1_26.md)
 - [Lessons 349 to 362](part_v1_27.md)
 - [Lessons 363 to 373](part_v1_28.md)
+
+## The giant workshop: lists of layouts, and drawings
+
+72 lessons.
+
+- [Lessons 1 to 31](giant_v1_01.md)
+- [Lessons 32 to 62](giant_v1_02.md)
+- [Lessons 63 to 72](giant_v1_03.md)
+
+## The giant workshop: one layout's part of a real map pack
+
+31 lessons.
+
+- [Lessons 1 to 13](part_v2_01.md)
+- [Lessons 14 to 26](part_v2_02.md)
+- [Lessons 27 to 31](part_v2_03.md)
+
+## The giant workshop: a drawing that cannot be drawn, and the mended one
+
+18 lessons.
+
+- [Lessons 1 to 18](mending_v4_01.md)
 
 ## The workshop: a part that breaks the plan, and the mended part
 
