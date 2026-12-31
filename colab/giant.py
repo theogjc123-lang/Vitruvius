@@ -67,7 +67,7 @@ def drawing_question(wish, name, looks, plan, ground):
 
 def drawing_faults(text, ground, seed, earlier=()):
     out = D.faults(text, ground, seed)
-    if not out and any(D.lines_of(text) == D.lines_of(e) for e in earlier): out.append('another layout has this very drawing: change its shapes and places')
+    if not out and any(D.lines_of(text) == D.lines_of(e) for e in earlier): out.append('this very drawing belongs to another map: draw what this layout says, with other shapes and places')
     return out
 
 
@@ -78,6 +78,7 @@ def one_drawing(ask, wish, name, looks, plan, ground, earlier=(), tries=2):
     """{'text', 'mended', 'gone', 'faults'}; '' if nothing sound came of it, and then the towns stand in a circle."""
     start = [{'role': 'system', 'content': library.SYSTEM}, {'role': 'user', 'content': drawing_question(wish, name, looks, plan, ground)}]
     talk, best = start, None
+    earlier = list(earlier) + [start[1]['content'].split('```draw\n')[1].split('\n```')[0]]          # he likes to hand back the very drawing that he was shown
     for rounds in range(tries + 1):
         text = '\n'.join(D.lines_of(ask(talk))[:12]); found = drawing_faults(text, ground, name, earlier)
         if best is None or len(found) < len(best[1]): best = (text, found)

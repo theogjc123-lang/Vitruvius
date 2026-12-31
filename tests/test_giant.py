@@ -62,6 +62,10 @@ class Giant(unittest.TestCase):
         d = G.one_drawing(stand_in(bad=True), 'x', 'The Ford', 'a river', W.ORDINARY, 'GRASS'); self.assertEqual(D.faults(d['text'], 'GRASS', 'The Ford'), [])
         self.assertIn('WATER', d['text']); self.assertEqual(len(d['fords']), 1); self.assertEqual(len(d['gone']), 1)
 
+    def test_the_sample_is_not_taken_for_an_answer(self):
+        shown = []; ask = lambda m: shown.append(m[-1]['content']) or '```draw\n' + m[1]['content'].split('```draw\n')[1]
+        d = G.one_drawing(ask, 'x', 'The Ford', 'a river', W.ORDINARY, 'GRASS'); self.assertIn('another map', shown[1]); self.assertNotIn(d['text'], [x for _, x in G.SHOWN.values()])
+
     def test_reading_the_list(self):
         got = G.read_layouts("Name: The Rhine's Reach, where the river winds through the forest.\n1. **The Ford**: a river with a ford, and gold beside it\n- Short: no\nThe Ford: the same name a second time, which is left out")
         self.assertEqual([a for a, _ in got], ["The Rhine's Reach", 'The Ford'])
