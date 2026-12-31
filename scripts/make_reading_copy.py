@@ -13,7 +13,7 @@ TITLES = {"vitruvius_v1": "Facts: units, technologies, terrain, commands", "mann
           "talk_v1": "Conversation, with nothing built", "denials_v1": "What does not exist, and what does", "costs_v1": "Prices, hit points and sums",
           "restored_v1": "Old lessons, mended", "files_v1": "File types and converters", "projects_v1": "Projects of several files",
           "techniques_v1": "Techniques", "sieges_v1": "Sieges and fortification", "erudition_v1": "Erudition: the ancients on war",
-          "fog_v1": "The laws of the fog, after Andrés Sebastián Cortés", "library_v1": "Sums, mending, and honest answers", "mending_v1": "A first attempt with a fault, and the mended answer", "maps_v1": "Whole maps", "maps_long_v1": "Whole maps, the longest", "scripts_v1": "Whole AI and XS files",
+          "fog_v1": "The laws of the fog, after Andrés Sebastián Cortés", "library_v1": "Sums, mending, and honest answers", "mending_v1": "A first attempt with a fault, and the mended answer", "mending_v2": "A first attempt without sense, and the mended answer", "sense_v1": "Good sense and advice", "sense_v2": "Scripts to read with sense", "maps_v1": "Whole maps", "maps_long_v1": "Whole maps, the longest", "scripts_v1": "Whole AI and XS files",
           "vitruvius_v2_filetypes": "File types, the first lessons"}
 
 

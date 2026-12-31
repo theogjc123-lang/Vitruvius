@@ -352,7 +352,7 @@ class Shelf:
         return [(show, known) for _, known, show in sorted(scored, key=lambda s: -s[0])[:most]]
 
 
-LESSONS = ('restored_v1', 'techniques_v1', 'sieges_v1', 'files_v1', 'erudition_v1', 'fog_v1', 'scripts_v1', 'companion_v1', 'companion_v2')
+LESSONS = ('restored_v1', 'techniques_v1', 'sieges_v1', 'files_v1', 'erudition_v1', 'fog_v1', 'sense_v1', 'scripts_v1', 'companion_v1', 'companion_v2')
 
 
 @functools.lru_cache(None)
@@ -411,6 +411,7 @@ def languages(question):
     return out
 
 
+PLAYS = re.compile(r"\b(beat|beating|counter|lose|losing|lost|wins?|too strong|too fast|attacks? me|attacking me|rush(?:es|ed)? me|defend against|kills? (?:me|my)|(?:his|her|their|enemy) (?:walls?|castles?|army|knights|archers|towers?))\b", re.I)
 WANTS_WORK = re.compile(r'\b(write|make|build|mend|fix|add|create|script|rule|function|code)\b', re.I)
 FORM = {
  'rms': 'Form of a map script: `<PLAYER_SETUP>`, `<LAND_GENERATION>`, `<ELEVATION_GENERATION>`, `<TERRAIN_GENERATION>`, `<CONNECTION_GENERATION>`, `<OBJECTS_GENERATION>`, in that order. Remarks are written `/* so */`; `//` is not a remark.',
@@ -439,8 +440,10 @@ def look_up(question, most_letters=7000, own=False):
     work = WANTS_WORK.search(FENCE.sub(' ', question)) or code
     if work:
         for k in about: out.append(FORM[k] + ('' if k == 'rms' else ' ' + daily_bread(k)))
+    play = not (work or about) and PLAYS.search(question)
+    if play: out.append('This is about playing the game, not about making something. Give advice in plain words, and no script.')
     invented = any('NOT in our tables' in n for n in out)
-    lessons = [] if invented else [(s, k) for s, k in lesson_shelf().find(FENCE.sub(' ', question), 2, fits=lambda s: (not code or re.search(r'```|create_\w+|\(defrule|\bxs[A-Z]', s)) and not (own and s.startswith(f'Asked: {question}\n')) and (not about or set(about) & set(languages(s)))) if k >= .5]
+    lessons = [] if invented else [(s, k) for s, k in lesson_shelf().find(FENCE.sub(' ', question), 2, fits=lambda s: not (play and '```' in s) and (not code or re.search(r'```|create_\w+|\(defrule|\bxs[A-Z]', s)) and not (own and s.startswith(f'Asked: {question}\n')) and (not about or set(about) & set(languages(s)))) if k >= .5]
     for show, _ in lessons: out.append('From our lessons.\n' + show)
     if work or not out:
         for k in about or []:
@@ -536,6 +539,89 @@ def xs_faults(code):
     return out
 
 
+# ---------------------------------------------------------------- sense: right names in the right place, and still a mistake
+# Each of these was held against the real scripts in rms/, Reference/ and per/ first: tests/test_sense.py.
+MINES = ('GOLD', 'STONE', 'FORAGE')
+CHATS = r'\((?:up-)?chat-(?:to|local)[\w-]*'
+
+
+def rms_sense(code, question=''):
+    bare, out = re.sub(r'/\*.*?\*/', ' ', code, flags=re.S), []
+    several = re.search(r'\b(two|three|four|five|several|many|more|\d+|extra|second)\b[^.?!\n]{0,20}\btown cent(?:er|re)s?', FENCE.sub(' ', question), re.I)
+    for name, block in re.findall(r'\bcreate_object\s+(\S+)[^{}]*\{([^{}]*)\}', bare):
+        said = {m[1]: int(m[2]) for m in re.finditer(r'\b([a-z_]+)\s+(\d+)\b', block)}
+        each, near, far = 'set_place_for_every_player' in block, said.get('min_distance_to_players', 0), said.get('max_distance_to_players')
+        if name == 'TOWN_CENTER' and each and said.get('number_of_objects', 1) > 1 and not several:
+            out.append(f"`number_of_objects {said['number_of_objects']}` gives every player {said['number_of_objects']} Town Centers at the start: take that line out")
+        if name == 'TOWN_CENTER' and each and near >= 10:
+            out.append(f'`min_distance_to_players {near}` pushes the Town Center {near} tiles away from the middle of its own land: write only `max_distance_to_players 0`')
+        if far is not None and near > far: out.append(f'{name}: the least distance, {near}, is greater than the greatest, {far}, so there is no place that fits')
+        if name in MINES and each and 'set_gaia_object_only' not in block:
+            out.append(f'{name} is placed for every player without `set_gaia_object_only`: add that line, as real maps do')
+    for name in ('TOWN_CENTER', 'VILLAGER', 'SCOUT'):
+        for after in re.findall(rf'\bcreate_object\s+{name}\b\s*(?:endif\s*)?(\{{[^{{}}]*\}})?', bare):
+            if 'set_place_for_every_player' not in after and 'land_id' not in after and 'if ' not in after:
+                out.append(f'`create_object {name}` does not say whose it is or where: give it a block with `set_place_for_every_player`')
+    if re.search(r"\b(my|his|her|their|player'?s'?|everyone'?s?|enemy|enemies)\b[^.?!\n]{0,20}\b(walls?|castles?|towers?|villagers?|town cent)", FENCE.sub(' ', question), re.I) and re.search(r'\beffect_amount\s+GAIA_SET_ATTRIBUTE\b', bare):
+        out.append('`GAIA_SET_ATTRIBUTE` changes only what belongs to nobody. For what belongs to the players, write `SET_ATTRIBUTE`')
+    for who, amount in re.findall(r'\beffect_amount\s+GAIA_SET_ATTRIBUTE\s+(\w+)\s+ATTR_HITPOINTS\s+(\d+)', bare) + re.findall(r'\beffect_amount\s+SET_ATTRIBUTE\s+(\w+)\s+ATTR_HITPOINTS\s+(\d+)', bare):
+        found = things().get({'wall': 'stone wall'}.get(who.lower(), who.lower().replace('_', ' ')))
+        if found and found[2].get('HP') == int(amount): out.append(f'a {found[0]} already has {int(amount):,} hit points, so that line changes nothing: choose another number')
+    if '<PLAYER_SETUP>' in bare and re.search(r'create_object\s+TOWN_CENTER\b', bare) and not re.search(r'VILLAGER|#include|#const|nomad', bare, re.I) and not re.search(r'villager', question, re.I):
+        out.append('the players have a Town Center and no villagers: add `create_object VILLAGER`')
+    return out
+
+
+def per_sense(code, question=''):
+    text, out = re.sub(r'"[^"\n]*"', '""', re.sub(r';[^\n]*', '', code)), []
+    for body in re.split(r'\(\s*defrule\b', text)[1:]:
+        if '=>' not in body: continue
+        when, then = body.split('=>', 1)
+        once = 'disable-self' in then or 'timer' in body
+        if re.search(CHATS, then) and not once and re.fullmatch(r'(?:\s*\((?:true|(?:game-time|current-age)\s+(?:>=?|==|greater-than|greater-or-equal|equal)\s+[\w-]+)\))+\s*', when):
+            out.append('a rule sends its message again and again, for its condition stays true: add `(disable-self)` as its last action')
+        for deed in ('build', 'train', 'research'):
+            for what in re.findall(rf'\({deed}\s+([\w-]+)\s*\)', then):
+                if f'can-{deed}' not in when and all(w in names() for w in re.findall(r'\((can-[\w-]+)', when)): out.append(f'`({deed} {what})` stands in a rule that never asks whether it is possible: add `(can-{deed} {what})` to its conditions')
+        if not re.search(r'\((?:or|not|and|nor|nand|xor)\b', when):
+            low, high = {}, {}
+            for fact, sign, n in re.findall(r'\(([a-z][\w-]*(?:\s+[a-z][\w-]*)?)\s+(<=?|>=?|less-than|greater-than|less-or-equal|greater-or-equal)\s+(\d+)\s*\)', when):
+                n = int(n)
+                if sign[0] in '>g': low[fact] = max(low.get(fact, -1), n + (sign in ('>', 'greater-than')))
+                else: high[fact] = min(high.get(fact, 10 ** 9), n - (sign in ('<', 'less-than')))
+            for fact in low:
+                if low[fact] > high.get(fact, 10 ** 9): out.append(f'a rule can never fire: `{fact}` cannot be at least {low[fact]} and at most {high[fact]} at once')
+    if len(re.findall(r'\(\s*defrule\b', text)) > 1:
+        started, heard = set(re.findall(r'\((?:up-set-|enable-)timer\s+([\w-]+)', text)), set(re.findall(r'\(timer-triggered\s+([\w-]+)', text))
+        for t in sorted(heard - started): out.append(f'a rule waits for the timer `{t}`, but nothing starts it: some rule needs `(enable-timer {t} 60)`')
+    return out
+
+
+def xs_sense(code, question=''):
+    text, out = re.sub(r'"[^"\n]*"', '""', re.sub(r'//[^\n]*|/\*.*?\*/', '', code, flags=re.S)), []
+    for m in re.finditer(r'\brule\s+(\w+)([^{};]*)\{', text):
+        depth, i = 1, m.end()
+        while depth and i < len(text): depth += {'{': 1, '}': -1}.get(text[i], 0); i += 1
+        body, pause = text[m.end():i], re.search(r'\bminInterval\s+(\d+)', m[2])
+        pause = int(pause[1]) if pause else 1
+        if 'xsChatData' in body and pause < 15 and not re.search(r'\bif\b|\bswitch\b|xsDisable(?:Self|Rule)', body):
+            out.append(f"the rule `{m[1]}` writes to the chat every {'second' if pause < 2 else f'{pause} seconds'}: raise `minInterval`, put the message in an `if`, or end it with `xsDisableSelf();`")
+    return out
+
+
+BOAST = re.compile(r"\bI(?:'ve| have)? (?:have )?(?:(?:already|also|just|personally|myself) )?(?:tested|tried|run|ran|playtested|played|watched|seen) (?:it|this|them|both|the (?:map|script|scenario|rule|file))\b[^.!?\n]*", re.I)
+NOT_SO = re.compile(r"\b(?:if|when|once|until|as though|as if|wish|not|never|cannot|before|say(?:ing)?|claim(?:ed)?|that)\b[^.!?\n]{0,30}$", re.I)
+
+
+def prose_sense(prose):
+    out = [f'you say "{m[0].strip()}", but you cannot run the game: say that you have only read it' for m in BOAST.finditer(prose) if not NOT_SO.search(prose[:m.start()][-60:]) and not re.search(r'\bnot (?:run|tested|tried)|through for|program|checker|with (?:our|the) check|in python', m[0], re.I)]
+    if re.search(r"\bI(?: am|'m) not (?:a|an) (?:program|machine|AI|computer)\b(?! that)", prose): out.append('you say that you are not a program, but you are one')
+    return out
+
+
+def sense(kind, code, question=''): return list(dict.fromkeys({'rms': rms_sense, 'per': per_sense, 'xs': xs_sense}[kind](code, question)))
+
+
 DENIAL = re.compile(r'(?:there is no|no such \w+ as|know of no|find no)\s+`([^`]+)`|`([^`]+)`\s+(?:does not exist|is not (?:a|an) (?:real|map|XS|AI|known)|is not real)', re.I)
 
 
@@ -544,11 +630,12 @@ def faults(text, question='', asked=False):
     out = []
     for kind, code in FENCE.findall(text):
         kind = guess(kind, code)
-        if kind: out += {'rms': rms_faults, 'per': per_faults, 'xs': xs_faults}[kind](code)
+        if kind: out += {'rms': rms_faults, 'per': per_faults, 'xs': xs_faults}[kind](code) + sense(kind, code, question)
     if asked: return list(dict.fromkeys(out))
     if text.count('```') % 2: out.append('a script is not finished: its closing ``` is missing')
     own = set(re.findall(r'[\w#-]+', '\n'.join(c for _, c in FENCE.findall(text + '\n' + question))))
     prose = FENCE.sub(' ', text)
+    out += prose_sense(prose)
     denied = {w for pair in DENIAL.findall(prose) for w in pair if w}
     for w in denied:
         if w in names(): out.append(f'You deny `{w}`, but it is real: {names()[w][1]}')

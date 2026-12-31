@@ -4,7 +4,7 @@ import random, re
 import library
 
 FACTS = ("vitruvius_v1", "denials_v1")     # the numbers in their answers must stand in the notes
-LAST_ONLY = ("mending_v1",)                                          # the first answer is wrong on purpose and must not be learned
+LAST_ONLY = ("mending_v1", "mending_v2")                                          # the first answer is wrong on purpose and must not be learned
 
 
 def numbers(text):

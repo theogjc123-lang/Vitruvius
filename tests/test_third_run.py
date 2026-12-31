@@ -14,7 +14,7 @@ def talks(name):
 class ThirdRun(unittest.TestCase):
     def test_mending_lessons(self):
         """The first answer has a fault, the message is the checker's own, and the last answer has none."""
-        for q, draft, message, answer in talks('mending_v1'):
+        for q, draft, message, answer in talks('mending_v1') + talks('mending_v2'):
             found = library.faults(draft, q)
             self.assertTrue(found, q); self.assertEqual(message, library.sent_back(found)); self.assertEqual(library.faults(answer, q), [], q)
 
@@ -28,7 +28,7 @@ class ThirdRun(unittest.TestCase):
     def test_no_exam_question(self):
         flat = lambda s: re.sub(r'[^a-z0-9]+', ' ', s.lower()).strip()
         asked = {flat(q['question']) for q in helpers.questions('ABCDEF')}
-        for f in ('library_v1', 'mending_v1', 'fog_v1'):
+        for f in ('library_v1', 'mending_v1', 'fog_v1', 'sense_v1', 'sense_v2', 'mending_v2'):
             for t in talks(f): self.assertNotIn(flat(t[0]), asked)
 
     def test_the_book_agrees_with_the_game_data(self): self.assertEqual(fog_lessons.check(), [])

@@ -36,7 +36,7 @@ from google.colab import drive
 drive.mount("/content/drive")
 DRIVE = Path("/content/drive/MyDrive/Vitruvius")
 if RUN == "the newest":
-    RUN = next((r for r in ("third_run", "second_run") if (DRIVE / r / "vitruvius_lora/adapter_model.safetensors").exists()), "second_run")
+    RUN = next((r for r in ("fourth_run", "third_run", "second_run") if (DRIVE / r / "vitruvius_lora/adapter_model.safetensors").exists()), "second_run")
 TRAINED = DRIVE / RUN / "vitruvius_lora"
 if not (TRAINED / "adapter_model.safetensors").exists():
     raise SystemExit(f"I do not find the trained Vitruvius in {TRAINED}. Is this the Google account you trained him with?")
@@ -65,7 +65,7 @@ def ask(messages, most=1500, aloud=False):
     return tokenizer.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True).strip()"""),
 ("code", """#@title 4. The exam with the library open (once; it is saved as it goes)
 sit_the_exam = True #@param {type:"boolean"}
-file = PLACE / f"after_{library.VERSION}.jsonl" if RUN == "second_run" else DRIVE / RUN / "after.jsonl"      # the third run has already sat it
+file = PLACE / f"after_{library.VERSION}.jsonl" if RUN == "second_run" else DRIVE / RUN / "after.jsonl"      # the later ones have already sat it
 done = {json.loads(l)["id"] for l in file.read_text(encoding="utf-8").splitlines()} if file.exists() else set()
 todo = [q for q in helpers.questions() if q["id"] not in done]
 if sit_the_exam:

@@ -23,18 +23,19 @@ from pathlib import Path
 from google.colab import drive
 drive.mount("/content/drive")
 DRIVE = Path("/content/drive/MyDrive/Vitruvius")
-RUN = next((r for r in ("third_run", "second_run") if (DRIVE / r / "vitruvius_lora/adapter_model.safetensors").exists()), None)
+RUN = next((r for r in ("fourth_run", "third_run", "second_run") if (DRIVE / r / "vitruvius_lora/adapter_model.safetensors").exists()), None)
 if not RUN: raise SystemExit(f"I find no trained Vitruvius in {DRIVE}. Is this the Google account you trained him with?")
 HIM = DRIVE / RUN / "vitruvius_lora"
 print("Found him:", RUN + ",", round((HIM / "adapter_model.safetensors").stat().st_size / 1e6), "MB")"""),
 ("code", """#@title 2. Send him to Hugging Face
-NAME = "Vitruvius-Tertius" #@param {type:"string"}
+NAME = "" #@param {type:"string"}
+NAME = NAME.strip() or {"fourth_run": "Vitruvius-Quartus", "third_run": "Vitruvius-Tertius"}.get(RUN, "Vitruvius-Secundus")      # each one has his own page
 from getpass import getpass
 from huggingface_hub import HfApi
 api = HfApi(token=getpass("Paste your key here, then press Enter: ").strip())
 try: who = api.whoami()["name"]
 except Exception: raise SystemExit("Hugging Face does not accept this key. Copy it again, whole, and run this box once more.")
-place = f"{who}/{NAME.strip()}"
+place = f"{who}/{NAME}"
 if api.repo_exists(place) and not api.file_exists(place, "which_run.json"):
     raise SystemExit(f"{place} already exists and was not made by this page, so I leave it alone. Choose another NAME.")
 

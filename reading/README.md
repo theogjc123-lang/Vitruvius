@@ -1,6 +1,6 @@
 # The lessons of Vitruvius, for reading
 
-All 2,912 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
+All 3,069 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
 
 ## Facts: units, technologies, terrain, commands
 
@@ -95,14 +95,35 @@ All 2,912 lessons, as pages that fit a phone. Where a map or script is long, its
 
 188 lessons.
 
-- [Lessons 1 to 25](mending_v1_01.md)
-- [Lessons 26 to 47](mending_v1_02.md)
-- [Lessons 48 to 73](mending_v1_03.md)
-- [Lessons 74 to 99](mending_v1_04.md)
-- [Lessons 100 to 122](mending_v1_05.md)
-- [Lessons 123 to 151](mending_v1_06.md)
-- [Lessons 152 to 176](mending_v1_07.md)
-- [Lessons 177 to 188](mending_v1_08.md)
+- [Lessons 1 to 27](mending_v1_01.md)
+- [Lessons 28 to 54](mending_v1_02.md)
+- [Lessons 55 to 76](mending_v1_03.md)
+- [Lessons 77 to 97](mending_v1_04.md)
+- [Lessons 98 to 120](mending_v1_05.md)
+- [Lessons 121 to 153](mending_v1_06.md)
+- [Lessons 154 to 175](mending_v1_07.md)
+- [Lessons 176 to 188](mending_v1_08.md)
+
+## A first attempt without sense, and the mended answer
+
+52 lessons.
+
+- [Lessons 1 to 20](mending_v2_01.md)
+- [Lessons 21 to 39](mending_v2_02.md)
+- [Lessons 40 to 52](mending_v2_03.md)
+
+## Good sense and advice
+
+21 lessons.
+
+- [Lessons 1 to 21](sense_v1_01.md)
+
+## Scripts to read with sense
+
+84 lessons.
+
+- [Lessons 1 to 53](sense_v2_01.md)
+- [Lessons 54 to 84](sense_v2_02.md)
 
 ## Whole maps
 

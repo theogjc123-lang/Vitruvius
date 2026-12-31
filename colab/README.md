@@ -1,8 +1,9 @@
 # Training on Google Colab
 
-A phone is enough. There are four notebooks:
+A phone is enough. There are five notebooks:
 
-- **[The third training run](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/third_run.ipynb)**: he learns with his library open. This is the next one to run.
+- **[The fourth training run](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/fourth_run.ipynb)**: good sense. This is the next one to run.
+- [The third training run](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/third_run.ipynb): done on 30 December 2026. 64 of 93.
 - **[Talk with Vitruvius, his library open](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/vitruvius.ipynb)**: uses the newest trained Vitruvius in your Drive. Nothing is trained.
 - [The second training run](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/second_run.ipynb): done on 30 December 2026.
 - [Put him on Hugging Face](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/publish.ipynb): copies the trained Vitruvius there, in public. It needs no GPU.
@@ -45,6 +46,15 @@ The first run taught him the right languages, but he answered greetings with map
 A trial on 30 December 2026 with the *untrained* model (Qwen2.5-Coder-7B-Instruct in a 4-bit GGUF file, run without a GPU): facts 16 of 23, refusing to invent 12 of 15, mending 13 of 21, writing 25 of 34, total **66 of 93**, against 13 from memory. The two were run with different 4-bit versions of the model. The exam was not used to choose the notes, but whoever wrote the library had read it. Two checks were added to the library after this trial had begun.
 
 The trained Vitruvius then sat the same exam with his library: facts 17 of 23, refusing to invent 11 of 15, mending 13 of 21, writing 25 of 34, total **66 of 93**, against 31 from memory. He gave 1 map that nobody asked for, in 26 questions. The library therefore does most of the work, and his training adds the voice. His weak place is now the explanation around the script: he invents reasons, reports faults that were not there, and twice claimed to have tested something in the game.
+
+## What the fourth run changes
+
+The third run got 64 of 93 with the library, the second 66. With his schooling at half strength the third got 67 (measured on a computer without a graphics card, so not under quite the same conditions). His names were nearly always right; his sense was not: three Town Centers for each player, a clock that spoke every second.
+
+- **The checker looks for sense** as well as names. Each check was first held against 1,679 real scripts; it remarks on 4 of them.
+- **Lessons on sense:** `sense_v1`, `sense_v2` and `mending_v2`, made by `scripts/sense_lessons.py`.
+- **One reading** of every lesson instead of two.
+- The checker and the game data are better than when the earlier runs sat the exam, so part of any gain will be theirs. No exam question is in the lessons, but some lessons practise the same skills.
 
 ## What the third run changes
 
