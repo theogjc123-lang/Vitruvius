@@ -41,6 +41,19 @@ def pack_layouts():
     with ProcessPoolExecutor(4) as pool: return [x for got in pool.map(one_pack, [(pack, files) for pack in PACKS]) for x in got]
 
 
+def plain(name): return re.sub(r'[^a-z]', '', re.sub(r'\(.*?\)|_v\d+$|^(?:real_world|[A-Z][A-Za-z]{1,3}\d?)_', '', name).lower())
+
+
+EXAM = [t for t in map(json.loads, (ROOT / 'exam/workshop.jsonl').read_text(encoding='utf-8').splitlines()) if t['kind'] == 'part']
+EXAM_NAMES = {plain(Path(t['map']).stem) for t in EXAM}
+
+
+def in_exam(title, p):
+    """A map of the exam may stand in a pack too, under the same name or with the same words in its plan."""
+    mine = {b[1] for b in p.values() if len(b[1]) > 60}
+    return plain(title) in EXAM_NAMES or any(sum(x in t['question'] for x in mine) > 1 for t in EXAM)
+
+
 def one_pack(task):
     ((ends, wish, prefix), files), out = task, []
     for name in [next(n for n in files if n.endswith('/' + ends))]:
@@ -49,7 +62,7 @@ def one_pack(task):
             try: p = P.parts(text[:a] + f'#define {label}\n' + text[b:], random.Random(name + label))
             except IndexError: continue
             title = re.sub(rf'^{prefix}|_?(?:V\d+)?(?:_?(?:RMS|WIC))?_?$', '', label).strip('_').replace('_', ' ').title()
-            if 'lands' in p and len(p) > 4: out.append((name, label, wish, title, p))
+            if 'lands' in p and len(p) > 4 and not in_exam(title, p): out.append((name, label, wish, title, p))
     return out
 
 
@@ -96,7 +109,7 @@ def build():
             if key not in p or count.get(key, 0) >= TAKE.get(key, 0) or per.get(label, 0) == 2 or per.get(name, 0) == 16: continue
             code, line, before = p[key]; blocks = {P.squeeze(b[1]) for b in W.BLOCK.finditer(code)}; shape = re.sub(r'\d+', '', line)
             here = f"{wish}\nThis layout is {title}: {p['lands'][1]}"; plan = P.plan_of(p, title)
-            if not blocks or len(blocks & had) * 2 > len(blocks) or any(len(blocks & e) * 2 > len(blocks) for e in exam) or shape in seen or len(code) > 3500 or W.part_faults(job, code, before, plan): continue
+            if not blocks or len(blocks & had) * 2 > len(blocks) or any(len(blocks & e) * 2 > min(len(blocks), len(e)) for e in exam if e) or shape in seen or len(code) > 3500 or W.part_faults(job, code, before, plan): continue
             seen.add(shape); had |= blocks; count[key] = count.get(key, 0) + 1; per[label] = per.get(label, 0) + 1; per[name] = per.get(name, 0) + 1
             parts.append((f'{name} ({label})', key, talk(P.question(n, job, here, plan, before, code), f'```rms\n{code}\n```')))
     shapes, plans = set(), {}

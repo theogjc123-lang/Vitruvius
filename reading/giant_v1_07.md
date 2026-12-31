@@ -2,553 +2,6 @@
 
 ### 178
 
-> **They ask:** We draw the land of a map. The wish: a hill that is nearer to some than to others
-> This layout is The Old Fort: one steep hill toward the west corner, and a pond toward the east corner
-> The plan says of the lands: grass everywhere, one land for each player, and one steep hill toward the west corner, and a pond toward the east corner
-> The plan says of the roads and fords: all players can reach each other on foot
->
-> The ground everywhere is GRASS. Say in two to eight lines what is drawn on it, and a program will work out every point. The kinds of line:
-> - `line TERRAIN width 4 through 0 30, 50 50, 99 70`
-> - `ring TERRAIN width 3 radius 24 around 50 50 gaps 4`
-> - `spot TERRAIN radius 8 at 50 50`
-> - `edge TERRAIN depth 15 from north`
->
-> Any line may also end with `height 3` for high ground or `rough 4` for a ragged edge. Places are two numbers from 0 to 99: `0 0` is the west corner, `99 0` the north corner, `99 99` the east corner, `0 99` the south corner, `50 50` the middle. A later line lies over an earlier one. Terrains: WATER, DEEP_WATER, SHALLOW, BEACH, GRASS, GRASS3, DIRT, DIRT3, DESERT, SNOW, ICE, ROAD, FOREST, PINE_FOREST, SNOW_FOREST, PALM_DESERT (a palm wood), JUNGLE, BAMBOO, MEDITERRANEAN_FOREST, DLC_MANGROVEFOREST, DLC_FORESTDEAD, LEAVES, GRASS_SNOW, DIRT_SNOW, DLC_CRACKED, ROAD2. Leave open ground for eight towns, and a ford or a gap wherever water would part the players.
->
-> This is a drawing for another map, three lakes with shallow edges, to show the form:
-> ```draw
-> spot SHALLOW radius 10 at 50 50 rough 3
-> spot WATER radius 7 at 50 50 rough 3
-> spot SHALLOW radius 7 at 25 50
-> spot WATER radius 4 at 25 50
-> spot SHALLOW radius 7 at 75 50
-> spot WATER radius 4 at 75 50
-> ```
->
-> Give one ```draw block for this layout, and no words outside it.
-
-**Vitruvius:** ```draw
-spot DIRT radius 7 height 5 at 33 32 rough 2
-spot WATER radius 5 at 67 66
-```
-
----
-
-### 179
-
-> **They ask:** We build a giant random map for Age of Empires II: Definitive Edition. It holds 3 layouts, and the game chooses one of them each time it is played. The wish: the Silk Road!! deserts mountains oases caravans. lots of maps in one file so it never gets old
->
-> Write no script yet. Give 3 lines, one for each layout: its own name, a colon, then where the water, the woods and the heights lie, and what is worth fighting for. The layouts share the wish, but no two may have the same shape of land. Two lines of another map, to show the form:
-> The Long Lake: a narrow lake from west to east that keeps the towns apart, with gold on its two shores
-> The Broken Ring: a ring of dark pines around the middle, open at four places, and the relics inside it
->
-> These we have already. Give others:
-> Two Oases: two green places with water, one toward the north corner and one toward the south corner, and sand everywhere else
-> The Oasis Road: a road from west to east through empty desert, with a green oasis where it bends in the middle
-> The Salt Lake: a dead white lake in the middle with a shore of cracked earth
-
-**Vitruvius:** The Moving Sands: six dunes in two rows across the desert, high enough to shoot from
-The Iron Gate: a belt of dead forest from north to south with three gaps in it, and stone on both sides of every gap
-The Bamboo End: the far end of the road: green country with a belt of bamboo across it from the southwest side to the northeast side, cut by the road
-
----
-
-### 180
-
-> **They ask:** We draw the land of a map. The wish: Sieges. Every layout should have a natural fortress somewhere, the kind of ground a general would pay for.
-> This layout is The Thorn Ring: a full circle of thick thorny wood with two gates, and high ground inside
-> The plan says of the lands: grass everywhere, one land for each player, and a full circle of thick thorny wood with two gates, and high ground inside
-> The plan says of the roads and fords: all players can reach each other on foot
->
-> The ground everywhere is GRASS. Say in two to eight lines what is drawn on it, and a program will work out every point. The kinds of line:
-> - `line TERRAIN width 4 through 0 30, 50 50, 99 70`
-> - `ring TERRAIN width 3 radius 24 around 50 50 gaps 4`
-> - `spot TERRAIN radius 8 at 50 50`
-> - `edge TERRAIN depth 15 from north`
->
-> Any line may also end with `height 3` for high ground or `rough 4` for a ragged edge. Places are two numbers from 0 to 99: `0 0` is the west corner, `99 0` the north corner, `99 99` the east corner, `0 99` the south corner, `50 50` the middle. A later line lies over an earlier one. Terrains: WATER, DEEP_WATER, SHALLOW, BEACH, GRASS, GRASS3, DIRT, DIRT3, DESERT, SNOW, ICE, ROAD, FOREST, PINE_FOREST, SNOW_FOREST, PALM_DESERT (a palm wood), JUNGLE, BAMBOO, MEDITERRANEAN_FOREST, DLC_MANGROVEFOREST, DLC_FORESTDEAD, LEAVES, GRASS_SNOW, DIRT_SNOW, DLC_CRACKED, ROAD2. Leave open ground for eight towns, and a ford or a gap wherever water would part the players.
->
-> This is a drawing for another map, a ring of forest around a pond, with four gates, to show the form:
-> ```draw
-> ring FOREST width 4 radius 24 around 50 50 gaps 4
-> spot WATER radius 6 at 50 50
-> ```
->
-> Give one ```draw block for this layout, and no words outside it.
-
-**Vitruvius:** ```draw
-ring MEDITERRANEAN_FOREST width 3 radius 20 around 50 50 gaps 2
-spot DIRT3 radius 10 height 3 at 50 50
-```
-
----
-
-### 181
-
-> **They ask:** Plan a random map for Age of Empires II: Definitive Edition. Write no script yet. Give exactly these lines, each saying in plain words what stands there and how much of it. This is a plan for another map, to show the form:
->
-> Theme: A frozen valley where wood is plentiful and gold is not
-> Players: in a circle, each team on its own side
-> Lands: snow everywhere; one land of 40 percent for each player; a frozen lake as land 11 in the middle
-> Heights: ten steep hills of up to 5 steps, away from the towns
-> Forests: a great pine wood of 12 percent in 8 clumps, then 20 small snowy groves
-> Ground: patches of dirt and grass where the snow has melted, and small ice ponds
-> Roads and fords: a road from every town to the others, through forest where it must
-> Town: one Town Center, villagers, a scout and 4 sheep
-> Near resources: 6 berries, 7 gold, 5 stone, 2 boars and 3 deer
-> Far resources: two more gold mines of 4 for each player, one stone mine, and 5 relics on the hills
-> Wild things: packs of wolves in the woods, hawks, and rocks on the snow
->
-> Now the plan for this wish. Choose everything anew, so that it fits:
-> We are a small league and want all our maps in one, so nobody knows what comes.
-> This layout is Atacama: snow everywhere; a ice land of 80 percent; one snow land of 30 percent for each player
-
-**Vitruvius:** Theme: Atacama, one land among many
-Players: in a circle
-Lands: snow everywhere; a ice land of 80 percent; one snow land of 30 percent for each player
-Heights: 14 hills of up to 7 steps, more on larger maps
-Forests: snow forest of 10 percent in 12 clumps on snow
-Ground: grass snow of 11 percent in 12 clumps on snow, dirt snow of 4 percent in 24 clumps on snow, grass 2 of 2 percent in 30 clumps on grass snow, med water of 1 percent in 3 clumps on ice
-Roads and fords: all players can reach each other
-Town: one Town Center; the usual villagers; one scout, 7 to 9 tiles from the town; 4 sheep for each player, 9 to 11 tiles from the town
-Near resources: 2 groups of 2 sheep for each player, 12 to 30 tiles from the town; 2 groups of 3 sheep for each player, at least 35 tiles from the towns; 4 deer for each player, 14 to 30 tiles from the town; 1 boar for each player, 16 to 22 tiles from the town; 7 gold for each player, 12 to 16 tiles from the town; 5 stone for each player, 14 to 18 tiles from the town
-Far resources: 4 relics, each apart, at least 25 tiles from the towns; 4 gold for each player, 25 to 35 tiles from the town; 3 groups of 3 gold, at least 40 tiles from the towns; 4 stone in each of 2 groups, at least 40 tiles from the towns
-Wild things: 16 dorado, more on larger maps; 16 tuna, more on larger maps; 16 snapper, more on larger maps; 6 marlin 1, more on larger maps; 25 shore fish, more on larger maps; 4 macaw
-
----
-
-### 182
-
-> **They ask:** We draw the land of a map. The wish: Hannibal's war with Rome, one map with loads of different battlefields. Snow, rivers, dry south, whatever fits.
-> This layout is The High Pass: two snowy ridges that leave one road between them from west to east, with relics in the pass
-> The plan says of the lands: snow everywhere, one land for each player, and two snowy ridges that leave one road between them from west to east, with relics in the pass
-> The plan says of the roads and fords: all players can reach each other on foot
->
-> The ground everywhere is SNOW. Say in two to eight lines what is drawn on it, and a program will work out every point. The kinds of line:
-> - `line TERRAIN width 4 through 0 30, 50 50, 99 70`
-> - `ring TERRAIN width 3 radius 24 around 50 50 gaps 4`
-> - `spot TERRAIN radius 8 at 50 50`
-> - `edge TERRAIN depth 15 from north`
->
-> Any line may also end with `height 3` for high ground or `rough 4` for a ragged edge. Places are two numbers from 0 to 99: `0 0` is the west corner, `99 0` the north corner, `99 99` the east corner, `0 99` the south corner, `50 50` the middle. A later line lies over an earlier one. Terrains: WATER, DEEP_WATER, SHALLOW, BEACH, GRASS, GRASS3, DIRT, DIRT3, DESERT, SNOW, ICE, ROAD, FOREST, PINE_FOREST, SNOW_FOREST, PALM_DESERT (a palm wood), JUNGLE, BAMBOO, MEDITERRANEAN_FOREST, DLC_MANGROVEFOREST, DLC_FORESTDEAD, LEAVES, GRASS_SNOW, DIRT_SNOW, DLC_CRACKED, ROAD2. Leave open ground for eight towns, and a ford or a gap wherever water would part the players.
->
-> This is a drawing for another map, a high ridge with a pass through the middle, to show the form:
-> ```draw
-> line DIRT width 6 height 4 through 10 90, 30 68, 42 57
-> line DIRT width 6 height 4 through 58 43, 70 32, 90 10
-> spot DIRT3 radius 5 at 50 50
-> ```
->
-> Give one ```draw block for this layout, and no words outside it.
-
-**Vitruvius:** ```draw
-line DIRT_SNOW width 5 height 4 through 45 10, 52 25, 62 38
-line DIRT_SNOW width 5 height 4 through 38 62, 48 75, 55 90
-```
-
----
-
-### 183
-
-> **They ask:** We draw the land of a map. The wish: A map pack about the great rivers of the world but as one single map, please. I want a different river every game.
-> This layout is The Nile: one broad river from north to south through the desert, green on both banks, with three fords
-> The plan says of the lands: desert everywhere, one land for each player, and one broad river from north to south through the desert, green on both banks, with three fords
-> The plan says of the roads and fords: all players can reach each other on foot
->
-> The ground everywhere is DESERT. Say in two to eight lines what is drawn on it, and a program will work out every point. The kinds of line:
-> - `line TERRAIN width 4 through 0 30, 50 50, 99 70`
-> - `ring TERRAIN width 3 radius 24 around 50 50 gaps 4`
-> - `spot TERRAIN radius 8 at 50 50`
-> - `edge TERRAIN depth 15 from north`
->
-> Any line may also end with `height 3` for high ground or `rough 4` for a ragged edge. Places are two numbers from 0 to 99: `0 0` is the west corner, `99 0` the north corner, `99 99` the east corner, `0 99` the south corner, `50 50` the middle. A later line lies over an earlier one. Terrains: WATER, DEEP_WATER, SHALLOW, BEACH, GRASS, GRASS3, DIRT, DIRT3, DESERT, SNOW, ICE, ROAD, FOREST, PINE_FOREST, SNOW_FOREST, PALM_DESERT (a palm wood), JUNGLE, BAMBOO, MEDITERRANEAN_FOREST, DLC_MANGROVEFOREST, DLC_FORESTDEAD, LEAVES, GRASS_SNOW, DIRT_SNOW, DLC_CRACKED, ROAD2. Leave open ground for eight towns, and a ford or a gap wherever water would part the players.
->
-> This is a drawing for another map, a river from corner to corner with two fords, to show the form:
-> ```draw
-> line WATER width 4 through 0 30, 30 42, 50 50, 70 58, 99 70
-> spot SHALLOW radius 4 at 30 42
-> spot SHALLOW radius 4 at 70 58
-> ```
->
-> Give one ```draw block for this layout, and no words outside it.
-
-**Vitruvius:** ```draw
-line GRASS width 12 through 99 0, 60 42, 42 58, 0 99
-line WATER width 5 through 99 0, 60 42, 42 58, 0 99
-spot SHALLOW radius 4 at 80 22
-spot SHALLOW radius 4 at 50 50
-spot SHALLOW radius 4 at 20 80
-```
-
----
-
-### 184
-
-> **They ask:** We draw the land of a map. The wish: two lakes, one on each side of the middle
-> This layout is The Two Eyes: a lake toward the north corner and another toward the south corner
-> The plan says of the lands: grass everywhere, one land for each player, and a lake toward the north corner and another toward the south corner
-> The plan says of the roads and fords: all players can reach each other on foot
->
-> The ground everywhere is GRASS. Say in two to eight lines what is drawn on it, and a program will work out every point. The kinds of line:
-> - `line TERRAIN width 4 through 0 30, 50 50, 99 70`
-> - `ring TERRAIN width 3 radius 24 around 50 50 gaps 4`
-> - `spot TERRAIN radius 8 at 50 50`
-> - `edge TERRAIN depth 15 from north`
->
-> Any line may also end with `height 3` for high ground or `rough 4` for a ragged edge. Places are two numbers from 0 to 99: `0 0` is the west corner, `99 0` the north corner, `99 99` the east corner, `0 99` the south corner, `50 50` the middle. A later line lies over an earlier one. Terrains: WATER, DEEP_WATER, SHALLOW, BEACH, GRASS, GRASS3, DIRT, DIRT3, DESERT, SNOW, ICE, ROAD, FOREST, PINE_FOREST, SNOW_FOREST, PALM_DESERT (a palm wood), JUNGLE, BAMBOO, MEDITERRANEAN_FOREST, DLC_MANGROVEFOREST, DLC_FORESTDEAD, LEAVES, GRASS_SNOW, DIRT_SNOW, DLC_CRACKED, ROAD2. Leave open ground for eight towns, and a ford or a gap wherever water would part the players.
->
-> This is a drawing for another map, three lakes with shallow edges, to show the form:
-> ```draw
-> spot SHALLOW radius 10 at 50 50 rough 3
-> spot WATER radius 7 at 50 50 rough 3
-> spot SHALLOW radius 7 at 25 50
-> spot WATER radius 4 at 25 50
-> spot SHALLOW radius 7 at 75 50
-> spot WATER radius 4 at 75 50
-> ```
->
-> Give one ```draw block for this layout, and no words outside it.
-
-**Vitruvius:** ```draw
-spot WATER radius 7 at 65 34 rough 3
-spot WATER radius 7 at 33 66 rough 3
-```
-
----
-
-### 185
-
-> **They ask:** We draw the land of a map. The wish: The same valley in every season and every state: spring flood, summer, autumn, winter, war, peace.
-> This layout is The Burnt Valley: after the war: the river from west to east, black stumps on both banks, one ford left
-> The plan says of the lands: dry earth everywhere, one land for each player, and after the war: the river from west to east, black stumps on both banks, one ford left
-> The plan says of the roads and fords: all players can reach each other on foot
->
-> The ground everywhere is DIRT. Say in two to eight lines what is drawn on it, and a program will work out every point. The kinds of line:
-> - `line TERRAIN width 4 through 0 30, 50 50, 99 70`
-> - `ring TERRAIN width 3 radius 24 around 50 50 gaps 4`
-> - `spot TERRAIN radius 8 at 50 50`
-> - `edge TERRAIN depth 15 from north`
->
-> Any line may also end with `height 3` for high ground or `rough 4` for a ragged edge. Places are two numbers from 0 to 99: `0 0` is the west corner, `99 0` the north corner, `99 99` the east corner, `0 99` the south corner, `50 50` the middle. A later line lies over an earlier one. Terrains: WATER, DEEP_WATER, SHALLOW, BEACH, GRASS, GRASS3, DIRT, DIRT3, DESERT, SNOW, ICE, ROAD, FOREST, PINE_FOREST, SNOW_FOREST, PALM_DESERT (a palm wood), JUNGLE, BAMBOO, MEDITERRANEAN_FOREST, DLC_MANGROVEFOREST, DLC_FORESTDEAD, LEAVES, GRASS_SNOW, DIRT_SNOW, DLC_CRACKED, ROAD2. Leave open ground for eight towns, and a ford or a gap wherever water would part the players.
->
-> This is a drawing for another map, a river from corner to corner with two fords, to show the form:
-> ```draw
-> line WATER width 4 through 0 30, 30 42, 50 50, 70 58, 99 70
-> spot SHALLOW radius 4 at 30 42
-> spot SHALLOW radius 4 at 70 58
-> ```
->
-> Give one ```draw block for this layout, and no words outside it.
-
-**Vitruvius:** ```draw
-line WATER width 4 through 0 2, 30 28, 50 52, 72 68, 99 97
-spot DLC_FORESTDEAD radius 5 at 64 36 rough 3
-spot DLC_FORESTDEAD radius 5 at 36 64 rough 3
-spot SHALLOW radius 5 at 50 52
-```
-
----
-
-### 186
-
-> **They ask:** We draw the land of a map. The wish: Hannibal's war with Rome, one map with loads of different battlefields. Snow, rivers, dry south, whatever fits.
-> This layout is The Gates of Capua: a round belt of woods with four gates, and the richest gold in the dusty square inside it
-> The plan says of the lands: grass everywhere, one land for each player, and a round belt of woods with four gates, and the richest gold in the dusty square inside it
-> The plan says of the roads and fords: all players can reach each other on foot
->
-> The ground everywhere is GRASS. Say in two to eight lines what is drawn on it, and a program will work out every point. The kinds of line:
-> - `line TERRAIN width 4 through 0 30, 50 50, 99 70`
-> - `ring TERRAIN width 3 radius 24 around 50 50 gaps 4`
-> - `spot TERRAIN radius 8 at 50 50`
-> - `edge TERRAIN depth 15 from north`
->
-> Any line may also end with `height 3` for high ground or `rough 4` for a ragged edge. Places are two numbers from 0 to 99: `0 0` is the west corner, `99 0` the north corner, `99 99` the east corner, `0 99` the south corner, `50 50` the middle. A later line lies over an earlier one. Terrains: WATER, DEEP_WATER, SHALLOW, BEACH, GRASS, GRASS3, DIRT, DIRT3, DESERT, SNOW, ICE, ROAD, FOREST, PINE_FOREST, SNOW_FOREST, PALM_DESERT (a palm wood), JUNGLE, BAMBOO, MEDITERRANEAN_FOREST, DLC_MANGROVEFOREST, DLC_FORESTDEAD, LEAVES, GRASS_SNOW, DIRT_SNOW, DLC_CRACKED, ROAD2. Leave open ground for eight towns, and a ford or a gap wherever water would part the players.
->
-> This is a drawing for another map, a ring of forest around a pond, with four gates, to show the form:
-> ```draw
-> ring FOREST width 4 radius 24 around 50 50 gaps 4
-> spot WATER radius 6 at 50 50
-> ```
->
-> Give one ```draw block for this layout, and no words outside it.
-
-**Vitruvius:** ```draw
-ring FOREST width 3 radius 19 around 50 50 gaps 4
-spot DIRT radius 8 at 50 50
-```
-
----
-
-### 187
-
-> **They ask:** We draw the land of a map. The wish: Sieges. Every layout should have a natural fortress somewhere, the kind of ground a general would pay for.
-> This layout is The Saddle: two steep hills close together in the middle with a low saddle between them
-> The plan says of the lands: grass everywhere, one land for each player, and two steep hills close together in the middle with a low saddle between them
-> The plan says of the roads and fords: all players can reach each other on foot
->
-> The ground everywhere is GRASS. Say in two to eight lines what is drawn on it, and a program will work out every point. The kinds of line:
-> - `line TERRAIN width 4 through 0 30, 50 50, 99 70`
-> - `ring TERRAIN width 3 radius 24 around 50 50 gaps 4`
-> - `spot TERRAIN radius 8 at 50 50`
-> - `edge TERRAIN depth 15 from north`
->
-> Any line may also end with `height 3` for high ground or `rough 4` for a ragged edge. Places are two numbers from 0 to 99: `0 0` is the west corner, `99 0` the north corner, `99 99` the east corner, `0 99` the south corner, `50 50` the middle. A later line lies over an earlier one. Terrains: WATER, DEEP_WATER, SHALLOW, BEACH, GRASS, GRASS3, DIRT, DIRT3, DESERT, SNOW, ICE, ROAD, FOREST, PINE_FOREST, SNOW_FOREST, PALM_DESERT (a palm wood), JUNGLE, BAMBOO, MEDITERRANEAN_FOREST, DLC_MANGROVEFOREST, DLC_FORESTDEAD, LEAVES, GRASS_SNOW, DIRT_SNOW, DLC_CRACKED, ROAD2. Leave open ground for eight towns, and a ford or a gap wherever water would part the players.
->
-> This is a drawing for another map, a high ridge with a pass through the middle, to show the form:
-> ```draw
-> line DIRT width 6 height 4 through 10 90, 30 68, 42 57
-> line DIRT width 6 height 4 through 58 43, 70 32, 90 10
-> spot DIRT3 radius 5 at 50 50
-> ```
->
-> Give one ```draw block for this layout, and no words outside it.
-
-**Vitruvius:** ```draw
-spot DIRT radius 9 height 5 at 38 38 rough 2
-spot DIRT radius 9 height 5 at 62 62 rough 2
-line ROAD width 2 through 80 20, 50 50, 20 80
-```
-
----
-
-### 188
-
-> **They ask:** We draw the land of a map. The wish: The Crusades. Dry hills, coast, great sieges. I want at least one map where water is what we fight for.
-> This layout is The Dry Cistern: a square of paved ground in the middle, closed in by four short woods of dead trees
-> The plan says of the lands: desert everywhere, one land for each player, and a square of paved ground in the middle, closed in by four short woods of dead trees
-> The plan says of the roads and fords: all players can reach each other on foot
->
-> The ground everywhere is DESERT. Say in two to eight lines what is drawn on it, and a program will work out every point. The kinds of line:
-> - `line TERRAIN width 4 through 0 30, 50 50, 99 70`
-> - `ring TERRAIN width 3 radius 24 around 50 50 gaps 4`
-> - `spot TERRAIN radius 8 at 50 50`
-> - `edge TERRAIN depth 15 from north`
->
-> Any line may also end with `height 3` for high ground or `rough 4` for a ragged edge. Places are two numbers from 0 to 99: `0 0` is the west corner, `99 0` the north corner, `99 99` the east corner, `0 99` the south corner, `50 50` the middle. A later line lies over an earlier one. Terrains: WATER, DEEP_WATER, SHALLOW, BEACH, GRASS, GRASS3, DIRT, DIRT3, DESERT, SNOW, ICE, ROAD, FOREST, PINE_FOREST, SNOW_FOREST, PALM_DESERT (a palm wood), JUNGLE, BAMBOO, MEDITERRANEAN_FOREST, DLC_MANGROVEFOREST, DLC_FORESTDEAD, LEAVES, GRASS_SNOW, DIRT_SNOW, DLC_CRACKED, ROAD2. Leave open ground for eight towns, and a ford or a gap wherever water would part the players.
->
-> This is a drawing for another map, a ring of forest around a pond, with four gates, to show the form:
-> ```draw
-> ring FOREST width 4 radius 24 around 50 50 gaps 4
-> spot WATER radius 6 at 50 50
-> ```
->
-> Give one ```draw block for this layout, and no words outside it.
-
-**Vitruvius:** ```draw
-spot ROAD2 radius 9 at 50 50
-line DLC_FORESTDEAD width 3 through 38 32, 62 32
-line DLC_FORESTDEAD width 3 through 38 68, 62 68
-line DLC_FORESTDEAD width 3 through 32 40, 32 60
-line DLC_FORESTDEAD width 3 through 68 40, 68 60
-```
-
----
-
-### 189
-
-> **They ask:** We draw the land of a map. The wish: Water maps only! islands, straits, lagoons, i want to be surprised each time but always ships
-> This layout is The Strait: a long bar of land from north to south across the sea, with one gap in the middle for the ships
-> The plan says of the lands: water everywhere, one land for each player, and a long bar of land from north to south across the sea, with one gap in the middle for the ships
-> The plan says of the roads and fords: ships and shallows between the lands
->
-> The ground everywhere is WATER. Say in two to eight lines what is drawn on it, and a program will work out every point. The kinds of line:
-> - `line TERRAIN width 4 through 0 30, 50 50, 99 70`
-> - `ring TERRAIN width 3 radius 24 around 50 50 gaps 4`
-> - `spot TERRAIN radius 8 at 50 50`
-> - `edge TERRAIN depth 15 from north`
->
-> Any line may also end with `height 3` for high ground or `rough 4` for a ragged edge. Places are two numbers from 0 to 99: `0 0` is the west corner, `99 0` the north corner, `99 99` the east corner, `0 99` the south corner, `50 50` the middle. A later line lies over an earlier one. Terrains: WATER, DEEP_WATER, SHALLOW, BEACH, GRASS, GRASS3, DIRT, DIRT3, DESERT, SNOW, ICE, ROAD, FOREST, PINE_FOREST, SNOW_FOREST, PALM_DESERT (a palm wood), JUNGLE, BAMBOO, MEDITERRANEAN_FOREST, DLC_MANGROVEFOREST, DLC_FORESTDEAD, LEAVES, GRASS_SNOW, DIRT_SNOW, DLC_CRACKED, ROAD2. Leave open ground for eight towns, and a ford or a gap wherever water would part the players.
->
-> This is a drawing for another map, an island in the middle of the sea, and four small ones around it, to show the form:
-> ```draw
-> spot GRASS radius 9 at 50 50 rough 4
-> spot GRASS radius 4 at 50 22
-> spot GRASS radius 4 at 78 50
-> spot GRASS radius 4 at 50 78
-> spot GRASS radius 4 at 22 50
-> ```
->
-> Give one ```draw block for this layout, and no words outside it.
-
-**Vitruvius:** ```draw
-line GRASS width 8 through 95 4, 62 38
-line GRASS width 8 through 38 62, 4 95
-```
-
----
-
-### 190
-
-> **They ask:** We draw the land of a map. The wish: The Crusades. Dry hills, coast, great sieges. I want at least one map where water is what we fight for.
-> This layout is The Olive Hills: five low hills with olive woods between them
-> The plan says of the lands: dry earth everywhere, one land for each player, and five low hills with olive woods between them
-> The plan says of the roads and fords: all players can reach each other on foot
->
-> The ground everywhere is DIRT. Say in two to eight lines what is drawn on it, and a program will work out every point. The kinds of line:
-> - `line TERRAIN width 4 through 0 30, 50 50, 99 70`
-> - `ring TERRAIN width 3 radius 24 around 50 50 gaps 4`
-> - `spot TERRAIN radius 8 at 50 50`
-> - `edge TERRAIN depth 15 from north`
->
-> Any line may also end with `height 3` for high ground or `rough 4` for a ragged edge. Places are two numbers from 0 to 99: `0 0` is the west corner, `99 0` the north corner, `99 99` the east corner, `0 99` the south corner, `50 50` the middle. A later line lies over an earlier one. Terrains: WATER, DEEP_WATER, SHALLOW, BEACH, GRASS, GRASS3, DIRT, DIRT3, DESERT, SNOW, ICE, ROAD, FOREST, PINE_FOREST, SNOW_FOREST, PALM_DESERT (a palm wood), JUNGLE, BAMBOO, MEDITERRANEAN_FOREST, DLC_MANGROVEFOREST, DLC_FORESTDEAD, LEAVES, GRASS_SNOW, DIRT_SNOW, DLC_CRACKED, ROAD2. Leave open ground for eight towns, and a ford or a gap wherever water would part the players.
->
-> This is a drawing for another map, a high ridge with a pass through the middle, to show the form:
-> ```draw
-> line DIRT width 6 height 4 through 10 90, 30 68, 42 57
-> line DIRT width 6 height 4 through 58 43, 70 32, 90 10
-> spot DIRT3 radius 5 at 50 50
-> ```
->
-> Give one ```draw block for this layout, and no words outside it.
-
-**Vitruvius:** ```draw
-spot GRASS3 radius 6 height 2 at 50 50 rough 2
-spot GRASS3 radius 5 height 2 at 50 28
-spot GRASS3 radius 5 height 2 at 72 50
-spot GRASS3 radius 5 height 2 at 50 72
-spot GRASS3 radius 5 height 2 at 28 50
-spot MEDITERRANEAN_FOREST radius 3 at 39 39
-spot MEDITERRANEAN_FOREST radius 3 at 61 39
-spot MEDITERRANEAN_FOREST radius 3 at 61 61
-spot MEDITERRANEAN_FOREST radius 3 at 39 61
-```
-
----
-
-### 191
-
-> **They ask:** We draw the land of a map. The wish: desert with a green place that is not in the middle
-> This layout is The Oasis Side: an oasis toward the northwest side with a pool in it
-> The plan says of the lands: desert everywhere, one land for each player, and an oasis toward the northwest side with a pool in it
-> The plan says of the roads and fords: all players can reach each other on foot
->
-> The ground everywhere is DESERT. Say in two to eight lines what is drawn on it, and a program will work out every point. The kinds of line:
-> - `line TERRAIN width 4 through 0 30, 50 50, 99 70`
-> - `ring TERRAIN width 3 radius 24 around 50 50 gaps 4`
-> - `spot TERRAIN radius 8 at 50 50`
-> - `edge TERRAIN depth 15 from north`
->
-> Any line may also end with `height 3` for high ground or `rough 4` for a ragged edge. Places are two numbers from 0 to 99: `0 0` is the west corner, `99 0` the north corner, `99 99` the east corner, `0 99` the south corner, `50 50` the middle. A later line lies over an earlier one. Terrains: WATER, DEEP_WATER, SHALLOW, BEACH, GRASS, GRASS3, DIRT, DIRT3, DESERT, SNOW, ICE, ROAD, FOREST, PINE_FOREST, SNOW_FOREST, PALM_DESERT (a palm wood), JUNGLE, BAMBOO, MEDITERRANEAN_FOREST, DLC_MANGROVEFOREST, DLC_FORESTDEAD, LEAVES, GRASS_SNOW, DIRT_SNOW, DLC_CRACKED, ROAD2. Leave open ground for eight towns, and a ford or a gap wherever water would part the players.
->
-> This is a drawing for another map, three lakes with shallow edges, to show the form:
-> ```draw
-> spot SHALLOW radius 10 at 50 50 rough 3
-> spot WATER radius 7 at 50 50 rough 3
-> spot SHALLOW radius 7 at 25 50
-> spot WATER radius 4 at 25 50
-> spot SHALLOW radius 7 at 75 50
-> spot WATER radius 4 at 75 50
-> ```
->
-> Give one ```draw block for this layout, and no words outside it.
-
-**Vitruvius:** ```draw
-spot GRASS radius 9 at 50 26 rough 3
-spot WATER radius 4 at 50 26
-```
-
----
-
-### 192
-
-> **They ask:** We draw the land of a map. The wish: Steppe empires, Mongols etc. Mostly wide open, but not boring!! No forests you have to chop through.
-> This layout is The Burial Mounds: seven round mounds in a circle, one of them in the middle higher than the rest
-> The plan says of the lands: grass everywhere, one land for each player, and seven round mounds in a circle, one of them in the middle higher than the rest
-> The plan says of the roads and fords: all players can reach each other on foot
->
-> The ground everywhere is GRASS. Say in two to eight lines what is drawn on it, and a program will work out every point. The kinds of line:
-> - `line TERRAIN width 4 through 0 30, 50 50, 99 70`
-> - `ring TERRAIN width 3 radius 24 around 50 50 gaps 4`
-> - `spot TERRAIN radius 8 at 50 50`
-> - `edge TERRAIN depth 15 from north`
->
-> Any line may also end with `height 3` for high ground or `rough 4` for a ragged edge. Places are two numbers from 0 to 99: `0 0` is the west corner, `99 0` the north corner, `99 99` the east corner, `0 99` the south corner, `50 50` the middle. A later line lies over an earlier one. Terrains: WATER, DEEP_WATER, SHALLOW, BEACH, GRASS, GRASS3, DIRT, DIRT3, DESERT, SNOW, ICE, ROAD, FOREST, PINE_FOREST, SNOW_FOREST, PALM_DESERT (a palm wood), JUNGLE, BAMBOO, MEDITERRANEAN_FOREST, DLC_MANGROVEFOREST, DLC_FORESTDEAD, LEAVES, GRASS_SNOW, DIRT_SNOW, DLC_CRACKED, ROAD2. Leave open ground for eight towns, and a ford or a gap wherever water would part the players.
->
-> This is a drawing for another map, a ring of forest around a pond, with four gates, to show the form:
-> ```draw
-> ring FOREST width 4 radius 24 around 50 50 gaps 4
-> spot WATER radius 6 at 50 50
-> ```
->
-> Give one ```draw block for this layout, and no words outside it.
-
-**Vitruvius:** ```draw
-spot DIRT radius 4 height 2 at 50 28
-spot DIRT radius 4 height 2 at 69 39
-spot DIRT radius 4 height 2 at 69 61
-spot DIRT radius 4 height 2 at 50 72
-spot DIRT radius 4 height 2 at 31 61
-spot DIRT radius 4 height 2 at 31 39
-spot DIRT radius 6 height 4 at 50 50
-```
-
----
-
-### 193
-
-> **They ask:** We draw the land of a map. The wish: A big wood on one side only.
-> This layout is The Dark Side: a deep forest along the southwest side, and open ground before it
-> The plan says of the lands: grass everywhere, one land for each player, and a deep forest along the southwest side, and open ground before it
-> The plan says of the roads and fords: all players can reach each other on foot
->
-> The ground everywhere is GRASS. Say in two to eight lines what is drawn on it, and a program will work out every point. The kinds of line:
-> - `line TERRAIN width 4 through 0 30, 50 50, 99 70`
-> - `ring TERRAIN width 3 radius 24 around 50 50 gaps 4`
-> - `spot TERRAIN radius 8 at 50 50`
-> - `edge TERRAIN depth 15 from north`
->
-> Any line may also end with `height 3` for high ground or `rough 4` for a ragged edge. Places are two numbers from 0 to 99: `0 0` is the west corner, `99 0` the north corner, `99 99` the east corner, `0 99` the south corner, `50 50` the middle. A later line lies over an earlier one. Terrains: WATER, DEEP_WATER, SHALLOW, BEACH, GRASS, GRASS3, DIRT, DIRT3, DESERT, SNOW, ICE, ROAD, FOREST, PINE_FOREST, SNOW_FOREST, PALM_DESERT (a palm wood), JUNGLE, BAMBOO, MEDITERRANEAN_FOREST, DLC_MANGROVEFOREST, DLC_FORESTDEAD, LEAVES, GRASS_SNOW, DIRT_SNOW, DLC_CRACKED, ROAD2. Leave open ground for eight towns, and a ford or a gap wherever water would part the players.
->
-> This is a drawing for another map, a ring of forest around a pond, with four gates, to show the form:
-> ```draw
-> ring FOREST width 4 radius 24 around 50 50 gaps 4
-> spot WATER radius 6 at 50 50
-> ```
->
-> Give one ```draw block for this layout, and no words outside it.
-
-**Vitruvius:** ```draw
-edge FOREST depth 13 from southwest rough 4
-```
-
----
-
-### 194
-
-> **They ask:** We draw the land of a map. The wish: desert with a green place that is not in the middle
-> This layout is The Green Well: an oasis toward the northeast side with a pool in it
-> The plan says of the lands: desert everywhere, one land for each player, and an oasis toward the northeast side with a pool in it
-> The plan says of the roads and fords: all players can reach each other on foot
->
-> The ground everywhere is DESERT. Say in two to eight lines what is drawn on it, and a program will work out every point. The kinds of line:
-> - `line TERRAIN width 4 through 0 30, 50 50, 99 70`
-> - `ring TERRAIN width 3 radius 24 around 50 50 gaps 4`
-> - `spot TERRAIN radius 8 at 50 50`
-> - `edge TERRAIN depth 15 from north`
->
-> Any line may also end with `height 3` for high ground or `rough 4` for a ragged edge. Places are two numbers from 0 to 99: `0 0` is the west corner, `99 0` the north corner, `99 99` the east corner, `0 99` the south corner, `50 50` the middle. A later line lies over an earlier one. Terrains: WATER, DEEP_WATER, SHALLOW, BEACH, GRASS, GRASS3, DIRT, DIRT3, DESERT, SNOW, ICE, ROAD, FOREST, PINE_FOREST, SNOW_FOREST, PALM_DESERT (a palm wood), JUNGLE, BAMBOO, MEDITERRANEAN_FOREST, DLC_MANGROVEFOREST, DLC_FORESTDEAD, LEAVES, GRASS_SNOW, DIRT_SNOW, DLC_CRACKED, ROAD2. Leave open ground for eight towns, and a ford or a gap wherever water would part the players.
->
-> This is a drawing for another map, three lakes with shallow edges, to show the form:
-> ```draw
-> spot SHALLOW radius 10 at 50 50 rough 3
-> spot WATER radius 7 at 50 50 rough 3
-> spot SHALLOW radius 7 at 25 50
-> spot WATER radius 4 at 25 50
-> spot SHALLOW radius 7 at 75 50
-> spot WATER radius 4 at 75 50
-> ```
->
-> Give one ```draw block for this layout, and no words outside it.
-
-**Vitruvius:** ```draw
-spot GRASS radius 9 at 73 50 rough 3
-spot WATER radius 4 at 73 50
-```
-
----
-
-### 195
-
 > **They ask:** We draw the land of a map. The wish: something with a river, but not through the corners
 > This layout is The Miller's Stream: a river from the southwest side to the northeast side with two fords
 > The plan says of the lands: grass everywhere, one land for each player, and a river from the southwest side to the northeast side with two fords
@@ -579,68 +32,75 @@ spot SHALLOW radius 4 at 70 45
 
 ---
 
-### 196
+### 179
 
-> **They ask:** We draw the land of a map. The wish: A map pack about the great rivers of the world but as one single map, please. I want a different river every game.
-> This layout is The Frozen Volga: a wide river of ice from west to east that armies can walk over, deep snow on both sides
-> The plan says of the lands: snow everywhere, one land for each player, and a wide river of ice from west to east that armies can walk over, deep snow on both sides
-> The plan says of the roads and fords: all players can reach each other on foot
+> **They ask:** Plan a random map for Age of Empires II: Definitive Edition. Write no script yet. Give exactly these lines, each saying in plain words what stands there and how much of it. This is a plan for another map, to show the form:
 >
-> The ground everywhere is SNOW. Say in two to eight lines what is drawn on it, and a program will work out every point. The kinds of line:
-> - `line TERRAIN width 4 through 0 30, 50 50, 99 70`
-> - `ring TERRAIN width 3 radius 24 around 50 50 gaps 4`
-> - `spot TERRAIN radius 8 at 50 50`
-> - `edge TERRAIN depth 15 from north`
+> Theme: An open plain for quick battles
+> Players: in a circle
+> Lands: grass everywhere; one land of 45 percent for each player
+> Heights: twelve small hills of up to 3 steps, away from the towns
+> Forests: woods of 9 percent in 12 clumps, then 15 small groves
+> Ground: patches of dirt, and longer grass
+> Roads and fords: open ground: all players can reach each other
+> Town: one Town Center, villagers, a scout and 4 sheep
+> Near resources: 6 berries, 7 gold, 5 stone, 2 boars and 3 deer
+> Far resources: two gold mines of 4 and one stone mine for each player, and 5 relics
+> Wild things: a few wolves, hawks and flowers
 >
-> Any line may also end with `height 3` for high ground or `rough 4` for a ragged edge. Places are two numbers from 0 to 99: `0 0` is the west corner, `99 0` the north corner, `99 99` the east corner, `0 99` the south corner, `50 50` the middle. A later line lies over an earlier one. Terrains: WATER, DEEP_WATER, SHALLOW, BEACH, GRASS, GRASS3, DIRT, DIRT3, DESERT, SNOW, ICE, ROAD, FOREST, PINE_FOREST, SNOW_FOREST, PALM_DESERT (a palm wood), JUNGLE, BAMBOO, MEDITERRANEAN_FOREST, DLC_MANGROVEFOREST, DLC_FORESTDEAD, LEAVES, GRASS_SNOW, DIRT_SNOW, DLC_CRACKED, ROAD2. Leave open ground for eight towns, and a ford or a gap wherever water would part the players.
->
-> This is a drawing for another map, a river from corner to corner with two fords, to show the form:
-> ```draw
-> line WATER width 4 through 0 30, 30 42, 50 50, 70 58, 99 70
-> spot SHALLOW radius 4 at 30 42
-> spot SHALLOW radius 4 at 70 58
-> ```
->
-> Give one ```draw block for this layout, and no words outside it.
+> Now the plan for this wish. Choose everything anew, so that it fits:
+> All the water you have, in one file.
+> This layout is Greatlake: water everywhere; a water land of 30 percent
 
-**Vitruvius:** ```draw
-line ICE width 10 through 0 12, 35 40, 65 58, 99 88
-```
-
----
-
-### 197
-
-> **They ask:** We draw the land of a map. The wish: Africa: savannah, the great river Niger, deserts. Lions and elephants everywhere please. Many layouts.
-> This layout is The Edge of the Desert: desert over the whole north corner and savannah over the rest, with a pool where they meet
-> The plan says of the lands: savannah everywhere, one land for each player, and desert over the whole north corner and savannah over the rest, with a pool where they meet
-> The plan says of the roads and fords: all players can reach each other on foot
->
-> The ground everywhere is DLC_SAVANNAH. Say in two to eight lines what is drawn on it, and a program will work out every point. The kinds of line:
-> - `line TERRAIN width 4 through 0 30, 50 50, 99 70`
-> - `ring TERRAIN width 3 radius 24 around 50 50 gaps 4`
-> - `spot TERRAIN radius 8 at 50 50`
-> - `edge TERRAIN depth 15 from north`
->
-> Any line may also end with `height 3` for high ground or `rough 4` for a ragged edge. Places are two numbers from 0 to 99: `0 0` is the west corner, `99 0` the north corner, `99 99` the east corner, `0 99` the south corner, `50 50` the middle. A later line lies over an earlier one. Terrains: WATER, DEEP_WATER, SHALLOW, BEACH, GRASS, GRASS3, DIRT, DIRT3, DESERT, SNOW, ICE, ROAD, FOREST, PINE_FOREST, SNOW_FOREST, PALM_DESERT (a palm wood), JUNGLE, BAMBOO, MEDITERRANEAN_FOREST, DLC_MANGROVEFOREST, DLC_FORESTDEAD, LEAVES, GRASS_SNOW, DIRT_SNOW, DLC_CRACKED, ROAD2. Leave open ground for eight towns, and a ford or a gap wherever water would part the players.
->
-> This is a drawing for another map, a river from corner to corner with two fords, to show the form:
-> ```draw
-> line WATER width 4 through 0 30, 30 42, 50 50, 70 58, 99 70
-> spot SHALLOW radius 4 at 30 42
-> spot SHALLOW radius 4 at 70 58
-> ```
->
-> Give one ```draw block for this layout, and no words outside it.
-
-**Vitruvius:** ```draw
-edge DESERT depth 45 from north rough 6
-spot WATER radius 5 at 66 34
-```
+**Vitruvius:** Theme: Greatlake, one land among many
+Players: in a circle
+Lands: water everywhere; a water land of 30 percent
+Heights: 15 hills of up to 7 steps on water, more on larger maps
+Forests: pine forest of 10 percent in 9 clumps
+Ground: patches of dirt in the grass
+Roads and fords: a way that joins all lands; on it leaves becomes water, pine forest becomes water
+Town: one Town Center; the usual villagers; one scout, 7 to 9 tiles from the town; 4 sheep for each player, 9 to 11 tiles from the town
+Near resources: 2 groups of 2 sheep for each player, 12 to 30 tiles from the town; 4 deer for each player, 14 to 30 tiles from the town; 1 boar for each player, 16 to 22 tiles from the town; 7 gold for each player, 12 to 16 tiles from the town; 5 stone for each player, 14 to 18 tiles from the town; 6 berries for each player, 10 to 12 tiles from the town
+Far resources: 4 gold for each player, 25 to 35 tiles from the town; 3 groups of 3 gold, at least 40 tiles from the towns; 2 groups of 4 stone, at least 40 tiles from the towns; 3 relics, each apart, at least 25 tiles from the towns
+Wild things: 2 oak forest trees for each player, 4 to 5 tiles from the town; 3 oak forest trees for each player, 6 to 8 tiles from the town; 13 dorado, more on larger maps; 13 tuna, more on larger maps; 13 snapper, more on larger maps; 5 marlin 2, more on larger maps
 
 ---
 
-### 198
+### 180
+
+> **They ask:** Plan a random map for Age of Empires II: Definitive Edition. Write no script yet. Give exactly these lines, each saying in plain words what stands there and how much of it. This is a plan for another map, to show the form:
+>
+> Theme: A desert with one great oasis
+> Players: in a circle around the oasis
+> Lands: desert everywhere; one land of 40 percent for each player; the oasis as land 11 in the middle, 5 percent
+> Heights: eight dunes of up to 3 steps
+> Forests: palm woods of 6 percent in 14 clumps, then small groves
+> Ground: patches of dirt and of thin grass, and small ponds
+> Roads and fords: open ground: all players can reach each other
+> Town: one Town Center, villagers, a scout and 4 sheep
+> Near resources: 6 berries, 7 gold, 5 stone, 2 boars and 4 gazelles
+> Far resources: much gold and stone near the oasis, and 5 relics in the sand
+> Wild things: hawks, wolves, dead trees and rocks
+>
+> Now the plan for this wish. Choose everything anew, so that it fits:
+> A pack for a national cup: the classic lands, one drawn by lot.
+> This layout is Atacama: desert everywhere; one desert land of 50 percent for each player; a grass 2 land of 25 percent as land 3
+
+**Vitruvius:** Theme: Atacama, one land among many
+Players: in a circle
+Lands: desert everywhere; one desert land of 50 percent for each player; a grass 2 land of 25 percent as land 3
+Heights: a few gentle hills
+Forests: palm desert of 5 percent in 100 clumps on desert, jungle of 3 percent in 20 clumps on grass 2
+Ground: patches of dirt in the grass
+Roads and fords: all players can reach each other
+Town: one Town Center; the usual villagers; one scout, 7 to 9 tiles from the town; 4 sheep for each player, 2 to 12 tiles from the town
+Near resources: 6 berries for each player; 2 groups of 2 sheep for each player; 4 deer for each player; 2 boars, each apart for each player; 7 gold for each player; 5 stone for each player
+Far resources: 2 relics, each apart, at least 25 tiles from the towns; 4 gold for each player, 25 to 35 tiles from the town; 3 gold in each of 3 groups, at least 40 tiles from the towns; 4 stone in each of 2 groups, at least 40 tiles from the towns
+Wild things: 2 jaguars for each player, 30 to 40 tiles from the town; 2 jaguars, each apart, more on larger maps, 40 to 120 tiles from the town; 2 palm trees for each player, 4 to 5 tiles from the town; 3 palm trees for each player, 6 to 8 tiles from the town; 25 shore fish, more on larger maps
+
+---
+
+### 181
 
 > **They ask:** We draw the land of a map. The wish: Medieval England, borders, moors, castles, the channel. one file, a different county every time
 > This layout is The Fens: flat wet land with five shallow meres that slow an army and stop none
@@ -674,7 +134,7 @@ spot SHALLOW radius 5 at 25 50 rough 3
 
 ---
 
-### 199
+### 182
 
 > **They ask:** We draw the land of a map. The wish: One big random map for 1v1 ladder practice: every kind of open map there is, nothing silly
 > This layout is Four Ponds: four ponds in a square around an open middle
@@ -710,7 +170,7 @@ spot WATER radius 5 at 28 50
 
 ---
 
-### 200
+### 183
 
 > **They ask:** We build a giant random map for Age of Empires II: Definitive Edition. It holds 3 layouts, and the game chooses one of them each time it is played. The wish: Medieval England, borders, moors, castles, the channel. one file, a different county every time
 >
@@ -729,7 +189,7 @@ The Severn: a river that winds from the north corner to the southwest side with 
 
 ---
 
-### 201
+### 184
 
 > **They ask:** We draw the land of a map. The wish: Sieges. Every layout should have a natural fortress somewhere, the kind of ground a general would pay for.
 > This layout is The River Bend: a river that runs round three sides of a hill and leaves one side open to the southeast
@@ -762,75 +222,41 @@ spot SHALLOW radius 4 at 14 29
 
 ---
 
-### 202
+### 185
 
-> **They ask:** We draw the land of a map. The wish: Sea map with one island that matters.
-> This layout is The Near Island: one large island toward the east corner and a small one toward the west corner
-> The plan says of the lands: water everywhere, one land for each player, and one large island toward the east corner and a small one toward the west corner
-> The plan says of the roads and fords: ships and shallows between the lands
+> **They ask:** Plan a random map for Age of Empires II: Definitive Edition. Write no script yet. Give exactly these lines, each saying in plain words what stands there and how much of it. This is a plan for another map, to show the form:
 >
-> The ground everywhere is WATER. Say in two to eight lines what is drawn on it, and a program will work out every point. The kinds of line:
-> - `line TERRAIN width 4 through 0 30, 50 50, 99 70`
-> - `ring TERRAIN width 3 radius 24 around 50 50 gaps 4`
-> - `spot TERRAIN radius 8 at 50 50`
-> - `edge TERRAIN depth 15 from north`
+> Theme: An open plain for quick battles
+> Players: in a circle
+> Lands: grass everywhere; one land of 45 percent for each player
+> Heights: twelve small hills of up to 3 steps, away from the towns
+> Forests: woods of 9 percent in 12 clumps, then 15 small groves
+> Ground: patches of dirt, and longer grass
+> Roads and fords: open ground: all players can reach each other
+> Town: one Town Center, villagers, a scout and 4 sheep
+> Near resources: 6 berries, 7 gold, 5 stone, 2 boars and 3 deer
+> Far resources: two gold mines of 4 and one stone mine for each player, and 5 relics
+> Wild things: a few wolves, hawks and flowers
 >
-> Any line may also end with `height 3` for high ground or `rough 4` for a ragged edge. Places are two numbers from 0 to 99: `0 0` is the west corner, `99 0` the north corner, `99 99` the east corner, `0 99` the south corner, `50 50` the middle. A later line lies over an earlier one. Terrains: WATER, DEEP_WATER, SHALLOW, BEACH, GRASS, GRASS3, DIRT, DIRT3, DESERT, SNOW, ICE, ROAD, FOREST, PINE_FOREST, SNOW_FOREST, PALM_DESERT (a palm wood), JUNGLE, BAMBOO, MEDITERRANEAN_FOREST, DLC_MANGROVEFOREST, DLC_FORESTDEAD, LEAVES, GRASS_SNOW, DIRT_SNOW, DLC_CRACKED, ROAD2. Leave open ground for eight towns, and a ford or a gap wherever water would part the players.
->
-> This is a drawing for another map, an island in the middle of the sea, and four small ones around it, to show the form:
-> ```draw
-> spot GRASS radius 9 at 50 50 rough 4
-> spot GRASS radius 4 at 50 22
-> spot GRASS radius 4 at 78 50
-> spot GRASS radius 4 at 50 78
-> spot GRASS radius 4 at 22 50
-> ```
->
-> Give one ```draw block for this layout, and no words outside it.
+> Now the plan for this wish. Choose everything anew, so that it fits:
+> We are a small league and want all our maps in one, so nobody knows what comes.
+> This layout is Dry Arabia: dirt everywhere; one dirt land of 25 percent for each player
 
-**Vitruvius:** ```draw
-spot GRASS radius 10 at 65 66 rough 4
-spot GRASS radius 5 at 31 32 rough 2
-```
-
----
-
-### 203
-
-> **They ask:** We draw the land of a map. The wish: the Silk Road!! deserts mountains oases caravans. lots of maps in one file so it never gets old
-> This layout is The Moving Sands: six dunes in two rows across the desert, high enough to shoot from
-> The plan says of the lands: desert everywhere, one land for each player, and six dunes in two rows across the desert, high enough to shoot from
-> The plan says of the roads and fords: all players can reach each other on foot
->
-> The ground everywhere is DESERT. Say in two to eight lines what is drawn on it, and a program will work out every point. The kinds of line:
-> - `line TERRAIN width 4 through 0 30, 50 50, 99 70`
-> - `ring TERRAIN width 3 radius 24 around 50 50 gaps 4`
-> - `spot TERRAIN radius 8 at 50 50`
-> - `edge TERRAIN depth 15 from north`
->
-> Any line may also end with `height 3` for high ground or `rough 4` for a ragged edge. Places are two numbers from 0 to 99: `0 0` is the west corner, `99 0` the north corner, `99 99` the east corner, `0 99` the south corner, `50 50` the middle. A later line lies over an earlier one. Terrains: WATER, DEEP_WATER, SHALLOW, BEACH, GRASS, GRASS3, DIRT, DIRT3, DESERT, SNOW, ICE, ROAD, FOREST, PINE_FOREST, SNOW_FOREST, PALM_DESERT (a palm wood), JUNGLE, BAMBOO, MEDITERRANEAN_FOREST, DLC_MANGROVEFOREST, DLC_FORESTDEAD, LEAVES, GRASS_SNOW, DIRT_SNOW, DLC_CRACKED, ROAD2. Leave open ground for eight towns, and a ford or a gap wherever water would part the players.
->
-> This is a drawing for another map, a river from corner to corner with two fords, to show the form:
-> ```draw
-> line WATER width 4 through 0 30, 30 42, 50 50, 70 58, 99 70
-> spot SHALLOW radius 4 at 30 42
-> spot SHALLOW radius 4 at 70 58
-> ```
->
-> Give one ```draw block for this layout, and no words outside it.
-
-**Vitruvius:** ```draw
-spot DESERT radius 5 height 3 at 38 30
-spot DESERT radius 5 height 3 at 58 26
-spot DESERT radius 5 height 3 at 74 42
-spot DESERT radius 5 height 3 at 26 58
-spot DESERT radius 5 height 3 at 42 74
-spot DESERT radius 5 height 3 at 62 70
-```
+**Vitruvius:** Theme: Dry Arabia, one land among many
+Players: in a circle
+Lands: dirt everywhere; one dirt land of 25 percent for each player
+Heights: 20 hills of up to 7 steps, more on larger maps
+Forests: palm desert of 12 percent in 10 clumps on dirt, forest of 1 percent in 3 clumps on dirt
+Ground: desert of 10 percent in 16 clumps on dirt, dirt 3 of 2 percent in 24 clumps on dirt, grass 3 of 2 percent in 30 clumps on dirt
+Roads and fords: all players can reach each other
+Town: one Town Center; the usual villagers; one scout, 7 to 9 tiles from the town; 4 sheep for each player, 10 to 12 tiles from the town
+Near resources: 2 groups of 2 sheep for each player, 4 deer for each player, 1 boar for each player, another 1 boar for each player, 6 berries for each player, 7 gold for each player
+Far resources: 3 relics, each apart, at least 25 tiles from the towns; 4 gold for each player, 25 to 35 tiles from the town; 3 groups of 3 gold, at least 40 tiles from the towns; 2 groups of 4 stone, at least 40 tiles from the towns
+Wild things: 5 dorado, more on larger maps; 5 tuna, more on larger maps; 5 snapper, more on larger maps; 3 marlin 1, more on larger maps; 25 shore fish, more on larger maps; 4 macaw
 
 ---
 
-### 204
+### 186
 
 > **They ask:** We draw the land of a map. The wish: the Silk Road!! deserts mountains oases caravans. lots of maps in one file so it never gets old
 > This layout is Two Oases: two green places with water, one toward the north corner and one toward the south corner, and sand everywhere else
@@ -865,7 +291,7 @@ spot WATER radius 4 at 32 68
 
 ---
 
-### 205
+### 187
 
 > **They ask:** We draw the land of a map. The wish: Pirates of the Caribbean type stuff, loads of islands and hidden bays, gold on the small ones
 > This layout is Dead Man's Rocks: twelve scraps of land strewn over the sea around one green island
@@ -898,7 +324,7 @@ ring DIRT width 4 radius 20 around 50 50 gaps 12
 
 ---
 
-### 206
+### 188
 
 > **They ask:** We draw the land of a map. The wish: Pirates of the Caribbean type stuff, loads of islands and hidden bays, gold on the small ones
 > This layout is The Atoll: a broken ring of beach around bright shallow water, with a palm grove at the heart
@@ -933,37 +359,558 @@ spot PALM_DESERT radius 3 at 50 50
 
 ---
 
-### 207
+### 189
 
 > **They ask:** Plan a random map for Age of Empires II: Definitive Edition. Write no script yet. Give exactly these lines, each saying in plain words what stands there and how much of it. This is a plan for another map, to show the form:
 >
-> Theme: A frozen valley where wood is plentiful and gold is not
-> Players: in a circle, each team on its own side
-> Lands: snow everywhere; one land of 40 percent for each player; a frozen lake as land 11 in the middle
-> Heights: ten steep hills of up to 5 steps, away from the towns
-> Forests: a great pine wood of 12 percent in 8 clumps, then 20 small snowy groves
-> Ground: patches of dirt and grass where the snow has melted, and small ice ponds
-> Roads and fords: a road from every town to the others, through forest where it must
+> Theme: Green islands in a warm sea, with a rich one in the middle
+> Players: grouped by team, so that allies are neighbours
+> Lands: water everywhere; one grass island of 45 percent for each player or team; a small island of 4 percent as land 11 in the middle
+> Heights: four low hills on the islands, of up to 3 steps
+> Forests: woods of 8 percent in 12 clumps, then palm groves on the shores
+> Ground: patches of dirt inland and shallows near the shores
+> Roads and fords: a ford of shallows from every island to the others
 > Town: one Town Center, villagers, a scout and 4 sheep
-> Near resources: 6 berries, 7 gold, 5 stone, 2 boars and 3 deer
-> Far resources: two more gold mines of 4 for each player, one stone mine, and 5 relics on the hills
-> Wild things: packs of wolves in the woods, hawks, and rocks on the snow
+> Near resources: 6 berries, 7 gold, 5 stone, 2 boars and 4 deer
+> Far resources: 10 gold and 6 stone on land 11 in the middle, and 5 relics
+> Wild things: fish in the sea, wolves on the islands, and hawks
 >
 > Now the plan for this wish. Choose everything anew, so that it fits:
-> One map file for our tournament, with two dozen different lands in it.
-> This layout is Baltic: grass everywhere; one grass snow land of 85 percent for each player; a grass 3 land of 60 percent
+> Every kind of land in one map, and gold in different places each time.
+> This layout is Team Islands: water everywhere; one dirt land of 42 percent for every player
 
-**Vitruvius:** Theme: Baltic, one land among many
+**Vitruvius:** Theme: Team Islands, one land among many
 Players: in a circle
-Lands: grass everywhere; one grass snow land of 85 percent for each player; a grass 3 land of 60 percent
+Lands: water everywhere; one dirt land of 42 percent for every player
+Heights: 12 hills of up to 7 steps, more on larger maps
+Forests: palm desert of 6 percent in 8 clumps on dirt, forest of 1 percent in 3 clumps on dirt
+Ground: desert of 4 percent in 10 clumps on dirt, dirt 3 of 2 percent in 24 clumps on dirt, grass 3 of 2 percent in 30 clumps on dirt
+Roads and fords: a way that joins the members of each team; on it grass becomes road 2, grass 3 becomes road 2, water becomes grass, med water becomes grass, deep water becomes grass, beach becomes grass
+Town: one Town Center; the usual villagers; one scout, 7 to 9 tiles from the town; 4 sheep for each player, 9 to 10 tiles from the town
+Near resources: 4 deer for each player, 19 to 22 tiles from the town; 2 boars, each apart for each player, 16 to 22 tiles from the town; 2 boars for each player, 33 to 38 tiles from the town; 7 gold for each player, 13 to 16 tiles from the town; 5 stone for each player, 14 to 19 tiles from the town; 6 berries for each player, 10 to 12 tiles from the town
+Far resources: 4 gold for each player, 26 to 31 tiles from the town; 5 relics, at least 25 tiles from the towns
+Wild things: 35 shore fish, more on larger maps; 30 dorado on med water, more on larger maps; 15 marlin 1 on med water, more on larger maps; 2 palm trees for each player, 4 to 5 tiles from the town; 3 palm trees for each player, 6 to 8 tiles from the town; 25 palm trees, more on larger maps, at least 20 tiles from the towns
+
+---
+
+### 190
+
+> **They ask:** We build a giant random map for Age of Empires II: Definitive Edition. It holds 3 layouts, and the game chooses one of them each time it is played. The wish: Pirates of the Caribbean type stuff, loads of islands and hidden bays, gold on the small ones
+>
+> Write no script yet. Give 3 lines, one for each layout: its own name, a colon, then where the water, the woods and the heights lie, and what is worth fighting for. The layouts share the wish, but no two may have the same shape of land. Two lines of another map, to show the form:
+> The Long Lake: a narrow lake from west to east that keeps the towns apart, with gold on its two shores
+> The Broken Ring: a ring of dark pines around the middle, open at four places, and the relics inside it
+>
+> These we have already. Give others:
+> Dead Man's Rocks: twelve scraps of land strewn over the sea around one green island
+> The Windward Chain: six islands in a bow from north to west to south
+> The Hidden Bay: one large island in the middle with a bay that opens to the south
+
+**Vitruvius:** The Atoll: a broken ring of beach around bright shallow water, with a palm grove at the heart
+The Sandbar: a long bar of sand from west to east, broken twice, with palms at its middle
+The Two Horns: two curved islands that face each other like horns, one in the northwest and one in the southeast
+
+---
+
+### 191
+
+> **They ask:** Plan a random map for Age of Empires II: Definitive Edition. Write no script yet. Give exactly these lines, each saying in plain words what stands there and how much of it. This is a plan for another map, to show the form:
+>
+> Theme: An open plain for quick battles
+> Players: in a circle
+> Lands: grass everywhere; one land of 45 percent for each player
+> Heights: twelve small hills of up to 3 steps, away from the towns
+> Forests: woods of 9 percent in 12 clumps, then 15 small groves
+> Ground: patches of dirt, and longer grass
+> Roads and fords: open ground: all players can reach each other
+> Town: one Town Center, villagers, a scout and 4 sheep
+> Near resources: 6 berries, 7 gold, 5 stone, 2 boars and 3 deer
+> Far resources: two gold mines of 4 and one stone mine for each player, and 5 relics
+> Wild things: a few wolves, hawks and flowers
+>
+> Now the plan for this wish. Choose everything anew, so that it fits:
+> I want one map that can be anything: islands, forests, nomads, gold hills.
+> This layout is Atacama: desert everywhere; one desert land of 50 percent for every player; a grass 2 land of 25 percent as land 3
+
+**Vitruvius:** Theme: Atacama, one land among many
+Players: in a circle
+Lands: desert everywhere; one desert land of 50 percent for every player; a grass 2 land of 25 percent as land 3
 Heights: a few gentle hills
-Forests: snow forest of 10 percent in 12 clumps on grass snow
-Ground: grass 2 of 12 percent in 10 clumps on grass snow, grass snow of 1 percent in 4 clumps on grass 3
+Forests: palm desert of 5 percent in 100 clumps on desert, jungle of 3 percent in 20 clumps on grass 2
+Ground: patches of dirt in the grass
 Roads and fords: all players can reach each other
-Town: one Town Center, the usual villagers, one scout, 4 sheep for each player
-Near resources: 3 gold for each player, 6 berries for each player, 2 sheep in each of 2 groups for each player, 4 deer for each player, 1 boar for each player, another 1 boar for each player
-Far resources: 5 relics, 2 groups of 4 stone
-Wild things: 4 macaw; 25 shore fish, more on larger maps; 2 wolves for each player; 2 wolves, each apart, more on larger maps; 2 oak trees for each player; 3 oak trees for each player
+Town: one Town Center, one scout, the usual villagers, 4 sheep for each player
+Near resources: 2 sheep for each player, 6 deer for each player, 1 boar for each player, 2 berries for each player, 4 gold for each player, 1 stone mine for each player
+Far resources: 5 relics, each apart, at least 25 tiles from the towns
+Wild things: 3 outpost for each player, 13 to 15 tiles from the town; 2 palm trees for each player, 4 to 5 tiles from the town; 3 palm trees for each player, 6 to 8 tiles from the town; 25 shore fish on water, more on larger maps; 2 wolves for each player, 30 to 40 tiles from the town; 2 wolves, each apart, more on larger maps, 40 to 120 tiles from the town
+
+---
+
+### 192
+
+> **They ask:** We draw the land of a map. The wish: japan. cherry trees if the game has them, islands, bamboo, narrow passes. make it a big one with lots of variety
+> This layout is The Narrow Pass: two long hills from west to east with a road in the valley between them
+> The plan says of the lands: grass everywhere, one land for each player, and two long hills from west to east with a road in the valley between them
+> The plan says of the roads and fords: all players can reach each other on foot
+>
+> The ground everywhere is GRASS. Say in two to eight lines what is drawn on it, and a program will work out every point. The kinds of line:
+> - `line TERRAIN width 4 through 0 30, 50 50, 99 70`
+> - `ring TERRAIN width 3 radius 24 around 50 50 gaps 4`
+> - `spot TERRAIN radius 8 at 50 50`
+> - `edge TERRAIN depth 15 from north`
+>
+> Any line may also end with `height 3` for high ground or `rough 4` for a ragged edge. Places are two numbers from 0 to 99: `0 0` is the west corner, `99 0` the north corner, `99 99` the east corner, `0 99` the south corner, `50 50` the middle. A later line lies over an earlier one. Terrains: WATER, DEEP_WATER, SHALLOW, BEACH, GRASS, GRASS3, DIRT, DIRT3, DESERT, SNOW, ICE, ROAD, FOREST, PINE_FOREST, SNOW_FOREST, PALM_DESERT (a palm wood), JUNGLE, BAMBOO, MEDITERRANEAN_FOREST, DLC_MANGROVEFOREST, DLC_FORESTDEAD, LEAVES, GRASS_SNOW, DIRT_SNOW, DLC_CRACKED, ROAD2. Leave open ground for eight towns, and a ford or a gap wherever water would part the players.
+>
+> This is a drawing for another map, a high ridge with a pass through the middle, to show the form:
+> ```draw
+> line DIRT width 6 height 4 through 10 90, 30 68, 42 57
+> line DIRT width 6 height 4 through 58 43, 70 32, 90 10
+> spot DIRT3 radius 5 at 50 50
+> ```
+>
+> Give one ```draw block for this layout, and no words outside it.
+
+**Vitruvius:** ```draw
+line GRASS3 width 7 height 4 through 38 18, 60 38, 82 60
+line GRASS3 width 7 height 4 through 18 38, 40 60, 62 82
+line ROAD width 2 through 0 0, 50 50, 99 99
+```
+
+---
+
+### 193
+
+> **They ask:** We draw the land of a map. The wish: Medieval England, borders, moors, castles, the channel. one file, a different county every time
+> This layout is The Channel: sea in the whole south corner with a white beach, and a harbour cut into the land
+> The plan says of the lands: grass everywhere, one land for each player, and sea in the whole south corner with a white beach, and a harbour cut into the land
+> The plan says of the roads and fords: all players can reach each other on foot
+>
+> The ground everywhere is GRASS. Say in two to eight lines what is drawn on it, and a program will work out every point. The kinds of line:
+> - `line TERRAIN width 4 through 0 30, 50 50, 99 70`
+> - `ring TERRAIN width 3 radius 24 around 50 50 gaps 4`
+> - `spot TERRAIN radius 8 at 50 50`
+> - `edge TERRAIN depth 15 from north`
+>
+> Any line may also end with `height 3` for high ground or `rough 4` for a ragged edge. Places are two numbers from 0 to 99: `0 0` is the west corner, `99 0` the north corner, `99 99` the east corner, `0 99` the south corner, `50 50` the middle. A later line lies over an earlier one. Terrains: WATER, DEEP_WATER, SHALLOW, BEACH, GRASS, GRASS3, DIRT, DIRT3, DESERT, SNOW, ICE, ROAD, FOREST, PINE_FOREST, SNOW_FOREST, PALM_DESERT (a palm wood), JUNGLE, BAMBOO, MEDITERRANEAN_FOREST, DLC_MANGROVEFOREST, DLC_FORESTDEAD, LEAVES, GRASS_SNOW, DIRT_SNOW, DLC_CRACKED, ROAD2. Leave open ground for eight towns, and a ford or a gap wherever water would part the players.
+>
+> This is a drawing for another map, a coast in the northwest with a strip of beach, and a stream that runs to it, to show the form:
+> ```draw
+> edge BEACH depth 20 from northwest rough 4
+> edge WATER depth 17 from northwest rough 4
+> line WATER width 3 through 55 12, 52 50, 70 99
+> spot SHALLOW radius 4 at 52 50
+> ```
+>
+> Give one ```draw block for this layout, and no words outside it.
+
+**Vitruvius:** ```draw
+edge BEACH depth 38 from south rough 3
+edge WATER depth 34 from south rough 3
+spot WATER radius 6 at 28 74
+```
+
+---
+
+### 194
+
+> **They ask:** We draw the land of a map. The wish: just a road and open land, honest fighting
+> This layout is The Straight Way: a road from the west corner to the east corner with a paved square in the middle
+> The plan says of the lands: grass everywhere, one land for each player, and a road from the west corner to the east corner with a paved square in the middle
+> The plan says of the roads and fords: all players can reach each other on foot
+>
+> The ground everywhere is GRASS. Say in two to eight lines what is drawn on it, and a program will work out every point. The kinds of line:
+> - `line TERRAIN width 4 through 0 30, 50 50, 99 70`
+> - `ring TERRAIN width 3 radius 24 around 50 50 gaps 4`
+> - `spot TERRAIN radius 8 at 50 50`
+> - `edge TERRAIN depth 15 from north`
+>
+> Any line may also end with `height 3` for high ground or `rough 4` for a ragged edge. Places are two numbers from 0 to 99: `0 0` is the west corner, `99 0` the north corner, `99 99` the east corner, `0 99` the south corner, `50 50` the middle. A later line lies over an earlier one. Terrains: WATER, DEEP_WATER, SHALLOW, BEACH, GRASS, GRASS3, DIRT, DIRT3, DESERT, SNOW, ICE, ROAD, FOREST, PINE_FOREST, SNOW_FOREST, PALM_DESERT (a palm wood), JUNGLE, BAMBOO, MEDITERRANEAN_FOREST, DLC_MANGROVEFOREST, DLC_FORESTDEAD, LEAVES, GRASS_SNOW, DIRT_SNOW, DLC_CRACKED, ROAD2. Leave open ground for eight towns, and a ford or a gap wherever water would part the players.
+>
+> This is a drawing for another map, a river from corner to corner with two fords, to show the form:
+> ```draw
+> line WATER width 4 through 0 30, 30 42, 50 50, 70 58, 99 70
+> spot SHALLOW radius 4 at 30 42
+> spot SHALLOW radius 4 at 70 58
+> ```
+>
+> Give one ```draw block for this layout, and no words outside it.
+
+**Vitruvius:** ```draw
+line ROAD width 3 through 0 0, 50 49, 99 99
+spot ROAD radius 6 at 50 49
+```
+
+---
+
+### 195
+
+> **They ask:** We draw the land of a map. The wish: emperors of Rome, a map for each of them. Augustus, Trajan, Hadrian and the rest. Make them fit the man.
+> This layout is Hadrian: his wall from the southwest side to the northeast side, a raised bank with five gates
+> The plan says of the lands: grass everywhere, one land for each player, and his wall from the southwest side to the northeast side, a raised bank with five gates
+> The plan says of the roads and fords: all players can reach each other on foot
+>
+> The ground everywhere is GRASS. Say in two to eight lines what is drawn on it, and a program will work out every point. The kinds of line:
+> - `line TERRAIN width 4 through 0 30, 50 50, 99 70`
+> - `ring TERRAIN width 3 radius 24 around 50 50 gaps 4`
+> - `spot TERRAIN radius 8 at 50 50`
+> - `edge TERRAIN depth 15 from north`
+>
+> Any line may also end with `height 3` for high ground or `rough 4` for a ragged edge. Places are two numbers from 0 to 99: `0 0` is the west corner, `99 0` the north corner, `99 99` the east corner, `0 99` the south corner, `50 50` the middle. A later line lies over an earlier one. Terrains: WATER, DEEP_WATER, SHALLOW, BEACH, GRASS, GRASS3, DIRT, DIRT3, DESERT, SNOW, ICE, ROAD, FOREST, PINE_FOREST, SNOW_FOREST, PALM_DESERT (a palm wood), JUNGLE, BAMBOO, MEDITERRANEAN_FOREST, DLC_MANGROVEFOREST, DLC_FORESTDEAD, LEAVES, GRASS_SNOW, DIRT_SNOW, DLC_CRACKED, ROAD2. Leave open ground for eight towns, and a ford or a gap wherever water would part the players.
+>
+> This is a drawing for another map, a river from corner to corner with two fords, to show the form:
+> ```draw
+> line WATER width 4 through 0 30, 30 42, 50 50, 70 58, 99 70
+> spot SHALLOW radius 4 at 30 42
+> spot SHALLOW radius 4 at 70 58
+> ```
+>
+> Give one ```draw block for this layout, and no words outside it.
+
+**Vitruvius:** ```draw
+line DIRT width 3 height 3 through 0 50, 12 50 rough 0
+line DIRT width 3 height 3 through 20 50, 32 50 rough 0
+line DIRT width 3 height 3 through 40 50, 46 50 rough 0
+line DIRT width 3 height 3 through 54 50, 60 50 rough 0
+line DIRT width 3 height 3 through 68 50, 80 50 rough 0
+line DIRT width 3 height 3 through 88 50, 99 50 rough 0
+```
+
+---
+
+### 196
+
+> **They ask:** We draw the land of a map. The wish: A fantasy world map set, a dark kingdom, elf woods, dwarf hills, that kind of thing. Give every one its own mood.
+> This layout is The Dwarf Halls: one steep mountain in the middle with a lower step all round it, and a road that climbs it from the south
+> The plan says of the lands: grass everywhere, one land for each player, and one steep mountain in the middle with a lower step all round it, and a road that climbs it from the south
+> The plan says of the roads and fords: all players can reach each other on foot
+>
+> The ground everywhere is GRASS. Say in two to eight lines what is drawn on it, and a program will work out every point. The kinds of line:
+> - `line TERRAIN width 4 through 0 30, 50 50, 99 70`
+> - `ring TERRAIN width 3 radius 24 around 50 50 gaps 4`
+> - `spot TERRAIN radius 8 at 50 50`
+> - `edge TERRAIN depth 15 from north`
+>
+> Any line may also end with `height 3` for high ground or `rough 4` for a ragged edge. Places are two numbers from 0 to 99: `0 0` is the west corner, `99 0` the north corner, `99 99` the east corner, `0 99` the south corner, `50 50` the middle. A later line lies over an earlier one. Terrains: WATER, DEEP_WATER, SHALLOW, BEACH, GRASS, GRASS3, DIRT, DIRT3, DESERT, SNOW, ICE, ROAD, FOREST, PINE_FOREST, SNOW_FOREST, PALM_DESERT (a palm wood), JUNGLE, BAMBOO, MEDITERRANEAN_FOREST, DLC_MANGROVEFOREST, DLC_FORESTDEAD, LEAVES, GRASS_SNOW, DIRT_SNOW, DLC_CRACKED, ROAD2. Leave open ground for eight towns, and a ford or a gap wherever water would part the players.
+>
+> This is a drawing for another map, a high ridge with a pass through the middle, to show the form:
+> ```draw
+> line DIRT width 6 height 4 through 10 90, 30 68, 42 57
+> line DIRT width 6 height 4 through 58 43, 70 32, 90 10
+> spot DIRT3 radius 5 at 50 50
+> ```
+>
+> Give one ```draw block for this layout, and no words outside it.
+
+**Vitruvius:** ```draw
+spot DIRT3 radius 15 height 3 at 50 50 rough 2
+spot DLC_ROCK radius 7 height 6 at 50 50
+line ROAD width 2 through 0 99, 38 62
+```
+
+---
+
+### 197
+
+> **They ask:** We build a giant random map for Age of Empires II: Definitive Edition. It holds 3 layouts, and the game chooses one of them each time it is played. The wish: A fantasy world map set, a dark kingdom, elf woods, dwarf hills, that kind of thing. Give every one its own mood.
+>
+> Write no script yet. Give 3 lines, one for each layout: its own name, a colon, then where the water, the woods and the heights lie, and what is worth fighting for. The layouts share the wish, but no two may have the same shape of land. Two lines of another map, to show the form:
+> The Long Lake: a narrow lake from west to east that keeps the towns apart, with gold on its two shores
+> The Broken Ring: a ring of dark pines around the middle, open at four places, and the relics inside it
+>
+> These we have already. Give others:
+> The Elven Wood: a wood of seven round groves with light green paths of leaves between them
+> The Dark Gate: black dead woods in a ring with one gate only, and cracked earth inside it
+> The White Waste: endless snow with a frozen lake toward the west and another toward the east
+
+**Vitruvius:** The Dwarf Halls: one steep mountain in the middle with a lower step all round it, and a road that climbs it from the south
+The Dead Marsh: a wide mere with a dry island in it, dead trees at its edge
+The Last Bridge: a deep river from west to east that can be crossed at one place only, right in the middle
+
+---
+
+### 198
+
+> **They ask:** We build a giant random map for Age of Empires II: Definitive Edition. It holds 6 layouts, and the game chooses one of them each time it is played. The wish: Pirates of the Caribbean type stuff, loads of islands and hidden bays, gold on the small ones
+>
+> Write no script yet. Give 6 lines, one for each layout: its own name, a colon, then where the water, the woods and the heights lie, and what is worth fighting for. The layouts share the wish, but no two may have the same shape of land. Two lines of another map, to show the form:
+> The Long Lake: a narrow lake from west to east that keeps the towns apart, with gold on its two shores
+> The Broken Ring: a ring of dark pines around the middle, open at four places, and the relics inside it
+
+**Vitruvius:** The Atoll: a broken ring of beach around bright shallow water, with a palm grove at the heart
+The Hidden Bay: one large island in the middle with a bay that opens to the south
+The Windward Chain: six islands in a bow from north to west to south
+The Sandbar: a long bar of sand from west to east, broken twice, with palms at its middle
+Dead Man's Rocks: twelve scraps of land strewn over the sea around one green island
+The Two Horns: two curved islands that face each other like horns, one in the northwest and one in the southeast
+
+---
+
+### 199
+
+> **They ask:** We draw the land of a map. The wish: the sea should come right into the land
+> This layout is The Ship Road: an arm of the sea from the southeast side to the middle of the land
+> The plan says of the lands: grass everywhere, one land for each player, and an arm of the sea from the southeast side to the middle of the land
+> The plan says of the roads and fords: all players can reach each other on foot
+>
+> The ground everywhere is GRASS. Say in two to eight lines what is drawn on it, and a program will work out every point. The kinds of line:
+> - `line TERRAIN width 4 through 0 30, 50 50, 99 70`
+> - `ring TERRAIN width 3 radius 24 around 50 50 gaps 4`
+> - `spot TERRAIN radius 8 at 50 50`
+> - `edge TERRAIN depth 15 from north`
+>
+> Any line may also end with `height 3` for high ground or `rough 4` for a ragged edge. Places are two numbers from 0 to 99: `0 0` is the west corner, `99 0` the north corner, `99 99` the east corner, `0 99` the south corner, `50 50` the middle. A later line lies over an earlier one. Terrains: WATER, DEEP_WATER, SHALLOW, BEACH, GRASS, GRASS3, DIRT, DIRT3, DESERT, SNOW, ICE, ROAD, FOREST, PINE_FOREST, SNOW_FOREST, PALM_DESERT (a palm wood), JUNGLE, BAMBOO, MEDITERRANEAN_FOREST, DLC_MANGROVEFOREST, DLC_FORESTDEAD, LEAVES, GRASS_SNOW, DIRT_SNOW, DLC_CRACKED, ROAD2. Leave open ground for eight towns, and a ford or a gap wherever water would part the players.
+>
+> This is a drawing for another map, an island in the middle of the sea, and four small ones around it, to show the form:
+> ```draw
+> spot GRASS radius 9 at 50 50 rough 4
+> spot GRASS radius 4 at 50 22
+> spot GRASS radius 4 at 78 50
+> spot GRASS radius 4 at 50 78
+> spot GRASS radius 4 at 22 50
+> ```
+>
+> Give one ```draw block for this layout, and no words outside it.
+
+**Vitruvius:** ```draw
+line BEACH width 11 through 49 99, 49 74, 49 51
+line WATER width 7 through 49 99, 49 74, 49 52
+```
+
+---
+
+### 200
+
+> **They ask:** We draw the land of a map. The wish: One side of the map should be sea.
+> This layout is The Low Shore: the sea along the northwest side with a strip of beach before it
+> The plan says of the lands: grass everywhere, one land for each player, and the sea along the northwest side with a strip of beach before it
+> The plan says of the roads and fords: all players can reach each other on foot
+>
+> The ground everywhere is GRASS. Say in two to eight lines what is drawn on it, and a program will work out every point. The kinds of line:
+> - `line TERRAIN width 4 through 0 30, 50 50, 99 70`
+> - `ring TERRAIN width 3 radius 24 around 50 50 gaps 4`
+> - `spot TERRAIN radius 8 at 50 50`
+> - `edge TERRAIN depth 15 from north`
+>
+> Any line may also end with `height 3` for high ground or `rough 4` for a ragged edge. Places are two numbers from 0 to 99: `0 0` is the west corner, `99 0` the north corner, `99 99` the east corner, `0 99` the south corner, `50 50` the middle. A later line lies over an earlier one. Terrains: WATER, DEEP_WATER, SHALLOW, BEACH, GRASS, GRASS3, DIRT, DIRT3, DESERT, SNOW, ICE, ROAD, FOREST, PINE_FOREST, SNOW_FOREST, PALM_DESERT (a palm wood), JUNGLE, BAMBOO, MEDITERRANEAN_FOREST, DLC_MANGROVEFOREST, DLC_FORESTDEAD, LEAVES, GRASS_SNOW, DIRT_SNOW, DLC_CRACKED, ROAD2. Leave open ground for eight towns, and a ford or a gap wherever water would part the players.
+>
+> This is a drawing for another map, a coast in the northwest with a strip of beach, and a stream that runs to it, to show the form:
+> ```draw
+> edge BEACH depth 20 from northwest rough 4
+> edge WATER depth 17 from northwest rough 4
+> line WATER width 3 through 55 12, 52 50, 70 99
+> spot SHALLOW radius 4 at 52 50
+> ```
+>
+> Give one ```draw block for this layout, and no words outside it.
+
+**Vitruvius:** ```draw
+edge BEACH depth 18 from northwest rough 3
+edge WATER depth 14 from northwest rough 3
+```
+
+---
+
+### 201
+
+> **They ask:** We build a giant random map for Age of Empires II: Definitive Edition. It holds 6 layouts, and the game chooses one of them each time it is played. The wish: A map pack about the great rivers of the world but as one single map, please. I want a different river every game.
+>
+> Write no script yet. Give 6 lines, one for each layout: its own name, a colon, then where the water, the woods and the heights lie, and what is worth fighting for. The layouts share the wish, but no two may have the same shape of land. Two lines of another map, to show the form:
+> The Long Lake: a narrow lake from west to east that keeps the towns apart, with gold on its two shores
+> The Broken Ring: a ring of dark pines around the middle, open at four places, and the relics inside it
+
+**Vitruvius:** The Nile: one broad river from north to south through the desert, green on both banks, with three fords
+The Danube: a river from west to east that splits around a long island in the middle, with fords onto the island
+The Mekong Delta: a river that enters from the north corner and breaks into three arms before it reaches the sea in the south
+The Frozen Volga: a wide river of ice from west to east that armies can walk over, deep snow on both sides
+The Yellow River: a great bend: the river comes in on the southwest side, climbs to the north and turns back to the southeast side
+Two Rivers: two rivers side by side from north to south with a rich green strip between them
+
+---
+
+### 202
+
+> **They ask:** We draw the land of a map. The wish: something with a river, but not through the corners
+> This layout is The Side Door: a river from the northwest side to the southeast side with two fords
+> The plan says of the lands: grass everywhere, one land for each player, and a river from the northwest side to the southeast side with two fords
+> The plan says of the roads and fords: all players can reach each other on foot
+>
+> The ground everywhere is GRASS. Say in two to eight lines what is drawn on it, and a program will work out every point. The kinds of line:
+> - `line TERRAIN width 4 through 0 30, 50 50, 99 70`
+> - `ring TERRAIN width 3 radius 24 around 50 50 gaps 4`
+> - `spot TERRAIN radius 8 at 50 50`
+> - `edge TERRAIN depth 15 from north`
+>
+> Any line may also end with `height 3` for high ground or `rough 4` for a ragged edge. Places are two numbers from 0 to 99: `0 0` is the west corner, `99 0` the north corner, `99 99` the east corner, `0 99` the south corner, `50 50` the middle. A later line lies over an earlier one. Terrains: WATER, DEEP_WATER, SHALLOW, BEACH, GRASS, GRASS3, DIRT, DIRT3, DESERT, SNOW, ICE, ROAD, FOREST, PINE_FOREST, SNOW_FOREST, PALM_DESERT (a palm wood), JUNGLE, BAMBOO, MEDITERRANEAN_FOREST, DLC_MANGROVEFOREST, DLC_FORESTDEAD, LEAVES, GRASS_SNOW, DIRT_SNOW, DLC_CRACKED, ROAD2. Leave open ground for eight towns, and a ford or a gap wherever water would part the players.
+>
+> This is a drawing for another map, a river from corner to corner with two fords, to show the form:
+> ```draw
+> line WATER width 4 through 0 30, 30 42, 50 50, 70 58, 99 70
+> spot SHALLOW radius 4 at 30 42
+> spot SHALLOW radius 4 at 70 58
+> ```
+>
+> Give one ```draw block for this layout, and no words outside it.
+
+**Vitruvius:** ```draw
+line WATER width 4 through 50 0, 46 30, 54 70, 50 99
+spot SHALLOW radius 4 at 46 30
+spot SHALLOW radius 4 at 54 70
+```
+
+---
+
+### 203
+
+> **They ask:** We draw the land of a map. The wish: Medieval England, borders, moors, castles, the channel. one file, a different county every time
+> This layout is The Scottish Border: a thin line of pines from the southwest side to the northeast side with four gaps, moor on both sides
+> The plan says of the lands: grass everywhere, one land for each player, and a thin line of pines from the southwest side to the northeast side with four gaps, moor on both sides
+> The plan says of the roads and fords: all players can reach each other on foot
+>
+> The ground everywhere is GRASS. Say in two to eight lines what is drawn on it, and a program will work out every point. The kinds of line:
+> - `line TERRAIN width 4 through 0 30, 50 50, 99 70`
+> - `ring TERRAIN width 3 radius 24 around 50 50 gaps 4`
+> - `spot TERRAIN radius 8 at 50 50`
+> - `edge TERRAIN depth 15 from north`
+>
+> Any line may also end with `height 3` for high ground or `rough 4` for a ragged edge. Places are two numbers from 0 to 99: `0 0` is the west corner, `99 0` the north corner, `99 99` the east corner, `0 99` the south corner, `50 50` the middle. A later line lies over an earlier one. Terrains: WATER, DEEP_WATER, SHALLOW, BEACH, GRASS, GRASS3, DIRT, DIRT3, DESERT, SNOW, ICE, ROAD, FOREST, PINE_FOREST, SNOW_FOREST, PALM_DESERT (a palm wood), JUNGLE, BAMBOO, MEDITERRANEAN_FOREST, DLC_MANGROVEFOREST, DLC_FORESTDEAD, LEAVES, GRASS_SNOW, DIRT_SNOW, DLC_CRACKED, ROAD2. Leave open ground for eight towns, and a ford or a gap wherever water would part the players.
+>
+> This is a drawing for another map, a river from corner to corner with two fords, to show the form:
+> ```draw
+> line WATER width 4 through 0 30, 30 42, 50 50, 70 58, 99 70
+> spot SHALLOW radius 4 at 30 42
+> spot SHALLOW radius 4 at 70 58
+> ```
+>
+> Give one ```draw block for this layout, and no words outside it.
+
+**Vitruvius:** ```draw
+line PINE_FOREST width 3 through 0 50, 15 50
+line PINE_FOREST width 3 through 26 50, 43 50
+line PINE_FOREST width 3 through 56 50, 73 50
+line PINE_FOREST width 3 through 84 50, 99 50
+```
+
+---
+
+### 204
+
+> **They ask:** We build a giant random map for Age of Empires II: Definitive Edition. It holds 6 layouts, and the game chooses one of them each time it is played. The wish: Water maps only! islands, straits, lagoons, i want to be surprised each time but always ships
+>
+> Write no script yet. Give 6 lines, one for each layout: its own name, a colon, then where the water, the woods and the heights lie, and what is worth fighting for. The layouts share the wish, but no two may have the same shape of land. Two lines of another map, to show the form:
+> The Long Lake: a narrow lake from west to east that keeps the towns apart, with gold on its two shores
+> The Broken Ring: a ring of dark pines around the middle, open at four places, and the relics inside it
+
+**Vitruvius:** The Lagoon: a ring of land around still water, open to the sea at four places, towns out in the deep
+The Strait: a long bar of land from north to south across the sea, with one gap in the middle for the ships
+Twin Isles: two large islands facing each other across a narrow water, one to the west and one to the east
+Stepping Stones: a chain of seven small islands from west to east
+The Inland Sea: dry land all round a great sea in the middle, wide enough for war fleets
+The Green Heart: one large island in the middle with a high crown and a lake upon it
+
+---
+
+### 205
+
+> **They ask:** We draw the land of a map. The wish: Water maps only! islands, straits, lagoons, i want to be surprised each time but always ships
+> This layout is Stepping Stones: a chain of seven small islands from west to east
+> The plan says of the lands: water everywhere, one land for each player, and a chain of seven small islands from west to east
+> The plan says of the roads and fords: ships and shallows between the lands
+>
+> The ground everywhere is WATER. Say in two to eight lines what is drawn on it, and a program will work out every point. The kinds of line:
+> - `line TERRAIN width 4 through 0 30, 50 50, 99 70`
+> - `ring TERRAIN width 3 radius 24 around 50 50 gaps 4`
+> - `spot TERRAIN radius 8 at 50 50`
+> - `edge TERRAIN depth 15 from north`
+>
+> Any line may also end with `height 3` for high ground or `rough 4` for a ragged edge. Places are two numbers from 0 to 99: `0 0` is the west corner, `99 0` the north corner, `99 99` the east corner, `0 99` the south corner, `50 50` the middle. A later line lies over an earlier one. Terrains: WATER, DEEP_WATER, SHALLOW, BEACH, GRASS, GRASS3, DIRT, DIRT3, DESERT, SNOW, ICE, ROAD, FOREST, PINE_FOREST, SNOW_FOREST, PALM_DESERT (a palm wood), JUNGLE, BAMBOO, MEDITERRANEAN_FOREST, DLC_MANGROVEFOREST, DLC_FORESTDEAD, LEAVES, GRASS_SNOW, DIRT_SNOW, DLC_CRACKED, ROAD2. Leave open ground for eight towns, and a ford or a gap wherever water would part the players.
+>
+> This is a drawing for another map, an island in the middle of the sea, and four small ones around it, to show the form:
+> ```draw
+> spot GRASS radius 9 at 50 50 rough 4
+> spot GRASS radius 4 at 50 22
+> spot GRASS radius 4 at 78 50
+> spot GRASS radius 4 at 50 78
+> spot GRASS radius 4 at 22 50
+> ```
+>
+> Give one ```draw block for this layout, and no words outside it.
+
+**Vitruvius:** ```draw
+spot GRASS radius 3 at 20 20
+spot GRASS radius 3 at 30 30
+spot GRASS radius 3 at 40 40
+spot GRASS radius 4 at 50 50
+spot GRASS radius 3 at 60 60
+spot GRASS radius 3 at 70 70
+spot GRASS radius 3 at 80 80
+```
+
+---
+
+### 206
+
+> **They ask:** Plan a random map for Age of Empires II: Definitive Edition. Write no script yet. Give exactly these lines, each saying in plain words what stands there and how much of it. This is a plan for another map, to show the form:
+>
+> Theme: An open plain for quick battles
+> Players: in a circle
+> Lands: grass everywhere; one land of 45 percent for each player
+> Heights: twelve small hills of up to 3 steps, away from the towns
+> Forests: woods of 9 percent in 12 clumps, then 15 small groves
+> Ground: patches of dirt, and longer grass
+> Roads and fords: open ground: all players can reach each other
+> Town: one Town Center, villagers, a scout and 4 sheep
+> Near resources: 6 berries, 7 gold, 5 stone, 2 boars and 3 deer
+> Far resources: two gold mines of 4 and one stone mine for each player, and 5 relics
+> Wild things: a few wolves, hawks and flowers
+>
+> Now the plan for this wish. Choose everything anew, so that it fits:
+> All the water you have, in one file.
+> This layout is Seahaven: grass everywhere; one grass land of 25 percent for each player; a water land of 4 percent; another a water land of 4 percent; another a water land of 4 percent
+
+**Vitruvius:** Theme: Seahaven, one land among many
+Players: in a circle
+Lands: grass everywhere; one grass land of 25 percent for each player; a water land of 4 percent; another a water land of 4 percent; another a water land of 4 percent
+Heights: 15 hills of up to 7 steps on water, more on larger maps
+Forests: jungle of 10 percent in 30 clumps on grass
+Ground: dirt 2 of 3 percent in 27 clumps on grass, dirt 2 of 3 percent in 25 clumps on grass
+Roads and fords: a way that joins all lands; on it leaves becomes water, pine forest becomes water
+Town: one Town Center; the usual villagers; one scout, 7 to 9 tiles from the town; 4 sheep for each player, 9 to 11 tiles from the town
+Near resources: 2 groups of 2 sheep for each player, 12 to 30 tiles from the town; 4 deer for each player, 14 to 30 tiles from the town; 1 boar for each player, 16 to 22 tiles from the town; 7 gold for each player, 12 to 16 tiles from the town; 5 stone for each player, 14 to 18 tiles from the town; 6 berries for each player, 10 to 12 tiles from the town
+Far resources: 4 gold for each player, 25 to 35 tiles from the town; 3 relics, each apart, at least 25 tiles from the towns
+Wild things: 2 jungle trees for each player, 4 to 5 tiles from the town; 3 jungle trees for each player, 6 to 8 tiles from the town; 16 dorado, more on larger maps; 16 tuna, more on larger maps; 16 snapper, more on larger maps; 6 marlin 2, more on larger maps
+
+---
+
+### 207
+
+> **They ask:** We draw the land of a map. The wish: emperors of Rome, a map for each of them. Augustus, Trajan, Hadrian and the rest. Make them fit the man.
+> This layout is Tiberius: a rocky island apart from everyone, alone in the middle of the sea
+> The plan says of the lands: water everywhere, one land for each player, and a rocky island apart from everyone, alone in the middle of the sea
+> The plan says of the roads and fords: ships and shallows between the lands
+>
+> The ground everywhere is WATER. Say in two to eight lines what is drawn on it, and a program will work out every point. The kinds of line:
+> - `line TERRAIN width 4 through 0 30, 50 50, 99 70`
+> - `ring TERRAIN width 3 radius 24 around 50 50 gaps 4`
+> - `spot TERRAIN radius 8 at 50 50`
+> - `edge TERRAIN depth 15 from north`
+>
+> Any line may also end with `height 3` for high ground or `rough 4` for a ragged edge. Places are two numbers from 0 to 99: `0 0` is the west corner, `99 0` the north corner, `99 99` the east corner, `0 99` the south corner, `50 50` the middle. A later line lies over an earlier one. Terrains: WATER, DEEP_WATER, SHALLOW, BEACH, GRASS, GRASS3, DIRT, DIRT3, DESERT, SNOW, ICE, ROAD, FOREST, PINE_FOREST, SNOW_FOREST, PALM_DESERT (a palm wood), JUNGLE, BAMBOO, MEDITERRANEAN_FOREST, DLC_MANGROVEFOREST, DLC_FORESTDEAD, LEAVES, GRASS_SNOW, DIRT_SNOW, DLC_CRACKED, ROAD2. Leave open ground for eight towns, and a ford or a gap wherever water would part the players.
+>
+> This is a drawing for another map, an island in the middle of the sea, and four small ones around it, to show the form:
+> ```draw
+> spot GRASS radius 9 at 50 50 rough 4
+> spot GRASS radius 4 at 50 22
+> spot GRASS radius 4 at 78 50
+> spot GRASS radius 4 at 50 78
+> spot GRASS radius 4 at 22 50
+> ```
+>
+> Give one ```draw block for this layout, and no words outside it.
+
+**Vitruvius:** ```draw
+spot GRASS radius 9 at 50 50 rough 4
+spot DLC_ROCK radius 4 height 6 at 50 50
+```
 
 ---
 

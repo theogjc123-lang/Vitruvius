@@ -89,6 +89,13 @@ class Lessons(unittest.TestCase):
         self.assertIn('from the north corner to the south corner', row['The Old Border'][0]); self.assertTrue(row['The Old Border'][1].startswith('line WATER width 4 through 99 0, 49 50, 0 99'), row['The Old Border'][1])
         self.assertIn('along the northeast side', row['The Salt Wind'][0]); self.assertIn('from northeast', row['The Salt Wind'][1])
 
+    def test_no_map_of_the_exam(self):
+        import giant_lessons as L, json
+        self.assertTrue({'tsunami', 'nomad', 'shorelands', 'duopoly', 'madagascar'} <= L.EXAM_NAMES, L.EXAM_NAMES)
+        for file in ('giant_v1', 'part_v2'):
+            for row in (L.ROOT / f'training/{file}_sources.csv').read_text().splitlines():
+                if '.rms (' in row: self.assertNotIn(L.plain(re.sub(r'^.*RMS_ECL_|RMS$|_$', '', row.split('.rms (')[1].rstrip(')"'))), L.EXAM_NAMES)
+
     def test_plans(self):
         plans = [a for q, a in talks('giant_v1') if 'Plan a random map' in q]; self.assertEqual(len(plans), 40)
         for a in plans: self.assertEqual(list(W.read_plan(a)), W.PLAN)
