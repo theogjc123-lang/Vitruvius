@@ -102,7 +102,7 @@ class Stage:
         if h == 'up-pending-objects': return sum(x[2] == w[2] for x in self.work)
         if h == 'strategic-number': return self.sn.get(w[1], 0)
         if h == 'resource-found': return self.t > 40
-        if h == 'dropsite-min-distance': n = 'lumber-camp' if w[1] == 'wood' else 'mining-camp'; return 9 if n not in self.camp else 3 + int((self.t - self.camp[n]) / 240)
+        if h == 'dropsite-min-distance': n = 'lumber-camp' if w[1] == 'wood' else 'mining-camp'; return 255 if self.t <= 40 else 9 if n not in self.camp else 3 + int((self.t - self.camp[n]) / 240)
         if h in ('research-completed', 'research-available'): return (w[1] in self.techs) == (h[9] == 'c')
         if h == 'players-unit-type-count': return 6 if w[2] in self.enemy['types'] and self.t > 720 else 0
         if h == 'players-building-type-count': return 1 if w[2] in self.enemy['buildings'] and self.t > 1000 else 0

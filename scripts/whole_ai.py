@@ -1,4 +1,4 @@
-"""DRAFT, not yet tried and used by no lesson. Whole AIs (.per) from a plan: one clean file, in a fixed order, every order asked for with its can- first. build(plan) gives [(part title, code)], text(plan) the file.
+"""Whole AIs (.per) from a plan: one clean file, in a fixed order, every order asked for with its can- first. build(plan) gives [(part title, code)], text(plan) the file.
 The plans are written by hand in course_words.py. Strategic numbers and habits: scripts/ai_facts.txt (AI Reference); the order of the parts follows BearTheGreat's Training AIs, the code is ours."""
 import re
 AGE = ['dark-age', 'feudal-age', 'castle-age', 'imperial-age']
@@ -14,7 +14,7 @@ def only(age): return f'(current-age == {AGE[age]})' if age < 3 else '(current-a
 
 def build(p):
     """A plan: name, motto; hands (villagers wanted before each age, and the last limit); gather {age: (food, wood, gold, stone)}; put [(building, age, how many)]; army [(unit, age, limit)]; techs [(tech, age)];
-    march (soldiers, first second, seconds between, soldiers left when they turn home) or None; says {greet, march, home, feudal, castle, imperial, yield}; and wishes: counter, market, centers, towers, wonder, forward, last (the last age he wants), wait (soldiers he wants before he saves for the next age, by age)"""
+    march (soldiers, first second, seconds between, soldiers left when they turn home) or None; says {greet, march, home, feudal, castle, imperial, yield}; and wishes: counter, market, centers, towers, wonder, forward, last (the last age he wants), wait (soldiers he wants before he saves for the next age, by age; after eight minutes he goes on without them, or a raider who keeps losing men would wait forever)"""
     last = p.get('last', 3); march = p.get('march'); says = p['says']; parts = []; goals = ['gl-saving'] + (['gl-foe', 'gl-marching'] if march else []); timers = ['t-march'] if march else []
     C = [f'(defconst {g} {101 + i})' for i, g in enumerate(goals)] + [f'(defconst {t} {i + 1})' for i, t in enumerate(timers)]
     names = [(f'hands-{"dark feudal castle imperial".split()[i]}', h, t) for i, (h, t) in enumerate(zip(p['hands'], ['villagers before he saves for the Feudal Age', 'villagers before he saves for the Castle Age', 'villagers before he saves for the Imperial Age', 'the most villagers he ever wants']))]
@@ -35,15 +35,15 @@ def build(p):
     grow.append(rule(['(housing-headroom < 5)', '(population-headroom > 0)', '(can-build house)'], ['(build house)'])); grow.append(rule(['(building-type-count-total town-center < 1)', '(can-build town-center)'], ['(build town-center)']))
     parts.append(('growth', 'Villagers and roofs come before everything else.', '\n'.join(grow)))
     wait = p.get('wait', {}); ages = [rule(['(true)'], ['(set-goal gl-saving 0)'])]
-    ages += [rule([only(a), f'(unit-type-count villager >= {names[a][0]})'] + ([f'(military-population >= {wait[a]})'] if a in wait else []) + ['(not (town-under-attack))'], ['(set-goal gl-saving 1)']) for a in range(last)]
-    for a in range(last): ages.append(rule([f'(unit-type-count villager >= {names[a][0]})'] + ([f'(military-population >= {wait[a]})'] if a in wait else []) + [f'(can-research {BIG[a]}-age)'], [f'(research {BIG[a]}-age)', f'(chat-to-allies "{says[BIG[a]]}")']))
-    parts.append(('ages', 'The next age. While gl-saving is 1, soldiers and lesser things wait.', '\n'.join(ages)) if last else ('ages', 'He stays in this age, so nothing is ever saved.', ages[0]))
+    ages += [rule([only(a), f'(unit-type-count villager >= {names[a][0]})'] + ([f'(or (military-population >= {wait[a]}) (current-age-time > 480))'] if a in wait else []) + ['(not (town-under-attack))'], ['(set-goal gl-saving 1)']) for a in range(last)]
+    for a in range(last): ages.append(rule([f'(unit-type-count villager >= {names[a][0]})'] + ([f'(or (military-population >= {wait[a]}) (current-age-time > 480))'] if a in wait else []) + [f'(can-research {BIG[a]}-age)'], [f'(research {BIG[a]}-age)', f'(chat-to-allies "{says[BIG[a]]}")']))
+    parts.append(('ages', 'One step at a time. While gl-saving is 1, soldiers and lesser things wait.', '\n'.join(ages)) if last else ('ages', 'He stays in this age, so nothing is ever saved.', ages[0]))
     put = [rule(['(building-type-count-total lumber-camp < 1)', '(resource-found wood)', '(can-build lumber-camp)'], ['(build lumber-camp)']), rule(['(building-type-count-total mill < 1)', '(unit-type-count-total villager >= 8)', '(can-build mill)'], ['(build mill)']),
            rule([at(1) if p['gather'][0][2] == 0 else '(unit-type-count-total villager >= 12)', '(building-type-count-total mining-camp < 1)', '(resource-found gold)', '(can-build mining-camp)'], ['(build mining-camp)']), rule(['(building-type-count-total lumber-camp < 4)', '(dropsite-min-distance wood > 5)', '(dropsite-min-distance wood < 200)', '(can-build lumber-camp)'], ['(build lumber-camp)'])]
     if last: put.append(rule([at(1), '(building-type-count-total mining-camp < 4)', '(dropsite-min-distance gold > 5)', '(dropsite-min-distance gold < 200)', '(can-build mining-camp)'], ['(build mining-camp)']))
-    parts.append(('camps', 'Camps first, and new ones when the walk grows long. 255 would mean: none to be found.', '\n'.join(put)))
+    parts.append(('camps', 'The first of each at once, and new ones when the walk grows long. 255 would mean: none to be found.', '\n'.join(put)))
     farms = p.get('farms', (8, 16, 30, 40)); f = [rule(([at(a)] if a else ['(sheep-and-forage-too-far)']) + [f'(building-type-count-total farm < {farms[a]})', '(idle-farm-count < 1)', '(can-build farm)'], ['(build farm)']) for a in range(last + 1)]
-    parts.append(('farms', 'Farms, a few at a time, never while one lies idle.', '\n'.join(f)))
+    parts.append(('farms', 'A few at a time, never while one lies idle.', '\n'.join(f)))
     b = []
     for n, a, c, *more in p['put']: b.append(rule([at(a)] * (a > 0) + list(more) + ['(unit-type-count-total villager >= 18)'] * (a == 0 and not more) + [f'(building-type-count-total {n} < {c})', f'(can-build {n})'], [f'(build {n})']))
     if p.get('centers'): b.append(rule([at(2), f'(building-type-count-total town-center < {p["centers"]})', '(stone-amount >= 100)', '(can-build town-center)'], ['(build town-center)']))
@@ -68,5 +68,5 @@ def build(p):
 
 
 LINE = '; ' + '-' * 60
-def join(parts, p): return f'; {p["name"]}: {p["motto"]}\n; Vitruvio Factum\n\n' + '\n\n'.join(f'{LINE}\n; {i}. {t.capitalize()}: {say[0].lower() + say[1:] if not say.startswith("The ") else say}\n{LINE}\n{c}' for i, (t, say, c) in enumerate(parts, 1)) + '\n'
+def join(parts, p): return f'; {p["name"]}: {p["motto"]}\n; Vitruvio Factum\n\n' + '\n\n'.join(f'{LINE}\n; {i}. {t.capitalize()}. {say}\n{LINE}\n{c}' for i, (t, say, c) in enumerate(parts, 1)) + '\n'
 def text(p): return join(build(p), p)
