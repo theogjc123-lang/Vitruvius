@@ -8,5 +8,7 @@ Septimus reads only `training/`, so nothing here can disturb him. When he is don
 - `tune_v1.jsonl`: small wishes about a real map, such as more gold, fewer wolves or lower hills ([to read](../reading/tune_v1_01.md)). One to three numbers change, by program; what each does is from Zetnus's guide.
 - `exam_tune.jsonl`: 14 tasks, 42 marks, from maps that no lesson uses.
 - `great_v2.jsonl`: the last chapters of our real giants that were still new ([to read](../reading/great_v2_01.md)).
+- `brief_v1.jsonl`: a place or a battle in plain words, and the plan, the whole real map, or a giant's table of contents ([to read](../reading/brief_v1_01.md)).
+- `exam_brief.jsonl`: 12 briefs, 73 marks: a whole map that lacks nothing, and every thing the brief names.
 
-Made by `scripts/grow_lessons.py` (about three minutes), `scripts/tune_lessons.py` and `scripts/great_lessons_2.py` (about one minute each).
+Made by `scripts/brief_lessons.py` (half a minute), `scripts/grow_lessons.py` (about three minutes), `scripts/tune_lessons.py` and `scripts/great_lessons_2.py` (about one minute each).
