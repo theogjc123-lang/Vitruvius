@@ -23,7 +23,7 @@ from pathlib import Path
 from google.colab import drive
 drive.mount("/content/drive")
 DRIVE = Path("/content/drive/MyDrive/Vitruvius")
-RUN = next((r for r in ("sixth_run", "fifth_run", "third_run", "fourth_run", "second_run") if (DRIVE / r / "vitruvius_lora/adapter_model.safetensors").exists()), None)
+RUN = next((r for r in ("seventh_run", "sixth_run", "fifth_run", "third_run", "fourth_run", "second_run") if (DRIVE / r / "vitruvius_lora/adapter_model.safetensors").exists()), None)
 if not RUN: raise SystemExit(f"I find no trained Vitruvius in {DRIVE}. Is this the Google account you trained him with?")
 HIM = DRIVE / RUN / "vitruvius_lora"
 print("Found him:", RUN + ",", round((HIM / "adapter_model.safetensors").stat().st_size / 1e6), "MB")"""),

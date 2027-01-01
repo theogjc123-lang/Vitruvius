@@ -159,24 +159,92 @@ def sent_back(found): return 'This chapter cannot be joined yet:\n' + '\n'.join(
 def code_of(answer):
     """The script between the marks. Without the closing mark the answer was broken off, and then there is none."""
     m = re.search(r'```\w*[ \t]*\n(.*?)\n[ \t]*```', answer, re.S); return m[1].strip('\n') if m else ''
-def build(ask, wish, folder, chapters=24, tries=3, say=print):
-    """Writes the map into the folder, chapter by chapter, and goes on where it stopped. {'file', 'chapters', 'characters'}; 'file' is None while a chapter is missing."""
-    folder = Path(folder); folder.mkdir(parents=True, exist_ok=True); note = folder / 'great.json'; done = json.loads(note.read_text(encoding='utf-8')) if note.exists() else {'wish': wish, 'contents': [], 'chapters': []}; keep = lambda: note.write_text(json.dumps(done, ensure_ascii=False, indent=1), encoding='utf-8')
+
+
+NEEDS = [(r'\bcreate_player_lands\b|\bassign_to(?:_player)?\b', 'the lands of the players'), (r'\bcreate_object\s+KING\b', 'the king for Regicide')]
+def lacks(text):
+    """What a map of his own still needs before it may be handed over"""
+    bare = re.sub(r'/\*.*?\*/', ' ', text, flags=re.S); return library.unfinished(text) + [f'{what} {"are" if what.startswith("the lands") else "is"} missing' for want, what in NEEDS if not re.search(want, bare)]
+
+
+def own_faults(chapter, before, contents, k, earlier):
+    """What his own chapters must keep to, besides chapter_faults: the real giants may do otherwise"""
+    out = []; line = contents[k - 1]; promised = [s for s in SECTIONS if s in line.split(':')[0]]; here = re.findall(r'^\s*<(\w+)>', chapter, re.M); now = state(before)['section']
+    gone = [s for s in promised if s not in here and s != now]
+    if gone: out.append('the chapter must stand in ' + ' and '.join(f'<{s}>' for s in gone) + ', so write that line first')
+    early = [h for h in here if h in SECTIONS and promised and SECTIONS.index(h) > max(map(SECTIONS.index, promised))]
+    if early: out.append(f'<{early[0]}> belongs to a later chapter')
+    same = lambda c: re.sub(r'\s+', ' ', re.sub(r'/\*.*?\*/', ' ', c, flags=re.S)).strip()
+    if not same(chapter): out.append('it holds only remarks')
+    elif same(chapter) in map(same, earlier): out.append(f'it is the same as chapter {[same(c) for c in earlier].index(same(chapter)) + 1}')
+    if promised and 'LAND_GENERATION' in promised and not any('LAND_GENERATION' in l.split(':')[0] for l in contents[k:]) and not re.search(NEEDS[0][0], before + chapter): out.append('this is the last chapter on the land, and the players have none yet: `create_player_lands` is missing')
+    return out
+
+
+def closed(chapter, before):
+    """(the chapter with every `if` closed that it opened itself, how many the program had to close)"""
+    n = len(state(before + '\n' + chapter)['open']) - len(state(before)['open']); return (chapter.rstrip() + '\n' + '\n'.join(['endif'] * n), n) if n > 0 else (chapter, 0)
+
+
+def make_contents(ask, wish, n, had=None, tries=3):
+    """(lines, faults). A table with the right sections, but with somewhat more or fewer lines than asked, is accepted in the end."""
+    first = contents_question(wish, n) + (f'\n\nThis table we have already. Give another, with other ideas:\n' + '\n'.join(f'{i}. {l}' for i, l in enumerate(had, 1)) if had else ''); talk = [{'role': 'system', 'content': library.SYSTEM}, {'role': 'user', 'content': first}]; spare, found = [], []
+    for _ in range(tries):
+        answer = ask(talk); lines = read_contents(answer); found = contents_faults(lines, n)
+        if not found: return lines, []
+        if lines and not contents_faults(lines, len(lines)) and .6 * n <= len(lines) <= 1.5 * n: spare = spare or lines
+        talk = talk[:2] + [{'role': 'assistant', 'content': answer[:9000]}, {'role': 'user', 'content': 'The table cannot stand yet:\n' + '\n'.join('- ' + f for f in found) + '\n\nWrite all lines again.'}]
+    return spare, [] if spare else found
+
+
+def build(ask, wish, folder, chapters=24, tries=3, say=print, contents=None, own=True):
+    """Writes the map into the folder, chapter by chapter, and goes on where it stopped. {'file', 'chapters', 'characters', 'why'}; 'file' is None while anything is missing.
+    own=False: a real giant is written down again, whose chapters may leave an `if` open for the next."""
+    folder = Path(folder); folder.mkdir(parents=True, exist_ok=True); note = folder / 'great.json'; done = json.loads(note.read_text(encoding='utf-8')) if note.exists() else {'wish': wish, 'contents': contents or [], 'chapters': [], 'failed': {}, 'notes': []}
+    def keep(): new = note.with_suffix('.new'); new.write_text(json.dumps(done, ensure_ascii=False, indent=1), encoding='utf-8'); new.replace(note)          # a stop in the middle of writing spoils nothing
+    def end(why, file=None): return {'file': file, 'chapters': len(done['chapters']), 'characters': len('\n\n'.join(done['chapters'])), 'why': why}
     if not done['contents']:
-        talk = [{'role': 'user', 'content': contents_question(wish, chapters)}]
-        for _ in range(tries):
-            answer = ask(talk); lines = read_contents(answer); found = contents_faults(lines, chapters)
-            if not found: break
-            talk += [{'role': 'assistant', 'content': answer}, {'role': 'user', 'content': 'The table cannot stand yet:\n' + '\n'.join('- ' + f for f in found) + '\n\nWrite all lines again.'}]
-        else: say('The table of contents did not succeed. Nothing was written.'); return {'file': None, 'chapters': 0, 'characters': 0, 'why': found}
-        done['contents'] = lines; keep()
-    for k in range(len(done['chapters']) + 1, len(done['contents']) + 1):
-        text = '\n\n'.join(done['chapters']); talk = [{'role': 'user', 'content': chapter_question(done['wish'], done['contents'], k, text)}]
-        for _ in range(tries):
-            answer = ask(talk); code = code_of(answer); found = chapter_faults(code, text) if code else ['there is no script between ``` marks, or its end is missing']
-            if k == len(done['contents']) and not found and state(text + '\n' + code)['open']: found = ['an `if` is still open at the end of the map']
-            if not found: break
-            talk = talk[:1] + [{'role': 'assistant', 'content': answer}, {'role': 'user', 'content': sent_back(found)}]
-        else: say(f'Chapter {k} did not succeed: {found[0]}. The {k - 1} before it are kept. Run this again to go on.'); return {'file': None, 'chapters': k - 1, 'characters': len(text), 'why': found}
-        done['chapters'].append(code); keep(); say(f'Chapter {k} of {len(done["contents"])}: {len(code):,} characters')
-    text = '\n\n'.join(done['chapters']) + f'\n\n/* {library.SEAL} */\n'; file = folder / 'great_map.rms'; file.write_text(text, encoding='utf-8'); say(f'The map is whole: {len(text):,} characters.'); return {'file': str(file), 'chapters': len(done['chapters']), 'characters': len(text)}
+        done['contents'], found = make_contents(ask, wish, chapters, tries=tries)
+        if found: say('The table of contents did not succeed. Nothing was written.'); return end(found)
+        keep()
+    def write(k):
+        """One chapter, or why not"""
+        text = '\n\n'.join(done['chapters']); question = chapter_question(done['wish'], done['contents'], k, text); last = k == len(done['contents']); before = done['failed'].get(str(k), 0); found = []
+        for again in range(2):          # he answers the same question always in the same way, so after a failure it is asked in another
+            n = before + again; talk = [{'role': 'system', 'content': library.SYSTEM}, {'role': 'user', 'content': question + (f'\n\nThis chapter failed {n} time{"s" * (n > 1)}. Write it shorter and simpler: at most {max(3, 12 - 3 * n)} blocks, each one closed, and only names that exist.' if n else '')}]
+            for _ in range(tries):
+                answer = ask(talk); code = code_of(answer); found = chapter_faults(code, text) if code else ['there is no script between ``` marks, or its end is missing: your answer broke off. Write less']
+                if code and not found and own:
+                    found = own_faults(code, text, done['contents'], k, done['chapters'])
+                    if not found:
+                        code, n_closed = closed(code, text)
+                        if n_closed: done['notes'].append(f'Chapter {k}: the program closed {n_closed} `if`.')
+                if last and not own and not found and state(text + '\n' + code)['open']: found = ['an `if` is still open at the end of the map']
+                if not found: done['chapters'].append(code); keep(); say(f'Chapter {k} of {len(done["contents"])}: {len(code):,} characters, {len(text) + len(code):,} in all'); return []
+                talk = talk[:2] + ([{'role': 'assistant', 'content': answer}, {'role': 'user', 'content': sent_back(found)}] if len(answer) < 9000 else [{'role': 'assistant', 'content': '(too long)'}, {'role': 'user', 'content': sent_back(found) + ' Shorter.'}])
+        done['failed'][str(k)] = before + 2; keep(); return found
+    while True:
+        for k in range(len(done['chapters']) + 1, len(done['contents']) + 1):
+            found = write(k)
+            if found: say(f'Chapter {k} did not succeed: {found[0]}. The {k - 1} before it are kept. Run this again to go on.'); return end(found)
+        text = '\n\n'.join(done['chapters']); missing = lacks(text) if own else []; extra = [l for l in done['contents'] if l.startswith('OBJECTS_GENERATION: what is still missing')]
+        if not missing: break
+        late = [m.split(' is ')[0].split(' are ')[0] for m in missing if re.search(r'town|villager|gold|stone|food|relic|king', m)]
+        if len(late) < len(missing) or len(extra) == 2: say('The map is not whole: ' + ', '.join(missing) + '. So it is not handed over.'); return end(missing)
+        done['contents'].append(f'OBJECTS_GENERATION: what is still missing{" after all" * len(extra)}: {", ".join(late)}'); keep(); say('One more chapter is needed: ' + ', '.join(late))
+    if own:          # what the Map Doctor can mend for certain, he mends; the map must be as whole after it as before
+        healed = D.mend(text); sick = lambda t: sum(f.kind == D.BROKEN for f in D.examine(t))
+        if healed['done'] and not lacks(healed['text']) and sick(healed['text']) < sick(text): text = healed['text'].strip(); done['notes'] += [f'The Map Doctor, line {l}: {w}' for l, w, _ in healed['done'][:40]]; keep()
+    file = folder / 'great_map.rms'; file.write_text(text + f'\n\n/* {library.SEAL} */\n', encoding='utf-8'); say(f'The map is whole: {len(text):,} characters.'); return {**end([], str(file)), 'characters': len(text)}
+
+
+def report(folder, size='MEDIUM_MAP', players=4):
+    """What stands in the finished map, in plain words, and a sketch of it: (text, picture or None)"""
+    import survey
+    folder = Path(folder); text = (folder / 'great_map.rms').read_text(encoding='utf-8'); done = json.loads((folder / 'great.json').read_text(encoding='utf-8')); sick = [f for f in D.examine(text) if f.kind == D.BROKEN]; kinds = collections.Counter(re.findall(r'\b(create_\w+)', re.sub(r'/\*.*?\*/', ' ', text, flags=re.S))); picture = folder / 'sketch.png'
+    try: survey.sketch(text, picture, size, players)
+    except Exception: picture = None          # a sketch is only an extra
+    out = [f'# {done["wish"]}', f'{len(text):,} characters in {len(done["chapters"])} chapters. {sum(kinds.values())} blocks: ' + ', '.join(f'{n} {k}' for k, n in kinds.most_common()) + '.', '**Nobody has played it yet.** The programs read scripts; only the game knows whether the map is good. Make it ten times before you show it to friends.',
+           '## The chapters\n\n' + '\n'.join(f'{i}. {l} ({len(c):,} characters)' for i, (l, c) in enumerate(zip(done['contents'], done['chapters']), 1))]
+    if done.get('notes'): out.append('## What the programs mended\n\n' + '\n'.join('- ' + n for n in done['notes']))
+    out.append('## What the Map Doctor still finds\n\n' + ('\n'.join(f'- Line {f.line}: {f.what}' for f in sick[:30]) or 'Nothing broken.')); said = '\n\n'.join(out) + '\n'; (folder / 'report.md').write_text(said, encoding='utf-8'); return said, picture

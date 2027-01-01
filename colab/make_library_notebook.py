@@ -36,7 +36,7 @@ from google.colab import drive
 drive.mount("/content/drive")
 DRIVE = Path("/content/drive/MyDrive/Vitruvius")
 if RUN == "the best":
-    RUN = next((r for r in ("sixth_run", "fifth_run", "third_run", "fourth_run", "second_run") if (DRIVE / r / "vitruvius_lora/adapter_model.safetensors").exists()), "second_run")
+    RUN = next((r for r in ("seventh_run", "sixth_run", "fifth_run", "third_run", "fourth_run", "second_run") if (DRIVE / r / "vitruvius_lora/adapter_model.safetensors").exists()), "second_run")
 TRAINED = DRIVE / RUN / "vitruvius_lora"
 if not (TRAINED / "adapter_model.safetensors").exists():
     raise SystemExit(f"I do not find the trained Vitruvius in {TRAINED}. Is this the Google account you trained him with?")

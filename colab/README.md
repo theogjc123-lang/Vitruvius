@@ -2,6 +2,7 @@
 
 A phone is enough. There are eight notebooks:
 
+- **[The great workshop](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/great.ipynb)**: one giant map, written chapter by chapter from his own table of contents. For Septimus alone, **after** his training. Every chapter is checked and kept; only a whole map becomes a file. Nothing is trained.
 - **[The giant workshop](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/giant.ipynb)**: one wish becomes a map with up to 30 layouts, drawn point by point, with a picture of each. Nothing is trained.
 - **[The seventh training run](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/seventh_run.ipynb)**: Septimus, the builder of giants. **This is the one to run now.** He starts afresh on clean lessons, 3,418 of them, each read once, and learns to write giant maps chapter by chapter. He needs several sittings, about three or four with Google's free GPU, and after that the exams. When Google stops him, open the page again the next day and choose *Run all*: he goes on where he stopped.
 - [The sixth training run](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/sixth_run.ipynb): Sextus. **Given up at step 150 of 372**, because many of his lessons took a whole pack of maps for one map. Do not go on with it.

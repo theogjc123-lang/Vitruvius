@@ -7,7 +7,7 @@ def for_building(cells):
     """The best builder comes first, even if another talks better."""
     (kind, code), old = cells[1], 'TRAINED = DRIVE / RUN / "vitruvius_lora"\n'
     assert code.count(old) == 1 and code.count('if RUN == "the best":\n') == 1
-    code = code.replace('if RUN == "the best":\n', 'BUILDERS = {"sixth_run": "builder", "fifth_run": "full_strength"}      # the best builder, though perhaps not the best talker\nif RUN == "the best": RUN = next((r for r, f in BUILDERS.items() if (DRIVE / r / f / "adapter_model.safetensors").exists()), RUN)\nif RUN == "the best":\n')
+    code = code.replace('if RUN == "the best":\n', 'BUILDERS = {"seventh_run": "builder", "sixth_run": "builder", "fifth_run": "full_strength"}      # the best builder, though perhaps not the best talker\nif RUN == "the best": RUN = next((r for r, f in BUILDERS.items() if (DRIVE / r / f / "adapter_model.safetensors").exists()), RUN)\nif RUN == "the best":\n')
     code = code.replace(old, old + 'if RUN in BUILDERS and (DRIVE / RUN / BUILDERS[RUN] / "adapter_model.safetensors").exists(): TRAINED = DRIVE / RUN / BUILDERS[RUN]\n')
     return [cells[0], (kind, code), cells[2]]
 
