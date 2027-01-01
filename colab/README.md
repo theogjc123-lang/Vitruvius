@@ -4,6 +4,7 @@ A phone is enough. There are eight notebooks:
 
 - **[The giant workshop](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/giant.ipynb)**: one wish becomes a map with up to 30 layouts, drawn point by point, with a picture of each. Nothing is trained.
 - **[The sixth training run](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/sixth_run.ipynb)**: Sextus, the builder. This is the one to run now. He learns from whole, signed maps and from both workshops, and sits three longer exams.
+- **[The Map Doctor](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/doctor.ipynb)**: bring any map script. He finds what is broken, writes a mended copy, draws the map, looks whether it is fair, and writes a briefing for the players. No GPU, no Drive, no model. ([a visit to read](../examples/The_Sick_River_report.md))
 - **[The fifth training run](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/fifth_run.ipynb)**: the workshop. He has run: 66 of 76 in the workshop (untrained 38), but 56 of 93 in the old exam (to beat: 67), so he was not crowned. His files were lost, because Google Drive had not opened and the notebook went on without it. Now every training notebook stops at box 2 if Drive does not open. Full strength, by part: plans 10 of 12, lands 6, heights 8, forests 8, ground 6, roads 8, town 8, far resources 8, wild things 4, each of 8.
 - **[The fourth training run](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/fourth_run.ipynb)**: good sense. He came out worse than the third (54 of 93), so the other notebooks pass him over.
 - [The third training run](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/third_run.ipynb): done on 30 December 2026. 64 of 93.
@@ -120,3 +121,7 @@ The results are in Google Drive, folder `Vitruvius/second_run`: `report.md` has 
 - `library.py` finds notes and checks answers. `tests/test_library.py` checks it.
 - `helpers.py` chooses the lessons, marks the exam and writes the report.
 - `tests/test_colab.py` checks them.
+
+## The Map Doctor
+
+`doctor.py` reads and mends, `survey.py` plays the script through once per lot and draws it. On a computer: `python3 colab/doctor.py map.rms MEDIUM_MAP 4`. He keeps three things apart: what is **broken**, what the game **passes over** without harm, and names that are merely **unknown** to our tables. That matters: our strict checker, made for Vitruvius's own work, finds something in 618 of 667 real maps, and most of those play well. The sketch is a model, not the game. What a map takes in with `#include_drs` he cannot see, and he says so.
