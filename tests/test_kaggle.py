@@ -37,7 +37,7 @@ class Kaggle(unittest.TestCase):
         papers = workshop_exam.PAPERS
         try:
             with contextlib.redirect_stdout(said):
-                exec(change(BOX[2]).replace('util.find_spec(', '(lambda name: True)(').replace('SITTING = 1 ', f'SITTING = {number} ').replace('HOURS = 8.5', f'HOURS = {hours}'), room); (room['PLACE'] / 'longest.json').write_text('8192')
+                exec(change(BOX[2].replace(kaggle.GUARD, '')).replace('util.find_spec(', '(lambda name: True)(').replace('SITTING = 1 ', f'SITTING = {number} ').replace('HOURS = 8.5', f'HOURS = {hours}'), room); (room['PLACE'] / 'longest.json').write_text('8192')
                 for name in ('safetensors', 'peft'): sys.modules[name] = types.ModuleType(name)
                 st = sys.modules['safetensors.torch'] = types.ModuleType('safetensors.torch'); st.load_file = lambda f: {}; st.save_file = lambda d, f, **k: Path(f).write_text('x'); sys.modules['peft'].set_peft_model_state_dict = lambda m, l: types.SimpleNamespace(unexpected_keys=[])
                 exec(change(BOX[5]), room)
@@ -53,6 +53,21 @@ class Kaggle(unittest.TestCase):
             for k in ('torch', 'transformers', 'safetensors', 'safetensors.torch', 'peft'): sys.modules.pop(k, None)
             sys.modules.update({k: v for k, v in outside.items() if k not in sys.modules})
         return said.getvalue(), room
+
+    def test_guard(self):
+        """Good tools pass; crashing ones are told and stop him, after xformers was taken out; the diary is written"""
+        import re, subprocess
+        from unittest import mock
+        self.assertIn(kaggle.GUARD, BOX[2]); self.assertLess(BOX[2].index(kaggle.GUARD), BOX[2].index('import torch\n')); real = subprocess.run
+        for trial, good in (("print('The tools work')", True), ('import os; os.abort()', False)):
+            with tempfile.TemporaryDirectory() as d, mock.patch('shutil.which', return_value='x'), mock.patch('faulthandler.enable'), contextlib.redirect_stdout(io.StringIO()) as said:
+                calls = []
+                def run(c, **k): calls.append(c); return real(c, **k) if '-c' in c else types.SimpleNamespace(returncode=0, stdout='900 MiB\n')
+                code = re.sub(r'(?m)^TRIAL = .*$', lambda m: f'TRIAL = {trial!r}', kaggle.GUARD).replace('/kaggle/working', d)
+                with mock.patch('subprocess.run', run):
+                    if good:
+                        room = {'sys': sys, 'time': time}; exec(code, room); time.sleep(.5); self.assertRegex((Path(d) / 'DIARY.txt').read_text(), r'memory [\d.]+ of [\d.]+ GB, card 900 MiB\n'); room['DIARY'].flush()
+                    else: self.assertRaises(SystemExit, exec, code, {'sys': sys, 'time': time}); self.assertIn('uninstall', sum(calls, [])); self.assertIn('The trial failed', said.getvalue())
 
     def test_magic_lines_stand_first(self):
         """Colab forgives a title above %%capture. Kaggle does not: the whole box would fail."""

@@ -18,6 +18,26 @@ INSTALL = """%%capture
 !pip install --no-deps --upgrade "torchao>=0.16.0"
 !pip install transformers==4.57.6
 !pip install --no-deps trl==0.22.2"""
+GUARD = '''# A crash kills the whole notebook without a word. So the tools are tried in a separate process first, and a diary is kept.
+import faulthandler, shutil, subprocess, threading
+if not shutil.which("nvidia-smi") or subprocess.run(["nvidia-smi", "-L"], capture_output=True).returncode: raise SystemExit("No GPU. In the settings of the notebook choose Accelerator, GPU T4 x2. Then save and run all again.")
+TRIAL = "import unsloth, torch; from trl import SFTTrainer; x = torch.ones(99, 99, device='cuda'); print('The tools work: torch', torch.__version__, torch.cuda.get_device_name(0), int((x @ x).sum()))"
+def tools_work():
+    r = subprocess.run([sys.executable, "-X", "faulthandler", "-c", TRIAL], capture_output=True, text=True); print((r.stdout if r.returncode == 0 else f"The trial failed with {r.returncode}:\\n" + r.stderr)[-3000:]); return r.returncode == 0
+if not tools_work():
+    print("Taking out xformers, which has made trouble for others on Kaggle. He can work without it ...")
+    subprocess.run([sys.executable, "-m", "pip", "uninstall", "-y", "-q", "xformers", "mslk"])
+    if not tools_work(): raise SystemExit("The tools do not work on this computer. Nothing was trained. Send the lines above to Opus.")
+DIARY = open("/kaggle/working/DIARY.txt", "a", buffering=1); faulthandler.enable(DIARY)
+def watch(every=20):          # if the kernel dies all the same, the last lines tell how full the memory was
+    for n in range(10 ** 6):
+        free = dict(l.split(":") for l in open("/proc/meminfo")); total, left = (int(free[k].split()[0]) / 1e6 for k in ("MemTotal", "MemAvailable"))
+        card = subprocess.run(["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader"], capture_output=True, text=True).stdout.split("\\n")[0]
+        line = f"{time.strftime('%H:%M:%S')} memory {total - left:.1f} of {total:.1f} GB, card {card}"; DIARY.write(line + "\\n")
+        if n % 30 == 0 or left < total / 10: print(line, flush=True)
+        time.sleep(every)
+threading.Thread(target=watch, daemon=True).start()
+'''.replace("\\\\n", "\\n")
 a = SETTINGS.index("WITHOUT_DRIVE = ")
 PLACE = '''# Kaggle keeps what lies in /kaggle/working. What an earlier sitting left comes back through "Add Input".
 import shutil
@@ -36,6 +56,7 @@ print(f"He stops by himself after {HOURS} hours and keeps his place.")'''
 SETTINGS = change(SETTINGS[:a] + PLACE, ('TIMES = 1 ', 'SITTING = 1           # write 2 the second time, 3 the third time\nHOURS = 8.5           # he stops by himself after so many hours. Kaggle stops everything after 9 or 12\nTIMES = 1 '), ("import json, os, sys\n", 'import json, os, sys, time\nfrom importlib import util\nif not util.find_spec("unsloth") or not util.find_spec("trl"): raise SystemExit("Box 1 could not install what he needs. Is Internet switched on in the settings of this notebook? Nothing was trained.")\nos.environ["CUDA_VISIBLE_DEVICES"] = "0"      # Kaggle gives two cards, and he needs one\nEND = time.time() + HOURS * 3600; TRAINED = EXAMINED = False\n'),
     ('"No GPU. Choose Runtime, Change runtime type, T4 GPU, Save. Then Run all again."', '"No GPU. In the settings of the notebook choose Accelerator, GPU T4 x2. Then save and run all again."'),
     ('if not Path("Vitruvius").exists():', 'if not Path("/tmp/Vitruvius").exists():'), ("https://github.com/theogjc123-lang/Vitruvius.git\n", "https://github.com/theogjc123-lang/Vitruvius.git /tmp/Vitruvius\n"), ('sys.path[:0] = ["Vitruvius/colab", "Vitruvius/scripts"]', 'sys.path[:0] = ["/tmp/Vitruvius/colab", "/tmp/Vitruvius/scripts"]'))
+SETTINGS = change(SETTINGS, ("import torch\n", GUARD + "import torch\n"))
 TRAIN = change(TRAIN, ('    try:\n        trainer.train(', '''    from transformers import TrainerCallback
     class Clock(TrainerCallback):          # before Kaggle stops him, he saves his place and stops by himself
         def on_step_end(self, args, state, control, **kw):
@@ -71,7 +92,7 @@ The same lessons, training and exams as on the Colab page. Here he works with th
 
 If Kaggle hides these two, it wants your phone number verified first, in the settings of your account.
 
-**Then:** press **Save Version**, choose **Save & Run All (Commit)**, and press **Save**. You may close the page. **Look again after half an hour:** if that version has not failed by then, he is at work. He works up to eight and a half hours and then stops by himself, with his place kept.
+**Then:** press **Save Version**, choose **Save & Run All (Commit)**, and press **Save**. You may close the page. **Look again after half an hour:** if that version has not failed by then, he is at work. If it has failed, send Opus the last lines of its log. He works up to eight and a half hours and then stops by himself, with his place kept.
 
 **The next sitting:**
 1. Open this notebook again and choose **Edit**.
