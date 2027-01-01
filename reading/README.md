@@ -1,6 +1,6 @@
 # The lessons of Vitruvius, for reading
 
-All 10,586 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
+All 11,283 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
 
 ## Facts: units, technologies, terrain, commands
 
@@ -139,6 +139,45 @@ All 10,586 lessons, as pages that fit a phone. Where a map or script is long, it
 - [Lessons 416 to 430](great_v1_28.md)
 - [Lessons 431 to 443](great_v1_29.md)
 - [Lessons 444 to 446](great_v1_30.md)
+
+## For the next class: a finished map grows, piece by piece
+
+697 lessons.
+
+- [Lessons 1 to 21](grow_v1_01.md)
+- [Lessons 22 to 36](grow_v1_02.md)
+- [Lessons 37 to 59](grow_v1_03.md)
+- [Lessons 60 to 81](grow_v1_04.md)
+- [Lessons 82 to 100](grow_v1_05.md)
+- [Lessons 101 to 121](grow_v1_06.md)
+- [Lessons 122 to 143](grow_v1_07.md)
+- [Lessons 144 to 165](grow_v1_08.md)
+- [Lessons 166 to 190](grow_v1_09.md)
+- [Lessons 191 to 219](grow_v1_10.md)
+- [Lessons 220 to 239](grow_v1_11.md)
+- [Lessons 240 to 257](grow_v1_12.md)
+- [Lessons 258 to 281](grow_v1_13.md)
+- [Lessons 282 to 299](grow_v1_14.md)
+- [Lessons 300 to 323](grow_v1_15.md)
+- [Lessons 324 to 344](grow_v1_16.md)
+- [Lessons 345 to 362](grow_v1_17.md)
+- [Lessons 363 to 384](grow_v1_18.md)
+- [Lessons 385 to 404](grow_v1_19.md)
+- [Lessons 405 to 429](grow_v1_20.md)
+- [Lessons 430 to 450](grow_v1_21.md)
+- [Lessons 451 to 471](grow_v1_22.md)
+- [Lessons 472 to 492](grow_v1_23.md)
+- [Lessons 493 to 513](grow_v1_24.md)
+- [Lessons 514 to 530](grow_v1_25.md)
+- [Lessons 531 to 550](grow_v1_26.md)
+- [Lessons 551 to 568](grow_v1_27.md)
+- [Lessons 569 to 588](grow_v1_28.md)
+- [Lessons 589 to 607](grow_v1_29.md)
+- [Lessons 608 to 631](grow_v1_30.md)
+- [Lessons 632 to 653](grow_v1_31.md)
+- [Lessons 654 to 671](grow_v1_32.md)
+- [Lessons 672 to 690](grow_v1_33.md)
+- [Lessons 691 to 697](grow_v1_34.md)
 
 ## Map pieces, and how to fit them into a map
 

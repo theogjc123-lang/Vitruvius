@@ -15,6 +15,7 @@ TITLES = {"vitruvius_v1": "Facts: units, technologies, terrain, commands", "mann
           "techniques_v1": "Techniques", "sieges_v1": "Sieges and fortification", "erudition_v1": "Erudition: the ancients on war",
           "joined_v1": "Pieces that work together: guards, islands, prizes, whole maps",
           "variants_v1": "One map, another game: Nomad, Regicide, duel, teams", "great_v1": "Giant maps, chapter by chapter",
+          "grow_v1": "For the next class: a finished map grows, piece by piece",
           "pieces_v1": "Map pieces, and how to fit them into a map",
           "wounds_v1": "Bug and cure: real maps, broken and mended",
           "ai_guide_v1": "AI scripts: every command, the laws, mendings, and whole AIs",
@@ -44,7 +45,7 @@ if __name__ == "__main__":
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir()
     index, total = [], 0
-    for f in sorted((ROOT / 'training').glob('*.jsonl'), key=lambda f: (list(TITLES).index(f.stem) if f.stem in TITLES else 99)):
+    for f in sorted([*(ROOT / 'training').glob('*.jsonl'), *(ROOT / 'next_class').glob('grow*.jsonl')], key=lambda f: (list(TITLES).index(f.stem) if f.stem in TITLES else 99)):
         lessons = [json.loads(l)["contents"] for l in f.read_text(encoding="utf-8").splitlines()]
         total += len(lessons)
         pages = [[]]

@@ -34,7 +34,7 @@ No answer is long enough for a map of 100,000 characters. So Septimus first writ
 When you are done, choose **Runtime, then Disconnect and delete runtime**.""")] + with_septimus(talk.CELLS[1:4]) + [
 ("code", """#@title 4. Your wish, and his table of contents
 wish = "The valley of the Rhine in the days of Caesar: a great river with three fords, dark forests on the far bank, and relics in the old groves." #@param {type:"string"}
-chapters = 12 #@param {type:"slider", min:8, max:60, step:1}
+chapters = 12 #@param {type:"slider", min:8, max:80, step:1}
 think_again = False #@param {type:"boolean"}
 #@markdown Tick `think_again` for another table. It begins the map afresh; the earlier one stays in your Drive. Untick it before you press *Run all* another time.
 import great, hashlib, re

@@ -1,0 +1,698 @@
+line,form,kind,map
+1,by hand,sizes,single_maps/GigaRandom_Standard/AMBUSH.rms
+2,by line,ground,single_maps/GigaRandom_Standard/PONTOON.rms
+3,by line,relics,rms/Zetnus/ZN@Namib.rms
+4,by line,woods,single_maps/GigaRandom_Standard/BASIN.rms
+5,by line,beasts,rms/aoc-rms-master/data/SYNC2017/SYNC_Oasis.rms
+6,by line,hills,rms/misc/Mountain Pass.rms
+7,by line,hills,single_maps/GigaRandom_Standard/SWALLET.rms
+8,by line,woods,rms/misc/Sandrift.rms
+9,by line,ground,rms/misc/Dunesprings.rms
+10,by line,mines at home,rms/Zetnus/ZN@RingNothing1.rms
+11,by line,game at home,rms/Zetnus/ZN@Pag.rms
+12,by line,herds,rms/Zetnus/ZN@PalisadeArena.rms
+13,by line,players,rms/misc/Kawasan.rms
+14,steps,"woods, herds, fish, mines in the field",rms/aoc-rms-master/data/SYNC2017/SYNC_Twin_Puddles.rms
+15,by hand,roads,rms/aoc-rms-master/data/ES/ES@Moats_v2.rms
+16,by line,sizes,single_maps/GigaRandom_Standard/LANDBRIDGE.rms
+17,by hand,herds,rms/misc/Alpine Lakes.rms
+18,by line,game at home,rms/Zetnus/ZN@Sheepfold.rms
+19,by line,roads,rms/misc/Wade.rms
+20,by line,mines at home,rms/Zetnus/ZN@Eye.rms
+21,by line,ground,rms/Zetnus/ZN@SnowArabia.rms
+22,by line,mines at home,rms/Zetnus/ZN@Sheepfold.rms
+23,by line,sizes,rms/misc/Shrubland.rms
+24,by line,fish,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+25,by line,hills,single_maps/GigaRandom_Standard/ARCTIC_CIRCLE.rms
+26,by line,ornaments,rms/misc/Stonefront.rms
+27,by line,ground,rms/misc/River_Divide.rms
+28,by line,mines at home,rms/Zetnus/ZN@LinearArena.rms
+29,by line,players,rms/misc/Acclivity.rms
+30,by line,fish,rms/Zetnus/ZN@Eye.rms
+31,by line,game in the field,rms/misc/Nile Delta.rms
+32,by line,sizes,single_maps/GigaRandom_Standard/NC_WHITE_ARABIA.rms
+33,by line,mines at home,rms/Zetnus/ZN@Namib.rms
+34,by line,sizes,rms/misc/Random World_v3.rms
+35,by line,ground,single_maps/GigaRandom_Standard/NC_XMAS_TREE.rms
+36,by line,players,rms/misc/Kawasan.rms
+37,by line,sizes,rms/misc/Shoals.rms
+38,whole,looks,rms/aoc-rms-master/data/SYNC2017/SYNC_Two_Rivers.rms
+39,by line,fish,single_maps/GigaRandom_Standard/ACCESSIBLE_OASIS.rms
+40,by line,ornaments,rms/Zetnus/ZN@DryGraveyards.rms
+41,by line,sizes,rms/misc/Haboob.rms
+42,by hand,game in the field,single_maps/GigaRandom_Standard/NC_GOLDEN_ISLAND.rms
+43,by line,sizes,single_maps/GigaRandom_Standard/NC_GOLDEN_ISLAND.rms
+44,by line,woods,rms/misc/Bogland.rms
+45,by line,woods,single_maps/GigaRandom_Standard/WOODLAND.rms
+46,by line,sizes,rms/misc/Murkwood.rms
+47,by line,sizes,rms/misc/Enclosed.rms
+48,by line,sizes,rms/misc/Morass.rms
+49,by hand,fish,single_maps/GigaRandom_Standard/LOCH_NESS.rms
+50,by line,loose trees,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Team Islands_v3(MR).rms
+51,by line,sizes,rms/misc/Hollow_Woodlands.rms
+52,by line,game at home,single_maps/WiC_Map_Pack_v4/ATACAMA.rms
+53,by line,sizes,rms/misc/BR_FallofAxum.rms
+54,by line,mines at home,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+55,by line,ground,single_maps/GigaRandom_Standard/ICY_FOREST.rms
+56,by hand,herds,rms/aoc-rms-master/data/Yucatan.rms
+57,by line,hills,rms/misc/Thames.rms
+58,by line,beasts,rms/Zetnus/ZN@Mesas.rms
+59,by line,hills,rms/misc/Kilimanjaro.rms
+60,by line,game in the field,single_maps/GigaRandom_Standard/SCATTEREDISLETS.rms
+61,by line,sizes,single_maps/GigaRandom_Standard/DUNES.rms
+62,by line,roads,rms/Zetnus/ZN@TradeWinds.rms
+63,by line,mines in the field,rms/Zetnus/ZN@LakeNomad_SP.rms
+64,by hand,sizes,single_maps/GigaRandom_Standard/RESERVOIR.rms
+65,whole,relics,single_maps/Mad_Random_Cup_Mappack/MOUNTAINSIDE.rms
+66,steps,"loose trees, game at home, mines in the field, herds",rms/aoc-rms-master/data/ES/ES@Sherwood_Forest_v2.rms
+67,by line,ornaments,rms/Zetnus/ZN@Rivulet_3TC.rms
+68,by line,players,rms/misc/Murkwood.rms
+69,by hand,herds in the field,rms/aoc-rms-master/data/SYNC2017/SYNC_Migration.rms
+70,by line,ground,rms/misc/SacredSprings.rms
+71,by line,mines at home,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+72,by line,herds,single_maps/SY_Map_Pack_v5/SY_CONTINENTAL.rms
+73,by line,hills,rms/Zetnus/ZN@BF_RandomRiver.rms
+74,by line,relics,rms/Zetnus/ZN@RandomRiver.rms
+75,by line,players,rms/misc/Yucatan.rms
+76,by line,woods,single_maps/GigaRandom_Standard/SAND_RIVER_AP.rms
+77,by line,mines in the field,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Islands.rms
+78,by line,ground,single_maps/GigaRandom_Standard/AOFE_LOMBARDIA.rms
+79,by line,roads,rms/Zetnus/ZN@BF_Rivers.rms
+80,by line,ground,rms/Zetnus/ZN@PerfectForest.rms
+81,by line,mode EMPIRE_WARS,rms/misc/Nile Delta.rms
+82,by line,ornaments,rms/Zetnus/ZN@Sheepfold.rms
+83,by line,loose trees,rms/misc/Vulpine.rms
+84,by hand,mode REGICIDE,rms/Zetnus/ZN@DeforestNothing.rms
+85,by line,mines at home,single_maps/GigaRandom_Standard/AOFE_BUDAPEST.rms
+86,by line,sizes,rms/misc/Pilgrims.rms
+87,by line,hills,rms/misc/fortified_clearing.rms
+88,by line,sizes,rms/misc/BR_BattleontheIce.rms
+89,by line,sizes,single_maps/GigaRandom_Standard/CANYONS.rms
+90,by line,cliffs,rms/misc/Team Glaciers.rms
+91,by hand,mines in the field,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Hill.rms
+92,by line,mode INFINITE_RESOURCES,rms/misc/SacredSprings.rms
+93,by line,sizes,rms/misc/Rampart.rms
+94,by line,loose trees,rms/misc/Sherwood Forest.rms
+95,by line,looks,single_maps/GigaRandom_Standard/GANDALF_CANYONLANDS.rms
+96,by hand,ornaments,single_maps/GigaRandom_Standard/CIVIL_NOMAD.rms
+97,by line,sizes,rms/misc/FrigidLake.rms
+98,by line,sizes,rms/misc/LandMadness.rms
+99,by hand,sizes,single_maps/GigaRandom_Standard/MINERAL_RING.rms
+100,by line,sizes,rms/misc/fortified_clearing.rms
+101,by line,mines at home,rms/Zetnus/ZN@MountGambier.rms
+102,by line,hills,rms/misc/v2.rms
+103,by line,ground,rms/misc/Karsts.rms
+104,steps,"loose trees, mines in the field, ground, game at home",single_maps/Turk_Map_Pack/TURK_DESERTFOX.rms
+105,by line,game at home,rms/Zetnus/ZN@RiceTerraces.rms
+106,by line,sizes,single_maps/Mad_Random_Cup_Mappack/MOUNTAINSIDE.rms
+107,by line,woods,single_maps/GigaRandom_Standard/NC_XMAS_TREE.rms
+108,by line,woods,single_maps/GigaRandom_Standard/ICY_FOREST.rms
+109,by line,roads,single_maps/CM_Individual_Maps/CM_Coastal.rms
+110,by line,loose trees,single_maps/WiC_Map_Pack_v4/TEAM_CONTINENTS.rms
+111,by line,relics,rms/misc/Nomad Ruins.rms
+112,by line,mode EMPIRE_WARS,rms/Zetnus/ZN@Umm-al-Samim.rms
+113,by line,mines at home,rms/Zetnus/ZN@RingNothing3.rms
+114,by line,looks,single_maps/GigaRandom_Standard/PRECUT_MICHI.rms
+115,by line,fish,rms/Zetnus/ZN@Namib.rms
+116,by line,loose trees,rms/Zetnus/ZN@CircleArena.rms
+117,by hand,ornaments,rms/Zetnus/ZN@Canberra.rms
+118,why,rules,
+119,by line,cliffs,rms/aoc-rms-master/data/SYNC2017/SYNC_Mongolia.rms
+120,by line,players,rms/misc/Shoals.rms
+121,by line,ground,single_maps/SY_Map_Pack_v5/SY_CARIBBEAN.rms
+122,steps,"herds, loose trees, game at home, fish",rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Reservoir_v4.rms
+123,by line,loose trees,rms/Zetnus/ZN@RingNothing3.rms
+124,by hand,ornaments,single_maps/GigaRandom_Standard/BATTLEFIELD.rms
+125,by line,sizes,rms/misc/CoastalForest.rms
+126,by hand,ground,single_maps/GigaRandom_Standard/RESERVOIR2.rms
+127,by line,sizes,rms/misc/AfricanClearing.rms
+128,by line,sizes,rms/misc/Random World_v3.rms
+129,by line,ground,rms/misc/Arabia.rms
+130,by hand,loose trees,single_maps/GigaRandom_Standard/ACCESSIBLE_FOREST.rms
+131,by line,herds,rms/Zetnus/ZN@Starfish.rms
+132,by line,sizes,rms/misc/Mired.rms
+133,by line,fish,single_maps/WiC_Map_Pack_v4/ATACAMA.rms
+134,by line,roads,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+135,steps,"mode REGICIDE, woods, game at home, cliffs",rms/aoc-rms-master/data/SYNC2017/SYNC_Arabia.rms
+136,by line,looks,single_maps/GigaRandom_Standard/CANYON.rms
+137,by line,roads,rms/misc/Nomad Ruins.rms
+138,by hand,ground,single_maps/GigaRandom_Standard/MFO_DOUBLEMEDI.rms
+139,by line,beasts,rms/Zetnus/ZN@Rivulet_3TC.rms
+140,by line,mode INFINITE_RESOURCES,rms/misc/SacredSprings.rms
+141,by line,beasts,single_maps/WiC_Map_Pack_v4/TREASUREISLANDS.rms
+142,by line,roads,rms/misc/Crownwood.rms
+143,by line,hills,rms/misc/LandMadness.rms
+144,by line,looks,single_maps/GigaRandom_Standard/TWO_RIVERS_AP.rms
+145,by hand,mines in the field,single_maps/GigaRandom_Standard/EPICENTER.rms
+146,steps,"mode REGICIDE, loose trees, beasts, herds",rms/aoc-rms-master/data/SYNC2017/SYNC_Ghost_Lake.rms
+147,by line,herds in the field,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Migration.rms
+148,by hand,herds,rms/aoc-rms-master/data/SYNC2017/SYNC_Windmill.rms
+149,by line,hills,rms/Zetnus/ZN@RandomRiver.rms
+150,by line,ground,rms/misc/Aftermath.rms
+151,whole,roads,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Hill.rms
+152,by line,roads,rms/misc/Glade.rms
+153,by hand,ground,single_maps/GigaRandom_Standard/MERRY_GO_ROUND.rms
+154,by line,ground,rms/misc/Moats.rms
+155,steps,"woods, loose trees, mode REGICIDE, mines in the field",rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Houseboat.rms
+156,by line,game in the field,rms/Zetnus/ZN@SacredGlades.rms
+157,whole,beasts,rms/aoc-rms-master/data/SYNC2017/SYNC_Hideout.rms
+158,by line,mode KING_OT_HILL,rms/misc/FrigidLake.rms
+159,by hand,ornaments,single_maps/GigaRandom_Standard/MFO_DOUBLEYUCATAN.rms
+160,by line,woods,single_maps/GigaRandom_Standard/HIPPOS_BELLY.rms
+161,by line,game in the field,rms/Zetnus/ZN@UrbanBrawl.rms
+162,why,rules,
+163,by line,ground,single_maps/GigaRandom_Standard/REVERSE_ARENA.rms
+164,by line,mode REGICIDE,rms/Zetnus/ZN@BF_Rivers_LR.rms
+165,by line,sizes,rms/misc/fortified_clearing.rms
+166,by line,woods,single_maps/GigaRandom_Standard/EL_DORADO_V4.rms
+167,by hand,ground,single_maps/GigaRandom_Standard/DESERT__.rms
+168,by line,sizes,single_maps/GigaRandom_Standard/CENTRALSMASH.rms
+169,by line,game in the field,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+170,by line,ground,single_maps/SY_Map_Pack_v5/SY_HOUSE_BOAT.rms
+171,by line,players,rms/misc/Mountain_Dunes.rms
+172,by line,ground,rms/misc/Dorothea Quarry.rms
+173,by line,game in the field,rms/Zetnus/ZN@MountGambier.rms
+174,by line,sizes,rms/misc/Shoals.rms
+175,by hand,loose trees,rms/Zetnus/ZN@CircleArena.rms
+176,by line,game in the field,rms/Zetnus/ZN@PerfectForest.rms
+177,by line,ground,single_maps/GigaRandom_Standard/CANYON.rms
+178,by line,hills,single_maps/GigaRandom_Standard/REVERSE_ARENA.rms
+179,by hand,ground,single_maps/GigaRandom_Standard/BATTLEFIELD.rms
+180,by line,mines in the field,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+181,by line,ground,rms/misc/Chaos Pit.rms
+182,whole,beasts,rms/aoc-rms-master/data/ES/ES@ParadiseIsland_v2.rms
+183,by line,sizes,rms/misc/Haboob.rms
+184,by line,sizes,single_maps/GigaRandom_Standard/VOLCANO.rms
+185,by line,fish,rms/Zetnus/ZN@MountGambier.rms
+186,by line,roads,rms/Zetnus/ZN@Sheepfold.rms
+187,by line,relics,rms/Zetnus/ZN@Starfish.rms
+188,by line,cliffs,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_MFO@Double Arabia.rms
+189,by hand,loose trees,single_maps/Turk_Map_Pack/TURK_PLAINS.rms
+190,by line,mines at home,rms/Zetnus/ZN@Umm-al-Samim.rms
+191,by line,ground,rms/misc/Shipwreck.rms
+192,by line,sizes,rms/misc/MountainRange.rms
+193,by line,mode EMPIRE_WARS,rms/misc/Islands.rms
+194,by hand,woods,single_maps/Mad_Random_Cup_Mappack/MOUNTAINSIDE.rms
+195,by hand,sizes,single_maps/GigaRandom_Standard/COASTAL_GOLDRUSH.rms
+196,steps,"beasts, herds, loose trees, mines in the field",single_maps/Turk_Map_Pack/TURK_ATACAMA.rms
+197,why,rules,
+198,by line,woods,single_maps/GigaRandom_Standard/EL_DORADO_V5.rms
+199,by hand,cliffs,rms/aoc-rms-master/data/SYNC2017/SYNC_Arabia.rms
+200,by line,cliffs,rms/misc/Cliffbound.rms
+201,by hand,sizes,rms/Zetnus/ZN@Kraken.rms
+202,by line,mines in the field,rms/Zetnus/ZN@WaterWars.rms
+203,by hand,mines at home,single_maps/SY_Map_Pack_v5/SY_RIPPLES.rms
+204,why,rules,
+205,by line,relics,single_maps/GigaRandom_Standard/THEDIVIDE.rms
+206,by line,fish,single_maps/WiC_Map_Pack_v4/EL_DORADO.rms
+207,by hand,cliffs,rms/misc/Fortress.rms
+208,by line,roads,single_maps/WiC_Map_Pack_v4/TEAM_ISLANDS_.rms
+209,by line,ground,single_maps/GigaRandom_Standard/CANYON.rms
+210,by line,woods,single_maps/GigaRandom_Standard/ICY_FOREST.rms
+211,by hand,looks,rms/Zetnus/ZN@PalisadeArena.rms
+212,by hand,loose trees,rms/misc/Alpine Lakes.rms
+213,by hand,sizes,rms/misc/Fortress.rms
+214,by hand,herds in the field,single_maps/GigaRandom_Standard/VITAL_RIVER.rms
+215,by hand,ground,rms/Zetnus/ZN@PalisadeArena.rms
+216,by line,cliffs,rms/misc/Arabia.rms
+217,by hand,ornaments,rms/aoc-rms-master/data/ES/ES@Graveyards_v2.rms
+218,by line,roads,rms/misc/Black_Forest.rms
+219,by hand,herds,single_maps/GigaRandom_Standard/MIGRATION_PLUS.rms
+220,by line,hills,rms/misc/Glade.rms
+221,by line,mode KING_OT_HILL,rms/misc/Eruption.rms
+222,by line,sizes,rms/misc/Hengehold.rms
+223,by line,mode EMPIRE_WARS,rms/misc/Nile Delta.rms
+224,steps,"game at home, herds, loose trees, beasts",single_maps/2015_Map_Pack/DEVASTATION.rms
+225,by line,herds in the field,rms/Zetnus/ZN@PerfectForest.rms
+226,by line,sizes,rms/misc/Glacis.rms
+227,by line,looks,single_maps/GigaRandom_Standard/SWALLET.rms
+228,by line,mode REGICIDE,rms/Zetnus/ZN@ElysiumNomad.rms
+229,by line,herds in the field,rms/Zetnus/ZN@Rivulet_3TC.rms
+230,by line,woods,rms/aoc-rms-master/data/ES/ES@Capricious_v2.rms
+231,by line,sizes,single_maps/GigaRandom_Standard/ICY_FOREST.rms
+232,by hand,mode REGICIDE,rms/Zetnus/ZN@HiddenLake.rms
+233,by hand,birds,rms/aoc-rms-master/data/ES/ES@Sherwood_Heroes_v2.rms
+234,by hand,loose trees,rms/Zetnus/ZN@BarrierReef.rms
+235,by line,ornaments,rms/Zetnus/ZN@Mesas.rms
+236,by line,players,rms/misc/Eruption.rms
+237,by line,sizes,rms/misc/v2.rms
+238,by line,ornaments,rms/misc/Nomad Ruins.rms
+239,by line,sizes,rms/misc/Murkwood.rms
+240,by line,mines at home,rms/misc/Greenland.rms
+241,by hand,birds,rms/Zetnus/ZN@PalisadeArena.rms
+242,by line,sizes,rms/misc/Marketplace.rms
+243,by line,looks,rms/Zetnus/ZN@Rivulet_3TC.rms
+244,by hand,relics,single_maps/GigaRandom_Standard/GOLDEN_ATOLL.rms
+245,by line,loose trees,rms/Zetnus/ZN@Starfish.rms
+246,by line,beasts,rms/Zetnus/ZN@DesertOases.rms
+247,by hand,mines at home,single_maps/GigaRandom_Standard/MINERAL_RING.rms
+248,by line,mode ANTIQUITY_MODE,rms/misc/Nile Delta.rms
+249,by line,sizes,single_maps/GigaRandom_Standard/RAINFOREST_AP.rms
+250,by line,woods,rms/Zetnus/ZN@TradeWinds.rms
+251,by line,herds in the field,single_maps/GigaRandom_Standard/PARALLEL_WORLDS.rms
+252,by hand,fish,rms/aoc-rms-master/data/EGC/EGC_Chaos.rms
+253,by line,relics,rms/misc/Hengehold.rms
+254,by line,game at home,rms/Zetnus/ZN@DryGraveyards.rms
+255,by line,loose trees,rms/Zetnus/ZN@WaterWars.rms
+256,by line,hills,single_maps/GigaRandom_Standard/FOREST_ROAD.rms
+257,by line,woods,rms/misc/Golden_Stream.rms
+258,by line,ground,rms/misc/Pilgrims.rms
+259,by line,ornaments,rms/Zetnus/ZN@DesertOases.rms
+260,by hand,beasts,single_maps/Turk_Map_Pack/TURK_ATACAMA.rms
+261,by line,sizes,rms/Zetnus/ZN@LakeNomad.rms
+262,by hand,game at home,rms/aoc-rms-master/data/SYNC2017/SYNC_Windmill.rms
+263,by line,sizes,rms/misc/Canals.rms
+264,by line,ground,rms/aoc-rms-master/data/CoT/Land of Lakes (LR).rms
+265,by line,game at home,rms/Zetnus/ZN@TradeWinds.rms
+266,by hand,ornaments,rms/Zetnus/ZN@Kraken.rms
+267,by line,players,rms/Zetnus/ZN@Pag.rms
+268,by line,ground,single_maps/GigaRandom_Standard/TEAM_GLACIERS.rms
+269,by line,sizes,rms/misc/Team Glaciers.rms
+270,by hand,loose trees,rms/aoc-rms-master/data/ES/ES@Sherwood_Heroes_v2.rms
+271,by line,woods,rms/misc/Haboob.rms
+272,by line,hills,rms/misc/Mired.rms
+273,by hand,looks,rms/aoc-rms-master/data/SYNC2017/SYNC_Twin_Puddles.rms
+274,by line,birds,rms/aoc-rms-master/data/ES/ES@Team_Glaciers_v2.rms
+275,by line,mines in the field,single_maps/SY_Map_Pack_v5/SY_RIPPLES.rms
+276,by line,mines in the field,rms/Zetnus/ZN@Meteor.rms
+277,by line,mines in the field,rms/aoc-rms-master/data/ES/ES@Team_Glaciers_v2.rms
+278,by line,looks,single_maps/GigaRandom_Standard/SMICHI.rms
+279,by line,roads,rms/Zetnus/ZN@DesertOases.rms
+280,by line,cliffs,rms/misc/Glade.rms
+281,by line,cliffs,rms/misc/Great Plains.rms
+282,by line,game in the field,single_maps/GigaRandom_Standard/EYE_OF_SAURON.rms
+283,why,rules,
+284,by line,ground,single_maps/GigaRandom_Standard/ICY_FOREST.rms
+285,by line,loose trees,rms/Zetnus/ZN@RiceTerraces.rms
+286,by line,looks,single_maps/SY_Map_Pack_v5/SY_CONTINENTAL.rms
+287,by line,loose trees,single_maps/GigaRandom_Standard/MFO_TRIPLEARABIA.rms
+288,by hand,woods,single_maps/WiC_Map_Pack_v4/TEAM_MIGRATION.rms
+289,by line,woods,rms/misc/Oasis.rms
+290,by line,ground,rms/misc/Kilimanjaro.rms
+291,by line,woods,single_maps/GigaRandom_Standard/LOSTINBOGS.rms
+292,by line,herds in the field,rms/Zetnus/ZN@Frontier_SP.rms
+293,by line,looks,single_maps/GigaRandom_Standard/POND_ARENA.rms
+294,by line,loose trees,rms/misc/Crownwood.rms
+295,steps,"cliffs, game at home, loose trees, herds",rms/aoc-rms-master/data/SYNC2017/SYNC_Baltic.rms
+296,by line,roads,rms/Zetnus/ZN@Namib.rms
+297,by line,roads,rms/misc/Dorothea Quarry.rms
+298,by line,loose trees,rms/Zetnus/ZN@TradeWinds.rms
+299,by hand,game in the field,single_maps/GigaRandom_Standard/VITAL_RIVER.rms
+300,by line,beasts,rms/Zetnus/ZN@Frontier_SP.rms
+301,by line,herds,rms/Zetnus/ZN@Wheel.rms
+302,by hand,loose trees,single_maps/GigaRandom_Standard/VALLEY_OF_GOLD.rms
+303,by hand,woods,single_maps/Mad_Random_Cup_Mappack/MOUNTAINSIDE.rms
+304,by line,roads,rms/misc/Canals.rms
+305,steps,"fish, loose trees, game at home, woods",single_maps/2015_Map_Pack/TEAM_MIGRATION.rms
+306,by line,ground,rms/misc/Dorothea Quarry.rms
+307,whole,fish,rms/aoc-rms-master/data/EGC/EGC_Migration_Plus.rms
+308,by line,ground,rms/misc/Yucatan.rms
+309,by hand,sizes,single_maps/GigaRandom_Standard/CHAOS.rms
+310,by hand,cliffs,rms/Zetnus/ZN@Kraken.rms
+311,by line,sizes,rms/misc/Chaos Pit.rms
+312,by hand,sizes,single_maps/GigaRandom_Standard/PACIFIC_BEACH.rms
+313,by line,game at home,rms/Zetnus/ZN@LinearArena.rms
+314,by hand,cliffs,rms/aoc-rms-master/data/SYNC2017/SYNC_Ghost_Lake.rms
+315,by line,fish,rms/aoc-rms-master/data/SYNC2017/SYNC_Two_Rivers.rms
+316,by line,sizes,rms/misc/CoastalForest.rms
+317,by line,woods,rms/misc/Marketplace.rms
+318,by line,roads,single_maps/WiC_Map_Pack_v4/TEAM_CONTINENTS.rms
+319,by line,relics,rms/misc/AfricanClearing.rms
+320,by line,sizes,single_maps/GigaRandom_Standard/ARCHIPEL.rms
+321,by line,sizes,rms/misc/AfricanClearing.rms
+322,by line,mines in the field,single_maps/GigaRandom_Standard/CONNECTED_ISLANDS.rms
+323,by line,loose trees,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_El_Dorado_v4.rms
+324,by hand,woods,single_maps/GigaRandom_Standard/WET_WEB.rms
+325,by line,ground,rms/misc/Marketplace.rms
+326,by line,cliffs,rms/Zetnus/ZN@Frontier_SP.rms
+327,by line,fish,rms/Zetnus/ZN@BarrierReef.rms
+328,by line,game in the field,rms/Zetnus/ZN@Wheel.rms
+329,steps,"loose trees, mode REGICIDE, ground, herds",single_maps/2015_Map_Pack/SEIZE_THE_HUMP.rms
+330,by line,fish,single_maps/GigaRandom_Standard/AOFE_BUDAPEST.rms
+331,by line,ornaments,rms/misc/Kilimanjaro.rms
+332,by line,mines in the field,rms/Zetnus/ZN@BF_RandomRiver.rms
+333,by line,sizes,rms/misc/Hollow_Woodlands.rms
+334,by line,sizes,rms/misc/Kawasan.rms
+335,by line,woods,rms/Zetnus/ZN@BF_Rivers.rms
+336,by hand,loose trees,rms/aoc-rms-master/data/Yucatan.rms
+337,by hand,game at home,rms/aoc-rms-master/data/ES/ES@ParadiseIsland_v2.rms
+338,whole,herds,single_maps/WSVG_Single_Maps_v2/WSVG_Meatballs_v2.rms
+339,by line,game in the field,rms/misc/Nile Delta.rms
+340,by line,mines in the field,rms/Zetnus/ZN@Umm-al-Samim.rms
+341,by line,sizes,single_maps/GigaRandom_Standard/FLUCTUATE_AP.rms
+342,by line,roads,rms/Zetnus/ZN@Mesas.rms
+343,by line,loose trees,rms/Zetnus/ZN@TradeWinds.rms
+344,by line,woods,single_maps/GigaRandom_Standard/AOFE_HIDEOUT.rms
+345,by line,woods,rms/misc/Meadow.rms
+346,steps,"mines in the field, herds, loose trees, game at home",rms/aoc-rms-master/data/SYNC2017/SYNC_Hideout.rms
+347,steps,"loose trees, mode REGICIDE, mines in the field, woods",rms/aoc-rms-master/data/SYNC2017/SYNC_Two_Rivers.rms
+348,by line,herds,rms/Zetnus/ZN@SacredGlades.rms
+349,by line,hills,rms/misc/FrigidLake.rms
+350,by line,ground,rms/misc/Shrubland.rms
+351,by line,herds,rms/Zetnus/ZN@Eye.rms
+352,by line,ground,rms/misc/Glacis.rms
+353,by line,hills,single_maps/GigaRandom_Standard/VOLCANO.rms
+354,by line,woods,rms/misc/Meadow.rms
+355,by line,ground,rms/misc/Bogland.rms
+356,by line,fish,single_maps/GigaRandom_Standard/BAZAAR_WAR_AP.rms
+357,by line,hills,rms/misc/Golden_Stream.rms
+358,by hand,players,rms/Zetnus/ZN@PalisadeArena.rms
+359,by line,hills,rms/misc/RingFortress.rms
+360,by line,sizes,rms/misc/Dunesprings.rms
+361,by line,woods,rms/misc/Arabia.rms
+362,by line,sizes,rms/misc/Dunesprings.rms
+363,by line,game in the field,single_maps/GigaRandom_Standard/AOFE_STEPPE.rms
+364,by line,players,rms/Zetnus/ZN@Wheel.rms
+365,by hand,ornaments,single_maps/GigaRandom_Standard/SAVANNA.rms
+366,by line,ground,rms/misc/Mountain Pass.rms
+367,by line,roads,rms/misc/RingFortress.rms
+368,by line,relics,rms/Zetnus/ZN@SacredGlades.rms
+369,by hand,ground,single_maps/GigaRandom_Standard/RESERVOIR.rms
+370,by line,ground,single_maps/GigaRandom_Standard/BEACHBEACH_.rms
+371,by line,players,rms/misc/SacredSprings.rms
+372,by line,birds,rms/Zetnus/ZN@Sheepfold.rms
+373,by line,fish,single_maps/GigaRandom_Standard/MFO_TRIPLEARABIA.rms
+374,by line,looks,single_maps/GigaRandom_Standard/AMBUSH.rms
+375,by hand,sizes,single_maps/GigaRandom_Standard/RESERVOIR.rms
+376,steps,"woods, loose trees, herds, game at home",rms/aoc-rms-master/data/EGC/EGC_Chaos.rms
+377,by line,ground,single_maps/GigaRandom_Standard/NC_WHITE_ARABIA.rms
+378,by hand,roads,single_maps/2015_Map_Pack/TEAM_MIGRATION.rms
+379,by line,loose trees,rms/Zetnus/ZN@Eye.rms
+380,by line,roads,rms/Zetnus/ZN@ElysiumNomad.rms
+381,by line,ground,single_maps/GigaRandom_Standard/PARALLEL_WORLDS.rms
+382,by line,sizes,single_maps/WiC_Map_Pack_v4/TEAM_CONTINENTS.rms
+383,by hand,sizes,rms/misc/Fortress.rms
+384,why,rules,
+385,by line,mode INFINITE_RESOURCES,rms/misc/Acclivity.rms
+386,by line,beasts,rms/aoc-rms-master/data/CoT/CoT_DoubleArabia.rms
+387,by line,game in the field,rms/Zetnus/ZN@Frontier_SP.rms
+388,by line,beasts,rms/aoc-rms-master/data/ES/ES@The_Unknown_v2.rms
+389,by line,ground,single_maps/GigaRandom_Standard/MFOPLATEAU.rms
+390,by line,mines in the field,rms/misc/Great Plains.rms
+391,by hand,mode REGICIDE,rms/aoc-rms-master/data/SYNC2017/SYNC_Seize_the_Hump.rms
+392,by line,ground,single_maps/GigaRandom_Standard/REVERSE_ARENA.rms
+393,steps,"mode REGICIDE, beasts, herds, birds",rms/aoc-rms-master/data/ES/ES@Sherwood_Heroes_v2.rms
+394,by line,mode DEATH_MATCH,rms/misc/Dunesprings.rms
+395,by line,woods,rms/Zetnus/ZN@RandomRiver.rms
+396,by line,herds in the field,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Houseboat.rms
+397,by line,ornaments,rms/misc/Glade.rms
+398,by hand,ornaments,rms/Zetnus/ZN@HiddenLake.rms
+399,by hand,mines at home,rms/Zetnus/ZN@CircleArena.rms
+400,by hand,herds,single_maps/GigaRandom_Standard/CIVIL_NOMAD.rms
+401,by line,fish,single_maps/GigaRandom_Standard/WATER_HORSE.rms
+402,by line,relics,rms/misc/fortified_clearing.rms
+403,by hand,sizes,single_maps/GigaRandom_Standard/ARCTIC_CIRCLE.rms
+404,by line,woods,rms/Zetnus/ZN@SnowArabia.rms
+405,by line,sizes,single_maps/GigaRandom_Standard/GREEN_ARABIA.rms
+406,by line,birds,rms/Zetnus/ZN@CircleArena.rms
+407,by line,ground,single_maps/GigaRandom_Standard/SEASONS.rms
+408,by line,sizes,rms/misc/fortified_clearing.rms
+409,steps,"herds, game at home, woods, loose trees",single_maps/Turk_Map_Pack/TURK_PLAINS.rms
+410,by line,woods,rms/misc/Canals.rms
+411,by hand,loose trees,rms/aoc-rms-master/data/SYNC2017/SYNC_Ghost_Lake.rms
+412,by line,herds in the field,single_maps/GigaRandom_Standard/SCATTEREDISLETS.rms
+413,by hand,mines in the field,rms/aoc-rms-master/data/SYNC2017/SYNC_Windmill.rms
+414,by line,looks,rms/Zetnus/ZN@LinearArena.rms
+415,by line,players,rms/misc/Pacific_Islands.rms
+416,by line,sizes,rms/misc/Isthmus.rms
+417,whole,beasts,rms/aoc-rms-master/data/SYNC2017/SYNC_Oasis.rms
+418,by line,beasts,rms/Zetnus/ZN@Meteor.rms
+419,steps,"beasts, loose trees, game at home, herds",rms/aoc-rms-master/data/CoT/CoT_Plains.rms
+420,by line,sizes,rms/Zetnus/ZN@DryGraveyards.rms
+421,by line,woods,rms/Zetnus/ZN@Namib.rms
+422,by line,woods,rms/Zetnus/ZN@CircleArena.rms
+423,by line,woods,single_maps/GigaRandom_Standard/ZERO.rms
+424,by hand,roads,rms/Zetnus/ZN@BarrierReef.rms
+425,by line,mines at home,rms/Zetnus/ZN@RingNothing3.rms
+426,by line,relics,rms/Zetnus/ZN@SnowArabia.rms
+427,by hand,fish,single_maps/Turk_Map_Pack/TURK_SAND_MAZE.rms
+428,by line,hills,rms/Zetnus/ZN@MountGambier.rms
+429,by line,woods,rms/Zetnus/ZN@Pag.rms
+430,by line,sizes,rms/misc/Cliffbound.rms
+431,by line,loose trees,rms/Zetnus/ZN@RingNothing1.rms
+432,by line,beasts,single_maps/Turk_Map_Pack/TURK_YUCATAN.rms
+433,by line,ground,rms/misc/Haboob.rms
+434,whole,herds,single_maps/SY_Map_Pack_v5/SY_RIPPLES.rms
+435,by line,woods,rms/Zetnus/ZN@BF_Rivers_LR.rms
+436,by line,ornaments,rms/aoc-rms-master/data/ES/ES@Dingos_v2.rms
+437,by line,mode REGICIDE,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Coastal.rms
+438,by hand,loose trees,single_maps/GigaRandom_Standard/AMBUSH.rms
+439,by line,sizes,rms/misc/Oasis.rms
+440,by line,roads,rms/Zetnus/ZN@LakeNomad_SP.rms
+441,by line,woods,rms/misc/Yucatan.rms
+442,by line,hills,rms/Zetnus/ZN@BF_Rivers_LR.rms
+443,by line,ground,single_maps/GigaRandom_Standard/EYE_OF_SAURON.rms
+444,by line,herds,rms/Zetnus/ZN@SacredGlades.rms
+445,by line,ground,rms/Zetnus/ZN@SnowArabia.rms
+446,by line,ground,rms/aoc-rms-master/data/Salt Marsh.rms
+447,by line,mines at home,rms/misc/Great Plains.rms
+448,by line,ground,rms/misc/Kawasan.rms
+449,by line,woods,rms/Zetnus/ZN@MountGambier.rms
+450,by line,birds,rms/Zetnus/ZN@SacredGlades.rms
+451,by line,mode KING_OT_HILL,rms/misc/NorthernIsles.rms
+452,by hand,roads,rms/aoc-rms-master/data/EGC/EGC_Migration_Plus.rms
+453,by line,mode REGICIDE,rms/Zetnus/ZN@UrbanBrawl.rms
+454,by line,loose trees,rms/Zetnus/ZN@Meteor.rms
+455,by line,relics,rms/Zetnus/ZN@WaterWars.rms
+456,by line,cliffs,rms/aoc-rms-master/data/Migration.rms
+457,by line,sizes,single_maps/GigaRandom_Standard/SCATTEREDISLETS.rms
+458,by line,mode DEATH_MATCH,rms/misc/The_Passage.rms
+459,steps,"game at home, fish, woods, mines in the field",single_maps/WSVG_Single_Maps_v2/WSVG_Meatballs_v2.rms
+460,by line,ornaments,rms/misc/BR_FallofAxum.rms
+461,by line,players,rms/Zetnus/ZN@RandomRiver.rms
+462,by line,roads,rms/Zetnus/ZN@RandomRiver.rms
+463,steps,"fish, game at home, mines in the field, mode REGICIDE",rms/aoc-rms-master/data/SYNC2017/SYNC_JDGrossrox.rms
+464,by line,woods,rms/misc/River_Divide.rms
+465,by line,fish,rms/Zetnus/ZN@Pag.rms
+466,by hand,herds,rms/aoc-rms-master/data/EGC/EGC_Migration_Plus.rms
+467,by line,sizes,single_maps/GigaRandom_Standard/SHIPWRECK_.rms
+468,by line,roads,rms/misc/Acclivity.rms
+469,by line,ground,single_maps/GigaRandom_Standard/ULTIMA1.rms
+470,by line,players,rms/misc/Meadow.rms
+471,by hand,mines in the field,single_maps/GigaRandom_Standard/MINERAL_RING.rms
+472,by line,players,rms/misc/Enclosed.rms
+473,by line,mode DEATH_MATCH,rms/misc/Eruption.rms
+474,by line,ground,rms/misc/Border Dispute.rms
+475,by line,sizes,rms/misc/Meadow.rms
+476,by line,ground,single_maps/GigaRandom_Standard/NC_COLD_RIVERS.rms
+477,by line,mode DEATH_MATCH,rms/misc/Marketplace.rms
+478,by line,herds,rms/Zetnus/ZN@Rivulet_3TC.rms
+479,by line,ground,single_maps/GigaRandom_Standard/MAELSTROM.rms
+480,by line,relics,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+481,by line,hills,rms/misc/Chaos Pit.rms
+482,by line,cliffs,rms/aoc-rms-master/data/ES/ES@Team_Glaciers_v2.rms
+483,by line,relics,rms/misc/Great Plains.rms
+484,by line,ground,single_maps/GigaRandom_Standard/GLACIER_AP.rms
+485,by line,mode INFINITE_RESOURCES,rms/misc/Michi.rms
+486,by line,ornaments,single_maps/2015_Map_Pack/GHOST_FOREST.rms
+487,by line,mode REGICIDE,rms/Zetnus/ZN@LakeNomad.rms
+488,by line,roads,rms/misc/Thames.rms
+489,by line,ornaments,single_maps/GigaRandom_Standard/INNOVATION_AP.rms
+490,by hand,relics,rms/aoc-rms-master/data/SYNC2017/SYNC_Team_Acropolis.rms
+491,by line,woods,rms/misc/Crownwood.rms
+492,by line,roads,rms/aoc-rms-master/data/ES/ES@Team_Glaciers_v2.rms
+493,by line,mines in the field,single_maps/GigaRandom_Standard/DARKBRIDGE.rms
+494,by hand,loose trees,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Reservoir_v4.rms
+495,by line,sizes,rms/misc/Hengehold.rms
+496,by line,sizes,single_maps/GigaRandom_Standard/MFOPLATEAU.rms
+497,by hand,looks,single_maps/GigaRandom_Standard/AGGRESSION.rms
+498,by line,sizes,single_maps/GigaRandom_Standard/REVERSE_ARENA.rms
+499,steps,"loose trees, beasts, woods, relics",rms/aoc-rms-master/data/ES/ES@ParadiseIsland_v2.rms
+500,by hand,birds,rms/aoc-rms-master/data/ES/ES@Canals_v2.rms
+501,by line,game at home,rms/Zetnus/ZN@SacredGlades.rms
+502,by line,birds,rms/misc/Nile Delta.rms
+503,by line,relics,rms/Zetnus/ZN@PerfectForest.rms
+504,by line,sizes,rms/misc/CoastalForest.rms
+505,by line,mines in the field,single_maps/GigaRandom_Standard/TREASURE_ISLANDS.rms
+506,by line,ornaments,single_maps/GigaRandom_Standard/CANYON.rms
+507,by line,loose trees,rms/misc/BR_FallofAxum.rms
+508,by line,players,rms/Zetnus/ZN@Pag.rms
+509,by line,game in the field,single_maps/GigaRandom_Standard/VITAL_RIVER.rms
+510,by line,woods,rms/Zetnus/ZN@CircleArena.rms
+511,by line,players,rms/misc/Cliffbound.rms
+512,by line,woods,rms/Zetnus/ZN@BF_Rivers.rms
+513,by line,ornaments,rms/misc/Yucatan.rms
+514,steps,"herds, fish, beasts, woods",rms/aoc-rms-master/data/ES/ES@Graveyards_v2.rms
+515,by line,ground,rms/misc/Mountain_Dunes.rms
+516,by line,mode REGICIDE,rms/Zetnus/ZN@Elysium.rms
+517,by line,players,rms/misc/Black_Forest.rms
+518,by line,mode INFINITE_RESOURCES,rms/misc/Golden_Stream.rms
+519,by hand,woods,single_maps/GigaRandom_Standard/NC_GOLDEN_ISLAND.rms
+520,by line,roads,rms/misc/Moats.rms
+521,by line,mode DEATH_MATCH,rms/misc/Shipwreck.rms
+522,by line,ground,single_maps/GigaRandom_Standard/BIG_BLUE_AP.rms
+523,by line,loose trees,rms/Zetnus/ZN@WaterWars.rms
+524,by line,sizes,rms/misc/Mountain_Dunes.rms
+525,by line,mode EMPIRE_WARS,rms/misc/Islands.rms
+526,by hand,fish,single_maps/GigaRandom_Standard/MERRY_GO_ROUND.rms
+527,by line,cliffs,rms/misc/The_Passage.rms
+528,by line,ornaments,single_maps/GigaRandom_Standard/VALLEY_OF_KINGS.rms
+529,by line,mines at home,rms/Zetnus/ZN@SacredGlades.rms
+530,by line,woods,rms/Zetnus/ZN@PerfectForest.rms
+531,by line,fish,single_maps/GigaRandom_Standard/BCC3_FORTRESS.rms
+532,by line,sizes,rms/Zetnus/ZN@Umm-al-Samim.rms
+533,by line,sizes,single_maps/WiC_Map_Pack_v4/TEAM_CONTINENTS.rms
+534,by line,woods,single_maps/GigaRandom_Standard/CANYON.rms
+535,by hand,cliffs,rms/aoc-rms-master/data/SYNC2017/SYNC_Baltic.rms
+536,by hand,mines at home,rms/Zetnus/ZN@CoastalBeaches.rms
+537,by line,hills,rms/misc/Rampart.rms
+538,by line,loose trees,rms/aoc-rms-master/data/ES/ES@Shipwreck_v2.rms
+539,by line,sizes,rms/misc/Kilimanjaro.rms
+540,by hand,sizes,single_maps/GigaRandom_Standard/CHEESE.rms
+541,by line,roads,single_maps/Water_Map_Pack/TEAMISLANDS.rms
+542,by line,sizes,rms/misc/Aftermath.rms
+543,by line,ground,rms/misc/BR_BattleontheIce.rms
+544,by line,sizes,rms/misc/Bogland.rms
+545,by line,players,rms/misc/Border Dispute.rms
+546,by line,roads,rms/Zetnus/ZN@CoastalBeaches.rms
+547,by line,sizes,single_maps/GigaRandom_Standard/PRECUT_MICHI.rms
+548,by line,hills,rms/misc/Stonefront.rms
+549,by line,players,rms/Zetnus/ZN@LinearArena.rms
+550,by line,hills,rms/misc/Yucatan.rms
+551,by line,sizes,rms/misc/Hengehold.rms
+552,by hand,roads,rms/aoc-rms-master/data/Yucatan.rms
+553,by line,sizes,rms/misc/Lowland.rms
+554,whole,beasts,rms/aoc-rms-master/data/SYNC2017/SYNC_Baltic.rms
+555,by hand,mines at home,single_maps/GigaRandom_Standard/COASTAL_GOLDRUSH.rms
+556,steps,"mode REGICIDE, loose trees, ground, beasts",rms/aoc-rms-master/data/SYNC2017/SYNC_Seize_the_Hump.rms
+557,by line,mode REGICIDE,rms/misc/Nomad Ruins.rms
+558,by line,mode REGICIDE,rms/misc/BR_FallofRome.rms
+559,by line,ground,rms/misc/Kilimanjaro.rms
+560,by line,woods,rms/Zetnus/ZN@Rivulet_1TC.rms
+561,by line,sizes,rms/Zetnus/ZN@RiceTerraces.rms
+562,steps,"herds, game at home, beasts, fish",single_maps/Turk_Map_Pack/TURK_SAND_MAZE.rms
+563,by line,ornaments,rms/Zetnus/ZN@CoastalBeaches.rms
+564,by line,roads,rms/misc/Shoals.rms
+565,by line,mode DEATH_MATCH,rms/misc/Aftermath.rms
+566,by line,players,rms/misc/LandMadness.rms
+567,by line,hills,single_maps/GigaRandom_Standard/AGGRESSION.rms
+568,by hand,relics,rms/Zetnus/ZN@Kraken.rms
+569,by line,ground,rms/misc/real_world_manchuria.rms
+570,by line,herds,rms/Zetnus/ZN@MountGambier.rms
+571,by line,mines at home,rms/misc/MountainRange.rms
+572,by line,hills,single_maps/GigaRandom_Standard/SAHARA.rms
+573,by line,ground,rms/Zetnus/ZN@Pag.rms
+574,by line,woods,rms/misc/Aftermath.rms
+575,why,rules,
+576,by hand,mode REGICIDE,rms/misc/Alpine Lakes.rms
+577,by line,game at home,rms/Zetnus/ZN@DryGraveyards.rms
+578,by line,roads,rms/misc/River_Divide.rms
+579,by line,mode KING_OT_HILL,rms/misc/Haboob.rms
+580,by line,loose trees,rms/Zetnus/ZN@BF_Rivers.rms
+581,by hand,woods,single_maps/GigaRandom_Standard/LAVA_LAKES.rms
+582,by line,ground,rms/misc/Eruption.rms
+583,by line,ornaments,rms/Zetnus/ZN@Frontier.rms
+584,by line,sizes,rms/misc/Sherwood Forest.rms
+585,by line,sizes,single_maps/GigaRandom_Standard/CONNECTED_ISLANDS.rms
+586,by line,mode REGICIDE,single_maps/WiC_Map_Pack_v4/CARRIBBEAN.rms
+587,by line,relics,rms/misc/Crownwood.rms
+588,by line,hills,rms/Zetnus/ZN@Sheepfold.rms
+589,by line,herds in the field,rms/Zetnus/ZN@DesertOases.rms
+590,by line,game in the field,rms/aoc-rms-master/data/CoT/Land of Lakes (LR).rms
+591,by hand,ground,single_maps/GigaRandom_Standard/MELTING_FJORDS.rms
+592,by line,hills,rms/misc/real_world_manchuria.rms
+593,by line,roads,rms/Zetnus/ZN@LinearArena.rms
+594,by line,players,rms/misc/Islands.rms
+595,by line,ground,rms/misc/Mountain Pass.rms
+596,by line,woods,rms/Zetnus/ZN@Mesas.rms
+597,by line,birds,rms/Zetnus/ZN@LinearArena.rms
+598,by line,loose trees,single_maps/2015_Map_Pack/SEIZE_THE_HUMP.rms
+599,by line,mode INFINITE_RESOURCES,rms/misc/Isthmus.rms
+600,by line,ground,rms/misc/Crownwood.rms
+601,by line,looks,single_maps/GigaRandom_Standard/SHELLSHOCKED.rms
+602,by line,sizes,rms/misc/River_Divide.rms
+603,by line,relics,rms/Zetnus/ZN@UrbanBrawl.rms
+604,by line,game at home,single_maps/WiC_Map_Pack_v4/TWINPUDDLES.rms
+605,by line,mode ANTIQUITY_MODE,rms/misc/Islands.rms
+606,by line,hills,single_maps/GigaRandom_Standard/CROP_CIRCLES.rms
+607,by hand,mines in the field,single_maps/GigaRandom_Standard/CIVIL_WAR.rms
+608,by line,mode INFINITE_RESOURCES,rms/misc/Hollow_Woodlands.rms
+609,by hand,relics,rms/misc/Fortress.rms
+610,by line,looks,single_maps/GigaRandom_Standard/GANKSNEAKIN.rms
+611,by line,sizes,rms/misc/Shrubland.rms
+612,by line,woods,single_maps/GigaRandom_Standard/CHAOS.rms
+613,by hand,mines at home,single_maps/GigaRandom_Standard/JUNGLE_DIVE.rms
+614,by hand,game at home,single_maps/GigaRandom_Standard/MFO_DOUBLEYUCATAN.rms
+615,by line,hills,rms/misc/Morass.rms
+616,by line,sizes,rms/misc/The_Passage.rms
+617,why,rules,
+618,by line,ornaments,rms/Zetnus/ZN@DesertOases.rms
+619,by line,sizes,single_maps/WiC_Map_Pack_v4/RESERVOIR.rms
+620,by hand,ornaments,rms/Zetnus/ZN@Kraken.rms
+621,by line,sizes,rms/misc/Murkwood.rms
+622,by line,looks,rms/misc/Capricious.rms
+623,by hand,loose trees,single_maps/WiC_Map_Pack_v4/TEAM_MIGRATION.rms
+624,by line,fish,rms/Zetnus/ZN@RandomRiver.rms
+625,by line,woods,rms/misc/Arabia.rms
+626,by line,ornaments,rms/misc/BR_FallofAxum.rms
+627,by line,birds,rms/aoc-rms-master/data/EGC/EGC_Arena.rms
+628,by line,ground,single_maps/GigaRandom_Standard/AGGRESSION.rms
+629,whole,sizes,rms/aoc-rms-master/data/EGC/EGC_Migration_Plus.rms
+630,by hand,woods,single_maps/GigaRandom_Standard/MELTING_FJORDS.rms
+631,by line,sizes,rms/misc/Random World_v3.2 (frozen).rms
+632,by line,loose trees,rms/Zetnus/ZN@RingNothing3.rms
+633,by line,herds,rms/Zetnus/ZN@DryGraveyards.rms
+634,by line,herds in the field,single_maps/GigaRandom_Standard/EMIGRATION.rms
+635,by line,woods,single_maps/GigaRandom_Standard/FARMISHING.rms
+636,by line,hills,rms/Zetnus/ZN@Elysium.rms
+637,by line,woods,single_maps/GigaRandom_Standard/POND_ARENA.rms
+638,by line,game in the field,single_maps/GigaRandom_Standard/AOFE_VALLEY.rms
+639,by hand,game at home,rms/aoc-rms-master/data/Yucatan.rms
+640,by line,ground,rms/Zetnus/ZN@RiceTerraces.rms
+641,steps,"loose trees, game at home, mines in the field, mode REGICIDE",rms/aoc-rms-master/data/SYNC2017/SYNC_Migration.rms
+642,by line,woods,rms/misc/Mired.rms
+643,by line,ground,rms/misc/MountainRange.rms
+644,by line,players,rms/misc/Border Dispute.rms
+645,by hand,game at home,rms/Zetnus/ZN@Canberra.rms
+646,by line,players,rms/Zetnus/ZN@Elysium.rms
+647,by line,cliffs,single_maps/SY_Map_Pack_v5/SY_CONTINENTAL.rms
+648,by line,loose trees,rms/Zetnus/ZN@BF_RandomRiver.rms
+649,by line,players,rms/misc/Mountain_Dunes.rms
+650,by line,sizes,rms/misc/Graveyards.rms
+651,by line,sizes,rms/misc/Seasons.rms
+652,by hand,woods,single_maps/GigaRandom_Standard/AMBUSH.rms
+653,by line,cliffs,rms/Zetnus/ZN@Mesas.rms
+654,by line,ground,rms/misc/Team Glaciers.rms
+655,by hand,mines at home,rms/Zetnus/ZN@PalisadeArena.rms
+656,by line,beasts,rms/Zetnus/ZN@PerfectForest.rms
+657,by line,ground,rms/misc/Meadow.rms
+658,by line,loose trees,rms/misc/Sherwood Forest.rms
+659,by line,loose trees,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Team Islands_v3(MR).rms
+660,by line,herds in the field,single_maps/GigaRandom_Standard/PARALLEL_WORLDS.rms
+661,by line,mode INFINITE_RESOURCES,rms/misc/NorthernIsles.rms
+662,by line,sizes,rms/Zetnus/ZN@CoastalBeaches.rms
+663,by line,birds,rms/misc/Pacific_Islands.rms
+664,by hand,fish,rms/Zetnus/ZN@BarrierReef.rms
+665,by hand,sizes,single_maps/GigaRandom_Standard/VITAL_RIVER.rms
+666,by line,fish,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Oasis_v2(MR).rms
+667,by line,ornaments,rms/Zetnus/ZN@Frontier.rms
+668,by line,players,rms/misc/Lowland.rms
+669,by hand,mode REGICIDE,rms/Zetnus/ZN@HiddenLake.rms
+670,by line,woods,rms/misc/The_Passage.rms
+671,by line,birds,rms/Zetnus/ZN@Namib.rms
+672,by line,mode EMPIRE_WARS,rms/misc/Michi.rms
+673,by line,cliffs,rms/misc/Capricious.rms
+674,by line,sizes,single_maps/GigaRandom_Standard/CONNECTED_ISLANDS.rms
+675,by line,roads,single_maps/SY_Map_Pack_v5/SY_CONTINENTAL.rms
+676,by line,fish,rms/Zetnus/ZN@BF_RandomRiver.rms
+677,by line,looks,rms/misc/Thames.rms
+678,by line,mines at home,rms/Zetnus/ZN@RingNothing1.rms
+679,by line,sizes,single_maps/GigaRandom_Standard/NC_FAIR_SALTMARSH.rms
+680,by line,hills,rms/misc/Random World_v3.rms
+681,by line,players,rms/misc/SacredSprings.rms
+682,steps,"game at home, loose trees, cliffs, woods",rms/aoc-rms-master/data/SYNC2017/SYNC_Mongolia.rms
+683,by hand,loose trees,rms/Zetnus/ZN@HiddenLake.rms
+684,by hand,loose trees,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Crater.rms
+685,by line,mode DEATH_MATCH,rms/misc/Isthmus.rms
+686,by line,cliffs,rms/misc/Shrubland.rms
+687,by line,loose trees,rms/aoc-rms-master/data/Salt Marsh.rms
+688,by line,loose trees,single_maps/GigaRandom_Standard/ARENA_.rms
+689,by line,mode REGICIDE,rms/misc/Great Plains.rms
+690,by line,cliffs,rms/Zetnus/ZN@SnowArabia.rms
+691,by line,sizes,rms/misc/Chaos Pit.rms
+692,by hand,cliffs,single_maps/Turk_Map_Pack/TURK_MONGOLIA.rms
+693,by line,sizes,single_maps/WiC_Map_Pack_v4/RESERVOIR.rms
+694,by line,loose trees,rms/misc/Shipwreck.rms
+695,by line,mines in the field,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+696,whole,ground,rms/aoc-rms-master/data/ES/ES@Graveyards_v2.rms
+697,by line,sizes,rms/misc/BR_FallofAxum.rms
