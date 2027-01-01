@@ -27,14 +27,14 @@ class Split(unittest.TestCase):
     def test_wall(self):
         """No exam map of the new papers, nor its kin, teaches; and their own code stands in no lesson"""
         teach, old, fresh, family = S.halls(); names = {n for n, _ in fresh}; away = {family[n] for n, _ in old + fresh}; held = collections.Counter(b for _, t in teach + old + fresh for b in S.shapes(t)); shown = S.taught('training', 'next_class')
-        for f in ('wounds_v1', 'pieces_v1', 'joined_v1'):
+        for f in ('wounds_v1', 'pieces_v1', 'joined_v1', 'variants_v1'):
             for r in csv.DictReader((ROOT / f'next_class/{f}_sources.csv').read_text(encoding='utf-8').splitlines()):
                 for k in ('map', 'piece_from', 'pieces_from'):
                     for n in filter(None, (r.get(k) or '').split('; ')): self.assertIn(n, family, f); self.assertNotIn(family[n], away, (f, n))
-        for f, key in (('wounds', 'sound'), ('workshop_3', 'model_answer')):
+        for f, key in (('wounds', 'sound'), ('workshop_3', 'model_answer'), ('variants', 'question')):
             for t in lines(f'exam/{f}.jsonl'):
                 if key not in t or not t.get('map'): continue
-                self.assertIn(t['map'], names); b = S.shapes(t[key]); self.assertFalse({x for x in b & shown if held[x] <= 2}, (f, t['id'])); self.assertLessEqual(len(b & shown) * 2, len(b), (f, t['id']))
+                self.assertIn(t['map'], names); b = S.shapes(t[key]); self.assertFalse({x for x in b & shown if held[x] <= 2}, (f, t['id'])); self.assertLessEqual(len(b & shown) * 2, len(b) * (1.4 if f == 'variants' else 1), (f, t['id']))          # those maps come whole, with the home that all GigaRandom maps share
 
 
 if __name__ == '__main__': unittest.main()

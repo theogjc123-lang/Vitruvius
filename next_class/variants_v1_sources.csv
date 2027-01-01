@@ -1,0 +1,388 @@
+line,form,kind,map
+1,changes,nomad,single_maps/2015_Map_Pack/DEVASTATION.rms
+2,changes,nomad,single_maps/2015_Map_Pack/SEIZE_THE_HUMP.rms
+3,changes,nomad,rms/aoc-rms-master/data/ES/ES@Sherwood_Heroes_v2.rms
+4,whole,king,rms/aoc-rms-master/data/SYNC2017/SYNC_Windmill.rms
+5,changes,duel,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_DM_GA.rms
+6,changes,king,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Houseboat.rms
+7,changes,king,single_maps/Mad_Random_Cup_Mappack/MOUNTAINSIDE.rms
+8,whole,team,rms/aoc-rms-master/data/SYNC2017/SYNC_Two_Rivers.rms
+9,changes,team,single_maps/WiC_Map_Pack_v4/TEAM_CONTINENTS.rms
+10,changes,team also for others,rms/aoc-rms-master/data/ES/ES@Shipwreck_v2.rms
+11,changes,duel,rms/aoc-rms-master/data/ES/ES@ParadiseIsland_v2.rms
+12,whole,duel,rms/aoc-rms-master/data/ES/ES@Graveyards_v2.rms
+13,changes,duel,rms/aoc-rms-master/data/SYNC2017/SYNC_Arabia.rms
+14,whole,back,rms/aoc-rms-master/data/ES/ES@Moats_v2.rms
+15,changes,team,single_maps/Turk_Map_Pack/TURK_DESERTFOX.rms
+16,changes,duel also for others,rms/Zetnus/ZN@Kraken.rms
+17,changes,nomad,rms/aoc-rms-master/data/ES/ES@Dingos_v2.rms
+18,changes,team,rms/Zetnus/ZN@SacredGlades.rms
+19,whole,back,single_maps/Turk_Map_Pack/TURK_MONGOLIA.rms
+20,changes,death,rms/aoc-rms-master/data/SYNC2017/SYNC_Hideout.rms
+21,whole,back,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Hill.rms
+22,changes,team,rms/misc/Fortress.rms
+23,changes,team,rms/aoc-rms-master/data/ES/ES@Sherwood_Heroes_v2.rms
+24,changes,death,rms/aoc-rms-master/data/SYNC2017/SYNC_Seize_the_Hump.rms
+25,changes,team also for others,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Team Islands.rms
+26,changes,nomad,single_maps/WiC_Map_Pack_v4/CARRIBBEAN.rms
+27,changes,king,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Black Forest.rms
+28,whole,back,rms/Zetnus/ZN@PalisadeArena.rms
+29,changes,team also for others,single_maps/2015_Map_Pack/GHOST_FOREST.rms
+30,changes,nomad,single_maps/WiC_Map_Pack_v4/TWO_RIVERS.rms
+31,changes,nomad,single_maps/Turk_Map_Pack/TURK_SAND_MAZE.rms
+32,changes,king,rms/aoc-rms-master/data/ES/ES@Dingos_v2.rms
+33,changes,duel also for others,single_maps/WiC_Map_Pack_v4/TREASUREISLANDS.rms
+34,changes,nomad,rms/aoc-rms-master/data/SYNC2017/SYNC_Oasis.rms
+35,changes,king,rms/Zetnus/ZN@RiceTerraces.rms
+36,changes,king,rms/Zetnus/ZN@LinearArena.rms
+37,changes,duel also for others,single_maps/2015_Map_Pack/SEIZE_THE_HUMP.rms
+38,whole,back,rms/aoc-rms-master/data/ES/ES@Graveyards_v2.rms
+39,changes,nomad,rms/aoc-rms-master/data/SYNC2017/SYNC_Baltic.rms
+40,changes,king,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Islands.rms
+41,why,rules,
+42,changes,king,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Hill.rms
+43,changes,king,rms/Zetnus/ZN@BarrierReef.rms
+44,changes,king,single_maps/WiC_Map_Pack_v4/TREASUREISLANDS.rms
+45,changes,king,rms/Zetnus/ZN@Meteor.rms
+46,changes,duel also for others,single_maps/Turk_Map_Pack/TURK_MONGOLIA.rms
+47,whole,nomad,rms/misc/Alpine Lakes.rms
+48,whole,back,rms/aoc-rms-master/data/Salt Marsh.rms
+49,changes,duel,rms/aoc-rms-master/data/ES/ES@Sherwood_Heroes_v2.rms
+50,changes,team also for others,single_maps/WSVG_Single_Maps_v2/WSVG_El Dorado.rms
+51,changes,nomad,single_maps/WiC_Map_Pack_v4/TREASUREISLANDS.rms
+52,changes,team,rms/Zetnus/ZN@Mesas.rms
+53,changes,king,rms/Zetnus/ZN@AnyWallArena.rms
+54,whole,back,rms/aoc-rms-master/data/ES/ES@Team_Glaciers_v2.rms
+55,changes,duel,rms/Zetnus/ZN@CoastalBeaches.rms
+56,whole,back,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Team Islands.rms
+57,changes,king,rms/aoc-rms-master/data/SYNC2017/SYNC_Baltic.rms
+58,whole,nomad,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Hill.rms
+59,changes,death,rms/aoc-rms-master/data/SYNC2017/SYNC_Team_Acropolis.rms
+60,changes,nomad,rms/aoc-rms-master/data/ES/ES@Team_Glaciers_v2.rms
+61,changes,king,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_DM_GA.rms
+62,whole,back,single_maps/WiC_Map_Pack_v4/TEAM_CONTINENTS.rms
+63,whole,duel also for others,rms/aoc-rms-master/data/SYNC2017/SYNC_Seize_the_Hump.rms
+64,changes,nomad,single_maps/WiC_Map_Pack_v4/SAND_MAZE.rms
+65,whole,nomad,rms/misc/FOREST NOTHING AI.rms
+66,changes,king,single_maps/2015_Map_Pack/SEIZE_THE_HUMP.rms
+67,changes,team,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Reservoir_v4.rms
+68,changes,duel also for others,rms/aoc-rms-master/data/SYNC2017/SYNC_Oasis.rms
+69,changes,nomad,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Arena.rms
+70,changes,team also for others,single_maps/WiC_Map_Pack_v4/TWINPUDDLES.rms
+71,changes,team also for others,rms/misc/Fortress.rms
+72,changes,nomad,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Arena.rms
+73,changes,team also for others,single_maps/WiC_Map_Pack_v4/CARRIBBEAN.rms
+74,changes,king,single_maps/Turk_Map_Pack/TURK_OASIS.rms
+75,changes,team,single_maps/Turk_Map_Pack/TURK_SAND_MAZE.rms
+76,changes,duel also for others,single_maps/WiC_Map_Pack_v4/TWINPUDDLES.rms
+77,changes,nomad,rms/aoc-rms-master/data/Migration.rms
+78,changes,king,single_maps/WiC_Map_Pack_v4/TWINPUDDLES.rms
+79,changes,duel,single_maps/2015_Map_Pack/SEIZE_THE_HUMP.rms
+80,changes,team also for others,rms/aoc-rms-master/data/SYNC2017/SYNC_Migration.rms
+81,changes,team,rms/aoc-rms-master/data/SYNC2017/SYNC_Ghost_Lake.rms
+82,changes,king,single_maps/Turk_Map_Pack/TURK_YUCATAN.rms
+83,changes,team also for others,single_maps/2015_Map_Pack/DEVASTATION.rms
+84,whole,team also for others,rms/aoc-rms-master/data/SYNC2017/SYNC_Hideout.rms
+85,whole,king,rms/aoc-rms-master/data/SYNC2017/SYNC_Mongolia.rms
+86,changes,team also for others,rms/aoc-rms-master/data/SYNC2017/SYNC_Twin_Puddles.rms
+87,changes,team,single_maps/Turk_Map_Pack/TURK_PLAINS.rms
+88,changes,duel also for others,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Oasis.rms
+89,changes,duel also for others,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Reservoir_v4.rms
+90,changes,duel,rms/misc/FOREST NOTHING AI.rms
+91,changes,king,rms/aoc-rms-master/data/ES/ES@Sherwood_Forest_v2.rms
+92,whole,back,rms/Zetnus/ZN@TradeWinds.rms
+93,changes,duel,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Crater.rms
+94,changes,team also for others,rms/Zetnus/ZN@PalisadeArena.rms
+95,why,rules,
+96,changes,king,rms/misc/Alpine Lakes.rms
+97,changes,duel also for others,single_maps/2015_Map_Pack/GHOST_FOREST.rms
+98,changes,nomad,single_maps/WiC_Map_Pack_v4/TEAM_CONTINENTS.rms
+99,why,rules,
+100,changes,duel also for others,single_maps/WSVG_Single_Maps_v2/WSVG_El Dorado.rms
+101,changes,nomad,rms/aoc-rms-master/data/ES/ES@Moats_v2.rms
+102,whole,nomad,rms/aoc-rms-master/data/SYNC2017/SYNC_Mongolia.rms
+103,changes,duel also for others,single_maps/WiC_Map_Pack_v4/CARRIBBEAN.rms
+104,changes,king,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Crater.rms
+105,changes,duel also for others,single_maps/2015_Map_Pack/TEAM_MIGRATION.rms
+106,why,rules,
+107,changes,team also for others,rms/aoc-rms-master/data/ES/ES@Moats_v2.rms
+108,changes,duel also for others,rms/aoc-rms-master/data/ES/ES@Moats_v2.rms
+109,changes,team also for others,rms/Zetnus/ZN@SacredGlades.rms
+110,changes,team also for others,rms/aoc-rms-master/data/SYNC2017/SYNC_Arabia.rms
+111,changes,nomad,single_maps/Turk_Map_Pack/TURK_DESERTFOX.rms
+112,changes,death,rms/aoc-rms-master/data/SYNC2017/SYNC_Windmill.rms
+113,changes,team,rms/Zetnus/ZN@BarrierReef.rms
+114,changes,king,rms/Zetnus/ZN@Starfish.rms
+115,changes,team,rms/Zetnus/ZN@RiceTerraces.rms
+116,changes,team also for others,rms/Zetnus/ZN@RingNothing1.rms
+117,changes,team also for others,rms/Zetnus/ZN@Meteor.rms
+118,changes,team,rms/Zetnus/ZN@RingNothing3.rms
+119,changes,duel also for others,rms/Zetnus/ZN@Namib.rms
+120,whole,king,rms/aoc-rms-master/data/SYNC2017/SYNC_Two_Rivers.rms
+121,changes,king,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Reservoir_v4.rms
+122,why,rules,
+123,changes,king,rms/aoc-rms-master/data/ES/ES@Graveyards_v2.rms
+124,changes,duel also for others,rms/aoc-rms-master/data/ES/ES@Canals_v2.rms
+125,changes,nomad,rms/Zetnus/ZN@Starfish.rms
+126,why,rules,
+127,whole,back,rms/misc/Alpine Lakes.rms
+128,changes,nomad,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Reservoir_v4.rms
+129,changes,nomad,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Black Forest.rms
+130,changes,duel also for others,rms/aoc-rms-master/data/SYNC2017/SYNC_Windmill.rms
+131,changes,king,single_maps/2015_Map_Pack/GHOST_FOREST.rms
+132,changes,team also for others,rms/aoc-rms-master/data/ES/ES@ParadiseIsland_v2.rms
+133,whole,duel also for others,rms/aoc-rms-master/data/SYNC2017/SYNC_Team_Acropolis.rms
+134,whole,nomad,rms/aoc-rms-master/data/SYNC2017/SYNC_Seize_the_Hump.rms
+135,changes,king,rms/aoc-rms-master/data/CoT/CoT_Plains.rms
+136,changes,nomad,rms/aoc-rms-master/data/SYNC2017/SYNC_Hideout.rms
+137,changes,nomad,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Crater.rms
+138,changes,team also for others,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Black Forest.rms
+139,changes,team,rms/aoc-rms-master/data/SYNC2017/SYNC_Windmill.rms
+140,changes,nomad,rms/Zetnus/ZN@AnyWallArena.rms
+141,changes,nomad,rms/aoc-rms-master/data/SYNC2017/SYNC_Twin_Puddles.rms
+142,changes,king,rms/aoc-rms-master/data/ES/ES@Shipwreck_v2.rms
+143,changes,nomad,single_maps/WiC_Map_Pack_v4/RESERVOIR.rms
+144,changes,king,rms/Zetnus/ZN@Namib.rms
+145,changes,nomad,single_maps/Mad_Random_Cup_Mappack/MOUNTAINSIDE.rms
+146,changes,king,single_maps/WiC_Map_Pack_v4/TWO_RIVERS.rms
+147,changes,team,rms/Zetnus/ZN@DesertOases.rms
+148,changes,duel,single_maps/WiC_Map_Pack_v4/CARRIBBEAN.rms
+149,changes,death,rms/Zetnus/ZN@TradeWinds.rms
+150,whole,team,single_maps/WSVG_Single_Maps_v2/WSVG_Meatballs_v2.rms
+151,whole,nomad,rms/Zetnus/ZN@ForestNothingTeams.rms
+152,changes,duel,single_maps/2015_Map_Pack/DEVASTATION.rms
+153,changes,nomad,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_MFO@Double Arabia.rms
+154,changes,king,single_maps/WiC_Map_Pack_v4/TEAM_CONTINENTS.rms
+155,changes,king,rms/aoc-rms-master/data/ES/ES@Canals_v2.rms
+156,changes,team also for others,rms/Zetnus/ZN@Mesas.rms
+157,changes,king,rms/Zetnus/ZN@Wheel.rms
+158,changes,duel also for others,rms/aoc-rms-master/data/Migration.rms
+159,changes,duel also for others,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_El_Dorado_v4.rms
+160,whole,nomad,rms/aoc-rms-master/data/EGC/EGC_Chaos.rms
+161,changes,duel,single_maps/Turk_Map_Pack/TURK_DESERTFOX.rms
+162,changes,team also for others,single_maps/WiC_Map_Pack_v4/TWO_RIVERS.rms
+163,changes,duel also for others,rms/aoc-rms-master/data/SYNC2017/SYNC_JDGrossrox.rms
+164,whole,back,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Crater.rms
+165,whole,team,rms/aoc-rms-master/data/SYNC2017/SYNC_Mongolia.rms
+166,changes,nomad,rms/aoc-rms-master/data/SYNC2017/SYNC_JDGrossrox.rms
+167,changes,king,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Oasis.rms
+168,changes,death,single_maps/WSVG_Single_Maps_v2/WSVG_Meatballs_v2.rms
+169,changes,king,rms/aoc-rms-master/data/SYNC2017/SYNC_Arabia.rms
+170,changes,team also for others,rms/aoc-rms-master/data/ES/ES@Capricious_v2.rms
+171,changes,nomad,rms/Zetnus/ZN@HiddenLake.rms
+172,changes,death,single_maps/2015_Map_Pack/TEAM_MIGRATION.rms
+173,changes,king,rms/Zetnus/ZN@TradeWinds.rms
+174,changes,nomad,rms/Zetnus/ZN@TradeWinds.rms
+175,changes,team,rms/Zetnus/ZN@HiddenLake.rms
+176,changes,king,single_maps/WiC_Map_Pack_v4/ATACAMA.rms
+177,changes,nomad,rms/aoc-rms-master/data/EGC/EGC_Arena.rms
+178,changes,duel also for others,rms/Zetnus/ZN@MountGambier.rms
+179,why,rules,
+180,changes,king,rms/misc/FOREST NOTHING AI.rms
+181,changes,duel,rms/Zetnus/ZN@Kraken.rms
+182,changes,duel also for others,single_maps/Mad_Random_Cup_Mappack/MOUNTAINSIDE.rms
+183,whole,team,rms/misc/FOREST NOTHING AI.rms
+184,whole,duel,rms/misc/Alpine Lakes.rms
+185,whole,king,rms/aoc-rms-master/data/SYNC2017/SYNC_JDGrossrox.rms
+186,whole,back,single_maps/2015_Map_Pack/GHOST_FOREST.rms
+187,changes,team also for others,rms/aoc-rms-master/data/Salt Marsh.rms
+188,changes,team also for others,single_maps/Mad_Random_Cup_Mappack/MOUNTAINSIDE.rms
+189,whole,duel,rms/aoc-rms-master/data/SYNC2017/SYNC_Seize_the_Hump.rms
+190,changes,duel,rms/Zetnus/ZN@MountGambier.rms
+191,changes,team,rms/aoc-rms-master/data/ES/ES@Team_Glaciers_v2.rms
+192,changes,nomad,single_maps/Turk_Map_Pack/TURK_MONGOLIA.rms
+193,changes,nomad,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Oasis.rms
+194,changes,team also for others,rms/aoc-rms-master/data/SYNC2017/SYNC_Oasis.rms
+195,changes,team,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_MFO@Double Arabia.rms
+196,changes,nomad,rms/Zetnus/ZN@RingNothing3.rms
+197,changes,duel,rms/aoc-rms-master/data/ES/ES@Capricious_v2.rms
+198,changes,king,rms/aoc-rms-master/data/ES/ES@Capricious_v2.rms
+199,whole,back,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Arena.rms
+200,changes,duel,single_maps/WiC_Map_Pack_v4/TWO_RIVERS.rms
+201,changes,nomad,rms/aoc-rms-master/data/Salt Marsh.rms
+202,changes,death,rms/Zetnus/ZN@Meteor.rms
+203,changes,death,rms/aoc-rms-master/data/ES/ES@ParadiseIsland_v2.rms
+204,changes,duel,rms/Zetnus/ZN@RiceTerraces.rms
+205,whole,death,rms/aoc-rms-master/data/SYNC2017/SYNC_Two_Rivers.rms
+206,changes,nomad,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Team Islands.rms
+207,changes,nomad,rms/Zetnus/ZN@PalisadeArena.rms
+208,changes,team also for others,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Crater.rms
+209,whole,duel also for others,rms/aoc-rms-master/data/SYNC2017/SYNC_Hideout.rms
+210,whole,death,rms/aoc-rms-master/data/EGC/EGC_Chaos.rms
+211,changes,death,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_DM_GA.rms
+212,changes,team,rms/Zetnus/ZN@RingNothing2.rms
+213,whole,death,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Hill.rms
+214,changes,death,rms/Zetnus/ZN@LinearArena.rms
+215,whole,duel,rms/aoc-rms-master/data/SYNC2017/SYNC_Team_Acropolis.rms
+216,whole,death,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Houseboat.rms
+217,whole,king,single_maps/WSVG_Single_Maps_v2/WSVG_Meatballs_v2.rms
+218,whole,team also for others,rms/misc/Alpine Lakes.rms
+219,changes,team,rms/Zetnus/ZN@Namib.rms
+220,changes,nomad,single_maps/Turk_Map_Pack/TURK_ARENA.rms
+221,changes,team also for others,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Arena.rms
+222,whole,back,rms/aoc-rms-master/data/SYNC2017/SYNC_Arabia.rms
+223,changes,death,rms/aoc-rms-master/data/SYNC2017/SYNC_Mongolia.rms
+224,changes,nomad,single_maps/Turk_Map_Pack/TURK_OASIS.rms
+225,changes,team,rms/aoc-rms-master/data/ES/ES@Canals_v2.rms
+226,whole,nomad,rms/aoc-rms-master/data/ES/ES@Graveyards_v2.rms
+227,changes,king,single_maps/Turk_Map_Pack/TURK_ATACAMA.rms
+228,changes,death,rms/aoc-rms-master/data/SYNC2017/SYNC_Migration.rms
+229,changes,king,single_maps/WiC_Map_Pack_v4/SAND_MAZE.rms
+230,whole,back,rms/Zetnus/ZN@Meteor.rms
+231,changes,team,rms/Zetnus/ZN@Starfish.rms
+232,changes,king,rms/aoc-rms-master/data/ES/ES@ParadiseIsland_v2.rms
+233,whole,back,single_maps/Mad_Random_Cup_Mappack/MOUNTAINSIDE.rms
+234,changes,duel,rms/aoc-rms-master/data/EGC/EGC_Chaos.rms
+235,changes,duel also for others,rms/aoc-rms-master/data/Yucatan.rms
+236,changes,nomad,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_El_Dorado_v4.rms
+237,changes,nomad,rms/Zetnus/ZN@CircleArena.rms
+238,whole,duel,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Hill.rms
+239,changes,duel,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Black Forest.rms
+240,changes,duel also for others,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Arena.rms
+241,changes,death,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Crater.rms
+242,changes,duel,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Continental.rms
+243,whole,back,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Oasis.rms
+244,changes,team also for others,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Islands.rms
+245,why,rules,
+246,why,rules,
+247,changes,nomad,single_maps/Turk_Map_Pack/TURK_ATACAMA.rms
+248,changes,nomad,rms/aoc-rms-master/data/CoT/CoT_Plains.rms
+249,whole,nomad,rms/aoc-rms-master/data/SYNC2017/SYNC_Two_Rivers.rms
+250,changes,death,rms/Zetnus/ZN@CircleArena.rms
+251,changes,king,rms/aoc-rms-master/data/Salt Marsh.rms
+252,changes,death,single_maps/2015_Map_Pack/SEIZE_THE_HUMP.rms
+253,changes,duel,rms/aoc-rms-master/data/ES/ES@Shipwreck_v2.rms
+254,changes,team,rms/aoc-rms-master/data/SYNC2017/SYNC_Baltic.rms
+255,changes,king,single_maps/Turk_Map_Pack/TURK_PLAINS.rms
+256,whole,duel,rms/aoc-rms-master/data/SYNC2017/SYNC_Two_Rivers.rms
+257,whole,nomad,rms/Zetnus/ZN@DeforestNothing.rms
+258,changes,king,rms/aoc-rms-master/data/SYNC2017/SYNC_Oasis.rms
+259,changes,nomad,rms/aoc-rms-master/data/Islands.rms
+260,changes,death,rms/Zetnus/ZN@RingNothing3.rms
+261,changes,duel,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Islands.rms
+262,changes,nomad,rms/Zetnus/ZN@Meteor.rms
+263,changes,team,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Oasis.rms
+264,changes,duel also for others,rms/Zetnus/ZN@SacredGlades.rms
+265,changes,nomad,single_maps/Turk_Map_Pack/TURK_YUCATAN.rms
+266,changes,duel,single_maps/Turk_Map_Pack/TURK_SAND_MAZE.rms
+267,changes,king,rms/aoc-rms-master/data/ES/ES@Team_Glaciers_v2.rms
+268,whole,team,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Houseboat.rms
+269,changes,duel,rms/Zetnus/ZN@DesertOases.rms
+270,changes,king,rms/Zetnus/ZN@CoastalBeaches.rms
+271,changes,nomad,rms/Zetnus/ZN@RingNothing1.rms
+272,whole,back,rms/Zetnus/ZN@CircleArena.rms
+273,changes,death,single_maps/Turk_Map_Pack/TURK_PLAINS.rms
+274,changes,team also for others,single_maps/Turk_Map_Pack/TURK_ATACAMA.rms
+275,changes,nomad,rms/aoc-rms-master/data/ES/ES@Sherwood_Forest_v2.rms
+276,whole,back,rms/aoc-rms-master/data/SYNC2017/SYNC_Hideout.rms
+277,whole,nomad,rms/aoc-rms-master/data/SYNC2017/SYNC_Windmill.rms
+278,changes,king,rms/Zetnus/ZN@Canberra.rms
+279,whole,king,rms/aoc-rms-master/data/SYNC2017/SYNC_Team_Acropolis.rms
+280,changes,nomad,single_maps/WiC_Map_Pack_v4/TWINPUDDLES.rms
+281,changes,team also for others,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_El_Dorado_v4.rms
+282,changes,team,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_DM_GA.rms
+283,changes,duel also for others,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Houseboat.rms
+284,changes,duel also for others,rms/aoc-rms-master/data/SYNC2017/SYNC_Ghost_Lake.rms
+285,whole,nomad,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_DM_GA.rms
+286,changes,king,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Team Islands.rms
+287,changes,death,rms/Zetnus/ZN@Wheel.rms
+288,changes,duel,rms/Zetnus/ZN@SacredGlades.rms
+289,changes,team,rms/aoc-rms-master/data/EGC/EGC_Chaos.rms
+290,changes,team,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Hill.rms
+291,changes,nomad,single_maps/Turk_Map_Pack/TURK_PLAINS.rms
+292,changes,team,rms/Zetnus/ZN@TradeWinds.rms
+293,changes,king,rms/Zetnus/ZN@MountGambier.rms
+294,changes,nomad,rms/aoc-rms-master/data/SYNC2017/SYNC_Team_Acropolis.rms
+295,whole,death,rms/aoc-rms-master/data/SYNC2017/SYNC_JDGrossrox.rms
+296,changes,king,single_maps/Turk_Map_Pack/TURK_MONGOLIA.rms
+297,changes,king,rms/Zetnus/ZN@RingNothing1.rms
+298,changes,nomad,rms/aoc-rms-master/data/ES/ES@Canals_v2.rms
+299,changes,death,rms/Zetnus/ZN@HiddenLake.rms
+300,changes,death,rms/aoc-rms-master/data/SYNC2017/SYNC_Twin_Puddles.rms
+301,changes,nomad,rms/aoc-rms-master/data/SYNC2017/SYNC_Arabia.rms
+302,whole,back,rms/aoc-rms-master/data/SYNC2017/SYNC_Baltic.rms
+303,changes,duel,rms/aoc-rms-master/data/ES/ES@Team_Glaciers_v2.rms
+304,changes,nomad,single_maps/WSVG_Single_Maps_v2/WSVG_Meatballs_v2.rms
+305,changes,team also for others,single_maps/WiC_Map_Pack_v4/TREASUREISLANDS.rms
+306,changes,king,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Continental.rms
+307,changes,king,rms/aoc-rms-master/data/ES/ES@Moats_v2.rms
+308,changes,nomad,rms/aoc-rms-master/data/ES/ES@Capricious_v2.rms
+309,changes,team also for others,rms/aoc-rms-master/data/Yucatan.rms
+310,whole,king,rms/Zetnus/ZN@DeforestNothing.rms
+311,changes,king,single_maps/2015_Map_Pack/DEVASTATION.rms
+312,changes,duel,rms/Zetnus/ZN@BarrierReef.rms
+313,why,rules,
+314,changes,king,rms/Zetnus/ZN@ForestNothingTeams.rms
+315,changes,nomad,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Migration.rms
+316,changes,nomad,single_maps/2015_Map_Pack/GHOST_FOREST.rms
+317,changes,duel also for others,rms/Zetnus/ZN@BarrierReef.rms
+318,changes,duel,single_maps/Turk_Map_Pack/TURK_ATACAMA.rms
+319,changes,duel also for others,rms/aoc-rms-master/data/EGC/EGC_Chaos.rms
+320,changes,team,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Migration.rms
+321,changes,nomad,single_maps/WiC_Map_Pack_v4/TEAM_MIGRATION.rms
+322,changes,nomad,rms/aoc-rms-master/data/ES/ES@ParadiseIsland_v2.rms
+323,changes,death,rms/Zetnus/ZN@RingNothing2.rms
+324,whole,back,single_maps/2015_Map_Pack/TEAM_MIGRATION.rms
+325,changes,nomad,rms/Zetnus/ZN@RingNothing2.rms
+326,changes,nomad,rms/aoc-rms-master/data/SYNC2017/SYNC_Migration.rms
+327,whole,back,rms/Zetnus/ZN@HiddenLake.rms
+328,changes,king,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_El_Dorado_v4.rms
+329,changes,nomad,rms/aoc-rms-master/data/CoT/CoT_DoubleArabia.rms
+330,changes,king,rms/aoc-rms-master/data/Yucatan.rms
+331,changes,nomad,rms/Zetnus/ZN@LinearArena.rms
+332,changes,duel also for others,rms/aoc-rms-master/data/SYNC2017/SYNC_Baltic.rms
+333,changes,king,single_maps/Turk_Map_Pack/TURK_DESERTFOX.rms
+334,changes,nomad,single_maps/2015_Map_Pack/TEAM_MIGRATION.rms
+335,changes,team also for others,rms/Zetnus/ZN@CircleArena.rms
+336,changes,duel also for others,rms/aoc-rms-master/data/SYNC2017/SYNC_Migration.rms
+337,whole,king,rms/aoc-rms-master/data/SYNC2017/SYNC_Seize_the_Hump.rms
+338,changes,duel also for others,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Team Islands.rms
+339,changes,king,rms/aoc-rms-master/data/SYNC2017/SYNC_Twin_Puddles.rms
+340,whole,duel,rms/aoc-rms-master/data/SYNC2017/SYNC_Twin_Puddles.rms
+341,changes,king,rms/aoc-rms-master/data/SYNC2017/SYNC_Ghost_Lake.rms
+342,changes,team,rms/Zetnus/ZN@MountGambier.rms
+343,changes,death,rms/Zetnus/ZN@RingNothing1.rms
+344,changes,nomad,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Islands.rms
+345,changes,duel also for others,rms/Zetnus/ZN@CoastalBeaches.rms
+346,changes,nomad,single_maps/WSVG_Single_Maps_v2/WSVG_El Dorado.rms
+347,changes,king,rms/Zetnus/ZN@Mesas.rms
+348,changes,king,rms/aoc-rms-master/data/CoT/CoT_DoubleArabia.rms
+349,whole,duel also for others,rms/aoc-rms-master/data/SYNC2017/SYNC_Mongolia.rms
+350,changes,king,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Arena.rms
+351,changes,duel,rms/Zetnus/ZN@Namib.rms
+352,changes,king,single_maps/2015_Map_Pack/TEAM_MIGRATION.rms
+353,whole,duel also for others,single_maps/WSVG_Single_Maps_v2/WSVG_Meatballs_v2.rms
+354,changes,death,rms/Zetnus/ZN@Starfish.rms
+355,changes,king,rms/Zetnus/ZN@RingNothing2.rms
+356,changes,duel also for others,rms/aoc-rms-master/data/CoT/CoT_Plains.rms
+357,changes,team also for others,rms/Zetnus/ZN@Canberra.rms
+358,whole,nomad,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Houseboat.rms
+359,changes,king,single_maps/WSVG_Single_Maps_v2/WSVG_El Dorado.rms
+360,whole,back,single_maps/WSVG_Single_Maps_v2/WSVG_Meatballs_v2.rms
+361,whole,back,single_maps/WiC_Map_Pack_v4/TWO_RIVERS.rms
+362,changes,king,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Migration.rms
+363,whole,team also for others,rms/aoc-rms-master/data/ES/ES@Graveyards_v2.rms
+364,whole,king,rms/aoc-rms-master/data/SYNC2017/SYNC_Migration.rms
+365,changes,king,single_maps/Turk_Map_Pack/TURK_SAND_MAZE.rms
+366,whole,back,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Black Forest.rms
+367,whole,death,rms/aoc-rms-master/data/SYNC2017/SYNC_Ghost_Lake.rms
+368,changes,nomad,rms/aoc-rms-master/data/ES/ES@Shipwreck_v2.rms
+369,changes,nomad,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Continental.rms
+370,changes,king,rms/Zetnus/ZN@CircleArena.rms
+371,changes,team,rms/Zetnus/ZN@CoastalBeaches.rms
+372,changes,team,rms/Zetnus/ZN@Canberra.rms
+373,whole,back,single_maps/Turk_Map_Pack/TURK_DESERTFOX.rms
+374,whole,back,rms/aoc-rms-master/data/ES/ES@Sherwood_Forest_v2.rms
+375,changes,nomad,rms/Zetnus/ZN@RiceTerraces.rms
+376,changes,duel,rms/aoc-rms-master/data/Salt Marsh.rms
+377,whole,nomad,rms/aoc-rms-master/data/SYNC2017/SYNC_Ghost_Lake.rms
+378,whole,team also for others,rms/aoc-rms-master/data/SYNC2017/SYNC_JDGrossrox.rms
+379,whole,back,rms/aoc-rms-master/data/ES/ES@Canals_v2.rms
+380,changes,death,rms/Zetnus/ZN@DesertOases.rms
+381,whole,back,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_MFO@Double Arabia.rms
+382,changes,duel also for others,rms/Zetnus/ZN@DesertOases.rms
+383,changes,king,rms/Zetnus/ZN@RingNothing3.rms
+384,changes,team,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Continental.rms
+385,whole,death,rms/misc/Alpine Lakes.rms
+386,whole,king,rms/aoc-rms-master/data/SYNC2017/SYNC_Hideout.rms
+387,changes,nomad,rms/aoc-rms-master/data/Yucatan.rms
