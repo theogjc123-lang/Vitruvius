@@ -32,3 +32,5 @@ Save his answers as `{"id": "A1", "answer": "..."}`, one on each line, then run 
 `xs.jsonl`: 18 questions on the XS language. Marked by `python3 scripts/xs_guide_lessons.py mark answers.jsonl`.
 
 `ai.jsonl`: 22 questions worth 78 marks on AI scripts; one asks for a whole small AI. Marked by `python3 scripts/ai_guide_lessons.py mark answers.jsonl`.
+
+`wounds.jsonl`: 24 pieces of real maps worth 48 marks, 21 broken and 3 sound, from maps that no lesson of bug and cure uses. Marked by `python3 scripts/wound_lessons.py mark answers.jsonl`.

@@ -1,6 +1,6 @@
 # The lessons of Vitruvius, for reading
 
-All 8,000 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
+All 9,000 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
 
 ## Facts: units, technologies, terrain, commands
 
@@ -76,6 +76,46 @@ All 8,000 lessons, as pages that fit a phone. Where a map or script is long, its
 24 lessons.
 
 - [Lessons 1 to 24](erudition_v1_01.md)
+
+## Bug and cure: real maps, broken and mended
+
+1,000 lessons.
+
+- [Lessons 1 to 45](wounds_v1_01.md)
+- [Lessons 46 to 75](wounds_v1_02.md)
+- [Lessons 76 to 102](wounds_v1_03.md)
+- [Lessons 103 to 133](wounds_v1_04.md)
+- [Lessons 134 to 161](wounds_v1_05.md)
+- [Lessons 162 to 191](wounds_v1_06.md)
+- [Lessons 192 to 220](wounds_v1_07.md)
+- [Lessons 221 to 246](wounds_v1_08.md)
+- [Lessons 247 to 276](wounds_v1_09.md)
+- [Lessons 277 to 303](wounds_v1_10.md)
+- [Lessons 304 to 329](wounds_v1_11.md)
+- [Lessons 330 to 358](wounds_v1_12.md)
+- [Lessons 359 to 387](wounds_v1_13.md)
+- [Lessons 388 to 415](wounds_v1_14.md)
+- [Lessons 416 to 443](wounds_v1_15.md)
+- [Lessons 444 to 468](wounds_v1_16.md)
+- [Lessons 469 to 498](wounds_v1_17.md)
+- [Lessons 499 to 531](wounds_v1_18.md)
+- [Lessons 532 to 561](wounds_v1_19.md)
+- [Lessons 562 to 590](wounds_v1_20.md)
+- [Lessons 591 to 620](wounds_v1_21.md)
+- [Lessons 621 to 653](wounds_v1_22.md)
+- [Lessons 654 to 680](wounds_v1_23.md)
+- [Lessons 681 to 712](wounds_v1_24.md)
+- [Lessons 713 to 738](wounds_v1_25.md)
+- [Lessons 739 to 767](wounds_v1_26.md)
+- [Lessons 768 to 794](wounds_v1_27.md)
+- [Lessons 795 to 824](wounds_v1_28.md)
+- [Lessons 825 to 852](wounds_v1_29.md)
+- [Lessons 853 to 880](wounds_v1_30.md)
+- [Lessons 881 to 910](wounds_v1_31.md)
+- [Lessons 911 to 937](wounds_v1_32.md)
+- [Lessons 938 to 968](wounds_v1_33.md)
+- [Lessons 969 to 994](wounds_v1_34.md)
+- [Lessons 995 to 1000](wounds_v1_35.md)
 
 ## AI scripts: every command, the laws, mendings, and whole AIs
 
