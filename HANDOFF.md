@@ -1,0 +1,78 @@
+# Hand-off: where Vitruvius stands (1 January 2027)
+
+For whoever helps next, human or machine. Read this first, then `README.md` and `next_class/README.md`.
+
+## What this is
+
+Vitruvius is an assistant for modding Age of Empires II: Definitive Edition: random maps (`.rms`), XS, computer opponents (`.per`), scenarios, IDs and tools. He is a fine-tuned Qwen2.5-Coder-7B-Instruct (LoRA, free GPUs) with a library of tables beside him.
+
+**The goal:** he builds whole projects, above all long and rich random maps, from one or two requests. One wish, one map; no map packs.
+
+The owner is a beginner and works **only on an Android phone**. Give one step at a time, in plain words, with links that open in a browser. They cannot open `.jsonl` there; `reading/` holds the same lessons as pages.
+
+## Running right now: Septimus, the seventh version
+
+- He trains on Kaggle from `colab/seventh_run_kaggle.ipynb` (made by `colab/make_kaggle_notebook.py`; change the script, not the notebook).
+- 3,420 lessons, 428 steps, one reading. The first sitting began on 1 January at 11:05 (owner's time) and stops by itself after about 8.5 hours.
+- **Next sitting:** open the notebook, Edit, Add Input (the output of this notebook), change `SITTING = 1` to `2` in box 2, Save Version, Save & Run All. `HOW_FAR.md` in the output says where he stands.
+- The kernel died on the first tries, seemingly in box 4. Turning off `UNSLOTH_BLOCK_COMPILE` was followed by a run that went on. That this was the cause is likely, not proven.
+- At the end, `report.md` holds his marks and `septimus.zip` holds him.
+
+**Until he has finished, do not change** `training/`, `exam/`, `colab/seventh_run*.ipynb`, `knowledge/`, `single_maps/`, or the modules his notebook loads (`colab/helpers.py`, `library.py`, `class_notes.py`, and the exam and lesson scripts they import). A new sitting downloads the repository again.
+
+## The lessons
+
+| Where | Lessons | |
+|---|---|---|
+| `training/` | 10,586 | Septimus draws his 3,420 from these |
+| `next_class/` | 3,240 | wait for his successor |
+| **Together** | **13,826** | the wish is 15,000 or more |
+
+One lesson is one line of JSON:
+
+```json
+{"contents": [{"role": "user", "parts": [{"text": "..."}]}, {"role": "model", "parts": [{"text": "..."}]}]}
+```
+
+Each new file has a `_sources.csv` beside it that names the map or AI behind every lesson. Add its title to `TITLES` in `scripts/make_reading_copy.py`, run that script, and describe the file in `next_class/README.md`.
+
+## Begun and not finished
+
+1. **The course on whole computer opponents.** Written, but not yet turned into lessons:
+   - `scripts/course_words.py`: 20 plans of whole AIs, 3 more in `HIDDEN` kept for an exam, and 32 questions with answers.
+   - `scripts/whole_ai.py`: turns a plan into a whole `.per` file.
+   - `scripts/ai_stage.py`: a practice stage with the real costs and times. It is not the game: no map, no real fighting.
+   - All 23 pass `scripts/check_per.py`. On the stage all reach their ages, and those meant to attack do march.
+   - There is no `course_v1.jsonl` yet.
+2. **More growing lessons for maps.** `grow_v1.jsonl` has 697. About 3,700 further checked examples were found but not used. They lay in a temporary folder and are **not in this repository**; `scripts/grow_lessons.py` holds the method for finding them.
+3. **Several wishes in a row about one map:** plan, build, change, mend. Not begun.
+4. **The old HD AI** by Archon and Promiskuitiv ([gist](https://gist.github.com/mayerwin/ac4a5ec62f51e94a3fa9)): 1,874 rules, 878 of them sound in DE by our checker. Only looked at. No licence was seen, so quote single rules at most, with credit.
+
+**Why they stopped:** the previous assistant, Claude, was repeatedly interrupted by an automatic safety filter during this work, mostly while writing lesson programs. The filter gave no reason.
+
+## House rules, all from the owner
+
+- **Nothing invented.** Check every name, number and ID against `knowledge/`. If something is not there, say so.
+- **Real maps and real scripts** teach better than made-up ones. Whole files belong in the answers.
+- **An incomplete map is never an answer.** A long one may come in parts.
+- Study the dictionary and Zetnus's guide again before each batch of map lessons. The guide is his bible. Do not copy it into the repository: link it and use your own words.
+- Credit the authors. Never sign another person's map as his. His own maps carry "Vitruvio Factum".
+- Definitive Edition first.
+- His voice: an elegant Roman with a little Latin, "just not *too* elegant". Short questions get short answers. The retort "impudent swine" stands exactly four times in all files; add no more.
+- Exams are made longer, not shorter. **Never put exam questions, answers or maps into lessons.** `scripts/split_packs.py` knows which maps are kept for exams.
+- Never claim that something was tested in the game. So far nobody has done that.
+- The repository is public: no names, addresses, e-mails or keys.
+
+## Checking your work
+
+- Maps: `python3 scripts/check_rms.py file.rms`. Computer opponents: `python3 scripts/check_per.py file.per`.
+- Tests: each `tests/test_*.py` runs on its own with `python3`. Some need extra packages or files that are not in the repository.
+- On the last run 52 test files passed; the one for the map of Italy was left out.
+
+A checker finds wrong words and broken structure. It cannot tell whether a lesson is true or an answer good, so read samples from every batch with your own eyes. That is where most mistakes were found.
+
+## When Septimus is done
+
+1. Read `report.md` with the owner. To beat: 67 of 93 in the old exam, and the best marks so far in the workshop and for whole maps.
+2. Only then move the files of `next_class/` into `training/` and prepare the next notebook.
+3. Choose what comes next by his weakest marks, not by the number of lessons.
