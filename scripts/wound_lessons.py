@@ -279,12 +279,20 @@ def harvest(task):
 
 
 def sets():
-    """(maps that may teach, maps of the exams)"""
-    import giant_lessons as L, plan_lessons as P, workshop as W
-    tasks = [json.loads(l) for f in ('workshop', 'workshop_2') for l in (ROOT / f'exam/{f}.jsonl').read_text(encoding='utf-8').splitlines()]
-    names = {L.plain(Path(t['map']).stem) for t in tasks if t.get('map')}; M = P.distinct_maps()
-    blocks = [{squeeze(b[1]) for b in W.BLOCK.finditer(t['model_answer'])} for t in tasks if t['kind'] == 'part']
-    return [m for m in M if L.plain(Path(m[0]).stem) not in names], [m for m in M if L.plain(Path(m[0]).stem) in names], blocks
+    """(maps that may teach, fresh maps for the exams, blocks of the old exams). Packs are cut into single maps, and a map is held back with its whole family."""
+    import split_packs as S, workshop as W
+    teach, old, fresh, _ = S.halls(); tasks = [json.loads(l) for f in ('workshop', 'workshop_2') for l in (ROOT / f'exam/{f}.jsonl').read_text(encoding='utf-8').splitlines()]
+    return teach, fresh, [{squeeze(b[1]) for b in W.BLOCK.finditer(t['model_answer'])} for t in tasks if t['kind'] == 'part']
+
+
+def split_shapes(code):
+    import split_packs; return split_packs.shapes(code)
+_exam = None
+def exam_shapes():
+    """Every block of the bug exam that the old lessons have not shown already; the other batches must not show it. So this program runs before them."""
+    global _exam; import split_packs
+    if _exam is None: _exam = set().union(*(split_shapes(json.loads(l)['sound']) for l in (ROOT / 'exam/wounds.jsonl').read_text(encoding='utf-8').splitlines())) - split_packs.taught('training')
+    return _exam
 
 
 BLOCK = re.compile(r'create_\w+[^{}\n]*\n?\s*\{[^{}]*\}')
@@ -293,33 +301,37 @@ def shapes(code): return {squeeze(b) for b in BLOCK.findall(code)}
 
 def build():
     teach, hold, papers = sets(); tasks = paper(hold); twins = [{x for x in shapes(t['sound']) if len(x) > 60} for t in tasks]          # the same code under another name may not teach
-    rng = random.Random(1000)
+    rng = random.Random(1000); import split_packs; papers_own = set().union(*twins); family = split_packs.halls()[3]
     with ProcessPoolExecutor(4) as pool: got = [(n, *x) for n, xs in pool.map(harvest, teach, chunksize=4) for x in xs]
     exam_blocks = set().union(*papers) | {s for _, t in hold for s in shapes(tidy(t)) if len(s) > 150}          # long blocks that an exam map holds too
     rng.shuffle(got); got.sort(key=lambda g: not g[2]); seen = set(); used = collections.Counter(); kinds = collections.Counter(); out = []; forms = collections.Counter()
     for name, code, all_of_it, ws in got:
         mine = shapes(code)
         if len(out) == WANTED: break
-        if used[name] >= 8 or len(mine & exam_blocks) * 4 > len(mine) or len(mine & seen) * 2 > len(mine) or any(len(mine & t) > max(1, len(t) // 3) for t in twins): continue
+        if used[family[name]] >= 6 or len(mine & exam_blocks) * 4 > len(mine) or len(mine & seen) * 2 > len(mine) or mine & papers_own: continue
         rare = sorted(ws, key=lambda w: (kinds[w.kind], rng.random())); k = len(out) % 20
         if all_of_it: picked = apart(rare, rng, rng.randint(1, 3)); form = 'whole map'; q, a = whole(code, picked, rng)
         elif k in (3, 12): picked = []; form = 'sound'; q, a = f'{rng.choice(ASKWELL)}\n\n{fence(code)}', well(code, rng)
         elif k in (1, 6, 10, 15, 18) and len(picked := apart(rare, rng, rng.randint(2, 4))) > 1: form = 'several'; q, a = many(code, picked, rng)
         else:
             short = k in (8, 14); picked = [next((w for w in rare if w.bad and w.good != w.bad), rare[0]) if short else rare[0]]; short = short and bool(picked[0].bad); form = 'two lines' if short else 'one'; q, a = one(code, picked[0], rng, short)
-        seen |= mine; used[name] += 1; kinds.update(w.kind for w in picked); forms[form] += 1; out.append((q, a, form, [w.kind for w in picked], name, code, picked))
+        seen |= mine; used[family[name]] += 1; kinds.update(w.kind for w in picked); forms[form] += 1; out.append((q, a, form, [w.kind for w in picked], name, code, picked))
     return out, tasks, kinds, forms
 
 
 def paper(hold):
     """The exam: one broken piece from each of 24 exam maps, as many kinds as there are"""
+    import split_packs; shown = split_packs.taught('training')
     with ProcessPoolExecutor(4) as pool: got = [(n, *x) for n, xs in pool.map(harvest, hold) for x in xs]
     rng = random.Random(24); rng.shuffle(got); out, kinds, names = [], collections.Counter(), set()
     for name, code, _, ws in got:
-        if name in names or len(code) > 3000 or len(out) == 24: continue
+        blocks = split_packs.shapes(code)
+        if name in names or len(code) > 3000 or len(out) == 24 or not blocks or len(blocks & shown) * 4 > len(blocks): continue
         names.add(name); i = len(out) + 1
         if i % 8 == 0: out.append({'id': f'W{i}', 'question': f'{ASKWELL[i // 8]}\n\n{fence(code)}', 'kind': 'sound', 'good': '', 'sound': code, 'map': name}); continue
-        w = min((w for w in ws if w.kind != 'space in rnd'), key=lambda w: (kinds[w.kind], rng.random())); kinds[w.kind] += 1; bad, _ = hurt(code, [w])
+        fair = [w for w in ws if w.kind != 'space in rnd' and squeeze(piece(code, w)) not in squeeze(hurt(code, [w])[0])]          # a sound twin in the same script would count as the cure
+        if not fair: names.discard(name); continue
+        w = min(fair, key=lambda w: (kinds[w.kind], rng.random())); kinds[w.kind] += 1; bad, _ = hurt(code, [w])
         out.append({'id': f'W{i}', 'question': f'{NEUTRAL[i % len(NEUTRAL)]}\n\n{fence(bad)}', 'kind': w.kind, 'good': piece(code, w), 'sound': code, 'map': name})
     return out
 

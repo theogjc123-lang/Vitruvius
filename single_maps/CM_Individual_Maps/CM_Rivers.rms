@@ -1,0 +1,348 @@
+/* Clan Masters: The Final Showdown (CM) Map Pack 41 Maps by HJ. */
+/* Made for new tournament Clan Masters and for community after the event */
+/* www.Aoczone.net */
+
+<PLAYER_SETUP>
+random_placement #define CM_RIVERS
+
+/******************************************************/
+
+/* ****************************************************** */
+
+/* ********* RIVERS ********** */
+/* 21 DEC 99 */
+
+#include_drs random_map.def 54000
+
+<PLAYER_SETUP>
+ai_info_map_type RIVERS 0 0 1
+
+<LAND_GENERATION>
+base_terrain WATER
+start_random
+percent_chance 20
+  #define DESERT_MAP
+percent_chance 20
+  #define ASIAN_MAP
+end_random
+
+create_player_lands
+{
+if DESERT_MAP
+  terrain_type                     DIRT
+elseif ASIAN_MAP
+  terrain_type                     GRASS2
+else
+  terrain_type                     GRASS
+endif
+
+  land_percent                     65
+  base_size                        11
+start_random
+percent_chance 50
+    left_border                    8
+percent_chance 50
+    right_border                   8
+end_random
+
+start_random
+percent_chance 50
+    top_border                     8
+percent_chance 50
+    bottom_border                  8
+end_random
+
+border_fuzziness                   7
+other_zone_avoidance_distance      5
+clumping_factor                    15
+}
+
+/* BONUS ISLAND */
+
+create_land
+{
+if DESERT_MAP
+    terrain_type                     DIRT
+elseif ASIAN_MAP
+    terrain_type                     GRASS2
+else
+    terrain_type                     GRASS
+endif
+
+  land_percent                     1
+  border_fuzziness                 10
+  other_zone_avoidance_distance    7
+  land_id                          20
+  left_border                      5
+  right_border                     5
+  top_border                       5
+  bottom_border                    5
+}
+
+/* NUISANCE ISLAND 1 */
+
+create_land
+{
+if DESERT_MAP
+    terrain_type                     DESERT
+elseif ASIAN_MAP
+    terrain_type                     GRASS2
+else
+    terrain_type                     GRASS
+endif
+
+  land_percent                     1
+  border_fuzziness                 10
+  other_zone_avoidance_distance    7
+  land_id                          25
+  left_border                      5
+  right_border                     5
+  top_border                       5
+  bottom_border                    5
+}
+
+/* NUISANCE ISLAND 2 */
+
+create_land
+{
+if DESERT_MAP
+    terrain_type                     GRASS
+elseif ASIAN_MAP
+    terrain_type                     GRASS3
+else
+    terrain_type                     DIRT
+endif
+
+  land_percent                     1
+  border_fuzziness                 10
+  other_zone_avoidance_distance    7
+  land_id                          25
+  left_border                      5
+  right_border                     5
+  top_border                       5
+  bottom_border                    5
+}
+
+/* ****************************************************** */
+<TERRAIN_GENERATION>
+
+create_terrain MED_WATER
+{
+base_terrain WATER
+number_of_clumps               20
+spacing_to_other_terrain_types 2
+land_percent 15
+}
+
+create_terrain DEEP_WATER
+{
+base_terrain MED_WATER
+number_of_clumps               10
+spacing_to_other_terrain_types 2
+land_percent 5
+}
+if DESERT_MAP
+  create_terrain PALM_DESERT
+{
+  base_terrain                   DIRT
+  spacing_to_other_terrain_types 5
+  land_percent                   9
+  number_of_clumps               10
+  set_avoid_player_start_areas
+  set_scale_by_groups
+}
+elseif ASIAN_MAP
+create_terrain PINE_FOREST
+{
+  base_terrain                   GRASS2
+  spacing_to_other_terrain_types 5
+  land_percent                   9
+  number_of_clumps               10
+  set_avoid_player_start_areas
+  set_scale_by_groups
+}
+else
+create_terrain FOREST
+{
+  base_terrain                   GRASS
+  spacing_to_other_terrain_types 5
+  land_percent                   9
+  number_of_clumps               10
+  set_avoid_player_start_areas
+  set_scale_by_groups
+}
+endif
+
+if DESERT_MAP
+   create_terrain DESERT
+{
+  base_terrain                   DIRT
+  number_of_clumps               8
+  spacing_to_other_terrain_types 0
+  land_percent                   8
+  set_scale_by_size
+}
+elseif ASIAN_MAP
+create_terrain GRASS3
+{
+  base_terrain                   GRASS2
+  number_of_clumps               8
+  spacing_to_other_terrain_types 0
+  land_percent                   6
+  set_scale_by_size
+}
+else
+create_terrain DIRT
+{
+  base_terrain                   GRASS
+  number_of_clumps               8
+  spacing_to_other_terrain_types 0
+  land_percent                   9
+  set_scale_by_size
+}
+endif
+
+if DESERT_MAP
+create_terrain FOREST
+{
+  base_terrain                   GRASS
+  spacing_to_other_terrain_types 3
+  land_percent                   1
+  number_of_clumps               3
+  set_avoid_player_start_areas
+  set_scale_by_groups
+}
+elseif ASIAN_MAP
+create_terrain BAMBOO
+{
+  base_terrain                   GRASS2
+  spacing_to_other_terrain_types 3
+  land_percent                   1
+  number_of_clumps               3
+  set_avoid_player_start_areas
+  set_scale_by_groups
+}
+else
+create_terrain PALM_DESERT
+{
+  base_terrain                   GRASS
+  spacing_to_other_terrain_types 3
+  land_percent                   1
+  number_of_clumps               3
+  set_avoid_player_start_areas
+  set_scale_by_groups
+}
+endif
+
+if DESERT_MAP
+   create_terrain DIRT3
+{
+  base_terrain                   DIRT
+  number_of_clumps               24
+  spacing_to_other_terrain_types 0
+  land_percent                   2
+  set_scale_by_size
+}
+elseif ASIAN_MAP
+create_terrain DIRT3
+{
+  base_terrain                   GRASS2
+  number_of_clumps               24
+  spacing_to_other_terrain_types 0
+  land_percent                   2
+  set_scale_by_size
+}
+else
+create_terrain GRASS3
+{
+  base_terrain                   GRASS
+  number_of_clumps               24
+  spacing_to_other_terrain_types 0
+  land_percent                   2
+  set_scale_by_size
+}
+endif
+
+if DESERT_MAP
+   create_terrain GRASS3
+{
+  base_terrain                   DIRT
+  number_of_clumps               30
+  spacing_to_other_terrain_types 0
+  land_percent                   2
+  set_scale_by_size
+}
+elseif ASIAN_MAP
+create_terrain GRASS
+{
+  base_terrain                   GRASS2
+  number_of_clumps               30
+  spacing_to_other_terrain_types 0
+  land_percent                   2
+  set_scale_by_size
+}
+else
+create_terrain DIRT3
+{
+  base_terrain                   GRASS
+  number_of_clumps               30
+  spacing_to_other_terrain_types 0
+  land_percent                   2
+  set_scale_by_size
+}
+endif
+ /* endif maps */
+
+/* ****************************************************** */
+
+<OBJECTS_GENERATION>
+start_random
+percent_chance 34 #define AVIAN_SQUAD_ONE
+percent_chance 33 #define AVIAN_SQUAD_TWO
+percent_chance 33 #define AVIAN_SQUAD_THREE
+end_random
+
+if AVIAN_SQUAD_ONE
+create_object HAWK
+{
+start_random
+percent_chance 50
+   number_of_objects 4
+percent_chance 50
+   number_of_objects 6
+end_random
+
+}
+create_object MACAW
+{
+start_random
+percent_chance 50
+   number_of_objects 4
+percent_chance 50
+   number_of_objects 6
+end_random
+
+}
+elseif AVIAN_SQUAD_TWO
+create_object HAWK
+{
+start_random
+percent_chance 50
+   number_of_objects 4
+percent_chance 50
+   number_of_objects 6
+end_random
+
+}
+elseif AVIAN_SQUAD_THREE
+create_object MACAW
+{
+start_random
+percent_chance 50
+   number_of_objects 4
+percent_chance 50
+   number_of_objects 6
+end_random
+
+}
+endif

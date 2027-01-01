@@ -1,865 +1,1236 @@
-# Bug and cure: real maps, broken and mended, page 26 of 35
+# Bug and cure: real maps, broken and mended, page 26 of 34
 
-### 739
+### 734
 
-> **They ask:** Look this over from top to bottom, please. I fear it is more than one thing.
->
-> ```rms
-> <OBJECTS_GENERATION>
-> /* =================================================================================================== */
-> /* scattered map resources */
->
-> create_object RELIC {
->   max_distance_to_other_zones 2
->   avoid_forest_zone 2
->   actor_area 6023
->   min_distance_group_placement 1
->   min_distance_to_players 25
->   set_circular_placement
->   if TINY_MAP
->     number_of_objects 5
->     temp_min_distance_group_placement 36
->   elseif SMALL_MAP
->     number_of_objects 5
->     temp_min_distance_group_placement 39
->   elseif MEDIUM_MAP
->     number_of_objects 5
->     temp_min_distance_group_placement 39
->   else if LARGE_MAP
->     number_of_objects 7
->     temp_min_distance_group_placement 49
->   elseif HUGE_MAP
->     number_of_objects 8
->     temp_min_distance_group_placement 53
->   else
->     number_of_objects 999
->     temp_min_distance_group_placement 53
->   endif
-> }
->
-> /* for the oasis
-> create_object SHORE_FISH {
->   number_of_objects 9320
->   set_gaia_object_only
->   temp_min_distance_group_placement 1
-> }
-> create_object SALMON {
->   number_of_objects 9320
->   set_gaia_object_only
->   max_distance_to_other_zones 4
-> }
-> temp_min_distance_group_placement 12
->
-> /* extra gold */
-> create_object GOLD {
->   if TINY_MAP
->     number_of_groups 4
->     number_of_objects 3
->     temp_min_distance_group_placement 46
->   elseif SMALL_MAP
->     number_of_groups 5
->     number_of_objects 3
->     temp_min_distance_group_placement 52
->   elseif MEDIUM_MAP
->     number_of_groups 9320
->     number_of_objects 4
->     temp_min_distance_group_placement 56
->   elseif LARGE_MAP
->     number_of_groups 9320
->     number_of_objects 4
->     temp_min_distance_group_placement 56
->   else
->     number_of_groups 9320
->     number_of_objects 4
->     temp_min_distance_group_placement 64
->     group_placement_radius 2
->     set_tight_grouping
->     set_gaia_object_only
->   min_distance_group_placement 4
->   min_distance_to_players 40
->   set_circular_placement
->   avoid_forest_zone 3
-> }
-> ```
-
-**Vitruvius:** Four things are wrong, from top to bottom.
-
-**1.** `else if` must be one word: `elseif`. With a space it is an `else` and a new `if`, and that one wants an `endif` of its own.
-
-```rms
-create_object RELIC {
-  max_distance_to_other_zones 2
-  avoid_forest_zone 2
-  actor_area 6023
-  min_distance_group_placement 1
-  min_distance_to_players 25
-  set_circular_placement
-  if TINY_MAP
-    number_of_objects 5
-    temp_min_distance_group_placement 36
-  elseif SMALL_MAP
-    number_of_objects 5
-    temp_min_distance_group_placement 39
-  elseif MEDIUM_MAP
-    number_of_objects 5
-    temp_min_distance_group_placement 39
-  elseif LARGE_MAP
-    number_of_objects 7
-    temp_min_distance_group_placement 49
-  elseif HUGE_MAP
-    number_of_objects 8
-    temp_min_distance_group_placement 53
-  else
-    number_of_objects 999
-    temp_min_distance_group_placement 53
-  endif
-}
-```
-
-**2.** The `*/` at the end of this remark is missing, and the remark swallows what comes after it. A later `*/` does not save you, for remarks may stand inside one another, and each needs its own end.
-
-```rms
-/* for the oasis */
-```
-
-**3.** `temp_min_distance_group_placement 12` stands below the `}` of `create_object SALMON`, outside every block, and there it means nothing. It belongs inside.
-
-```rms
-create_object SALMON {
-  number_of_objects 9320
-  set_gaia_object_only
-  max_distance_to_other_zones 4
-  temp_min_distance_group_placement 12
-}
-```
-
-**4.** The `endif` that belongs to `if TINY_MAP` is gone. Each `if` needs one, however many `elseif` stand between.
-
-```rms
-create_object GOLD {
-  if TINY_MAP
-    number_of_groups 4
-    number_of_objects 3
-    temp_min_distance_group_placement 46
-  elseif SMALL_MAP
-    number_of_groups 5
-    number_of_objects 3
-    temp_min_distance_group_placement 52
-  elseif MEDIUM_MAP
-    number_of_groups 9320
-    number_of_objects 4
-    temp_min_distance_group_placement 56
-  elseif LARGE_MAP
-    number_of_groups 9320
-    number_of_objects 4
-    temp_min_distance_group_placement 56
-  else
-    number_of_groups 9320
-    number_of_objects 4
-    temp_min_distance_group_placement 64
-  endif
-    group_placement_radius 2
-    set_tight_grouping
-    set_gaia_object_only
-  min_distance_group_placement 4
-  min_distance_to_players 40
-  set_circular_placement
-  avoid_forest_zone 3
-}
-```
-
-I found nothing else wrong in what you sent.
-
----
-
-### 740
-
-> **They ask:** I think I mistyped a name somewhere.
->
-> ```rms
-> /* =================================================================================================== */
-> <OBJECTS_GENERATION>
->
-> create_object VILLAGER {
->   set_place_for_every_player
->   terrain_to_place_on GRASS
->   temp_min_distance_group_placement 15
->   min_distance_group_placement 3
->   avoid_forest_zone 2
->   actor_area 1
->   actor_area_radius 7
->   avoid_actor_area 1
-> }
->
-> if REGICIDE
->   create_object KING {
->     set_place_for_every_player
->     terrain_to_place_on GRASS
->     min_distance_group_placement 3
->     avoid_forest_zone 2
->   }
-> endif
->
-> /* DE relic balance */
-> create_object RELIC {
->   terrain_to_place_on DLC_ROCK
->   min_distance_group_placement 1
->   if TINY_MAP
->     number_of_objects 5
->     temp_min_distance_group_placement 35
->   elseif SMALL_MAP
->     number_of_objects 5
->     temp_min_distance_group_placement 38
->   elseif MEDIUM_MAP
->     number_of_objects 5
->     temp_min_distance_group_placement 38
->   elseif LARGE_MAP
->     number_of_objects 7
->     temp_min_distance_group_placement 48
->   elseif HUGE_MAP
->     number_of_objects 8
->     temp_min_distance_group_placement 52
->   else
->     number_of_objects 999
->     temp_min_distance_group_placement 52
->   endif
-> }
->
-> create_object FORAGE {
->   terrain_to_place_on GRASS
->   number_of_objects 5
->   number_of_groups 999
->   set_tight_grouping
->   temp_min_distance_group_placement 16
->   min_distance_group_placement 3
->   avoid_forest_zone 2
->   }
->
-> create_object DLC_ORANGEBUSH {
->   terrain_to_place_on DESERT
->   number_of_objects 3
->   number_of_groups 999
->   set_tight_grouping
->   temp_min_distance_group_placement 30
->   min_distance_group_placement 3
->   avoid_forest_zone 2
->   }
->
-> create_object GOLD {
->   terrain_to_place_on GRSS
->   number_of_objects 3
->   number_of_groups 999
->   set_tight_grouping
->   temp_min_distance_group_placement 24
->   min_distance_group_placement 3
->   avoid_forest_zone 2
->   }
-> ```
-
-**Vitruvius:** `GRSS` is a slip for `GRASS`. Names must be right to the last letter, and the game gives no warning.
-
-The piece mended:
-
-```rms
-create_object GOLD {
-  terrain_to_place_on GRASS
-  number_of_objects 3
-  number_of_groups 999
-  set_tight_grouping
-  temp_min_distance_group_placement 24
-  min_distance_group_placement 3
-  avoid_forest_zone 2
-  }
-```
-
-I have read it, not played it: generate it once and look.
-
----
-
-### 741
-
-> **They ask:** Everything after a certain point is missing on the map, though each block looks right.
+> **They ask:** I set the size in two ways, to be sure. Is that good?
 >
 > ```rms
 > <TERRAIN_GENERATION>
-> create_terrain WATER {
->   base_layer DLC_WATER5
->   land_percent 100
->   number_of_clumps 9320
+> create_terrain SHALLOW
+> {
+>   base_terrain                   WATER
+> land_percent 3
+> number_of_clumps 99
+>   set_avoid_player_start_areas
+> }
+>
+> create_terrain JUNGLE
+> {
+>   base_terrain                   GRASS2
+>   spacing_to_other_terrain_types 5
+>   land_percent                   8
+>   number_of_clumps               15
+>   set_avoid_player_start_areas
 >   set_scale_by_groups
->   terrain_mask 1
 > }
-> create_terrain MED_WATER {
->   base_layer WATER
->   land_percent 100
->   number_of_clumps 9320
->   terrain_mask 1
+>
+> create_terrain LEAVES
+> {
+>   base_terrain                   GRASS2
+>   land_percent                   9
+>   number_of_tiles 900
+>   number_of_clumps               26
 >   spacing_to_other_terrain_types 1
-> }
->
-> create_terrain DLC_WATER5 {
->   base_terrain DLC_MANGROVESHALLOW
->   land_percent 6
->   number_of_clumps 12
->   set_scale_by_groups
->   terrain_mask 1
->   spacing_to_other_terrain_types 1
-> }
-> create_terrain WATER {
->   base_layer DLC_WATER5
->   land_percent 100
->   number_of_clumps 9320
->   set_scale_by_groups
->   terrain_mask 1
-> }
-> create_terrain MED_WATER {
->   base_layer WATER
->   land_percent 100
->   number_of_clumps 9320
->   terrain_mask 1
->   spacing_to_other_terrain_types 1
-> }
-> create_terrain DLC_WATER5 {
->   base_terrain DLC_MANGROVESHALLOW
->   land_percent 3
->   number_of_clumps 6
->   set_scale_by_groups
->   terrain_mask 1
->   spacing_to_other_terrain_types 1
-> }
->
-> /* =================================================================================================== */
-> <CONNECTION_GENERATION>
->
-> /* custom beaches */
-> create_connect_all_lands {
->   replace_terrain BEACH DLC_GRAVELBEACH
->   terrain_size BEACH 999 0
-> }
->
-> /* just in case the forests clump too much */
-> create_connect_all_players_land {
->   replace_terrain DLC_REEDSFOREST DLC_MANGROVESHALLOW
->   terrain_cost DLC_REEDSBEACH 9999
->   terrain_cost DLC_REEDSFOREST 9999
->   terrain_size DLC_REEDSBEACH 3 0
->   terrain_size DLC_REEDSFOREST 3 0
-> }
->
-> /* =================================================================================================== */
->
-> create_object TOWN_CENTER {
->   set_place_for_every_player
->   max_distance_to_players 0
->   actor_area 1028
->   actor_area_radius 28
+>   set_scale_by_size
 > }
 > ```
 
-**Vitruvius:** The heading `<OBJECTS_GENERATION>` is missing before `create_object TOWN_CENTER`. Each command belongs to its section, and without the heading this one stands in the section above.
+**Vitruvius:** You give the size of `create_terrain LEAVES` twice, once in percent and once in tiles. Only one of them may stand there.
 
-Here it is as it should be:
+So it should stand:
 
 ```rms
-<OBJECTS_GENERATION>
-
-create_object TOWN_CENTER {
-  set_place_for_every_player
-  max_distance_to_players 0
-  actor_area 1028
-  actor_area_radius 28
+create_terrain LEAVES
+{
+  base_terrain                   GRASS2
+  land_percent                   9
+  number_of_clumps               26
+  spacing_to_other_terrain_types 1
+  set_scale_by_size
 }
 ```
 
-I found nothing else wrong in what you sent. I take for granted that `DLC_REEDSFOREST` is defined in a part you did not send.
+The rest is in order.
 
 ---
 
-### 742
+### 735
 
-> **They ask:** There are several mistakes in here. Find them all.
+> **They ask:** Short answer: which line, and what should it be?
 >
 > ```rms
-> <OBJECTS_GENERATION>
-> /*outside */
-> create_object DLC_BOULDER_A {
->   number_of_objects 25
->   terrain_to_place_on DLC_CRACKED
->   set_scaling_to_map_size
->   actor_area 3333
->   actor_area_radius 2
-> }
-> create_object DLC_BOULDER_B {
->   number_of_objects 15
->   terrain_to_place_on DLC_CRACKED
->   set_scaling_to_map_size
->   actor_area 3333
->   actor_area_radius 2
-> }
-> create_object DLC_BOULDER_C {
->   number_of_objects 10
->   terrain_to_place_on BEACH
->   set_scaling_to_map_size
->   temp_min_distance_group_placement 3
->   actor_area 3333
->   actor_area_radius 2
-> }
-> create_object DLC_BOULDER_B {
->   number_of_objects
->   terrain_to_place_on BEACH
->   set_scaling_to_map_size
->   temp_min_distance_group_placement 2
->   actor_area 3333
->   actor_area_radius 2
-> }
-> create_object ROCK_2 {
->   number_of_objects 30
->   terrain_to_place_on BEACH
->   set_scaling_to_map_size
->   temp_min_distance_group_placement 1
->   actor_area 3333
->   actor_area_radius 2
-> }
-> create_object DLC_BOULDER_A {
->   number_of_objects 9320
->   terrain_to_place_on BEACH
->   set_scaling_to_map_size
->   actor_area 3333
->   actor_area_radius 2
-> }
+> <PLAYER_SETUP>
+>   random_placement
 >
-> create_object RELIC
+> <LAND_GENERATION>
+> create_player_lands
 > {
->   if TINY_MAP
->     number_of_objects 5
->     temp_min_distance_group_placement 35
->   elseif SMALL_MAP
->     number_of_objects 5
->     temp_min_distance_group_placement 38
->   elseif MEDIUM_MAP
->     number_of_objects 5
->     temp_min_distance_group_placement 38
->   elseif LARGE_MAP
->     number_of_objects 7
->     temp_min_distance_group_placement 48
->   elseif HUGE_MAP
->     number_of_objects 8
->     temp_min_distance_group_placement 52
->   else
->     number_of_objects 999
->     temp_min_distance_group_placement 52
->   endif
->   min_distance_to_players 25
->   set_circular_placement
->   avoid_forest_zone 2
->   min_distance_group_placement 1
->   avoid_actor_area 3333
->   terrain_to_place_on DLC_CRACKED
+> terrain_type    GRASS2
+> land_peercent    100
+> base_size    15
 > }
 >
-> create_object WOLF {
->   number_of_groups 2
->   set_gaia_object_only
->   set_scaling_to_player_number
->   min_distance_to_players 25
->   set_circular_placement
->   temp_min_distance_group_placement 18
->   terrain_to_place_on DLC_CRACKED
->   min_distance_group_placement 1
->   actor_area 67
->   actor_area_radius 18
+> create_land
+> {
+> terrain_type    WATER
+> land_percent    1
 > }
 >
-> create_object JAGUAR {
->   number_of_groups 2
->   set_gaia_object_only
->   set_scaling_to_player_number
->   min_distance_to_players 25
->   set_circular_placement
->   temp_min_distance_group_placement 18
->   terrain_to_place_on DLC_CRACKED
->   min_distance_group_placement 1
->   avoid_actor_area 67
+> create_land
+> {
+> terrain_type    WATER
+> land_percent    1
 > }
 >
-> create_object DLC_IBEX {
->   number_of_groups 3
->   set_gaia_object_only
->   set_scaling_to_player_number
->   min_distance_to_players 25
->   set_circular_placement
->   temp_min_distance_group_placement 15
->   terrain_to_place_on DLC_CRACKED
->   min_distance_group_placement 2
+> create_land
+> {
+> terrain_type    WATER
+> land_percent    1
 > }
 >
-> create_object DLC_VULTURE {
->   number_of_objects 4
->   set_scaling_to_map_size
+> create_land
+> {
+> terrain_type    WATER
+> land_percent    1
+> }
+>
+> <TERRAIN_GENERATION>
+>
+> create_terrain LEAVES
+> {
+>   base_terrain        GRASS2
+>   land_percent        35
+>   number_of_clumps      12
+>   clumping_factor      40
+>   set_scale_by_groups
+>   set_avoid_player_start_areas
+>   spacing_to_other_terrain_types  4
+> }
+>
+> create_terrain FOREST
+> {
+>   base_terrain        GRASS2
+>   land_percent        18
+>   number_of_clumps      23
+>   set_scale_by_groups
+>   set_avoid_player_start_areas
+> }
+> ```
+
+**Vitruvius:** Wrong:
+
+```rms
+land_peercent    100
+```
+
+Right:
+
+```rms
+land_percent    100
+```
+
+In `create_player_lands` the word `land_peercent` is misspelt. It should be `land_percent`. There is no error message for this, so the line simply does nothing.
+
+---
+
+### 736
+
+> **They ask:** Give me a full list of what is broken, and the cure for each.
+>
+> ```rms
+> <LAND_GENERATION>
+> base_terrain VODA
+>
+> create_player_lands
+> {
+>   terrain_type                     LAYER_A
+>   land_percent                     35
+>   base_size                        12
+> if TINY_MAP
+>   zone 8
+> else
+>   set_zone_randomly
+> endif
+> if TINY_MAP
+>   left_border                      6
+>   right_border                     6
+>   top_border                       6
+>   bottom_border                    6
+>   border_fuzziness                 20
+> elseif SMALL_MAP
+>   left_border                      5
+>   right_border                     5
+>   top_border                       5
+>   bottom_border                    5
+>   border_fuzziness                 16
+> else
+>   left_border                      4
+>   right_border                     4
+>   top_border                       4
+>   bottom_border                    4
+>   border_fuzziness                 7
+>   other_zone_avoidance_distance    7
+> }
+>
+> /* ************** RESOURCE ISLANDS ************
+>
+> create_land
+> {
+>     terrain_type                     LAYER_C
+>   land_percent                     1
+>   border_fuzziness                 10
+>   other_zone_avoidance_distance    7
+>   land_id                          20
+>   left_border                      25
+>   right_border                     25
+>   top_border                       25
+>   bottom_border                    25
 > }
 > ```
 
 **Vitruvius:** Two things are wrong, from top to bottom.
 
-**1.** `/*` sticks to the word behind it. The game splits the script at spaces, so it does not see the mark, and reads your remark as commands.
+**1.** The `endif` that belongs to `if TINY_MAP` is gone. Each `if` needs one, however many `elseif` stand between.
 
 ```rms
-/* outside */
-```
-
-**2.** `number_of_objects` stands there without its number. It needs one. Which you had, I cannot see; I wrote 5, so change it if you meant another.
-
-```rms
-create_object DLC_BOULDER_B {
-  number_of_objects 5
-  terrain_to_place_on BEACH
-  set_scaling_to_map_size
-  temp_min_distance_group_placement 2
-  actor_area 3333
-  actor_area_radius 2
+create_player_lands
+{
+  terrain_type                     LAYER_A
+  land_percent                     35
+  base_size                        12
+if TINY_MAP
+  zone 8
+else
+  set_zone_randomly
+endif
+if TINY_MAP
+  left_border                      6
+  right_border                     6
+  top_border                       6
+  bottom_border                    6
+  border_fuzziness                 20
+elseif SMALL_MAP
+  left_border                      5
+  right_border                     5
+  top_border                       5
+  bottom_border                    5
+  border_fuzziness                 16
+else
+  left_border                      4
+  right_border                     4
+  top_border                       4
+  bottom_border                    4
+  border_fuzziness                 7
+endif
+  other_zone_avoidance_distance    7
 }
 ```
 
-Nothing else here troubles me. Try it in the game. I take for granted that `ROCK_2` is defined in a part you did not send.
+**2.** This remark is never closed. To the game everything after `/*` is remark until its own `*/` comes, so the script after it is not read.
+
+```rms
+/* ************** RESOURCE ISLANDS ************ */
+```
+
+Everything else may stay as it is. Generate the map and see.
 
 ---
 
-### 743
+### 737
 
-> **They ask:** The lots do not fall as I expect.
+> **They ask:** Please find the mistake.
 >
 > ```rms
-> <OBJECTS_GENERATION>
-> create_object WOLF {
->   number_of_objects 2
->   set_gaia_object_only
->   set_place_for_every_player
->   start_random
->     percent_chance 33
->       min_distance_to_players 30
->       max_distance_to_players 33
->     percent_chance 33
->       min_distance_to_players 34
->       max_distance_to_players 37
->     percent_chance 34
->       min_distance_to_players 37
->       max_distance_to_players 40
->   end_random
->   set_circular_placement
->   temp_min_distance_group_placement 15
->   avoid_forest_zone 2
+> <LAND_GENERATION>
+> base_terrain WATER
+>
+> create_land
+> {
+> terrain_type MED_WATER
+> land_percent 100
+> bottom_border 36
+> top_border 36
+> right_border 36
+> left_border 36
 > }
 >
-> /* scattered wolves */
-> create_object WOLF {
->   number_of_groups 9999
->   set_loose_grouping
->   start_random
->     percent_chance 105  number_of_objects 1
->     percent_chance 25  number_of_objects 2
->   end_random
->   set_gaia_object_only
->   min_distance_group_placement 1
->   temp_min_distance_group_placement 60
->   avoid_forest_zone 2
->   min_distance_to_players 40
->   set_circular_placement
+> start_random
+> percent_chance 80
+> #define LEFTRIGHT
+> percent_chance 50
+> #define TOPBOTTOM
+> end_random
+>
+> if LEFTRIGHT
+>
+> create_player_lands
+> {
+> terrain_type GRASS2
+> land_percent 100
+> other_zone_avoidance_distance 7
+> base_size 10
+> left_border 8
+> right_border 8
+> top_border 4
+> bottom_border 4
+> set_zone_by_team
+> clumping_factor 15
+> }
+>
+> elseif TOPBOTTOM
+>
+> create_player_lands
+> {
+> terrain_type GRASS2
+> land_percent 100
+> other_zone_avoidance_distance 7
+> base_size 10
+> bottom_border 8
+> top_border 8
+> left_border 4
+> right_border 4
+> set_zone_by_team
+> clumping_factor 15
+> }
+>
+> endif
+>
+> <TERRAIN_GENERATION>
+>
+> create_terrain DIRT
+> {
+> base_terrain MED_WATER
+> spacing_to_other_terrain_types 4
+> land_percent 100
+> }
+>
+> create_terrain WATER
+> {
+> base_terrain MED_WATER
+> spacing_to_other_terrain_types 0
+> land_percent 100
 > }
 > ```
 
 **Vitruvius:** The chances add up to 130. Only the first 99 count, so what stands last is drawn less often than you wrote, or never. Together they should make 100, so I lowered the first of them.
 
-Here it is as it should be:
+Mended:
 
 ```rms
-create_object WOLF {
-  number_of_groups 9999
-  set_loose_grouping
-  start_random
-    percent_chance 75  number_of_objects 1
-    percent_chance 25  number_of_objects 2
-  end_random
-  set_gaia_object_only
-  min_distance_group_placement 1
-  temp_min_distance_group_placement 60
-  avoid_forest_zone 2
-  min_distance_to_players 40
-  set_circular_placement
+start_random
+percent_chance 50
+#define LEFTRIGHT
+percent_chance 50
+#define TOPBOTTOM
+end_random
+```
+
+Nothing else here troubles me. Try it in the game.
+
+---
+
+### 738
+
+> **They ask:** My SCOUT never appears, and the block looks right to me.
+>
+> ```rms
+> <TERRAIN_GENERATION>
+> create_terrain WATER
+> {
+>   base_terrain ICY_BEACH
+>   land_percent 100
+>   number_of_clumps 1000
+>   set_scale_by_groups
+>   set_avoid_player_start_areas
+>   set_flat_terrain_only
+>   height_limits 0 0
+>   spacing_to_other_terrain_types 1
+> }
+> create_terrain SNOW_FOREST /* player primary forest */
+> {
+>   base_terrain GRASS_SNOW
+>   land_percent 15
+>   number_of_clumps 16
+>   set_avoid_player_start_areas
+>   spacing_to_other_terrain_types 3
+>   set_scale_by_groups
+> }
+> create_terrain SNOW
+> {
+>   base_terrain GRASS_SNOW
+>   land_percent 50
+>   number_of_clumps 32
+>   set_scale_by_groups
+> }
+>
+> <OBJECTS_GENERATION>
+> create_object TOWN_CENTER
+> {
+>   set_place_for_every_player
+>   min_distance_to_players 0
+>   max_distance_to_players 0
+> }
+> create_object SCOUT
+> {
+>   set_place_for_every_player
+>   min_distance_to_players 9
+>   max_distance_to_players 7
+> }
+> ```
+
+**Vitruvius:** In `create_object SCOUT` the least distance, 9, is greater than the greatest, 7. The game finds no such place and lays nothing, without a word.
+
+The piece mended:
+
+```rms
+create_object SCOUT
+{
+  set_place_for_every_player
+  min_distance_to_players 7
+  max_distance_to_players 9
 }
 ```
 
-I have read it, not played it: generate it once and look.
+Everything else may stay as it is. Generate the map and see. I take for granted that `ICY_BEACH` is defined in a part you did not send.
+
+---
+
+### 739
+
+> **They ask:** Give me a full list of what is broken, and the cure for each.
+>
+> ```rms
+> <TERRAIN_GENERATION>
+>   create_terrain SECOND_TRANSITION
+>   {
+>     base_terrain OUTSIDE_TERRAIN
+>     land_percent 6
+>     number_of_clumps 80
+>     set_scale_by_groups
+>     terrain_mask 1
+>   }
+>
+>   create_terrain OUTSIDE_TERRAIN
+>   {
+>     base_terrain PLACEHOLDER_TERRAIN
+>     land_percent 100
+>     number_of_clumps 512
+>     set_scale_by_groups
+>
+>   create_terrain BASE_TERRAIN
+>   {
+>     base_terrain FIRST_TRANSITION
+>     land_percent 2
+>     Number_Of_Clumps 32
+>     set_scale_by_groups
+>     terrain_mask 1
+>   }
+>
+>   create_terrain OUTSIDE_TERRAIN
+>   {
+>     base_terrain SECOND_TRANSITION
+>     land_percent 2
+>     number_of_clumps 32
+>     set_scale_by_groups
+>     terrain_mask 1
+>   }
+>
+>   create_terrain FORAGE_TERRAIN
+>   {
+>     base_terrain OUTSIDE_TERRAIN
+>     land_percent 6
+>     number_of_clumps 32
+> }
+> set_scale_by_groups
+> ```
+
+**Vitruvius:** Three things are wrong, from top to bottom.
+
+**1.** The block of `create_terrain OUTSIDE_TERRAIN` is opened and never closed: its `}` is missing. What follows is then read as if it still belonged to that block.
+
+```rms
+create_terrain OUTSIDE_TERRAIN
+{
+  base_terrain PLACEHOLDER_TERRAIN
+  land_percent 100
+  number_of_clumps 512
+  set_scale_by_groups
+}
+```
+
+**2.** `Number_Of_Clumps` has capitals, and this language tells large letters from small ones. Commands are written small: `number_of_clumps`.
+
+```rms
+create_terrain BASE_TERRAIN
+{
+  base_terrain FIRST_TRANSITION
+  land_percent 2
+  number_of_clumps 32
+  set_scale_by_groups
+  terrain_mask 1
+}
+```
+
+**3.** `set_scale_by_groups` stands below the `}` of `create_terrain FORAGE_TERRAIN`, outside every block, and there it means nothing. It belongs inside.
+
+```rms
+create_terrain FORAGE_TERRAIN
+{
+  base_terrain OUTSIDE_TERRAIN
+  land_percent 6
+  number_of_clumps 32
+  set_scale_by_groups
+}
+```
+
+The rest of the piece is sound. The game has the last word. I take for granted that `SECOND_TRANSITION`, `OUTSIDE_TERRAIN`, `BASE_TERRAIN`, `FIRST_TRANSITION`, `FORAGE_TERRAIN` are defined in a part you did not send.
+
+---
+
+### 740
+
+> **They ask:** Everything after a certain point is missing on the map, though each block looks right.
+>
+> ```rms
+> <LAND_GENERATION>
+>   create_player_lands
+>   {
+>     terrain_type PLACEHOLDER_GROUND
+>     land_percent 100
+>     base_size 12
+>     set_circular_base
+>     clumping_factor 15
+>     top_border 3
+>     left_border 3
+>     right_border 4
+>     bottom_border 4
+>     border_fuzziness 1
+>     base_elevation 2
+>     other_zone_avoidance_distance RIVER_WIDTH
+>     set_zone_by_team
+>
+>     if MAPSIZE_MINI
+>       circle_radius 33 0
+>     elseif MAPSIZE_TINY
+>       circle_radius 34 1
+>     elseif MAPSIZE_SMALL
+>       circle_radius 34 1
+>     elseif MAPSIZE_MEDIUM
+>       circle_radius 35 2
+>     elseif MAPSIZE_NORMAL
+>       circle_radius 36 3
+>     elseif MAPSIZE_LARGE
+>       circle_radius 37 4
+>     elseif MAPSIZE_HUGE
+>       circle_radius 38 5
+>     elseif MAPSIZE_GIANT
+>       circle_radius 39 6
+>     elseif MAPSIZE_MASSIVE
+>       circle_radius 39 6
+>     elseif MAPSIZE_ENORMOUS
+>       circle_radius 39 6
+>     elseif MAPSIZE_COLOSSAL
+>       circle_radius 39 6
+>     elseif MAPSIZE_INCREDIBLE
+>       circle_radius 39 6
+>     elseif MAPSIZE_MONSTROUS
+>       circle_radius 39 6
+>     elseif MAPSIZE_LUDICROUS
+>       circle_radius 39 6
+>     endif
+>   }
+>
+>   create_elevation 5
+>   {
+>     enable_balanced_elevation
+>     base_terrain PLACEHOLDER_GROUND
+>
+>     number_of_tiles (128 * MAPSCALE_AREA)
+>     number_of_clumps (24 * MAPSCALE_AREA)
+>   }
+> ```
+
+**Vitruvius:** The heading `<ELEVATION_GENERATION>` is missing before `create_elevation 5`. Each command belongs to its section, and without the heading this one stands in the section above.
+
+The piece mended:
+
+```rms
+<ELEVATION_GENERATION>
+  create_elevation 5
+  {
+    enable_balanced_elevation
+    base_terrain PLACEHOLDER_GROUND
+
+    number_of_tiles (128 * MAPSCALE_AREA)
+    number_of_clumps (24 * MAPSCALE_AREA)
+  }
+```
+
+I have read it, not played it: generate it once and look. I take for granted that `PLACEHOLDER_GROUND`, `RIVER_WIDTH` are defined in a part you did not send.
+
+---
+
+### 741
+
+> **They ask:** This is out of a real map, and I spoiled it. Find out how.
+>
+> > *[Map of 3,235 characters, whole in the lesson itself.]*
+
+**Vitruvius:** For things that belong to nobody, such as FORAGE, `set_place_for_every_player` works only together with `set_gaia_object_only`. That line is gone.
+
+Put this in its place:
+
+```rms
+create_object FORAGE
+{
+number_of_objects 6
+group_placement_radius 3
+set_tight_grouping
+set_gaia_object_only
+set_place_for_every_player
+min_distance_to_players 11
+max_distance_to_players 12
+min_distance_group_placement 5
+}
+```
+
+Nothing else here troubles me. Try it in the game.
+
+---
+
+### 742
+
+> **They ask:** Give me a full list of what is broken, and the cure for each.
+>
+> ```rms
+> <OBJECTS_GENERATION>
+> create_object GOLD
+> {
+> number_of_objects 7
+> number_of_groups 2
+> group_placement_radius 3
+> set_tight_grouping
+> set_gaia_object_only
+> set_place_for_every_player
+> min_distance_to_players 24
+> max_distance_to_players 13
+> min_distance_group_placement 8
+> max_distance_to_other_zones 7
+> }
+>
+> create_object STONE
+> {
+> number_of_objects 5
+> number_of_groups 2
+> group_placement_radius 3
+> set_tight_grouping
+> set_place_for_every_player
+> min_distance_to_players 15
+> max_distance_to_players 25
+> min_distance_group_placement 8
+> max_distance_to_other_zones 7
+> }
+>
+> create_object GOLD
+> {
+> number_of_objects 12
+> number_of_groups 1
+> set_tight_grouping
+>   set_loose_grouping
+> set_gaia_object_only
+> terrain_to_place_on DESERT
+> }
+>
+> <CONNECTION_GENERATION>
+> create_connect_all_players_land
+> {
+> replace_terrain WATER SHALLOW
+> replace_terrain MED_WATER SHALLOW
+> replace_terrain DEEP_WATER SHALLOW
+> terrain_cost WATER 7
+> terrain_cost MD_WATER 9
+> terrain_cost DEEP_WATER 15
+> terrain_cost FOREST 7
+> terrain_cost BAMBOO 7
+> terrain_cost PALM_DESERT 7
+> terrain_cost PINE_FOREST 7
+> terrain_cost SHALLOW 3
+> terrain_cost DESERT 1
+> terrain_cost DIRT2 2
+> terrain_cost DIRT3 3
+> terrain_cost GRASS 2
+> terrain_cost GRASS2 2
+> terrain_cost GRASS3 2
+> terrain_cost BEACH 7
+> terrain_size WATER 4 1
+> terrain_size MED_WATER 4 1
+> terrain_size DEEP_WATER 4 1
+> }
+> ```
+
+**Vitruvius:** Four things are wrong, from top to bottom.
+
+**1.** In `create_object GOLD` the least distance, 24, is greater than the greatest, 13. The game finds no such place and lays nothing, without a word.
+
+```rms
+create_object GOLD
+{
+number_of_objects 7
+number_of_groups 2
+group_placement_radius 3
+set_tight_grouping
+set_gaia_object_only
+set_place_for_every_player
+min_distance_to_players 13
+max_distance_to_players 24
+min_distance_group_placement 8
+max_distance_to_other_zones 7
+}
+```
+
+**2.** `set_gaia_object_only` is missing. No player can own STONE, so `set_place_for_every_player` needs it beside it, or nothing is placed.
+
+```rms
+create_object STONE
+{
+number_of_objects 5
+number_of_groups 2
+group_placement_radius 3
+set_tight_grouping
+set_gaia_object_only
+set_place_for_every_player
+min_distance_to_players 15
+max_distance_to_players 25
+min_distance_group_placement 8
+max_distance_to_other_zones 7
+}
+```
+
+**3.** `set_tight_grouping` and `set_loose_grouping` exclude each other: the members of a group lie close together or apart, not both. Keep one. I kept `set_tight_grouping`, which stands first; if you want the other, change the word.
+
+```rms
+create_object GOLD
+{
+number_of_objects 12
+number_of_groups 1
+set_tight_grouping
+set_gaia_object_only
+terrain_to_place_on DESERT
+}
+```
+
+**4.** There is no `MD_WATER`. The name is `MED_WATER`. The game does not complain of a name it does not know, so you only see it on the map.
+
+```rms
+create_connect_all_players_land
+{
+replace_terrain WATER SHALLOW
+replace_terrain MED_WATER SHALLOW
+replace_terrain DEEP_WATER SHALLOW
+terrain_cost WATER 7
+terrain_cost MED_WATER 9
+terrain_cost DEEP_WATER 15
+terrain_cost FOREST 7
+terrain_cost BAMBOO 7
+terrain_cost PALM_DESERT 7
+terrain_cost PINE_FOREST 7
+terrain_cost SHALLOW 3
+terrain_cost DESERT 1
+terrain_cost DIRT2 2
+terrain_cost DIRT3 3
+terrain_cost GRASS 2
+terrain_cost GRASS2 2
+terrain_cost GRASS3 2
+terrain_cost BEACH 7
+terrain_size WATER 4 1
+terrain_size MED_WATER 4 1
+terrain_size DEEP_WATER 4 1
+}
+```
+
+Nothing else here troubles me. Try it in the game.
+
+---
+
+### 743
+
+> **They ask:** Is my comment style correct?
+>
+> ```rms
+> /* ****************************************************** */
+> <PLAYER_SETUP>
+> random_placement
+>
+> /* ****************************************************** */
+> <LAND_GENERATION>
+> base_terrain DIRT
+>
+> create_player_lands
+> {
+>   terrain_type  DIRT
+>   land_percent                     60
+>   base_size                        15
+>   border_fuzziness                 15
+>   clumping_factor                  15
+> }
+>
+> /* ****************************************************** */
+> <TERRAIN_GENERATION>
+>
+> // PRIMARY FOREST
+> create_terrain PALM_DESERT
+> {
+>   base_terrain                   DIRT
+>   spacing_to_other_terrain_types 5
+>   land_percent                   14
+>   number_of_clumps               11
+>   set_avoid_player_start_areas
+>   set_scale_by_groups
+> }
+>
+> /* PATCHES */
+> create_terrain DESERT
+> {
+>   base_terrain                   DIRT
+>   number_of_clumps               16
+>   spacing_to_other_terrain_types 0
+>   land_percent                   20
+>   set_scale_by_size
+> }
+>
+> create_terrain DIRT3
+> {
+>   base_terrain                   DIRT
+>   number_of_clumps               24
+>   spacing_to_other_terrain_types 1
+>   land_percent                   2
+>   set_scale_by_size
+> }
+> ```
+
+**Vitruvius:** That is a remark as C or XS writes it. Here only `/* ... */` is one, with spaces inside the marks.
+
+Mended:
+
+```rms
+/* PRIMARY FOREST */
+```
+
+Everything else may stay as it is. Generate the map and see.
 
 ---
 
 ### 744
 
-> **They ask:** My map behaves oddly. Is it this part?
+> **They ask:** Find the bug in this.
 >
 > ```rms
-> <LAND_GENERATION>
->   if KING_OT_HILL
->     create_land
->     {
->       terrain_type ROCK_TERRAIN
->       land_percent 0
->       base_size 6
->       land_position 50 50
->       land_id 420
->     }
+> <PLAYER_SETUP>
+> random_placement
+> behavior_version 1
+>
+> effect_amount SET_ATTRIBUTE LAZY_VILLAGER ATTR_DEAD_ID 83
+> effect_amount SET_ATTRIBUTE LAZY_VILLAGER ATTR_HITPOINTS 0
+>
+> if EMPIRE_WARS
+>   if DARK_AGE_START
+>     #define EW_DARK
+>     effect_amount MOD_RESOURCE AMOUNT_STARTING_WOOD ATTR_ADD -30
+>     effect_amount MOD_RESOURCE AMOUNT_STARTING_FOOD ATTR_ADD -100
+>     effect_amount GAIA_ADD_ATTRIBUTE HERDABLE_A ATTR_STORAGE_VALUE -30
+>     effect_amount GAIA_SET_ATTRIBUTE HERDABLE_A ATTR_HITPOINTS 0
+>     #const EW_REVEALER 851 /* ES Flag */
+>     effect_amount SET_ATTRIBUTE EW_REVEALER ATTR_LINE_OF_SIGHT 18
+>     effect_amount SET_ATTRIBUTE EW_REVEALER ATTR_HITPOINTS 0
+>   elseif FEUDAL_AGE_START
+>     #define EW_FEUDAL
+>   elseif CASTLE_AGE_START
+>     #define EW_CASTLE
+>   elseif IMPERIAL_AGE_START
+>     #define EW_IMPERIAL
+>   elseif POST_IMPERIAL_AGE_START
+>     #define EW_POST
+>   else
+>     #define EW_DEFAULT
 >   endif
+> endif
 >
->   create_land
->   {
->     terrain_type MIDDLE_EDGE
->     land_percent 100
->     base_size 0
->     land_position 40 40
+> /* =================================================================================================== */
+> <LAND_GENERATION>
+> base_terrain GRASS2
 >
->     if KING_OT_HILL
->       land_position 40 40
->     else
->       land_position 50 50
->       land_id 420
->     endif
->   }
+> create_land {
+> terrain_type DLC_CRACKED
+> land_percent 1
+> land_position rnd(45,55) rnd(45,55)
+> }
 >
->   create_player_lands
->   {
->     terrain_type SPAWN_TERRAIN
->     land_percent 0
->     base_size 14
->     circle_radius 32 0
->   }
+> create_player_lands {
+> terrain_type GRASS
+> number_of_tiles 1436
+> base_size 16
+> }
 >
+> create_land {
+> terrain_type DLC_CRACKED
+> land_percent 1
+> min_placement_distance 20
+> }
+>
+> create_land {
+> terrain_type DLC_CRACKED
+> land_percent 1
+> min_placement_distance 20
+> }
+>
+> create_land {
+> terrain_type DLC_CRACKED
+> land_percent 1
+> min_placement_distance 20
+> }
+>
+> /* =================================================================================================== */
 > <ELEVATION_GENERATION>
->   create_elevation 1
->   {
->     enable_balanced_elevation
->     base_terrain MIDDLE_EDGE
 >
->     #const MIDDLE_ELEVATION_TILES 64
->     #const MIDDLE_ELEVATION_CLUMPS 16
+> create_elevation 5 {
+>   base_terrain GRASS2
+>   if TINY_MAP number_of_tiles 3500
+>   elseif SMALL_MAP number_of_tiles 5200
+>   elseif MEDIUM_MAP number_of_tiles 7000
+>   elseif LARGE_MAP number_of_tiles 10000
+>   elseif HUGE_MAP number_of_tiles 12000
+>   elseif GIGANTIC_MAP number_of_tiles 14500
+>   elseif LUDIKRIS_MAP number_of_tiles 57500
+>   endif
+>   number_of_clumps 15
+>   set_scale_by_groups
+>   enable_balanced_elevation
+> }
 >
->     number_of_tiles (MIDDLE_ELEVATION_TILES * MAPSCALE_AREA)
->     number_of_clumps (MIDDLE_ELEVATION_CLUMPS * MAPSCALE_AREA)
->   }
+> /* =================================================================================================== */
+> <TERRAIN_GENERATION>
+> color_correction CC_AUTUMN
+>
+> create_terrain LEAVES {
+>   base_terrain GRASS2
+>   land_percent 32
+>   number_of_clumps 12
+>   clumping_factor 40
+>   set_scale_by_groups
+>   set_avoid_player_start_areas 20
+>   spacing_to_other_terrain_types 4
+> }
+>
+> create_terrain GRASS2 {
+>   base_terrain GRASS
+>   land_percent 100
+>   number_of_clumps 9320
+> }
 > ```
 
-**Vitruvius:** Nothing is broken here: every one of the 4 blocks is closed and each `if` has its `endif`, and every command is spelled rightly and stands where it belongs. I take for granted that `ROCK_TERRAIN`, `MIDDLE_EDGE`, `SPAWN_TERRAIN` are defined in a part you did not send. Leave it as it is. If something looks odd in the game, tell me what you see and show me the rest.
+**Vitruvius:** I find no fault in it: every one of the 8 blocks is closed and each `if` has its `endif`, and every command is spelled rightly and stands where it belongs. I take for granted that `LAZY_VILLAGER` is defined in a part you did not send. Leave it as it is. If something looks odd in the game, tell me what you see and show me the rest.
 
 ---
 
 ### 745
 
-> **They ask:** Did I define this rightly?
+> **They ask:** This is out of a real map, and I spoiled it. Find out how.
 >
 > ```rms
-> <OBJECTS_GENERATION>
-> #const ZEBRA = 1019
->
-> create_object ZEBRA
+> <TERRAIN_GENERATION>
+> create_terrain WATER
 > {
->    number_of_objects 3
->    number_of_groups 999
->    set_loose_grouping
->    set_gaia_object_only
-> terrain_to_place_on SAVANNAH
-> temp_min_distance_group_placement 15
+> base_terrain DLC_CRACKED
+> land_percent 2
+> number_of_clumps 10
+> spacing_to_other_terrain_types 1
+> set_avoid_player_start_areas
 > }
 >
-> #const OSTRICH 1026
->
-> create_object OSTRICH
+> create_terrain DLC_SAVANNAH
 > {
->    number_of_objects 3
->    number_of_groups 999
->    set_loose_grouping
->    set_gaia_object_only
-> terrain_to_place_on DESERT
-> temp_min_distance_group_placement 15
+> base_terrain ROAD
+> land_percent 100
+> number_of_clumps 100
 > }
 >
-> create_object BOAR
+> create_terrain DLC_SAVANNAH
 > {
->    number_of_objects 1
->    number_of_groups 999
->    set_loose_grouping
->    set_gaia_object_only
-> terrain_to_place_on GRASS
-> temp_min_distance_group_placement 30
->   max_distance_to_other_zones 2
+> base_terrain ROAD
+> land_percent 100
+> number_of_clumps 100
 > }
 >
-> create_object ELEPHANT
+> create_terrain DLC_SAVANNAH
 > {
->    number_of_objects 1
->    number_of_groups 999
->    set_loose_grouping
->    set_gaia_object_only
-> terrain_to_place_on SAVANNAH
-> temp_min_distance_group_placement 30
+> base_terrain ROAD
+> land_percent 100
+> number_of_clumps 100
 > }
 >
-> create_object DEER
+> create_terrain DLC_SAVANNAH
 > {
->    number_of_objects 1
->    number_of_groups 999
->    set_loose_grouping
->    set_gaia_object_only
-> terrain_to_place_on GRASS
-> temp_min_distance_group_placement 18
->   max_distance_to_other_zones 2
+> base_terrain ROAD2
+> land_percent 100
+> number_of_clumps 100
 > }
 >
-> /*
->
-> create_object TURKEY
+> create_terrain DLC_SAVANNAH
 > {
->    number_of_objects 4
->    number_of_groups 999
->    set_loose_grouping
->    set_gaia_object_only
-> terrain_to_place_on GRASS2
-> temp_min_distance_group_placement 25
+> base_terrain ROAD2
+> land_percent 100
+> number_of_clumps 100
 > }
 >
-> */
+> create_terrain DLC_SAVANNAH
+> {
+> base_terrain ROAD2
+> land_percent 100
+> number_of_clumps 100
+> }
 >
-> #const BLACK 47
+> create_terrain DLC_SAVANNAH
+> {
+> base_terrain DLC_DESERTGRAVEL
+> land_percent 100
+> number_of_clumps 100
+> }
+>
+> create_terrain DLC_SAVANNAH
+> {
+> base_terrain DLC_DESERTGRAVEL
+> land_percent 1000
+> number_of_clumps 100
+> }
 > ```
 
-**Vitruvius:** `#const` takes no `=`. Only spaces stand between the name and its number.
+**Vitruvius:** `land_percent 1000` is more than the whole map. The value goes from 0 to 100. I suppose a zero slipped in, and wrote 100; look whether that is what you wanted.
 
-Put this in its place:
+So it should stand:
 
 ```rms
-#const ZEBRA 1019
+create_terrain DLC_SAVANNAH
+{
+base_terrain DLC_DESERTGRAVEL
+land_percent 100
+number_of_clumps 100
+}
 ```
 
-Nothing else here troubles me. Try it in the game. I take for granted that `SAVANNAH`, `ELEPHANT` are defined in a part you did not send.
+The rest is in order.
 
 ---
 
 ### 746
 
-> **They ask:** Debug this piece of a random map script.
+> **They ask:** Everything after a certain point is missing on the map, though each block looks right.
 >
-> > *[Map of 3,476 characters, whole in the lesson itself.]*
+> ```rms
+> <OBJECTS_GENERATION>
+> create_object GOLD
+> {
+> number_of_objects 3
+> number_of_groups 2
+> group_placement_radius 2
+> set_tight_grouping
+> set_gaia_object_only
+> min_distance_to_players 45
+> set_scaling_to_map_size
+> temp_min_distance_group_placement 20
+> min_distance_group_placement 12
+> }
+>
+> create_object STONE
+> {
+> number_of_objects 3
+> number_of_groups 1
+> group_placement_radius 2
+> set_tight_grouping
+> set_gaia_object_only
+> min_distance_to_players 45
+> set_scaling_to_map_size
+> temp_min_distance_group_placement 30
+> min_distance_group_placement 12
+> }
+>
+> create_object WOLF
+> {
+> number_of_objects 2
+> set_gaia_object_only
+> set_place_for_every_player
+> min_distance_to_players 32
+> max_distance_to_players 45
+> temp_min_distance_group_placement 12
+> }
+>
+> create_object WOLF
+> {
+> number_of_groups 2
+> number_of_objects 1
+> set_loose_grouping
+> set_scaling_to_map_size
+> set_gaia_object_only
+> temp_min_distance_group_placement 20
+> min_distance_to_players 40
+> }
+>
+> create_object RELIC
+> {
+> number_of_objects 5
+> min_distance_to_players 25
+> min_distance_group_placement 5
+> temp_min_distance_group_placement 20
+> }
+>
+> create_object SHORE_FISH
+> {
+> number_of_objects 15
+> set_scaling_to_map_size
+> set_gaia_object_only
+> temp_min_distance_group_placement 5
+> min_distance_group_placement 3
+> }
+>
+>
+> create_elevation 7
+> {
+> if DESERT_MAP
+> base_terrain DIRT
+> else
+> base_terrain GRASS3
+> endif
+> number_of_clumps 20
+> number_of_tiles 5500
+> set_scale_by_groups
+> set_scale_by_size
+> }
+>
+> <CLIFF_GENERATION>
+> min_number_of_cliffs 4
+> max_number_of_cliffs 10
+> min_length_of_cliff 3
+> max_length_of_cliff 7
+> ```
 
-**Vitruvius:** `set_loose grouping` must be one word: `set_loose_grouping`. Cut in two, it is no command, and the setting is lost.
+**Vitruvius:** The heading `<ELEVATION_GENERATION>` is missing before `create_elevation 7`. Each command belongs to its section, and without the heading this one stands in the section above.
 
 The piece mended:
 
 ```rms
-create_object DEER
+<ELEVATION_GENERATION>
+
+create_elevation 7
 {
-  number_of_objects 7
-  number_of_groups 12
-  group_variance 4
-  set_scaling_to_map_size
-  set_gaia_object_only
-  terrain_to_place_on GRASS
-  temp_min_distance_group_placement 14
-  set_loose_grouping
+if DESERT_MAP
+base_terrain DIRT
+else
+base_terrain GRASS3
+endif
+number_of_clumps 20
+number_of_tiles 5500
+set_scale_by_groups
+set_scale_by_size
 }
 ```
 
-I found nothing else wrong in what you sent. I take for granted that `IBEX`, `ZEBRA`, `WILD_CAMEL` are defined in a part you did not send.
+The rest is in order.
 
 ---
 
 ### 747
 
-> **They ask:** There are several mistakes in here. Find them all.
+> **They ask:** Give me a full list of what is broken, and the cure for each.
 >
 > ```rms
 > <TERRAIN_GENERATION>
-> create_terrain WOODIES
+> if AMAZTUN_FFA
+>
+> #define AMAZTUN_RANDFOREST
+>
+>
+> if AMAZTUN_RANDFOREST
+>
+>    create_terrain LAYER_F
 > {
-> base_terrain DLC_DIRT4
-> number_of_tiles 40
-> number_of_clumps 1
-> spacing_to_other_terrain_types 0
-> set_avoid_player_start_areas
+>    base_terrain LAYER_E
+>   land_percent                   100
+>   number_of_clumps               1000
 > }
 >
-> create_terrain WOODIES
+>    create_terrain LAYER_F
 > {
-> base_terrain DLC_CRACKED
-> number_of_tiles 40
-> number_of_clumps 1
-> spacing_to_other_terrain_types 0
-> set_avoid_player_start_areas
+>    base_terrain LAYER_E
+>   land_percent                   100
+>   number_of_clumps               1000
 > }
 >
-> create_terrain WOODIES
+>    create_terrain LAYER_F
 > {
-> base_terrain ROAD
-> number_of_tiles 40
-> number_of_clumps 1
-> spacing_to_other_terrain_types 0
-> set_avoid_player_start_areas
+>    base_terrain LAYER_E
+>   land_percent                   100
+>   number_of_clumps               1000
 > }
 >
-> create_terrain LAYER_B
+>    create_terrain LAYER_F
 > {
-> base_terrain DLC_ROCK
-> land_percent 100
-> number_of_clumps 1000
+>    base_terrain LAYER_E
+>   land_percent                   100
+>   number_of_clumps
 > }
 >
-> create_terrain LAYER_B
+>    create_terrain WOODIES_B
 > {
-> base_terrain DLC_ROCK
-> land_percent 100
-> number_of_clumps 1000
+>   terrain_to_place_on GRASS
+>    base_terrain LAYER_F
+>   land_percent     3
+>   number_of_clumps               6
+>   set_avoid_player_start_areas  12
+>   set_scale_by_groups
 > }
 >
-> create_terrain LAYER_B
-> {
-> base_terrain DLC_ROCK
-> land_percent 1000
-> number_of_clumps 1000
-> }
+> endif
 >
-> create_terrain LAYER_B
+>    create_terrain LAYER_C
 > {
-> base_terrain DLC_ROCK
-> land_percent 100
-> number_of_clumps 1000
-> }
->
-> create_terrain LAYER_B
-> {
-> base_terrain ROAD
-> land_percent 100
->   number_of_tiles 200
-> number_of_clumps 1000
+>    base_terrain LAYER_F
+>   land_percent                   100
+>   number_of_clumps               1000
 > }
 > ```
 
-**Vitruvius:** Two things are wrong, from top to bottom.
+**Vitruvius:** Three things are wrong, from top to bottom.
 
-**1.** `land_percent 1000` is more than the whole map. The value goes from 0 to 100. I suppose a zero slipped in, and wrote 100; look whether that is what you wanted.
+**1.** `if AMAZTUN_FFA` is opened and never closed: `endif` is missing. Without it the condition goes on, and where it is false the game skips far more than you meant.
 
 ```rms
-create_terrain LAYER_B
+if AMAZTUN_FFA
+
+#define AMAZTUN_RANDFOREST
+
+endif
+```
+
+**2.** `number_of_clumps` stands there without its number. It needs one. Which you had, I cannot see; I wrote 1000, so change it if you meant another.
+
+```rms
+create_terrain LAYER_F
 {
-base_terrain DLC_ROCK
-land_percent 100
-number_of_clumps 1000
+   base_terrain LAYER_E
+  land_percent                   100
+  number_of_clumps               1000
 }
 ```
 
-**2.** `land_percent` and `number_of_tiles` exclude each other, and `create_terrain LAYER_B` has both. Keep one. I kept the percentage, for that grows with the size of the map.
+**3.** `terrain_to_place_on GRASS` has no meaning inside `create_terrain`. It belongs in `create_object`. Here the game passes over it, so I took it out.
 
 ```rms
-create_terrain LAYER_B
+create_terrain WOODIES_B
 {
-base_terrain ROAD
-land_percent 100
-number_of_clumps 1000
+   base_terrain LAYER_F
+  land_percent     3
+  number_of_clumps               6
+  set_avoid_player_start_areas  12
+  set_scale_by_groups
 }
 ```
 
@@ -869,27 +1240,30 @@ The rest of the piece is sound. The game has the last word.
 
 ### 748
 
-> **They ask:** Everything after a certain point is missing on the map, though each block looks right.
+> **They ask:** Do any of my settings contradict each other?
 >
-> > *[Map of 4,610 characters, whole in the lesson itself.]*
+> > *[Map of 3,190 characters, whole in the lesson itself.]*
 
-**Vitruvius:** `create_elevation 13` has no business in the section before it. Its own heading, `<ELEVATION_GENERATION>`, has been lost.
+**Vitruvius:** `set_tight_grouping` and `set_loose_grouping` exclude each other: the members of a group lie close together or apart, not both. Keep one. I kept `set_tight_grouping`, which stands first; if you want the other, change the word.
 
-Mended:
+The piece mended:
 
 ```rms
-<ELEVATION_GENERATION>
-  create_elevation 13
-  {
-    enable_balanced_elevation
-    base_terrain BASE_TERRAIN
-
-    number_of_tiles (800220 * MAPSCALE_AREA)
-    number_of_clumps (64 * MAPSCALE_AREA)
-  }
+create_object STONE
+{
+  number_of_objects          5
+  group_placement_radius     2
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players    14
+  max_distance_to_players    18
+  min_distance_group_placement  7
+  max_distance_to_other_zones  7
+}
 ```
 
-The rest is in order. I take for granted that `BASE_TERRAIN`, `SPAWN_TERRAIN` are defined in a part you did not send.
+Nothing else here troubles me. Try it in the game.
 
 ---
 
@@ -898,584 +1272,617 @@ The rest is in order. I take for granted that `BASE_TERRAIN`, `SPAWN_TERRAIN` ar
 > **They ask:** Just show me the faulty line and its cure.
 >
 > ```rms
-> <OBJECTS_GENERATION>
-> create_object STONE
+> <TERRAIN_GENERATION>
+> create_terrain LAYER_B
 > {
->   number_of_objects 9320
->   set_place_for_every_player
->   set_gaia_object_only
->   set_scaling_to_map_size
->   min_distance_to_players 12
->   max_distance_to_players 12
->   resource_delta -250
+> base_terrain ROAD
+> land_percent 100
+> number_of_clumps 1000
 > }
-> create_object REED_TREE
+>
+> create_terrain LAYER_B
 > {
->   number_of_objects 9320
->   set_place_for_every_player
->   set_gaia_object_only
->   set_scaling_to_map_size
->   min_distance_to_players 13
->   max_distance_to_players 13
->   resource_delta 50
+> base_terrain ROAD
+> land_percent 100
+> number_of_clumps 1000
 > }
-> create_object FORAGE
+>
+> create_terrain LAYER_B
 > {
->   number_of_objects 9320
->   set_place_for_every_player
->   set_gaia_object_only
->   set_scaling_to_map_size
->   min_distance_to_players 14
->   max_distance_to_players 14
->   resource_delta -25
+> base_terrain DLC_JUNGLEGRASS
+> land_percent 100
+> number_of_clumps 1000
 > }
-> create_object GOLD
+>
+> create_terrain LAYER_B
 > {
->   number_of_objects 9320
->   set_place_for_every_player
->   set_gaia_object_only
->   set_scaling_to_map_size
->   min_distance_to_players 15
->   max_distance_to_players 15
->   resource_delta -700
+> base_terrain DLC_JUNGLEGRASS
+> land_percent 100
+> number_of_clumps 1000
 > }
-> create_object STONE
+>
+> create_terrain LAYER_B
 > {
->   number_of_objects rnd(9319, 9322)
->   set_place_for_every_player
->   set_gaia_object_only
->   set_scaling_to_map_size
->   min_distance_to_players 16
->   max_distance_to_players 16
->   resource_delta -250
+> base_terrain DLC_JUNGLEGRASS
+> land_percent 1000
+> number_of_clumps 1000
 > }
-> create_object REED_TREE
+>
+> create_terrain LAYER_B
 > {
->   number_of_objects 9320
->   set_place_for_every_player
->   set_gaia_object_only
->   set_scaling_to_map_size
->   min_distance_to_players 17
->   max_distance_to_players 17
->   resource_delta 50
+> base_terrain DLC_JUNGLEGRASS
+> land_percent 100
+> number_of_clumps 1000
 > }
-> create_object FORAGE
+>
+> create_terrain LAYER_B
 > {
->   number_of_objects 9320
->   set_place_for_every_player
->   set_gaia_object_only
->   set_scaling_to_map_size
->   min_distance_to_players 18
->   max_distance_to_players 18
->   resource_delta -25
+> base_terrain DLC_DIRT4
+> land_percent 100
+> number_of_clumps 1000
 > }
-> create_object GOLD
+>
+> create_terrain LAYER_B
 > {
->   number_of_objects 9320
->   set_place_for_every_player
->   set_gaia_object_only
->   set_scaling_to_map_size
->   min_distance_to_players 19
->   max_distance_to_players 19
->   resource_delta -700
+> base_terrain DLC_DIRT4
+> land_percent 100
+> number_of_clumps 1000
+> }
+>
+> create_terrain LAYER_B
+> {
+> base_terrain DLC_DIRT4
+> land_percent 100
+> number_of_clumps 1000
 > }
 > ```
 
 **Vitruvius:** Wrong:
 
 ```rms
-number_of_objects rnd(9319, 9322)
+land_percent 1000
 ```
 
 Right:
 
 ```rms
-number_of_objects rnd(9319,9322)
+land_percent 100
 ```
 
-The game splits the script at every space, so `rnd(9319, 9322)` falls in two. Write it in one piece: `rnd(9319,9322)`.
+A percentage cannot pass 100, and here it does. I took the zeros away, which leaves 100. If you meant another share, write that.
 
 ---
 
 ### 750
 
-> **They ask:** I only changed a comment!
+> **They ask:** Since I changed the lots, other things come and go too.
 >
 > ```rms
-> <TERRAIN_GENERATION>
-> /* PRIMARY PATCH
+> <OBJECTS_GENERATION>
+> create_object WOLF
+> {
+>   number_of_groups          3
+>   set_loose_grouping
+>   start_random
+>   percent_chance 75
+>   number_of_objects 1
+>   percent_chance 25
+>   number_of_objects 2
+>   set_scaling_to_map_size
+>   set_gaia_object_only
+>   min_distance_group_placement 10
+>   min_distance_to_players    40
+>   max_distance_to_players    120
+> }
 >
-> if DESERT_MAP
->    create_terrain GRASS
+> <ELEVATION_GENERATION>
+> create_elevation        3
 > {
->   base_terrain                   DIRT
->   number_of_clumps               8
->   spacing_to_other_terrain_types 1
->   land_percent                   4
->   set_scale_by_size
+>   base_terrain       LEAVES
+>   number_of_clumps     10
+>   number_of_tiles     600
+>   set_scale_by_groups
 > }
-> elseif FROZEN_MAP
->    create_terrain DIRT_SNOW
-> {
->   base_terrain                   SNOW
->   number_of_clumps               8
->   spacing_to_other_terrain_types 1
->   land_percent                   4
->   set_scale_by_size
-> }
-> else
-> create_terrain DIRT
-> {
->   base_terrain                   GRASS
->   number_of_clumps               8
->   spacing_to_other_terrain_types 1
->   land_percent                   9
->   set_scale_by_size
-> }
-> endif
 > ```
 
-**Vitruvius:** The `*/` at the end of this remark is missing, and the remark swallows what comes after it. A later `*/` does not save you, for remarks may stand inside one another, and each needs its own end.
+**Vitruvius:** `start_random` is opened and never closed: `end_random` is missing. Without it the lots do not end where you meant.
 
 Here it is as it should be:
 
 ```rms
-/* PRIMARY PATCH */
+create_object WOLF
+{
+  number_of_groups          3
+  set_loose_grouping
+  start_random
+  percent_chance 75
+  number_of_objects 1
+  percent_chance 25
+  number_of_objects 2
+  end_random
+  set_scaling_to_map_size
+  set_gaia_object_only
+  min_distance_group_placement 10
+  min_distance_to_players    40
+  max_distance_to_players    120
+}
 ```
 
-I have read it, not played it: generate it once and look.
+The rest is in order.
 
 ---
 
 ### 751
 
-> **They ask:** More than one thing is wrong here. Mend them.
+> **They ask:** Look this over from top to bottom, please. I fear it is more than one thing.
 >
 > ```rms
+> /* ****************************************************** */
+>
+> <LAND_GENERATION>
+> base_terrain WATER
+>
+> create_player_lands
+> {
+>      terrain_type DIRT
+>      land_percent 100
+>   number_of_tiles 900
+>      base_size 14
+>      border_fuzziness 20
+>      clumping_factor 20
+> set_zone_by_team
+>      other_zone_avoidance_distance 35
+> }
+>
+> /* **************************************** */
 > <TERRAIN_GENERATION>
->   if SEASON_SUMMER
->     create_terrain CONNECTION_TERRAIN
->     {
->       base_terrain WATER_SHALLOW
->       land_percent 2
->       number_of_clumps 64
->       set_scale_by_groups
->     }
 >
->   if SEASON_WINTER
->     create_terrain CONNECTION_TERRAIN
->     {
->       base_terrain WATER_SHALLOW
->       land_percnt 1
->       number_of_clumps 64
->       set_scale_by_groups
->     }
->   else
->     create_terrain WATER_SHALLOW
->     {
->       base_terrain CONNECTION_TERRAIN
->       land_percent 400
->       number_of_clumps 128
->       set_scale_by_groups
->       terrain_mask 1
->     }
->   endif
+> #const FARMIA = 27
 >
->   create_terrain PLACEHOLDER_TERRAIN_A
->   {
->     base_terrain WATER_SHALLOW
->     land_percent 100
->     number_of_clumps 512
->     set_scale_by_groups
->     spacing_to_other_terrain_types 2
->   }
+> /* FOREST*/
+>
+> create_terrain JUNGLE
+> {
+>      base_terrain DIRT
+>      spacing_to_other_terrain_types 4
+>      land_percent 20
+>      number_of_clumps 35
+>      set_avoid_player_start_areas
+>      set_scale_by_groups
+> }
+>
+> create_terrain FARMIA
+> {
+>      base_terrain WATER
+>      spacing_to_other_terrain_types 3
+>      land_percent 100
+> }
+> }
+>
+> create_terrain FARMIA
+> {
+>      base_terrain WATER
+>      spacing_to_other_terrain_types 3
+>      land_percent 100
+> }
 > ```
 
-**Vitruvius:** Three things are wrong, from top to bottom.
+**Vitruvius:** Four things are wrong, from top to bottom.
 
-**1.** The `endif` that belongs to `if SEASON_SUMMER` is gone. Each `if` needs one, however many `elseif` stand between.
-
-```rms
-if SEASON_SUMMER
-  create_terrain CONNECTION_TERRAIN
-  {
-    base_terrain WATER_SHALLOW
-    land_percent 2
-    number_of_clumps 64
-    set_scale_by_groups
-  }
-endif
-```
-
-**2.** `land_percnt` is no command; the name is `land_percent`. The game says nothing about it: it passes over the word, and the setting is lost.
+**1.** `land_percent` and `number_of_tiles` exclude each other, and `create_player_lands` has both. Keep one. I kept the percentage, for that grows with the size of the map.
 
 ```rms
-create_terrain CONNECTION_TERRAIN
+create_player_lands
 {
-  base_terrain WATER_SHALLOW
-  land_percent 1
-  number_of_clumps 64
-  set_scale_by_groups
+     terrain_type DIRT
+     land_percent 100
+     base_size 14
+     border_fuzziness 20
+     clumping_factor 20
+set_zone_by_team
+     other_zone_avoidance_distance 35
 }
 ```
 
-**3.** A percentage cannot pass 100, and here it does. I took the zeros away, which leaves 4. If you meant another share, write that.
+**2.** `#const` takes no `=`. Only spaces stand between the name and its number.
 
 ```rms
-create_terrain WATER_SHALLOW
+#const FARMIA 27
+```
+
+**3.** Before `*/` a space is missing. The mark must stand alone, or the remark never ends.
+
+```rms
+/* FOREST */
+```
+
+**4.** There is one `}` too many: the block of `create_terrain FARMIA` is already closed when it comes.
+
+```rms
+create_terrain FARMIA
 {
-  base_terrain CONNECTION_TERRAIN
-  land_percent 4
-  number_of_clumps 128
-  set_scale_by_groups
-  terrain_mask 1
+     base_terrain WATER
+     spacing_to_other_terrain_types 3
+     land_percent 100
 }
 ```
 
-Nothing else here troubles me. Try it in the game. I take for granted that `CONNECTION_TERRAIN` is defined in a part you did not send.
+Nothing else here troubles me. Try it in the game.
 
 ---
 
 ### 752
 
-> **They ask:** I pasted something and now the script is not read properly.
+> **They ask:** Please find the mistake.
 >
-> ```rms
-> <TERRAIN_GENERATION>
-> create_terrain GRASS2
-> {
->   base_terrain GRASS
->   number_of_clumps 100
->   spacing_to_other_terrain_types 11
->   land_percent 100
-> }
->
-> create_terrain GRASS3
-> {
->   base_terrain GRASS2
->   number_of_clumps 100
->   if TINY_MAP  spacing_to_other_terrain_types 27
->   elseif SMALL_MAP  spacing_to_other_terrain_types 27
->   elseif MEDIUM_MAP  spacing_to_other_terrain_types 28
->   elseif LARGE_MAP  spacing_to_other_terrain_types 30
->   elseif HUGE_MAP  spacing_to_other_terrain_types 34
->   elseif GIGANTIC_MAP  spacing_to_other_terrain_types 38
->   elseif LUDIKRIS_MAP  spacing_to_other_terrain_types 80
->   endif
->   if TINY_MAP  spacing_to_other_terrain_types 22
->   elseif SMALL_MAP  spacing_to_other_terrain_types 23
->   elseif MEDIUM_MAP  spacing_to_other_terrain_types 23
->   elseif LARGE_MAP  spacing_to_other_terrain_types 27
->   elseif HUGE_MAP  spacing_to_other_terrain_types 27
->   elseif GIGANTIC_MAP  spacing_to_other_terrain_types 30
->   elseif LUDIKRIS_MAP  spacing_to_other_terrain_types 80
->   endif
->   land_percent 100
->   terrain_mask 2
-> }
-> }
->
-> create_terrain JUNGLE
-> {
->   base_terrain GRASS2
->   number_of_clumps 20
->   spacing_to_other_terrain_types 3
->   land_percent 12
->   set_scale_by_groups
->   clumping_factor 25
-> }
-> ```
+> > *[Map of 4,697 characters, whole in the lesson itself.]*
 
-**Vitruvius:** After `create_terrain GRASS3` stands a second `}` that closes nothing. Take it out.
+**Vitruvius:** The `#` is missing. Without it `const` is no word of this language, and the name gets no number.
 
-Mended:
+Put this in its place:
 
 ```rms
-create_terrain GRASS3
-{
-  base_terrain GRASS2
-  number_of_clumps 100
-  if TINY_MAP  spacing_to_other_terrain_types 27
-  elseif SMALL_MAP  spacing_to_other_terrain_types 27
-  elseif MEDIUM_MAP  spacing_to_other_terrain_types 28
-  elseif LARGE_MAP  spacing_to_other_terrain_types 30
-  elseif HUGE_MAP  spacing_to_other_terrain_types 34
-  elseif GIGANTIC_MAP  spacing_to_other_terrain_types 38
-  elseif LUDIKRIS_MAP  spacing_to_other_terrain_types 80
-  endif
-  if TINY_MAP  spacing_to_other_terrain_types 22
-  elseif SMALL_MAP  spacing_to_other_terrain_types 23
-  elseif MEDIUM_MAP  spacing_to_other_terrain_types 23
-  elseif LARGE_MAP  spacing_to_other_terrain_types 27
-  elseif HUGE_MAP  spacing_to_other_terrain_types 27
-  elseif GIGANTIC_MAP  spacing_to_other_terrain_types 30
-  elseif LUDIKRIS_MAP  spacing_to_other_terrain_types 80
-  endif
-  land_percent 100
-  terrain_mask 2
-}
+#const LURABLE_A 1139
 ```
 
-I found nothing else wrong in what you sent.
+The rest of the piece is sound. The game has the last word.
 
 ---
 
 ### 753
 
-> **They ask:** Does this hold together?
+> **They ask:** My map behaves oddly. Is it this part?
 >
 > ```rms
-> <OBJECTS_GENERATION>
-> if INFINITE_RESOURCES
-> else
->
-> #const BLANKOBJECT 647
->
-> create_object BLANKOBJECT
+> <LAND_GENERATION>
+> create_land
 > {
->    number_of_objects 5
->    set_place_for_every_player
->    max_distance_to_players 2
->    set_gaia_object_only
->    actor_area 8401
->    actor_area_radius 23
+>   terrain_type GRASS2
+>   land_percent 1
+>   base_size 1
+>   left_border 0
+>   right_border 84
+>   top_border 0
+>   bottom_border 0
+>   border_fuzziness 15
+>   clumping_factor 15
+>   other_zone_avoidance_distance 9
+>   land_id 330
 > }
 >
-> endif
->
-> #define GNR_NORMALTC
-> #define GNR_STARTVILLS
-> #define GNR_CLASSICSCOUT
->
-> #define GNR_RESCLOSE
->
-> #define GNR_REGICIDECLASSIC
-> #define GNR_6KER
->
-> #define GNR_STARTINGGOLD
-> #define GNR_STARTINGSTONE
->
-> /* originally 66 and 44 - third gold pile added separately */
->
-> #define GNR_STARTGOLD66M
-> #define GNR_STARTSTONE44M
-> #define GNR_SPLITSTARTGOLDS
->
-> #define GNR_GIVEHERD_A
-> #define GNR_GIVEHERD_B
->
-> #define GNR_HERD4CLASSIC_A
-> #define GNR_HERD22CLASSIC_B
->
-> #define GNR_GIVEHUNT
->
-> #define GNR_HUNT3OR4CLASSIC
->
-> #define GNR_GIVELURES
-> #define GNR_CLASSICLURES_THREE
-> #define GNR_CLASSICPRED
->
-> /* relics, gold, and stone established on layer_c */
->
-> #define GNR_HOMESTRAGGLE
-> #define GNR_NORMALBIRDS
->
-> #define GNR_SMALLFISHONLY
->
-> /* no stragglers per map */
->
-> #include_drs GeneratingObjects.inc
->
-> /* third pile per player */
->
-> if INFINITE_RESOURCES
-> else
->
-> create_object GOLD
+> create_land
 > {
->    number_of_objects 6
->    number_of_groups 1
->    set_tight_grouping
->    find_closest
->    set_place_for_every_player
->    min_distance_group_placement 3
->    set_gaia_object_only
->    actor_area 8400
->    actor_area_radius 6
->    avoid_actor_area 8401
->    avoid_forest_zone 2
+>   terrain_type GRASS2
+>   land_percent 1
+>   base_size 1
+>   left_border 0
+>   right_border 84
+>   top_border 0
+>   bottom_border 0
+>   border_fuzziness 15
+>   clumping_factor 15
+>   other_zone_avoidance_distance 9
+>   land_id 331
 > }
 >
-> endif
+> create_land
+> {
+>   terrain_type GRASS2
+>   land_percent 1
+>   base_size 1
+>   left_border 0
+>   right_border 84
+>   top_border 0
+>   bottom_border 0
+>   border_fuzziness 15
+>   clumping_factor 15
+>   other_zone_avoidance_distance 9
+>   land_id 331
+> }
+>
+> create_land
+> {
+>   terrain_type GRASS2
+>   land_percent 1
+>   base_size 1
+>   left_border 84
+>   right_border 0
+>   top_border 0
+>   bottom_border 0
+>   border_fuzziness 15
+>   clumping_factor 15
+>   other_zone_avoidance_distance 9
+>   land_id 330
+> }
+>
+> create_land
+> {
+>   terrain_type GRASS2
+>   land_percent 1
+>   base_size 1
+>   left_border 84
+>   right_border 0
+>   top_border 0
+>   bottom_border 0
+>   border_fuzziness 15
+>   clumping_factor 15
+>   other_zone_avoidance_distance 9
+>   land_id 330
+> }
+>
+> create_land
+> {
+>   terrain_type GRASS2
+>   land_percent 1
+>   base_size 1
+>   left_border 84
+>   right_border 0
+>   top_border 0
+>   bottom_border 0
+>   border_fuzziness 15
+>   clumping_factor 15
+>   other_zone_avoidance_distance 9
+>   land_id 331
+> }
+>
+> create_land
+> {
+>   terrain_type GRASS2
+>   land_percent 1
+>   base_size 1
+>   left_border 84
+>   right_border 0
+>   top_border 0
+>   bottom_border 0
+>   border_fuzziness 15
+>   clumping_factor 15
+>   other_zone_avoidance_distance 9
+>   land_id 331
+> }
+>
+> <TERRAIN_GENERATION>
+> create_terrain FOREST
+> {
+>   base_terrain GRASS
+>   spacing_to_other_terrain_types 5
+>   land_percent 7
+>   number_of_clumps 9
+>   set_avoid_player_start_areas
+>   set_scale_by_groups
+> }
 > ```
 
-**Vitruvius:** This piece is sound: every one of the 2 blocks is closed and each `if` has its `endif`, and every command is spelled rightly and stands where it belongs. Whether it plays well is another question, and that one the game must answer.
+**Vitruvius:** I find no fault in it: every one of the 8 blocks is closed, and every command is spelled rightly and stands where it belongs. Leave it as it is. If something looks odd in the game, tell me what you see and show me the rest.
 
 ---
 
 ### 754
 
-> **They ask:** I set the size in two ways, to be sure. Is that good?
+> **They ask:** My editor marks a bracket in red, but I do not see why.
 >
 > ```rms
 > <TERRAIN_GENERATION>
->   if THEME_AMERICAN
->     color_correction CC_JUNGLE
->   elseif THEME_COLD
->     color_correction CC_WINTER
->   elseif THEME_AFRICAN
->     color_correction CC_DESERT
->   elseif THEME_EASTERN
->     color_correction CC_DESERT
->   elseif THEME_TROPICAL
->     color_correction CC_JUNGLE
->   elseif THEME_MANGROVE
->     color_correction CC_JUNGLE
->   elseif THEME_AUTUMN
->     color_correction CC_AUTUMN
->   elseif THEME_AUTUMN_COLD
->     color_correction CC_WINTER
->   endif
->
->   create_terrain OUTSIDE_TERRAIN
+>   create_terrain BEACH_TERRAIN
 >   {
->     base_terrain OUTSIDE_RING
->     land_percent 100
->     number_of_clumps 512
->     spacing_to_other_terrain_types 1
+>     base_terrain WATER_A
+>     land_percent 1
+>     number_of_clumps 32
+>     set_scale_by_groups
+>     terrain_mask 1
 >   }
 >
->   create_terrain OUTSIDE_FOREST
+>   create_terrain WATER_A
 >   {
->     base_terrain OUTSIDE_TERRAIN
+>     base_terrain PLACEHOLDER_TERRAIN
 >     land_percent 100
->   number_of_tiles 400
 >     number_of_clumps 512
+>     set_scale_by_groups
+>   }
+>
+>   create_terrain PLACEHOLDER_TERRAIN
+>   {
+>     base_terrain WATER_A
+>     land_percent 100
+>     number_of_clumps 512
+>     set_scale_by_groups
 >     spacing_to_other_terrain_types 2
+>   }
+>
+>   create_terrain BEACH_TERRAIN
+>   {
+>     base_terrain WATER_A
+>     land_percent 2
+>     number_of_clumps 32
+>     set_scale_by_groups
+>     terrain_mask 1
+>   }
+>
+>   create_terrain WATER_A
+>   {
+>     base_terrain PLACEHOLDER_TERRAIN
+>     land_percent 100
+>     number_of_clumps 512
+>     set_scale_by_groups
+>   }
+> }
+>
+>   create_terrain PLACEHOLDER_TERRAIN
+>   {
+>     base_terrain WATER_A
+>     land_percent 100
+>     number_of_clumps 512
+>     set_scale_by_groups
+>     spacing_to_other_terrain_types 4
+>   }
+>
+>   create_terrain BEACH_TERRAIN
+>   {
+>     base_terrain WATER_A
+>     land_percent 2
+>     number_of_clumps 32
+>     set_scale_by_groups
+>     terrain_mask 1
+>   }
+>
+>   create_terrain WATER_A
+>   {
+>     base_terrain PLACEHOLDER_TERRAIN
+>     land_percent 100
+>     number_of_clumps 512
+>     set_scale_by_groups
+>   }
+>
+>   create_terrain BEACH_DARK
+>   {
+>     base_terrain BEACH_TERRAIN
+>     land_percent 4
+>     number_of_clumps 32
+>     set_scale_by_groups
+>     terrain_mask 2
+>   }
+>
+>   create_terrain BEACH_DARK
+>   {
+>     base_terrain BEACH_TERRAIN
+>     land_percent 2
+>     number_of_clumps 32
+>     set_scale_by_groups
+>     terrain_mask 2
+>   }
+>
+>   create_terrain WATER_B
+>   {
+>     base_terrain WATER_A
+>     land_percent 100
+>     number_of_clumps 512
+>     spacing_to_other_terrain_types 4
+>   }
+>
+>   create_terrain WATER_C
+>   {
+>     base_terrain WATER_B
+>     land_percent 100
+>     number_of_clumps 512
+>     spacing_to_other_terrain_types 4
+>   }
+>
+>   create_terrain WATER_A
+>   {
+>     base_terrain WATER_B
+>     land_percent 4
+>     number_of_clumps 32
+>     set_scale_by_groups
+>     terrain_mask 1
+>   }
+>
+>   create_terrain WATER_A
+>   {
+>     base_terrain WATER_B
+>     land_percent 4
+>     number_of_clumps 32
+>     set_scale_by_groups
+>     terrain_mask 2
+>   }
+>
+>   create_terrain PLACEHOLDER_TERRAIN
+>   {
+>     base_terrain WATER_C
+>     land_percent 100
+>     number_of_clumps 512
+>     spacing_to_other_terrain_types 4
+>   }
+>
+>   create_terrain WATER_A
+>   {
+>     base_terrain WATER_C
+>     land_percent 4
+>     number_of_clumps 32
+>     set_scale_by_groups
+>     terrain_mask 1
 >   }
 > ```
 
-**Vitruvius:** You give the size of `create_terrain OUTSIDE_FOREST` twice, once in percent and once in tiles. Only one of them may stand there.
+**Vitruvius:** There is one `}` too many: the block of `create_terrain WATER_A` is already closed when it comes.
 
-The piece mended:
+So it should stand:
 
 ```rms
-create_terrain OUTSIDE_FOREST
+create_terrain WATER_A
 {
-  base_terrain OUTSIDE_TERRAIN
+  base_terrain PLACEHOLDER_TERRAIN
   land_percent 100
   number_of_clumps 512
-  spacing_to_other_terrain_types 2
+  set_scale_by_groups
 }
 ```
 
-Nothing else here troubles me. Try it in the game. I take for granted that `OUTSIDE_TERRAIN`, `OUTSIDE_RING`, `OUTSIDE_FOREST` are defined in a part you did not send.
+The rest of the piece is sound. The game has the last word. I take for granted that `BEACH_TERRAIN`, `WATER_A`, `BEACH_DARK`, `WATER_B`, `WATER_C` are defined in a part you did not send.
 
 ---
 
 ### 755
 
-> **They ask:** Short answer: which line, and what should it be?
+> **They ask:** Just show me the faulty line and its cure.
 >
 > ```rms
-> <LAND_GENERATION>
->   create_player_lands
->   {
->     terrain_type SPAWN_TERRAIN
->     number_of_tiles 64
->     base_size 4
->     clumping_factor 15
->     other_zone_avoidance_distance 2
+> <OBJECTS_GENERATION>
+> create_object DORADO
+> {
+>   number_of_objects                   rnd(3, 6)
+>   set_scaling_to_map_size
+>   set_gaia_object_only
+>   max_distance_to_other_zones         4
+> }
 >
->     if TINY_MAP
->       circle_radius 38 0
->     elseif SMALL_MAP
->       circle_radius 38 0
->     elseif MEDIUM_MAP
->       circle_radius 38 0
->     elseif LARGE_MAP
->       circle_radius 38 0
->     elseif HUGE_MAP
->       circle_radius 38 0
->     elseif GIGANTIC_MAP
->       circle_radius 39 0
->     elseif LUDIKRIS_MAP
->       circle_radius 40 0
->     endif
->   }
+> create_object SNAPPER
+> {
+>   number_of_objects                   3
+>   set_scaling_to_map_size
+>   set_gaia_object_only
+>   max_distance_to_other_zones         4
+> }
+>
+> create_object SHORE_FISH
+> {
+>   number_of_objects                   5
+>   set_scaling_to_map_size
+>   min_distance_group_placement         5
+>   set_gaia_object_only
+> }
+>
+> /* ****************************************************** */
 >
 > <ELEVATION_GENERATION>
 >
->   create_elevation 5
->   {
->     enable_balanced_elevation
->     base_terrain BASE_TERRAIN
->
->     if TINY_MAP
->       number_of_tiles 358
->       number_of_clumps 67
->     elseif SMALL_MAP
->       number_of_tiles 538
->       number_of_clumps 101
->     elseif MEDIUM_MAP
->       number_of_tiles 717
->       number_of_clumps 134
->     elseif LARGE_MAP
->       number_of_tiles 1024
->       number_of_clumps 192
->     elseif HUGE_MAP
->       number_of_tiles 1229
->       number_of_clumps 230
->     elseif GIGANTIC_MAP
->       number_of_tiles 1485
->       number_of_clumps 278
->     elseif LUDIKRIS_MAP
->       number_of_tiles 5888
->       number_of_clumps 1104
->     endif
->   }
->
-> <TERRAIN_GENERATION>
->   if THEME_AMERICAN
->     color_correction CC_JUNGLE
->   elseif THEME_COLD
->     color_correction CC_WINTER
->   elseif THEME_AFRICAN
->     color_correction CC_DESERT
->   elseif THEME_EASTERN
->     color_correction CC_DESERT
->   elseif THEME_TROPICAL
->     color_correction CC_JUNGLE
->   else if THEME_MANGROVE
->     color_correction CC_JUNGLE
->   elseif THEME_AUTUMN
->     color_correction CC_AUTUMN
->   elseif THEME_AUTUMN_COLD
->     color_correction CC_WINTER
->   endif
->
->   create_terrain SNOW
->   {
->     base_terrain BASE_TERRAIN
->     land_percent 100
->     number_of_clumps 512
->     height_limits 12 16
->   }
+> create_elevation        7
+> {
+> if DESERT_MAP
+>   base_terrain                DIRT
+> elseif FROZEN_MAP
+>   base_terrain                SNOW
+> else
+>   base_terrain                GRASS
+> endif
+>   number_of_clumps     14
+>   number_of_tiles     2000
+>   set_scale_by_groups
+>   set_scale_by_size
+> }
 > ```
 
 **Vitruvius:** Wrong:
 
 ```rms
-else if THEME_MANGROVE
+number_of_objects rnd(3, 6)
 ```
 
 Right:
 
 ```rms
-elseif THEME_MANGROVE
+number_of_objects rnd(3,6)
 ```
 
-`else if` must be one word: `elseif`. With a space it is an `else` and a new `if`, and that one wants an `endif` of its own.
+The game splits the script at every space, so `rnd(3, 6)` falls in two. Write it in one piece: `rnd(3,6)`.
 
 ---
 
@@ -1485,138 +1892,103 @@ elseif THEME_MANGROVE
 >
 > ```rms
 > <TERRAIN_GENERATION>
->   create_terrain RESOURCE_TRANSITION_C
->   {
->     base_terrain OUTSIDE_TERRAIN
->     number_of_tiles 256
->     number_of_clumps 128
->     set_scale_by_size
->     set_scale_by_groups
->     terrain_mask 1
->   }
+> /*SECONDARY FOREST */
 >
->   create_terrain RESOURCE_TRANSITION_A
->   {
->     base_terrain OUTSIDE_TERRAIN
->     number_of_tiles 512
->     number_of_clumps 256
->     set_scale_by_size
->     set_scale_by_groups
-> }
-> terrain_mask 1
->
->   create_terrain OUTSIDE_TERRAIN { base_terrain PLACEHOLDER_TERRAIN_A land_percent 100 number_of_clumps }
->   create_terrain OUTSIDE_TERRAIN { base_terrain PLACEHOLDER_TERRAIN_A land_percent 100 number_of_clumps 512 }
->   create_terrain OUTSIDE_TERRAIN { base_terrain PLACEHOLDER_TERRAIN_A land_percent 100 number_of_clumps 512 }
->   create_terrain OUTSIDE_TERRAIN { base_terrain PLACEHOLDER_TERRAIN_A Land_Percent 100 number_of_clumps 512 }
->   create_terrain OUTSIDE_TERRAIN { base_terrain PLACEHOLDER_TERRAIN_A land_percent 100 number_of_clumps 512 }
->   create_terrain OUTSIDE_TERRAIN { base_terrain PLACEHOLDER_TERRAIN_A land_percent 100 number_of_clumps 512 }
->   create_terrain OUTSIDE_TERRAIN { base_terrain PLACEHOLDER_TERRAIN_A land_percent 100 number_of_clumps 512 }
->   create_terrain OUTSIDE_TERRAIN { base_terrain PLACEHOLDER_TERRAIN_A land_percent 100 number_of_clumps 512 }
->   create_terrain OUTSIDE_TERRAIN { base_terrain PLACEHOLDER_TERRAIN_A land_percent 100 number_of_clumps 512 }
->   create_terrain OUTSIDE_TERRAIN { base_terrain PLACEHOLDER_TERRAIN_A land_percent 100 number_of_clumps 512 }
->   create_terrain OUTSIDE_TERRAIN { base_terrain PLACEHOLDER_TERRAIN_A land_percent 100 number_of_clumps 512 }
->   create_terrain OUTSIDE_TERRAIN { base_terrain PLACEHOLDER_TERRAIN_A land_percent 100 number_of_clumps 512 }
-> ```
-
-**Vitruvius:** Three things are wrong, from top to bottom.
-
-**1.** `terrain_mask 1` stands below the `}` of `create_terrain RESOURCE_TRANSITION_A`, outside every block, and there it means nothing. It belongs inside.
-
-```rms
-create_terrain RESOURCE_TRANSITION_A
-{
-  base_terrain OUTSIDE_TERRAIN
-  number_of_tiles 512
-  number_of_clumps 256
-  set_scale_by_size
-  set_scale_by_groups
-  terrain_mask 1
-}
-```
-
-**2.** The value after `number_of_clumps` is missing. A word that waits for a number may not stand alone. The number itself is lost, so 512 is my choice and not my knowledge.
-
-```rms
-create_terrain OUTSIDE_TERRAIN { base_terrain PLACEHOLDER_TERRAIN_A land_percent 100 number_of_clumps 512 }
-```
-
-**3.** `Land_Percent` has capitals, and this language tells large letters from small ones. Commands are written small: `land_percent`.
-
-```rms
-create_terrain OUTSIDE_TERRAIN { base_terrain PLACEHOLDER_TERRAIN_A land_percent 100 number_of_clumps 512 }
-```
-
-Nothing else here troubles me. Try it in the game. I take for granted that `RESOURCE_TRANSITION_C`, `OUTSIDE_TERRAIN`, `RESOURCE_TRANSITION_A` are defined in a part you did not send.
-
----
-
-### 757
-
-> **They ask:** Debug this piece of a random map script.
->
-> ```rms
-> <TERRAIN_GENERATION>
->
-> if TROPICAL_MAP
-> create_terrain JUNGLE
-> elseif FROZEN_MAP
-> create_terrain SNOW_FOREST
-> else
-> create_terrain FOREST
+> if GRASS_TILE
+>    create_terrain FOREST
+> elseif TROPICAL_TILE
+>    create_terrain JUNGLE
+> elseif SNOW_TILE
+>    create_terrain SNOW_FOREST
+> elseif DESERT_TILE
+>    create_terrain PALM_DESERT
 > endif
 > {
-> if FROZEN_MAP
->   base_terrain         SNOW
-> else
->   base_terrain                   GRASS
-> endif
->   spacing_to_other_terrain_types 5
->   land_percent                   20
->   number_of_clumps               24
->   set_avoid_player_start_areas
-> }
+>   if GRASS_TILE
+>      base_terrain                GRASS
+>   elseif TROPICAL_TILE
+>      base_terrain                GRASS3
+>   elseif SNOW_TILE
+>      base_terrain                SNOW
+>   else if DESERT_TILE
+>      base_terrain                DIRT
+>   endif
 >
-> if FROZEN_MAP
->    create_terrain SNOW
-> else
->    create_terrain GRASS
+>   spacing_to_other_terrain_types 3
+>
+> if STANDARD_FOREST
+>    land_percent                   4
+> elseif HIGH_FOREST
+>    land_percent                   5
+> elseif EXTRA_HIGH_FOREST
+>    land_percent                   6
+> elseif LOW_FOREST
+>    land_percent                   3
+> elseif EXTRA_LOW_FOREST
+>    land_percent                   2
 > endif
-> {
->   terrain_to_place_on GRASS
-> if FROZEN_MAP
->    base_terrain SNOW_FOREST
-> elseif TROPICAL_MAP
->   base_terrain                   JUNGLE
-> else
->    base_terrain FOREST
+>
+> if LOW_FOREST_CLUMPS
+>    number_of_clumps               3
+> elseif NORMAL_FOREST_CLUMPS
+>    number_of_clumps               5
+> elseif HIGH_FOREST_CLUMPS
+>    number_of_clumps               7
 > endif
->   spacing_to_other_terrain_types 1
->   land_percent                   7
->   number_of_clumps               9
+>
 >   set_avoid_player_start_areas
+>   set_scale_by_groups
 > }
 > ```
 
-**Vitruvius:** `terrain_to_place_on GRASS` has no meaning inside `create_terrain`. It belongs in `create_object`. Here the game passes over it, so I took it out.
+**Vitruvius:** Two things are wrong, from top to bottom.
 
-Mended:
+**1.** Between `/*` and the first word a space is missing. Without it this is no remark to the game.
 
 ```rms
-create_terrain GRASS
+/* SECONDARY FOREST */
+```
+
+**2.** `else if` must be one word: `elseif`. With a space it is an `else` and a new `if`, and that one wants an `endif` of its own.
+
+```rms
+create_terrain PALM_DESERT
 endif
 {
-if FROZEN_MAP
-   base_terrain SNOW_FOREST
-elseif TROPICAL_MAP
-  base_terrain                   JUNGLE
-else
-   base_terrain FOREST
+  if GRASS_TILE
+     base_terrain                GRASS
+  elseif TROPICAL_TILE
+     base_terrain                GRASS3
+  elseif SNOW_TILE
+     base_terrain                SNOW
+  elseif DESERT_TILE
+     base_terrain                DIRT
+  endif
+
+  spacing_to_other_terrain_types 3
+
+if STANDARD_FOREST
+   land_percent                   4
+elseif HIGH_FOREST
+   land_percent                   5
+elseif EXTRA_HIGH_FOREST
+   land_percent                   6
+elseif LOW_FOREST
+   land_percent                   3
+elseif EXTRA_LOW_FOREST
+   land_percent                   2
 endif
-  spacing_to_other_terrain_types 1
-  land_percent                   7
-  number_of_clumps               9
+
+if LOW_FOREST_CLUMPS
+   number_of_clumps               3
+elseif NORMAL_FOREST_CLUMPS
+   number_of_clumps               5
+elseif HIGH_FOREST_CLUMPS
+   number_of_clumps               7
+endif
+
   set_avoid_player_start_areas
+  set_scale_by_groups
 }
 ```
 
@@ -1624,476 +1996,488 @@ Nothing else here troubles me. Try it in the game.
 
 ---
 
-### 758
+### 757
 
 > **They ask:** Since I changed the lots, other things come and go too.
 >
+> > *[Map of 4,615 characters, whole in the lesson itself.]*
+
+**Vitruvius:** `start_random` is opened and never closed: `end_random` is missing. Without it the lots do not end where you meant.
+
+Mended:
+
+```rms
+create_object DLC_ZEBRA
+{
+  number_of_objects          5
+  number_of_groups        1
+  group_placement_radius     3
+  set_loose_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+start_random
+percent_chance 50
+   min_distance_to_players    14
+   max_distance_to_players    17
+percent_chance 50
+   min_distance_to_players    17
+   max_distance_to_players    21
+end_random
+
+  avoid_forest_zone 1
+
+      if EMPIRE_WARS
+avoid_actor_area 12
+avoid_actor_area 14
+      else
+     endif
+}
+```
+
+I found nothing else wrong in what you sent.
+
+---
+
+### 758
+
+> **They ask:** Can you mend this?
+>
 > ```rms
-> <PLAYER_SETUP>
-> behavior_version 1
+> <TERRAIN_GENERATION>
+>   create_terrain LOCH_TERRAIN
+>   {
+>     base_terrain SPAWN_TERRAIN
+>     number_of_tiles (256 * PLAYER_COUNT)
+>     number_of_clumps (128 * PLAYER_COUNT)
+>     spacing_to_specific_terrain PLACEHOLDER_TERRAIN_A 4
+>     terrain_mask 1
+>   }
 >
-> /* the AI will fail anyway because it can't build bases on other islands */
-> ai_info_map_type MIGRATION 0 0 0
+>   create_terrain LOCH_TERRAIN
+>   {
+>     base_terrain SPAWN_TERRAIN
+>     number_of_tiles (128 * PLAYER_COUNT)
+>     number_of_clumps (64 * PLAYER_COUNT)
+>     spacing_to_specific_terrain PLACEHOLDER_TERRAIN_A 2
+>     terrain_mask 1
+>   }
 >
-> /* nomad resources to allow players to build up on multiple islands more quickly - will not apply IF you picked regicide in the lobby */
-> nomad_resources
-> random_placement
+>   create_terrain LOCH_TERRAIN
+>   {
+>   number_of_objects 5
+>     base_terrain SPAWN_TERRAIN
+>     number_of_tiles (128 * PLAYER_COUNT)
+>     number_of_clumps (64 * PLAYER_COUNT)
+>     terrain_mask 1
+>   }
 >
-> /* storms - either rainstorm or snowstorm - requires UP1.5 */
-> /* removed terrain shading because it looks bad on non-native resolution */
-> if UP_EXTENSION
-> start_random
-> percent_chance 25
->   weather_type -3 0 0 -1
-> percent_chance 25
->   weather_type 3 0 0 1
-> percent_chance 25
->   weather_type -4 0 0 -1
-> percent_chance 25
->   weather_type 4 0 0 1
-> endif
+>   create_terrain LOCH_TERRAIN
+>   {
+>     base_terrain SPAWN_TERRAIN
+>     number_of_tiles (64 * PLAYER_COUNT)
+>     number_of_clumps (32 * PLAYER_COUNT)
+>     terrain_mask 1
+>   }
 >
-> /* force regicide IF king of the hill is selected and UP1.5 is available or on DE */
-> if REGICIDE
->     #define KINGGAME
-> elseif UP_EXTENSION
->   if KING_OT_HILL
->     #define KINGGAME
->     #define GUARDSTATE_KING
->   endif
-> endif
->
-> if GUARDSTATE_KING
->   #const AMOUNT_GOLD 3
->   #const ATTR_SET 0
->   #const GAIA_SET_PLAYER_DATA -10
->   #const DATA_MODE_FLAGS 1
->     guard_state KING AMOUNT_GOLD 0 1  /* don't lose your king */
->   effect_amount GAIA_SET_PLAYER_DATA DATA_MODE_FLAGS ATTR_SET 3  /* treason */
-> endif
->
-> /* =================================================================================================== */
-> <LAND_GENERATION>
-> base_terrain PLACEHOLDER
->
-> /* these 'lands' are only being created for some cliff magic */
-> create_player_lands
-> {
->   terrain_type DEEP_WATER
->   land_percent 100
->   base_size 8
->   set_zone_by_team
->   if TINY_MAP
->     other_zone_avoidance_distance 8
->   elseif SMALL_MAP
->     other_zone_avoidance_distance 12
->   elseif MEDIUM_MAP
->     other_zone_avoidance_distance 10
->   else
->     other_zone_avoidance_distance 12
->   endif
-> }
->
-> /* central mountain/glacier for monument - ice so people can't build there */
-> create_land
-> {
->   terrain_type ICE
->   land_percent 100   /* higher than it has space for */
->   if TINY_MAP
->     base_size 12
->     top_border 48
->     bottom_border 48
->     left_border  48
->     right_border 48
->     border_fuzziness 2
->   elseif SMALL_MAP
->     base_size 13
->     top_border 48
->     bottom_border 48
->     left_border  48
->     right_border 48
->     border_fuzziness 2
->   elseif MEDIUM_MAP
->     base_size 14
->     top_border 47
->     bottom_border 47
->     left_border  47
->     right_border 47
->     border_fuzziness 1
->   else
->     base_size 15
->     top_border 46
->     bottom_border 46
->     left_border  46
->     right_border 46
->     border_fuzziness 1
->   endif
->   zone 1
->   land_position 50 50
->   land_id 1
-> }
+>   create_terrain SPAWN_TERRAIN { base_terrain PLACEHOLDER_TERRAIN_A land_percent 100 number_of_clumps 512 set_scale_by_groups }
+>   create_terrain SPAWN_TERRAIN { base_terrain PLACEHOLDER_TERRAIN_A land_percent 100 number_of_clumps 512 set_scale_by_groups }
+>   create_terrain SPAWN_TERRAIN { base_terrain PLACEHOLDER_TERRAIN_A land_percent 100 number_of_clumps 512 set_scale_by_groups }
+>   create_terrain SPAWN_TERRAIN { base_terrain PLACEHOLDER_TERRAIN_A land_percent 100 number_of_clumps 512 set_scale_by_groups }
+>   create_terrain SPAWN_TERRAIN { base_terrain PLACEHOLDER_TERRAIN_A land_percent 100 number_of_clumps 512 set_scale_by_groups }
+>   create_terrain SPAWN_TERRAIN { base_terrain PLACEHOLDER_TERRAIN_A land_percent 100 number_of_clumps 512 set_scale_by_groups }
+>   create_terrain SPAWN_TERRAIN { base_terrain PLACEHOLDER_TERRAIN_A land_percent 100 number_of_clumps 512 set_scale_by_groups }
 > ```
 
-**Vitruvius:** The `end_random` that belongs to `start_random` is gone. Each `start_random` needs one after its last chance.
+**Vitruvius:** `number_of_objects 5` has no meaning inside `create_terrain`. It belongs in `create_object`. Here the game passes over it, so I took it out.
 
 Here it is as it should be:
 
 ```rms
-start_random
-percent_chance 25
-  weather_type -3 0 0 -1
-percent_chance 25
-  weather_type 3 0 0 1
-percent_chance 25
-  weather_type -4 0 0 -1
-percent_chance 25
-  weather_type 4 0 0 1
-end_random
+create_terrain LOCH_TERRAIN
+{
+  base_terrain SPAWN_TERRAIN
+  number_of_tiles (128 * PLAYER_COUNT)
+  number_of_clumps (64 * PLAYER_COUNT)
+  terrain_mask 1
+}
 ```
 
-I found nothing else wrong in what you sent. I take for granted that `PLACEHOLDER` is defined in a part you did not send.
+I have read it, not played it: generate it once and look. I take for granted that `LOCH_TERRAIN`, `SPAWN_TERRAIN` are defined in a part you did not send.
 
 ---
 
 ### 759
 
-> **They ask:** I made a mess of this. What must I change?
+> **They ask:** More than one thing is wrong here. Mend them.
 >
 > ```rms
-> <CONNECTION_GENERATION>
-> /* make sure the mainland is connected to itself */
-> create_connect_all_lands {
-> replace_terrain DLC_WATER5 DLC_NEWSHALLOW
-> replace_terrain WATER DLC_NEWSHALLOW
-> replace_terrain MED_WATER WATER
-> replace_terrain DEEP_WATER WATER
-> replace_terrain DLC_WATER4 WATER
-> terrain_cost DESERT 0
-> terrain_cost DIRT 0
-> terrain_cost SHALLOW 0
-> terrain_size DLC_WATER5 6 0
-> // make sure the connections are connected to the mainland
-> create_connect_all_lands {
-> replace_terrain DLC_WATER5 DLC_NEWSHALLOW
-> terrain_cost DESERT 0
-> terrain_cost DIRT 0
-> terrain_cost BEACH_BUILDABLE 0
-> terrain_cost WATER 0
-> terrain_cost DLC_WATER5 999999999
-> terrain_cost BEACH 999999999
-> terrain_size DLC_WATER5 1 0
+> <LAND_GENERATION>
+> create_player_lands {
+>   land_id 6
+>   terrain_type DIRT2
+>   land_percent 22
+>   base_size 9
+>   border_fuzziness 75
+>   other_zone_avoidance_distance 14
+>   clumping_factor 15
+>   left_border 2
+>   right_border 2
+>   top_border 2
+>   bottom_border 2
+>  }
+>
+> // additional oases; scaled to map size
+> create_land {
+>   terrain_type DIRT3
+>   land_percent 3
+>   number_of_tiles 200
+>   base_size 9
+>   border_fuzziness 20
+>   other_zone_avoidance_distance 10
+>   clumping_factor 12
+>   zone 2
 > }
+>
+> if SMALL_MAP  #define OASIS_3
+> elseif MEDIUM_MAP  #define OASIS_3  #define OASIS_4
+> elseif LARGE_MAP  #define OASIS_3  #define OASIS_4  #define OASIS_5
+> elseif HUGE_MAP  #define OASIS_3  #define OASIS_4  #define OASIS_5  #define OASIS_6
+> else if GIGANTIC_MAP  #define OASIS_3  #define OASIS_4 #define OASIS_5  #define OASIS_6  #define OASIS_7
+> elseif LUDIKRIS_MAP  #define OASIS_3  #define OASIS_4  #define OASIS_5  #define OASIS_6  #define OASIS_7  #define OASIS_8
+> endif
 > ```
 
-**Vitruvius:** Two things are wrong, from top to bottom.
+**Vitruvius:** Four things are wrong, from top to bottom.
 
-**1.** The block of `create_connect_all_lands` is opened and never closed: its `}` is missing. What follows is then read as if it still belonged to that block.
+**1.** `land_id` inside `create_player_lands` is the cause. A land with an id no longer counts as the land of a player, so what is placed with `set_place_for_every_player` is not placed, the Town Centers too. Give ids only to lands made with `create_land`.
 
 ```rms
-create_connect_all_lands {
-replace_terrain DLC_WATER5 DLC_NEWSHALLOW
-replace_terrain WATER DLC_NEWSHALLOW
-replace_terrain MED_WATER WATER
-replace_terrain DEEP_WATER WATER
-replace_terrain DLC_WATER4 WATER
-terrain_cost DESERT 0
-terrain_cost DIRT 0
-terrain_cost SHALLOW 0
-terrain_size DLC_WATER5 6 0
-}
+create_player_lands {
+  terrain_type DIRT2
+  land_percent 22
+  base_size 9
+  border_fuzziness 75
+  other_zone_avoidance_distance 14
+  clumping_factor 15
+  left_border 2
+  right_border 2
+  top_border 2
+  bottom_border 2
+ }
 ```
 
 **2.** `//` begins no remark in a map script, though it does in many languages. The game reads these words as commands. Remarks stand between `/*` and `*/`.
 
 ```rms
-/* make sure the connections are connected to the mainland */
+/* additional oases; scaled to map size */
 ```
 
-I have read it, not played it: generate it once and look. I take for granted that `BEACH_BUILDABLE` is defined in a part you did not send.
+**3.** You give the size of `create_land` twice, once in percent and once in tiles. Only one of them may stand there.
+
+```rms
+create_land {
+  terrain_type DIRT3
+  land_percent 3
+  base_size 9
+  border_fuzziness 20
+  other_zone_avoidance_distance 10
+  clumping_factor 12
+  zone 2
+}
+```
+
+**4.** `else if` must be one word: `elseif`. With a space it is an `else` and a new `if`, and that one wants an `endif` of its own.
+
+```rms
+if SMALL_MAP  #define OASIS_3
+elseif MEDIUM_MAP  #define OASIS_3  #define OASIS_4
+elseif LARGE_MAP  #define OASIS_3  #define OASIS_4  #define OASIS_5
+elseif HUGE_MAP  #define OASIS_3  #define OASIS_4  #define OASIS_5  #define OASIS_6
+elseif GIGANTIC_MAP  #define OASIS_3  #define OASIS_4 #define OASIS_5  #define OASIS_6  #define OASIS_7
+elseif LUDIKRIS_MAP  #define OASIS_3  #define OASIS_4  #define OASIS_5  #define OASIS_6  #define OASIS_7  #define OASIS_8
+endif
+```
+
+Nothing else here troubles me. Try it in the game.
 
 ---
 
 ### 760
 
-> **They ask:** I set the size in two ways, to be sure. Is that good?
+> **They ask:** Is my random number written correctly?
 >
 > ```rms
-> <TERRAIN_GENERATION>
->   if COLLAPSE
->     create_terrain BASE_FOREST_BLEND
+> <OBJECTS_GENERATION>
+>     create_object TREE_REEDS
 >     {
->       base_terrain BASE_FOREST
->       land_percent 100
->       number_of_clumps 512
->       set_scale_by_groups
->       terrain_mask 1
+>       number_of_objects 1024
+>       min_distance_to_players 16
+>       temp_min_distance_group_placement 36
+>       terrain_to_place_on BEACH_TERRAIN
+>
+>       max_distance_to_other_zones 4
+>       avoid_forest_zone 2
+>       avoid_cliff_zone 2
+>       min_distance_to_map_edge 1
+>
+>       actor_area 420
+>       actor_area_radius 2
 >     }
 >
->     create_terrain BASE_FOREST_BLEND
+>     create_object TREE_REEDS
 >     {
->       base_terrain BASE_FOREST
->       land_percent 100
->       number_of_clumps 512
->       set_scale_by_groups
->       terrain_mask 1
+>       number_of_objects rnd(1023, 1026)
+>       min_distance_to_players 16
+>       temp_min_distance_group_placement 16
+>       terrain_to_place_on BEACH_TERRAIN
+>
+>       max_distance_to_other_zones 4
+>       avoid_forest_zone 2
+>       avoid_cliff_zone 2
+>       min_distance_to_map_edge 1
+>
+>       actor_area 421
+>       actor_area_radius 2
+>
+>       avoid_actor_area 420 /* Reeds */
 >     }
 >
->     create_terrain BASE_FOREST_BLEND
->     {
->       base_terrain BASE_FOREST
->       land_percent 100
->       number_of_clumps 512
->       set_scale_by_groups
->       terrain_mask 1
->     }
->
->     create_terrain BASE_FOREST_BLEND
->     {
->       base_terrain BASE_FOREST
->       land_percent 100
->       number_of_clumps 512
->       set_scale_by_groups
->       terrain_mask 1
->     }
->
->     create_terrain BASE_FOREST_BLEND
->     {
->       base_terrain BASE_FOREST
->       land_percent 100
->       number_of_clumps 512
->       set_scale_by_groups
->       terrain_mask 1
->     }
->
->     create_terrain BASE_FOREST_BLEND
->     {
->       base_terrain BASE_FOREST
->       land_percent 100
->       number_of_clumps 512
->       set_scale_by_groups
->       terrain_mask 1
->     }
->
->     create_terrain BASE_FOREST_BLEND
->     {
->       base_terrain BASE_FOREST
->       land_percent 100
->   number_of_tiles 200
->       number_of_clumps 512
->       set_scale_by_groups
->       terrain_mask 1
->     }
->
->     create_terrain BASE_FOREST_BLEND
->     {
->       base_terrain BASE_FOREST
->       land_percent 100
->       number_of_clumps 512
->       set_scale_by_groups
->       terrain_mask 1
->     }
->   endif
->
->   if DEATH_MATCH
->   else
->     create_terrain WATER_A
->     {
->       base_terrain BASE_FOREST
->       number_of_tiles 16
->       number_of_clumps 2
->       set_scale_by_groups
->       spacing_to_other_terrain_types 1
->     }
->   endif
+>     #define EXTRA_STUFF
 > ```
 
-**Vitruvius:** `land_percent` and `number_of_tiles` exclude each other, and `create_terrain BASE_FOREST_BLEND` has both. Keep one. I kept the percentage, for that grows with the size of the map.
+**Vitruvius:** The game splits the script at every space, so `rnd(1023, 1026)` falls in two. Write it in one piece: `rnd(1023,1026)`.
 
-Put this in its place:
+So it should stand:
 
 ```rms
-create_terrain BASE_FOREST_BLEND
+create_object TREE_REEDS
 {
-  base_terrain BASE_FOREST
-  land_percent 100
-  number_of_clumps 512
-  set_scale_by_groups
-  terrain_mask 1
+  number_of_objects rnd(1023,1026)
+  min_distance_to_players 16
+  temp_min_distance_group_placement 16
+  terrain_to_place_on BEACH_TERRAIN
+
+  max_distance_to_other_zones 4
+  avoid_forest_zone 2
+  avoid_cliff_zone 2
+  min_distance_to_map_edge 1
+
+  actor_area 421
+  actor_area_radius 2
+
+  avoid_actor_area 420 /* Reeds */
 }
 ```
 
-I have read it, not played it: generate it once and look. I take for granted that `BASE_FOREST_BLEND`, `BASE_FOREST`, `WATER_A` are defined in a part you did not send.
+The rest of the piece is sound. The game has the last word. I take for granted that `TREE_REEDS`, `BEACH_TERRAIN` are defined in a part you did not send.
 
 ---
 
 ### 761
 
-> **They ask:** Debug this piece of a random map script.
+> **They ask:** My DLC_DEADTREE never appears, and the block looks right to me.
 >
-> ```rms
-> <OBJECTS_GENERATION>
-> create_object DLC_OSTRICH {
->     number_of_groups 9320
->   number_of_objects 2
->   set_loose_grouping
->   set_tight_grouping
->     set_gaia_object_only
->   min_distance_group_placement 2
->   temp_min_distance_group_placement 24
->   avoid_forest_zone 1
->   max_distance_to_other_zones 1
->   min_distance_to_players 18
->   set_circular_placement
->
-> }
->
-> create_object TREE_I {
->   second_object DLC_STELAE_C
->   resource_delta 99875
->   number_of_objects 20
->   set_gaia_object_only
->   set_scaling_to_map_size
->   min_distance_to_players 5
->   set_circular_placement
->   min_distance_group_placement 2
->   temp_min_distance_group_placement 12
->   max_distance_to_other_zones 1
-> }
->
-> create_object STORMY_DOG {
->   number_of_objects 1
-> }
->
-> create_object ROCK_PILE {
->   number_of_objects 3
->   group_variance 3
->   group_placement_radius 2
->   number_of_groups 30
->   min_distance_group_placement 1
->   min_distance_to_players 5
->   set_circular_placement
-> }
-> ```
+> > *[Map of 3,292 characters, whole in the lesson itself.]*
 
-**Vitruvius:** `set_loose_grouping` and `set_tight_grouping` exclude each other: the members of a group lie close together or apart, not both. Keep one. I kept `set_loose_grouping`, which stands first; if you want the other, change the word.
+**Vitruvius:** `DLC_DEADTREE` must lie at least 8 tiles from the players and at most 6. No tile does both, so none is placed. The two numbers have changed places.
 
-Here it is as it should be:
+Put this in its place:
 
 ```rms
-create_object DLC_OSTRICH {
-    number_of_groups 9320
-  number_of_objects 2
-  set_loose_grouping
-    set_gaia_object_only
-  min_distance_group_placement 2
-  temp_min_distance_group_placement 24
-  avoid_forest_zone 1
-  max_distance_to_other_zones 1
-  min_distance_to_players 18
-  set_circular_placement
-
+create_object DLC_DEADTREE
+{
+  number_of_objects             3
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players       6
+  max_distance_to_players       8
+  min_distance_group_placement  2
+  avoid_actor_area 14
 }
 ```
 
-I found nothing else wrong in what you sent. I take for granted that `STORMY_DOG`, `ROCK_PILE` are defined in a part you did not send.
+I have read it, not played it: generate it once and look. I take for granted that `CRATER_LAYER_C` is defined in a part you did not send.
 
 ---
 
 ### 762
 
-> **They ask:** I made a mess of this. What must I change?
+> **They ask:** Look this over from top to bottom, please. I fear it is more than one thing.
 >
 > ```rms
+> <PLAYER_SETUP>
+> random_placement #define GIGA_PACK2 #define DEVASTATION_AP
+>
+> /* ****************************************************** */
+>
 > <LAND_GENERATION>
+> base_terrain LEAVES
 > create_player_lands
 > {
->   if ALPINE_MAP
->   terrain_type                     GRASS2
-> else
->   terrain_type                     SNOW
-> endif
->   land_percent                     10
->   base_size                        9
->   other_zone_avoidance_distance    7
->   set_zone_by_team
->
-> create_player_lands
-> {
->   if ALPINE_MAP
->   terrain_type                     GRASS2
-> else
->   terrain_type                     SNOW
-> endif
->   land_percent                     10
->   Base_size                        9
->   other_zone_avoidance_distance    7
->   set_zone_by_team
+>  terrain_type LEAVES
+>  land_percent 100
+>  base_size 14
+>  clumpingg_factor 10
+>  border_fuzziness 15
 > }
->
-> create_player_lands
+> /* ******************************************************
+> <TERRAIN_GENERATION>
+> create_terrain PINE_FOREST
 > {
->   if ALPINE_MAP
->   terrain_type                     GRAS2
-> else
->   terrain_type                     SNOW
-> endif
->   land_percent                     10
->   base_size                        9
->   other_zone_avoidance_distance    7
->   set_zone_by_team
+> start_random
+> percent_chance 40
+>     land_percent 1
+> percent_chance 50
+>   land_percent 2
+> end_random
+>
+>   base_terrain LEAVES
+>     number_of_clumps 100
+>     set_avoid_player_start_areas
+>     set_scale_by_groups
+> }
+> /* BIG FOREST */
+> create_terrain PINE_FOREST
+> {
+>     land_percent 13
+>   base_terrain LEAVES
+>     number_of_clumps 9
+>     clumping_factor 25
+>     spacing_to_other_terrain_types 3
+>     set_avoid_player_start_areas
+>     set_scale_by_groups
 > }
 > ```
 
 **Vitruvius:** Three things are wrong, from top to bottom.
 
-**1.** `create_player_lands` has no closing `}`. That one sign keeps the commands apart.
+**1.** In `create_player_lands` the word `clumpingg_factor` is misspelt. It should be `clumping_factor`. There is no error message for this, so the line simply does nothing.
 
 ```rms
 create_player_lands
 {
-  if ALPINE_MAP
-  terrain_type                     GRASS2
-else
-  terrain_type                     SNOW
-endif
-  land_percent                     10
-  base_size                        9
-  other_zone_avoidance_distance    7
-  set_zone_by_team
+ terrain_type LEAVES
+ land_percent 100
+ base_size 14
+ clumping_factor 10
+ border_fuzziness 15
 }
 ```
 
-**2.** Commands are written in small letters only. `Base_size` is not the same word as `base_size`, so the game does not know it.
+**2.** The `*/` at the end of this remark is missing, and the remark swallows what comes after it. A later `*/` does not save you, for remarks may stand inside one another, and each needs its own end.
 
 ```rms
-create_player_lands
+/* ****************************************************** */
+```
+
+**3.** The chances add up to only 90. In the rest of the games none of them is drawn. Together they should make 100, so I raised the first of them.
+
+```rms
+create_terrain PINE_FOREST
 {
-  if ALPINE_MAP
-  terrain_type                     GRASS2
-else
-  terrain_type                     SNOW
-endif
-  land_percent                     10
-  base_size                        9
-  other_zone_avoidance_distance    7
-  set_zone_by_team
+start_random
+percent_chance 50
+    land_percent 1
+percent_chance 50
+  land_percent 2
+end_random
+
+  base_terrain LEAVES
+    number_of_clumps 100
+    set_avoid_player_start_areas
+    set_scale_by_groups
 }
 ```
 
-**3.** There is no `GRAS2`. The name is `GRASS2`. The game does not complain of a name it does not know, so you only see it on the map.
+I found nothing else wrong in what you sent.
+
+---
+
+### 763
+
+> **They ask:** One setting is ignored.
+>
+> ```rms
+> <OBJECTS_GENERATION>
+> create_object GOLD {
+>   number_of_objects 5
+>   number_of_groups 1
+>   set_gaia_object_only
+>   set_place_for_every_player
+>   set_tight grouping
+>   terrain_to_place_on GRASS2
+>   min_distance_to_players 9
+>   max_distance_to_players 15
+>   max_distance_to_other_zones 8
+>   min_distance_group_placement 7
+> }
+>
+> create_object STONE {
+>   number_of_objects 5
+>   number_of_groups 1
+>   set_gaia_object_only
+>   set_place_for_every_player
+>   set_tight_grouping
+>   terrain_to_place_on GRASS2
+>   min_distance_to_players 9
+>   max_distance_to_players 18
+>   max_distance_to_other_zones 6
+>   min_distance_group_placement 7
+> }
+>
+> create_object PALMTREE {
+>   number_of_objects 2
+>   set_gaia_object_only
+>   set_place_for_every_player
+>   min_distance_to_players 4
+>   max_distance_to_players 5
+>   min_distance_group_placement 2
+> }
+>
+> create_object PALMTREE {
+>   number_of_objects 3
+>   set_gaia_object_only
+>   set_place_for_every_player
+>   min_distance_to_players 6
+>   max_distance_to_players 8
+>   min_distance_group_placement 2
+> }
+>
+> create_object DEER {
+>   number_of_objects 4
+>   number_of_groups 1
+>   set_gaia_object_only
+>   set_place_for_every_player
+>   set_tight_grouping
+>   min_distance_to_players 18
+>   max_distance_to_players 25
+> }
+>
+> create_object RELIC
+> {
+>   number_of_objects 5
+>   min_distance_to_players 25
+>   set_gaia_object_only
+>   temp_min_distance_group_placement 25
+> }
+> ```
+
+**Vitruvius:** `set_tight grouping` must be one word: `set_tight_grouping`. Cut in two, it is no command, and the setting is lost.
+
+So it should stand:
 
 ```rms
-create_player_lands
-{
-  if ALPINE_MAP
-  terrain_type                     GRASS2
-else
-  terrain_type                     SNOW
-endif
-  land_percent                     10
-  base_size                        9
-  other_zone_avoidance_distance    7
-  set_zone_by_team
+create_object GOLD {
+  number_of_objects 5
+  number_of_groups 1
+  set_gaia_object_only
+  set_place_for_every_player
+  set_tight_grouping
+  terrain_to_place_on GRASS2
+  min_distance_to_players 9
+  max_distance_to_players 15
+  max_distance_to_other_zones 8
+  min_distance_group_placement 7
 }
 ```
 
@@ -2101,443 +2485,197 @@ Everything else may stay as it is. Generate the map and see.
 
 ---
 
-### 763
-
-> **They ask:** I only changed a comment!
->
-> ```rms
-> <TERRAIN_GENERATION>
-> color_correction CC_DESERT
->
-> /* farm masking */
-> create_terrain FARM_33% {
->   base_terrain DIRT
->   land_percent 8
->   number_of_clumps 8
->   terrain_mask 2
->   set_scale_by_groups
-> }
-> create_terrain FARM_67% {
->   base_terrain DIRT
->   land_percent 8
->   number_of_clumps 8
->   terrain_mask 2
->   set_scale_by_groups
-> }
-> create_terrain FARM_FULL {
->   base_terrain DIRT
->   land_percent 8
->   number_of_clumps 8
->   terrain_mask 2
->   set_scale_by_groups
-> }
->
-> create_terrain FARM_DEAD {
->   base_terrain DIRT
->   land_percent 100
->   number_of_clumps 9320
->   terrain_mask 2
->   spacing_to_other_terrain_types 1
-> }
->
-> /* center */
-> create_terrain MUD {
->   base_terrain DLC_DRYGRASS
->   land_percent 100
->   number_of_clumps 9320
->   spacing_to_other_terrain_types 2
-> }
-> create_terrain GRASS {
->   base_terrain MUD
->   land_percent 100
->   number_of_clumps 9320
->   terrain_mask 2
->   spacing_to_other_terrain_types 1
-> }
->
-> /* pits
-> create_terrain LAVA {
->   base_terrain DLC_DESERTGRAVEL
->   land_percent 100
->   number_of_clumps 9320
->   terrain_mask 1
-> }
->
-> /* outside */
-> create_terrain FARM_DEAD {
->   base_terrain DLC_CRACKED
->   land_percent 100
->   number_of_clumps 9320
->   terrain_mask 1
->   height_limits 2 3
-> }
-> ```
-
-**Vitruvius:** This remark is never closed. To the game everything after `/*` is remark until its own `*/` comes, so the script after it is not read.
-
-So it should stand:
-
-```rms
-/* pits */
-```
-
-Everything else may stay as it is. Generate the map and see. I take for granted that `FARM_FULL`, `MUD`, `LAVA` are defined in a part you did not send.
-
----
-
 ### 764
 
-> **They ask:** My map behaves oddly. Is it this part?
+> **They ask:** I think there is a mistake in this part. Where?
 >
 > ```rms
 > <OBJECTS_GENERATION>
-> /* medium gold */
-> create_object GOLD {
->   number_of_objects 3
->   group_placement_radius 3
->   set_tight_grouping
+> create_object BOAR
+> {
+>   number_of_objects          2
+>   group_placement_radius     3
+>   set_loose_grouping
 >   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 17
->   max_distance_to_players 22
->   set_circular_placement
->   min_distance_group_placement 4
->   max_distance_to_other_zones 4
->   avoid_forest_zone 2
->   terrain_to_place_on GRASS
+>   min_distance_to_players    25
+> place_on_specific_land_id     21
 > }
 >
-> /* near stone */
-> create_object STONE {
->   number_of_objects 5
->   group_placement_radius 2
+> create_object SHEEP
+> {
+>    number_of_objects 4
+>    set_gaia_object_only
+>    set_scaling_to_player_number
+>    min_distance_to_players    25
+> place_on_specific_land_id     21
+> }
+>
+> create_object GOLD
+> {
+>   number_of_groups           1
+>   number_of_objects          6
+>   group_placement_radius     2
 >   set_tight_grouping
 >   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 13
->   max_distance_to_players 18
->   set_circular_placement
->   min_distance_group_placement 4
->   max_distance_to_other_zones 4
->   avoid_forest_zone 3
->   terrain_to_place_on GRASS
+>   set_scaling_to_player_number
+>   min_distance_group_placement  10
+>   min_distance_to_players    25
+> place_on_specific_land_id     21
 > }
 > ```
 
-**Vitruvius:** I find no fault in it: every one of the 2 blocks is closed, and every command is spelled rightly and stands where it belongs. Whether it plays well is another question, and that one the game must answer.
+**Vitruvius:** This piece is sound: every one of the 3 blocks is closed, and every command is spelled rightly and stands where it belongs. So I change nothing. I will not invent a fault to please you.
 
 ---
 
 ### 765
 
-> **They ask:** Is a comment able to break a map?
+> **They ask:** I deleted a number by mistake, I think. Where?
 >
 > ```rms
-> <PLAYER_SETUP>
-> behavior_version 1
->
-> /* =================================================================================================== */
-> <LAND_GENERATION>
->
+> <TERRAIN_GENERATION>
+> create_terrain MED_WATER
+> {
 > base_terrain WATER
->
-> /* center */
-> create_land {
->   terrain_type DESERT
->   land_percent 100
->   base_size 1
->   top_border 45
->   right_border 45
->   left_border 45
->   bottom_border 45
->   border_fuzziness 100
->   base_elevation 7
->   land_position 50 50
->   zone 1
->   other_zone_avoidance_distance 2
+> number_of_clumps 999
+> spacing_to_other_terrain_types 2
+> land_percent 100
 > }
 >
-> /* corners */
-> create_land {
->   terrain_type WATER
->   land_position 1 1  /* left corner*/
->   left_border -15
->   right_border 88
->   top_border -15
->   bottom_border 88
->   border_fuzziness 100
->   base_size 1
->   land_percent 100
+> create_terrain FOREST
+> {
+> base_terrain GRASS
+> spacing_to_other_terrain_types 3
+> land_percent 7
+> number_of_clumps
+> set_avoid_player_start_areas
+> set_scale_by_groups
+> clumping_factor 100
 > }
-> create_land {
->   terrain_type WATER
->   land_position 99 99  /* right corner */
->   left_border 88
->   right_border -15
->   top_border 88
->   bottom_border -15
->   border_fuzziness 100
->   base_size 1
->   land_percent 100
+>
+> <OBJECTS_GENERATION>
+>
+> create_object SHORE_FISH
+> {
+> number_of_objects 35
+> set_scaling_to_map_size
+> set_gaia_object_only
+> temp_min_distance_group_placement 4
+> min_distance_group_placement 2
 > }
-> create_land {
->   terrain_type WATER
->   land_position 99 1  /* top */
->   left_border 88
->   right_border -15
->   top_border -15
->   bottom_border 88
->   border_fuzziness 100
->   base_size 1
->   land_percent 100
+>
+> create_object TUNA
+> {
+> number_of_objects 36
+> set_scaling_to_map_size
+> set_gaia_object_only
+> temp_min_distance_group_placement 5
+> min_distance_group_placement 2
+> terrain_to_place_on MED_WATER
 > }
-> create_land {
->   terrain_type WATER
->   land_position 1 99  /* bottom */
->   left_border -15
->   right_border 88
->   top_border 88
->   bottom_border -15
->   border_fuzziness 100
->   base_size 1
->   land_percent 100
+>
+> create_object MARLIN1
+> {
+> number_of_objects 16
+> set_scaling_to_map_size
+> set_gaia_object_only
+> temp_min_distance_group_placement 6
+> min_distance_group_placement 2
+> terrain_to_place_on MED_WATER
 > }
 > ```
 
-**Vitruvius:** `*/` sticks to the word before it, so the game does not see where the remark ends, and goes on treating the script as remark.
+**Vitruvius:** The value after `number_of_clumps` is missing. A word that waits for a number may not stand alone. The number itself is lost, so 15 is my choice and not my knowledge.
 
-So it should stand:
+Here it is as it should be:
 
 ```rms
-/* left corner */
+create_terrain FOREST
+{
+base_terrain GRASS
+spacing_to_other_terrain_types 3
+land_percent 7
+number_of_clumps 15
+set_avoid_player_start_areas
+set_scale_by_groups
+clumping_factor 100
+}
 ```
 
-I have read it, not played it: generate it once and look.
+The rest of the piece is sound. The game has the last word.
 
 ---
 
 ### 766
 
-> **They ask:** Debug this piece of a random map script.
+> **They ask:** check this please
 >
 > ```rms
-> <OBJECTS_GENERATION>
-> if INFINITE_RESOURCES
-> else
-> if ANTIQUITY_MODE
-> create_object OYSTERS
-> {
->   number_of_objects          2
->   number_of_groups 10
->   temp_min_distance_group_placement 20
->   set_scaling_to_map_size
->   set_gaia_object_only
->   ignore_terrain_restrictions
->  terrain_to_place_on SHALLOW
-> }
-> endif
-> endif
->
-> create_object RELIC
-> {
->     if TINY_MAP
->    number_of_objects            5
->    temp_min_distance_group_placement 30
->     elseif SMALL_MAP
->    number_of_objects            5
->    temp_min_distance_group_placement 30
->     elseif MEDIUM_MAP
->    number_of_objects            5
->    temp_min_distance_group_placement 40
->     elseif LARGE_MAP
->    number_of_objects            7
->    temp_min_distance_group_placement 40
->     elseif HUGE_MAP
->    number_of_objects            8
->    temp_min_distance_group_placement 40
->     elseif GIGANTIC_MAP
->    number_of_objects            999
->    temp_min_distance_group_placement 45
->     elseif LUDIKRIS_MAP
->    number_of_objects            999
->    temp_min_distance_group_placement 60
->     endif
->    set_gaia_object_only
->    avoid_forest_zone 1
->    terrain_to_place_on LAYER_G
-> }
->
-> if INFINITE_RESOURCES
-> else
->
-> create_object FISH_SALMON
-> {
->    number_of_objects            9999
->    temp_min_distance_group_placement 8
->    set_gaia_object_only
-> }
->
-> endif
->
-> /* ****************************************************** */
->
->
-> create_elevation        7
-> {
->   base_terrain      LAYER_E
->   number_of_clumps     999999
->   number_of_tiles               999999
->   spacing 2
-> }
-> ```
-
-**Vitruvius:** The heading `<ELEVATION_GENERATION>` is missing before `create_elevation 7`. Each command belongs to its section, and without the heading this one stands in the section above.
-
-Put this in its place:
-
-```rms
-<ELEVATION_GENERATION>
-
-create_elevation        7
-{
-  base_terrain      LAYER_E
-  number_of_clumps     999999
-  number_of_tiles               999999
-  spacing 2
-}
-```
-
-I have read it, not played it: generate it once and look. I take for granted that `LAYER_G`, `FISH_SALMON` are defined in a part you did not send.
-
----
-
-### 767
-
-> **They ask:** I made a mess of this. What must I change?
->
-> ```rms
-> <ELEVATION_GENERATION>
-> create_elevation 7
-> {
-> base_terrain GRASS
-> number_of_tiles 1000
-> number_of_clumps 4
-> set_scale_by_groups
-> set_scale_by_size
-> }
->
-> create_elevation 7
-> {
-> base_terrain DESERT
-> number_of_tiles 350
-> number_of_clumps
-> set_scale_by_groups
-> set_scale_by_size
-> }
->
-> create_elevation 7
-> {
-> base_terrain SNOW
-> number_of_tiles 350
-> number_of_clumps 4
-> set_scale_by_groups
-> }
-> set_scale_by_size
->
-> /* ************************************************************ */
->
 > <TERRAIN_GENERATION>
+>   create_terrain WATER_A
+>   {
+>     base_terrain WATER_C
+>     number_of_tiles 48
+>     number_of_clumps 6
+>     set_scale_by_size
+>     set_scale_by_groups
+>     terrain_mask 2
 >
-> // isole
+>   create_terrain WATER_C
+>   {
+>     base_terrain PLACEHOLDER_TERRAIN
+>     land_percent 100
+>     number_of_clumps 512
+>   }
 >
-> create_terrain GRASS
-> {
-> base_terrain WATER
-> start_random
->   percent_chance 30
->   land_percent 2
->   percent_chance 40
->   land_percent 3
->   percent_chance 30
->   land_percent 4
-> end_random
-> start random
->   percent_chance 30
->   number_of_clumps 1
->   percent_chance 40
->   number_of_clumps 2
->   percent_chance 30
->   number_of_clumps 3
-> end_random
-> spacing_to_other_terrain_types 5
-> set_scale_by_groups
-> set_scale_by_size
-> }
+>   create_terrain WATER_A
+>   {
+>     base_terrain WATER_C
+>     number_of_tiles 48
+>     number_of_clumps 6
+>     set_scale_by_size
+>     set_scale_by_groups
+>     terrain_mask 1
+>   }
+>
+>   create_terrain WATER_B
+>   {
+>     base_terrain WATER_C
+>     number_of_tiles 48
+>     number_of_clumps 6
+>     set_scale_by_size
+>     set_scale_by_groups
+>     terrain_mask 1
+>   }
+>
+>   create_terrain TERRAIN_SHALLOWS
+>   {
+>     base_terrain WATER_A
+>     number_of_tiles 24
+>     number_of_clumps 4
+>     set_scale_by_size
+>     set_scale_by_groups
+>     terrain_mask 1
+>   }
 > ```
 
-**Vitruvius:** Four things are wrong, from top to bottom.
+**Vitruvius:** The block of `create_terrain WATER_A` is opened and never closed: its `}` is missing. What follows is then read as if it still belonged to that block.
 
-**1.** The value after `number_of_clumps` is missing. A word that waits for a number may not stand alone. The number itself is lost, so 4 is my choice and not my knowledge.
+Mended:
 
 ```rms
-create_elevation 7
+create_terrain WATER_A
 {
-base_terrain DESERT
-number_of_tiles 350
-number_of_clumps 4
-set_scale_by_groups
-set_scale_by_size
+  base_terrain WATER_C
+  number_of_tiles 48
+  number_of_clumps 6
+  set_scale_by_size
+  set_scale_by_groups
+  terrain_mask 2
 }
 ```
 
-**2.** `set_scale_by_size` stands below the `}` of `create_elevation 7`, outside every block, and there it means nothing. It belongs inside.
-
-```rms
-create_elevation 7
-{
-base_terrain SNOW
-number_of_tiles 350
-number_of_clumps 4
-set_scale_by_groups
-set_scale_by_size
-}
-```
-
-**3.** `//` begins no remark in a map script, though it does in many languages. The game reads these words as commands. Remarks stand between `/*` and `*/`.
-
-```rms
-/* isole */
-```
-
-**4.** `start random` must be one word: `start_random`. Cut in two, no lot begins here.
-
-```rms
-create_terrain GRASS
-{
-base_terrain WATER
-start_random
-  percent_chance 30
-  land_percent 2
-  percent_chance 40
-  land_percent 3
-  percent_chance 30
-  land_percent 4
-end_random
-start_random
-  percent_chance 30
-  number_of_clumps 1
-  percent_chance 40
-  number_of_clumps 2
-  percent_chance 30
-  number_of_clumps 3
-end_random
-spacing_to_other_terrain_types 5
-set_scale_by_groups
-set_scale_by_size
-}
-```
-
-The rest of the piece is sound. The game has the last word.
+The rest is in order. I take for granted that `WATER_A`, `WATER_C`, `WATER_B`, `TERRAIN_SHALLOWS` are defined in a part you did not send.
 
 ---
 

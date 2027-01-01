@@ -1,1001 +1,1001 @@
 line,form,faults,map
-1,whole map,no value,rms/misc/Crater_Lake.rms
-2,whole map,grouping; distances; spare brace,rms/misc/Ravines.rms
-3,whole map,both,rms/misc/special_map_motherland.rms
-4,whole map,open remark,rms/aoc-rms-master/data/Gold Rush.rms
-5,whole map,wrong place; const,rms/misc/Mangrove_Jungle.rms
-6,whole map,exclusive,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Pond_Inspection.rms
-7,whole map,brace,rms/misc/Bog_Islands.rms
-8,whole map,case,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Crater.rms
-9,whole map,land id; misspelt name,rms/aoc-rms-master/data/SYNC2017/SYNC_Migration.rms
-10,whole map,stuck remark,rms/misc/real_world_antarctica.rms
-11,whole map,slashes,rms/misc/special_map_holyline.rms
-12,whole map,outside; endif; misspelt word,rms/misc/Water_Nomad.rms
-13,whole map,percent; end_random,rms/misc/special_map_openplains.rms
-14,whole map,gaia; spare brace; case,rms/aoc-rms-master/data/SYNC2017/SYNC_Windmill.rms
-15,whole map,lots,rms/misc/Salt_Marsh.rms
-16,whole map,start random; slashes,rms/misc/Blind_Random.rms
-17,whole map,open remark,rms/misc/special_map_canyons.rms
-18,whole map,exclusive,rms/misc/real_world_caucasus.rms
-19,whole map,distances,rms/misc/Alpine Lakes.rms
-20,whole map,elseif; percent; brace,rms/misc/Mediterranean.rms
-21,whole map,stuck remark,rms/aoc-rms-master/data/SYNC2017/SYNC_Decentring.rms
-22,whole map,heading; outside,rms/misc/real_world_aralsea.rms
-23,one,space in rnd,rms/Zetnus/ZN@PenguinNothing.rms
-24,sound,,rms/misc/Random World.rms
-25,one,both,rms/misc/Forest Breach.rms
-26,one,misspelt word,rms/misc/MountainRange.rms
-27,several,heading; grouping; wrong place,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Ancient Lake_v4.rms
-28,one,endif,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Ripples.rms
-29,two lines,space in rnd,rms/Zetnus/ZN@WaterWars.rms
-30,one,no value,rms/Zetnus/ZN@LinearArena.rms
-31,several,misspelt name; elseif,rms/aoc-rms-master/data/ES/ES@Pilgrims_v2.rms
-32,one,gaia,rms/misc/Team_Islands.rms
-33,sound,,rms/misc/Crossroads.rms
-34,one,case,rms/misc/Marketplace.rms
-35,two lines,elseif,rms/misc/Morass.rms
-36,several,both; brace; spare brace,rms/misc/AfricanClearing.rms
-37,one,stuck remark,rms/misc/Nile Delta.rms
-38,one,no value,rms/misc/Atacama.rms
-39,several,land id; slashes; percent,rms/aoc-rms-master/data/ES/ES@Moats_v2.rms
-40,one,open remark,rms/aoc-rms-master/data/ES/ES@The_Unknown_v2.rms
-41,one,misspelt word,rms/Zetnus/ZN@CircleArena.rms
-42,several,grouping; no value; spare brace; misspelt word,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
-43,one,outside,rms/Zetnus/ZN@RiceTerraces.rms
-44,sound,,rms/misc/real_world_indochina.rms
-45,one,const,rms/misc/Scandanavia.rms
-46,one,wrong place,rms/misc/special_map_swirlingriver.rms
-47,several,endif; slashes,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Team Islands.rms
-48,one,end_random,rms/misc/Michi.rms
-49,two lines,elseif,rms/misc/Acclivity.rms
-50,one,space in rnd,rms/aoc-rms-master/data/SYNC2017/SYNC_Ghost_Lake.rms
-51,several,misspelt name; case; stuck remark; percent,rms/Zetnus/ZN@RiceTerraces.rms
-52,one,gaia,rms/Zetnus/ZN@RingNothing3.rms
-53,sound,,rms/misc/Gold_Rush.rms
-54,one,misspelt name,rms/Zetnus/ZN@Eye.rms
-55,two lines,misspelt word,rms/misc/BR_FallofAxum.rms
-56,several,endif; open remark,rms/aoc-rms-master/data/EGC/EGC_Dry_Arabia.rms
-57,one,wrong place,rms/Zetnus/ZN@Danakil.rms
-58,one,spare brace,rms/misc/Thames.rms
-59,several,exclusive; outside; brace; slashes,rms/Zetnus/ZN@Danakil.rms
-60,one,space in rnd,rms/misc/BR_BattleontheIce.rms
-61,one,wrong place,rms/misc/Kawasan.rms
-62,several,both; case; outside; no value,rms/Zetnus/ZN@Elysium.rms
-63,one,misspelt name,rms/Zetnus/ZN@Umm-al-Samim.rms
-64,sound,,rms/misc/special_map_yinyang.rms
-65,one,both,rms/misc/real_world_indochina.rms
-66,one,elseif,rms/Zetnus/ZN@NileDelta.rms
-67,several,distances; grouping; exclusive,rms/Zetnus/ZN@Rivulet_3TC.rms
-68,one,percent,rms/misc/Prairie.rms
-69,two lines,case,rms/misc/real_world_manchuria.rms
-70,one,misspelt word,rms/misc/Random World_v3.rms
-71,several,grouping; stuck remark; brace; slashes,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Homeland_v2(MR).rms
-72,one,both,rms/misc/special_map_twinforests.rms
-73,sound,,rms/Zetnus/ZN@RingNothing3.rms
-74,one,const,rms/misc/Hengehold.rms
-75,two lines,space in rnd,rms/misc/BR_ElDorado.rms
-76,several,endif; outside; percent,rms/misc/Seasons.rms
-77,one,exclusive,rms/misc/special_map_journeysouth.rms
-78,one,wrong place,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Coastal.rms
-79,several,land id; heading; open remark; brace,rms/Zetnus/ZN@Meteor.rms
-80,one,spare brace,rms/misc/Glacis.rms
-81,one,no value,rms/Zetnus/ZN@Frontier.rms
-82,several,misspelt name; open remark; brace,rms/aoc-rms-master/data/ES/ES@Capricious_v2.rms
-83,one,no value,rms/misc/Canals.rms
-84,sound,,rms/misc/Karsts.rms
-85,one,heading,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_TreasureIslands_v5.rms
-86,one,endif,rms/misc/Mongolia.rms
-87,several,start random; stuck remark; percent; misspelt word,rms/aoc-rms-master/data/EGC/EGC_Black_Forest.rms
-88,one,elseif,rms/misc/Random World.rms
-89,two lines,case,rms/misc/real_world_manchuria.rms
-90,one,space in rnd,rms/misc/Aquarena.rms
-91,several,wrong place; endif; outside,rms/misc/BR_ElDorado.rms
-92,one,distances,rms/aoc-rms-master/data/EGC/EGC_Loch_Ness.rms
-93,sound,,rms/Zetnus/ZN@Kraken.rms
-94,one,lots,rms/misc/Socotra.rms
-95,two lines,grouping,rms/Zetnus/ZN@Mesas.rms
-96,several,spare brace; both,rms/misc/Meadow.rms
-97,one,both,rms/misc/Vulpine.rms
-98,one,exclusive,rms/misc/special_map_jungleislands.rms
-99,several,open remark; misspelt name; case,rms/Zetnus/ZN@Frontier_SP.rms
-100,one,spare brace,rms/misc/Black_Forest.rms
-101,one,no value,rms/Zetnus/ZN@Extraterrestrial.rms
-102,several,stuck remark; misspelt name,rms/misc/Random World.rms
-103,one,land id,rms/misc/Highland.rms
-104,sound,,rms/misc/Great Plains.rms
-105,one,misspelt word,rms/misc/Random World_v3.rms
-106,one,wrong place,rms/misc/special_map_jungleislands.rms
-107,several,elseif; endif; no value,rms/misc/Random World_v3.2 (frozen).rms
-108,one,brace,rms/misc/Forest Breach.rms
-109,two lines,slashes,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Islands_v3(MR).rms
-110,one,gaia,rms/aoc-rms-master/data/SYNC2017/SYNC_Islands.rms
-111,several,exclusive; grouping; slashes; open remark,rms/Zetnus/ZN@LakeNomad.rms
-112,one,lots,rms/Zetnus/ZN@CircleArena.rms
-113,sound,,rms/misc/Pacific_Islands.rms
-114,one,percent,rms/misc/Loch Ness.rms
-115,two lines,space in rnd,rms/Zetnus/ZN@Mesas.rms
-116,several,distances; outside,rms/Zetnus/ZN@DesertOases.rms
-117,one,stuck remark,rms/misc/Nomad Ruins.rms
-118,one,elseif,rms/misc/Mountain_Dunes.rms
-119,several,end_random; start random,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Oasis_v2(MR).rms
-120,one,space in rnd,rms/Zetnus/ZN@DesertOases.rms
-121,one,percent,rms/misc/Seasons.rms
-122,several,heading; case,rms/aoc-rms-master/data/Yucatan.rms
-123,one,outside,rms/misc/Pilgrims.rms
-124,sound,,rms/Zetnus/ZN@BF_Rivers.rms
-125,one,wrong place,rms/misc/SacredSprings.rms
-126,one,misspelt word,rms/aoc-rms-master/data/ES/ES@The_Unknown_v2.rms
-127,several,misspelt name; spare brace; case; misspelt word,rms/misc/Random World_v3.2 (frozen).rms
-128,one,endif,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Reservoir_v4.rms
-129,two lines,slashes,rms/misc/Nomad Ruins.rms
-130,one,brace,rms/misc/MountainRange.rms
-131,several,lots; gaia; distances,rms/Zetnus/ZN@RiceTerraces.rms
-132,one,end_random,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Sahara.rms
-133,sound,,rms/Zetnus/ZN@SacredGlades.rms
-134,one,percent,rms/Zetnus/ZN@Sheepfold.rms
-135,two lines,misspelt name,rms/Zetnus/ZN@Eye.rms
-136,several,land id; both,rms/aoc-rms-master/data/ES/ES@Graveyards_v2.rms
-137,one,land id,rms/misc/BR_ElDorado.rms
-138,one,outside,rms/misc/GoldenSwamp.rms
-139,several,start random; end_random; both,rms/misc/Random World_v3.rms
-140,one,grouping,rms/aoc-rms-master/data/ES/ES@Seasons_v2.rms
-141,one,const,rms/misc/Nile Delta.rms
-142,several,spare brace; wrong place; brace; no value,rms/Zetnus/ZN@LinearArena.rms
-143,one,open remark,rms/Zetnus/ZN@DryGraveyards.rms
-144,sound,,rms/Zetnus/ZN@Sheepfold.rms
-145,one,elseif,rms/misc/Greenland.rms
-146,one,exclusive,rms/aoc-rms-master/data/ES/ES@Sherwood_Heroes_v2.rms
-147,several,misspelt word; case; no value; percent,rms/misc/Thames.rms
-148,one,const,rms/misc/special_map_sprawlingstreams.rms
-149,two lines,stuck remark,rms/Zetnus/ZN@Namib.rms
-150,one,spare brace,rms/misc/Murkwood.rms
-151,several,gaia; outside,rms/Zetnus/ZN@RingNothing1.rms
-152,one,stuck remark,rms/misc/Mountain_Ridge.rms
-153,sound,,rms/misc/CoastalForest.rms
-154,one,distances,rms/Zetnus/ZN@Pag.rms
-155,two lines,misspelt word,rms/misc/fortified_clearing.rms
-156,several,wrong place; brace; both,rms/misc/Pilgrims.rms
-157,one,misspelt name,rms/misc/Crater.rms
-158,one,gaia,rms/aoc-rms-master/data/Salt Marsh.rms
-159,several,distances; grouping,rms/Zetnus/ZN@SnowArabia.rms
-160,one,brace,rms/misc/AmazonTunnel.rms
-161,one,open remark,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Arena.rms
-162,several,elseif; percent,rms/misc/Paradise Island.rms
-163,one,const,rms/Zetnus/ZN@HiddenLake.rms
-164,sound,,rms/aoc-rms-master/data/ES/ES@The_Unknown_v2.rms
-165,one,case,rms/misc/Aquarena.rms
-166,one,heading,rms/misc/Graupel.rms
-167,several,grouping; spare brace,rms/misc/GoldenSwamp.rms
-168,one,const,rms/misc/Alpine_Lakes.rms
-169,two lines,misspelt word,rms/misc/Glacis.rms
-170,one,start random,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Team Islands_v3(MR).rms
-171,several,endif; outside,rms/misc/Kawasan.rms
-172,one,gaia,rms/aoc-rms-master/data/EGC/EGC_Chaos.rms
-173,sound,,rms/Zetnus/ZN@RingNothing2.rms
-174,one,lots,rms/Zetnus/ZN@Danakil.rms
-175,two lines,elseif,rms/misc/Lowland.rms
-176,several,misspelt name; no value,rms/misc/v2.rms
-177,one,distances,rms/Zetnus/ZN@LinearArena.rms
-178,one,space in rnd,rms/aoc-rms-master/data/MRC/MRC_Island Cities v1.1.rms
-179,several,distances; slashes; open remark; grouping,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
-180,one,exclusive,rms/Zetnus/ZN@Namib.rms
-181,one,space in rnd,rms/aoc-rms-master/data/ES/ES@Sherwood_Forest_v2.rms
-182,several,endif; wrong place; elseif; open remark,rms/misc/SeizeTheMountain.rms
-183,one,stuck remark,rms/Zetnus/ZN@SnowArabia.rms
-184,sound,,rms/misc/Runestones.rms
-185,one,slashes,rms/misc/Ruin Rumble.rms
-186,one,stuck remark,rms/Zetnus/ZN@MountGambier.rms
-187,several,end_random; start random; lots; land id,rms/Zetnus/ZN@LakeNomad.rms
-188,one,space in rnd,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
-189,two lines,grouping,rms/aoc-rms-master/data/ES/ES@ParadiseIsland_v2.rms
-190,one,slashes,rms/Zetnus/ZN@LinearArena.rms
-191,several,endif; both,rms/misc/Serengeti.rms
-192,one,heading,rms/aoc-rms-master/data/ES/ES@Capricious_v2.rms
-193,sound,,rms/misc/Socotra.rms
-194,one,outside,rms/misc/Scandanavia.rms
-195,two lines,space in rnd,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Regicide_Fortress_v2.rms
-196,several,const; case,rms/misc/real_world_eastafrica.rms
-197,one,wrong place,rms/aoc-rms-master/data/ES/ES@The_Unknown_v2.rms
-198,one,misspelt name,rms/Zetnus/ZN@Eye.rms
-199,several,exclusive; grouping; slashes,rms/Zetnus/ZN@BF_Rivers.rms
-200,one,gaia,rms/Zetnus/ZN@Antarctica.rms
-201,one,spare brace,rms/misc/Random World.rms
-202,several,no value; misspelt word; case; misspelt name,rms/Zetnus/ZN@Pag.rms
-203,one,start random,rms/Zetnus/ZN@PalisadeArena.rms
-204,sound,,rms/misc/real_world_eastafrica.rms
-205,one,gaia,rms/Zetnus/ZN@HiddenLake.rms
-206,one,gaia,rms/misc/Atacama.rms
-207,several,land id; endif,rms/misc/Black_Forest.rms
-208,one,percent,rms/misc/Thames.rms
-209,two lines,no value,rms/misc/The_Passage.rms
-210,one,const,rms/misc/BR_TheMajapahitEmpire.rms
-211,several,both; brace,rms/misc/Dingos.rms
-212,one,elseif,rms/aoc-rms-master/data/Coastal.rms
-213,sound,,rms/misc/real_world_manchuria.rms
-214,one,exclusive,rms/aoc-rms-master/data/ES/ES@Sherwood_Heroes_v2.rms
-215,two lines,percent,rms/aoc-rms-master/data/MRC/MRC_Bog v1.2.rms
-216,several,stuck remark; spare brace; wrong place,rms/misc/v2.rms
-217,one,distances,rms/Zetnus/ZN@RingNothing3.rms
-218,one,open remark,rms/Zetnus/ZN@KingOfTheHole.rms
-219,several,lots; end_random; elseif; stuck remark,rms/Zetnus/ZN@Elysium.rms
-220,one,outside,rms/misc/real_world_italy.rms
-221,one,endif,rms/Zetnus/ZN@PerfectForest.rms
-222,several,const; brace; both; endif,rms/misc/Oasis.rms
-223,one,misspelt name,rms/misc/Atacama.rms
-224,sound,,rms/aoc-rms-master/data/CoT/CoT_Plains.rms
-225,one,wrong place,rms/misc/Yucatan.rms
-226,one,heading,rms/misc/Morass.rms
-227,several,const; open remark; brace,rms/Zetnus/ZN@RingNomad.rms
-228,one,space in rnd,rms/misc/Ruin Rumble.rms
-229,two lines,percent,rms/Zetnus/ZN@Sheepfold.rms
-230,one,exclusive,rms/misc/special_map_junglelanes.rms
-231,several,spare brace; misspelt word; case,rms/misc/Thames.rms
-232,one,slashes,rms/misc/Islands.rms
-233,sound,,rms/misc/Dunesprings.rms
-234,one,no value,rms/misc/Meadow.rms
-235,two lines,slashes,rms/misc/Forest River.rms
-236,several,exclusive; grouping,rms/misc/real_world_bohemia.rms
-237,one,outside,rms/misc/real_world_china.rms
-238,one,land id,rms/Zetnus/ZN@Canberra.rms
-239,several,heading; land id; both; misspelt name,rms/aoc-rms-master/data/SYNC2017/SYNC_Chaos_Pit.rms
-240,one,open remark,rms/misc/real_world_manchuria.rms
-241,one,gaia,rms/Zetnus/ZN@RingNothing1.rms
-242,several,start random; end_random; stuck remark,rms/aoc-rms-master/data/ES/ES@The_Unknown_v2.rms
-243,one,wrong place,rms/misc/CoastalForest.rms
-244,sound,,rms/Zetnus/ZN@SacredGlades.rms
-245,one,elseif,rms/misc/River_Divide.rms
-246,one,heading,rms/misc/Mongolia.rms
-247,several,open remark; spare brace; no value,rms/misc/Random World_v3.rms
-248,one,exclusive,rms/Zetnus/ZN@PondInspection_x3.rms
-249,two lines,space in rnd,rms/Zetnus/ZN@LakeNomad_SP.rms
-250,one,grouping,rms/Zetnus/ZN@PalisadeArena.rms
-251,several,distances; exclusive; brace,rms/aoc-rms-master/data/SYNC2017/SYNC_Fortress.rms
-252,one,space in rnd,rms/aoc-rms-master/data/ES/ES@The_Unknown_v2.rms
-253,sound,,rms/misc/Nomad Ruins.rms
-254,one,elseif,rms/aoc-rms-master/data/Team Islands.rms
-255,two lines,const,rms/misc/Moats.rms
-256,several,lots; case,rms/Zetnus/ZN@WaterWars.rms
-257,one,start random,rms/Zetnus/ZN@SnowArabia.rms
-258,one,endif,rms/Zetnus/ZN@PondInspection_x2.rms
-259,several,outside; misspelt word; no value; misspelt name,rms/Zetnus/ZN@Eye.rms
-260,one,distances,rms/Zetnus/ZN@Rivulet_1TC.rms
-261,one,percent,rms/misc/AmazonTunnel.rms
-262,several,land id; gaia; distances; both,rms/aoc-rms-master/data/MRC/MRC_Cornucopia v1.0.rms
-263,one,distances,rms/Zetnus/ZN@NileDelta.rms
-264,sound,,rms/misc/Islands.rms
-265,one,space in rnd,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
-266,one,gaia,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_El_Dorado_v4.rms
-267,several,slashes; stuck remark; wrong place,rms/misc/Nomad Ruins.rms
-268,one,land id,rms/Zetnus/ZN@Deadwood.rms
-269,two lines,grouping,rms/Zetnus/ZN@Meteor.rms
-270,one,open remark,rms/Zetnus/ZN@Danakil.rms
-271,several,spare brace; elseif,rms/misc/Karsts.rms
-272,one,gaia,rms/Zetnus/ZN@RingNothing1.rms
-273,sound,,rms/misc/real_world_caribbean.rms
-274,one,land id,rms/Zetnus/ZN@ForestNothingTeams.rms
-275,two lines,slashes,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_TreasureIslands_v5.rms
-276,several,stuck remark; misspelt word,rms/Zetnus/ZN@Danakil.rms
-277,one,case,rms/misc/Random World_v3.2 (frozen).rms
-278,one,both,rms/misc/real_world_china.rms
-279,several,case; spare brace; misspelt word; misspelt name,rms/misc/Random World_v3.2 (frozen).rms
-280,one,brace,rms/Zetnus/ZN@Rivulet_1TC.rms
-281,one,heading,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Chaos_Pit_v4.rms
-282,several,const; percent; outside,rms/misc/real_world_indonesia.rms
-283,one,percent,rms/Zetnus/ZN@Sheepfold.rms
-284,sound,,rms/misc/Hollow_Woodlands.rms
-285,one,end_random,rms/Zetnus/ZN@Namib.rms
-286,one,const,rms/misc/real_world_bohemia.rms
-287,several,endif; outside; wrong place,rms/misc/Shipwreck.rms
-288,one,heading,rms/Zetnus/ZN@RandomRiver.rms
-289,two lines,space in rnd,rms/Zetnus/ZN@PenguinNothing.rms
-290,one,gaia,rms/aoc-rms-master/data/SYNC2017/SYNC_Team_Islands.rms
-291,several,lots; distances; grouping,rms/misc/Rivers.rms
-292,one,open remark,rms/Zetnus/ZN@Pangea.rms
-293,sound,,rms/misc/Fortress.rms
-294,one,both,rms/misc/special_map_swirlingriver.rms
-295,two lines,elseif,rms/aoc-rms-master/data/EGC/EGC_Chaos.rms
-296,several,no value; brace; misspelt name,rms/misc/Aquarena.rms
-297,one,const,rms/misc/special_map_enemyislands.rms
-298,one,endif,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Oasis.rms
-299,several,slashes; brace,rms/aoc-rms-master/data/ES/ES@The_Unknown_v2.rms
-300,one,stuck remark,rms/misc/BR_FallofRome.rms
-301,one,spare brace,rms/aoc-rms-master/data/Black Forest.rms
-302,several,both; percent; misspelt word; endif,rms/misc/Mountain Pass.rms
-303,one,space in rnd,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
-304,sound,,rms/misc/Aftermath.rms
-305,one,case,rms/misc/Sardis.rms
-306,one,land id,rms/misc/VolcanicIsland.rms
-307,several,exclusive; grouping,rms/Zetnus/ZN@Umm-al-Samim.rms
-308,one,const,rms/misc/real_world_westafrica.rms
-309,two lines,no value,rms/misc/Dingos.rms
-310,one,outside,rms/misc/Marketplace.rms
-311,several,open remark; wrong place,rms/misc/Ghost_Lake.rms
-312,one,exclusive,rms/misc/special_map_borderstones.rms
-313,sound,,rms/misc/Hollow_Woodlands.rms
-314,one,gaia,rms/Zetnus/ZN@LinearArena.rms
-315,two lines,elseif,rms/misc/MountainRange.rms
-316,several,distances; exclusive,rms/misc/Mountain_Ridge.rms
-317,one,both,rms/misc/Glacis.rms
-318,one,exclusive,rms/Zetnus/ZN@BF_RandomRiver.rms
-319,several,misspelt word; wrong place; spare brace; no value,rms/misc/Glacis.rms
-320,one,const,rms/misc/Ghost_Lake.rms
-321,one,stuck remark,rms/Zetnus/ZN@Frontier_SP.rms
-322,several,misspelt name; case; no value,rms/misc/v2.rms
-323,one,slashes,rms/misc/Pacific_Islands.rms
-324,sound,,rms/Zetnus/ZN@Canberra.rms
-325,one,distances,rms/Zetnus/ZN@CircleArena.rms
-326,one,end_random,rms/aoc-rms-master/data/CoT/Sand Maze (LR).rms
-327,several,percent; brace; elseif; outside,rms/misc/Wolf_Hill.rms
-328,one,const,rms/misc/Islands.rms
-329,two lines,space in rnd,rms/aoc-rms-master/data/ES/ES@The_Unknown_v2.rms
-330,one,land id,rms/Zetnus/ZN@PerfectForest.rms
-331,several,grouping; stuck remark,rms/Zetnus/ZN@ElysiumNomad.rms
-332,one,slashes,rms/misc/real_world_manchuria.rms
-333,sound,,rms/misc/special_map_jungleislands.rms
-334,one,percent,rms/misc/Crownwood.rms
-335,two lines,grouping,rms/misc/Great Plains.rms
-336,several,distances; const,rms/misc/real_world_texas.rms
-337,one,heading,rms/misc/NorthernIsles.rms
-338,one,open remark,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_MFOFourseas.rms
-339,several,endif; misspelt word,rms/misc/Team_Islands.rms
-340,one,heading,rms/misc/Ruin Rumble.rms
-341,one,outside,rms/aoc-rms-master/data/CoT/CoT_Plains.rms
-342,several,case; spare brace; wrong place,rms/misc/Dingos.rms
-343,one,const,rms/misc/real_world_italy.rms
-344,sound,,rms/misc/Kilimanjaro.rms
-345,one,brace,rms/misc/Loch Ness.rms
-346,one,gaia,rms/Zetnus/ZN@DesertOases.rms
-347,several,stuck remark; endif,rms/Zetnus/ZN@Mesas.rms
-348,one,lots,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_El Dorado.rms
-349,two lines,elseif,rms/misc/Team Glaciers.rms
-350,one,elseif,rms/misc/Dunesprings.rms
-351,several,gaia; slashes; open remark; grouping,rms/Zetnus/ZN@SnowArabia.rms
-352,one,misspelt name,rms/Zetnus/ZN@PondInspection_x2.rms
-353,sound,,rms/Zetnus/ZN@CoastalBeaches.rms
-354,one,both,rms/misc/Scandanavia.rms
-355,two lines,space in rnd,rms/misc/Nomad Ruins.rms
-356,several,heading; land id,rms/misc/Isthmus.rms
-357,one,misspelt word,rms/misc/Random World_v3.2 (frozen).rms
-358,one,land id,rms/misc/Alpine_Lakes.rms
-359,several,open remark; percent,rms/misc/CoastalForest.rms
-360,one,slashes,rms/Zetnus/ZN@UpliftNomad.rms
-361,one,distances,rms/Zetnus/ZN@CircleArena.rms
-362,several,spare brace; misspelt name,rms/Zetnus/ZN@Sheepfold.rms
-363,one,exclusive,rms/Zetnus/ZN@SacredGlades.rms
-364,sound,,rms/misc/Sardis.rms
-365,one,distances,rms/aoc-rms-master/data/ES/ES@Graveyards_v2.rms
-366,one,land id,rms/aoc-rms-master/data/ES/ES@Sherwood_Heroes_v2.rms
-367,several,gaia; brace; distances,rms/aoc-rms-master/data/EGC/EGC_Steppe.rms
-368,one,no value,rms/misc/Random World_v3.2 (frozen).rms
-369,two lines,space in rnd,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_nC@Decentring.rms
-370,one,case,rms/aoc-rms-master/data/MRC/Mad_Random_Cup_Mappack.rms
-371,several,exclusive; endif; outside,rms/Zetnus/ZN@Rivulet_1TC.rms
-372,one,grouping,rms/misc/special_map_journeysouth.rms
-373,sound,,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Dry Arabia.rms
-374,one,stuck remark,rms/misc/Ruin Rumble.rms
-375,two lines,space in rnd,rms/Zetnus/ZN@Frontier.rms
-376,several,exclusive; wrong place; both,rms/aoc-rms-master/data/MRC/Mad_Random_Cup_Mappack.rms
-377,one,start random,rms/aoc-rms-master/data/ES/ES@Seasons_v2.rms
-378,one,gaia,rms/misc/GoldenSwamp.rms
-379,several,gaia; case,rms/Zetnus/ZN@LinearArena.rms
-380,one,no value,rms/aoc-rms-master/data/SYNC2017/SYNC_Twin_Puddles.rms
-381,one,heading,rms/misc/FOREST NOTHING AI.rms
-382,several,outside; brace; both; misspelt word,rms/misc/Ghost_Lake.rms
-383,one,start random,rms/Zetnus/ZN@Starfish.rms
-384,sound,,rms/misc/Random World_v3.rms
-385,one,const,rms/misc/real_world_eastafrica.rms
-386,one,gaia,rms/aoc-rms-master/data/SYNC2017/SYNC_Fortress.rms
-387,several,lots; stuck remark; elseif,rms/Zetnus/ZN@RiceTerraces.rms
-388,one,wrong place,rms/misc/Sandbank.rms
-389,two lines,start random,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Burning Plains_v2.rms
-390,one,spare brace,rms/Zetnus/ZN@BR_Cornucopia.rms
-391,several,grouping; endif; open remark; spare brace,rms/Zetnus/ZN@Umm-al-Samim.rms
-392,one,slashes,rms/Zetnus/ZN@BF_Rivers_LR.rms
-393,sound,,rms/misc/Greenland.rms
-394,one,percent,rms/misc/Capricious.rms
-395,two lines,space in rnd,rms/Zetnus/ZN@Elysium.rms
-396,several,distances; case; slashes; open remark,rms/Zetnus/ZN@Canberra.rms
-397,one,elseif,rms/Zetnus/ZN@Rivulet_3TC.rms
-398,one,no value,rms/misc/VolcanicIsland.rms
-399,several,land id; misspelt word,rms/aoc-rms-master/data/ES/ES@Team_Glaciers_v2.rms
-400,one,misspelt name,rms/aoc-rms-master/data/MRC/Mad_Random_Cup_Mappack.rms
-401,one,end_random,rms/Zetnus/ZN@MountGambier.rms
-402,several,outside; percent; brace,rms/misc/Serengeti.rms
-403,one,end_random,rms/misc/Mountain_Ridge.rms
-404,sound,,rms/misc/Random World.rms
-405,one,wrong place,rms/misc/Isthmus.rms
-406,one,both,rms/misc/real_world_caribbean.rms
-407,several,misspelt name; percent; misspelt word,rms/Zetnus/ZN@Pamirs.rms
-408,one,exclusive,rms/Zetnus/ZN@Deadwood.rms
-409,two lines,grouping,rms/aoc-rms-master/data/CoT/Soul (LR).rms
-410,one,stuck remark,rms/Zetnus/ZN@Kraken.rms
-411,several,outside; misspelt name; wrong place,rms/misc/real_world_china.rms
-412,one,space in rnd,rms/misc/Aquarena.rms
-413,sound,,rms/Zetnus/ZN@Sheepfold.rms
-414,one,const,rms/misc/Team Glaciers.rms
-415,two lines,elseif,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Regicide_Fortress.rms
-416,several,stuck remark; brace; no value; slashes,rms/misc/Forest River.rms
-417,one,endif,rms/misc/Enclosed.rms
-418,one,open remark,rms/misc/Migration.rms
-419,several,exclusive; spare brace,rms/Zetnus/ZN@CoastalBeaches.rms
-420,one,case,rms/Zetnus/ZN@LakeNomad_SP.rms
-421,one,exclusive,rms/Zetnus/ZN@NileDelta.rms
-422,several,spare brace; misspelt word; misspelt name,rms/misc/Random World.rms
-423,one,no value,rms/misc/Random World_v3.rms
-424,sound,,rms/misc/Loch Ness.rms
-425,one,stuck remark,rms/misc/Forest Michi.rms
-426,one,both,rms/misc/Pacific_Islands.rms
-427,several,endif; elseif,rms/misc/Pilgrims.rms
-428,one,land id,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_TreasureIslands_v5.rms
-429,two lines,case,rms/misc/Dunesprings.rms
-430,one,both,rms/misc/Paradise Island.rms
-431,several,land id; open remark,rms/misc/Serengeti.rms
-432,one,land id,rms/Zetnus/ZN@Wheel.rms
-433,sound,,rms/misc/Mountain_Dunes.rms
-434,one,endif,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Regicide_Fortress_v2.rms
-435,two lines,percent,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Twinpuddles_v3_GO.rms
-436,several,const; wrong place; case; misspelt word,rms/misc/Rampart.rms
-437,one,gaia,rms/Zetnus/ZN@Elysium.rms
-438,one,no value,rms/misc/Random World_v3.rms
-439,several,lots; heading,rms/aoc-rms-master/data/ES/ES@Sherwood_Heroes_v2.rms
-440,one,lots,rms/misc/real_world_westafrica.rms
-441,one,brace,rms/misc/special_map_journeysouth.rms
-442,several,outside; both; spare brace,rms/misc/Dorothea Quarry.rms
-443,one,slashes,rms/Zetnus/ZN@Pag.rms
-444,sound,,rms/misc/Mountain Pass.rms
-445,one,const,rms/misc/Mountain Pass.rms
-446,one,start random,rms/Zetnus/ZN@RiceTerraces.rms
-447,several,end_random; start random; grouping,rms/Zetnus/ZN@DryGraveyards.rms
-448,one,space in rnd,rms/Zetnus/ZN@UpliftNomad.rms
-449,two lines,const,rms/misc/Moats.rms
-450,one,space in rnd,rms/misc/Sardis.rms
-451,several,end_random; start random; wrong place,rms/Zetnus/ZN@Elysium.rms
-452,one,percent,rms/misc/real_world_manchuria.rms
-453,sound,,rms/misc/real_world_australia.rms
-454,one,distances,rms/Zetnus/ZN@DesertOases.rms
-455,two lines,grouping,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
-456,several,distances; gaia; exclusive; outside,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SLU_Map_Pack_v2.rms
-457,one,distances,rms/Zetnus/ZN@Rivulet_3TC.rms
-458,one,brace,rms/misc/Forest River.rms
-459,several,gaia; case; wrong place,rms/Zetnus/ZN@RingNothing1.rms
-460,one,heading,rms/Zetnus/ZN@Extraterrestrial.rms
-461,one,gaia,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Ancient Lake_v4.rms
-462,several,const; exclusive; slashes; grouping,rms/misc/special_map_junglelanes.rms
-463,one,stuck remark,rms/Zetnus/ZN@Pag.rms
-464,sound,,rms/Zetnus/ZN@SacredGlades.rms
-465,one,space in rnd,rms/Zetnus/ZN@RingNothing1.rms
-466,one,elseif,rms/misc/Crater.rms
-467,several,both; no value,rms/misc/Dingos.rms
-468,one,endif,rms/aoc-rms-master/data/Islands.rms
-469,two lines,misspelt word,rms/Zetnus/ZN@Extraterrestrial.rms
-470,one,spare brace,rms/misc/fortified_clearing.rms
-471,several,open remark; misspelt name; outside,rms/Zetnus/ZN@Rivulet_1TC.rms
-472,one,lots,rms/aoc-rms-master/data/SYNC2017/SYNC_JDGrossrox.rms
-473,sound,,rms/Zetnus/ZN@Kraken.rms
-474,one,distances,rms/Zetnus/ZN@Sheepfold.rms
-475,two lines,stuck remark,rms/aoc-rms-master/data/MRC/MRC_Jungle Swamp v3.2.rms
-476,several,misspelt name; no value,rms/Zetnus/ZN@Eye.rms
-477,one,elseif,rms/Zetnus/ZN@HiddenLake.rms
-478,one,const,rms/misc/Bogland.rms
-479,several,slashes; brace; misspelt word,rms/misc/real_world_texas.rms
-480,one,percent,rms/misc/special_map_sprawlingstreams.rms
-481,one,open remark,rms/misc/BR_FallofRome.rms
-482,several,spare brace; case,rms/Zetnus/ZN@Wheel.rms
-483,one,misspelt name,rms/misc/real_world_australia.rms
-484,sound,,rms/misc/Wolf_Hill.rms
-485,one,endif,rms/misc/Haboob.rms
-486,one,lots,rms/misc/Socotra.rms
-487,several,slashes; percent; brace; wrong place,rms/aoc-rms-master/data/CoT/CoT_FluffyNomad.rms
-488,one,outside,rms/misc/real_world_india.rms
-489,two lines,no value,rms/misc/real_world_mideast.rms
-490,one,distances,rms/Zetnus/ZN@Eye.rms
-491,several,endif; open remark; spare brace,rms/misc/BR_ElDorado.rms
-492,one,both,rms/misc/VolcanicIsland.rms
-493,sound,,rms/misc/real_world_bohemia.rms
-494,one,space in rnd,rms/Zetnus/ZN@Extraterrestrial.rms
-495,two lines,start random,rms/Zetnus/ZN@LinearArena.rms
-496,several,elseif; wrong place,rms/misc/Dunesprings.rms
-497,one,space in rnd,rms/misc/BR_FallofRome.rms
-498,one,stuck remark,rms/Zetnus/ZN@RandomRiver.rms
-499,several,gaia; grouping; brace,rms/Zetnus/ZN@PerfectForest.rms
-500,one,percent,rms/misc/Shrubland.rms
-501,one,outside,rms/misc/Shipwreck.rms
-502,several,distances; endif,rms/misc/FOREST NOTHING AI.rms
-503,one,case,rms/misc/real_world_manchuria.rms
-504,sound,,rms/misc/Atacama.rms
-505,one,elseif,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Raft.rms
-506,one,const,rms/misc/Crater.rms
-507,several,distances; misspelt word; spare brace,rms/Zetnus/ZN@DryGraveyards.rms
-508,one,open remark,rms/Zetnus/ZN@Elysium.rms
-509,two lines,case,rms/misc/Dunesprings.rms
-510,one,both,rms/misc/Mountain_Dunes.rms
-511,several,land id; percent,rms/misc/Fortress.rms
-512,one,elseif,rms/misc/v2.rms
-513,sound,,rms/misc/Dunesprings.rms
-514,one,exclusive,rms/Zetnus/ZN@Kraken.rms
-515,two lines,misspelt word,rms/misc/Cliffbound.rms
-516,several,no value; both; wrong place; outside,rms/misc/Gold_Rush.rms
-517,one,misspelt name,rms/misc/real_world_westafrica.rms
-518,one,space in rnd,rms/misc/Nile Delta.rms
-519,several,endif; brace; misspelt name,rms/misc/BR_FallofAxum.rms
-520,one,heading,rms/misc/Sardis.rms
-521,one,end_random,rms/misc/MountainRange.rms
-522,several,slashes; stuck remark; distances,rms/misc/Ruin Rumble.rms
-523,one,stuck remark,rms/misc/Nomad Ruins.rms
-524,sound,,rms/aoc-rms-master/data/BOP/BOP_Desert.rms
-525,one,open remark,rms/aoc-rms-master/data/MRC/MRC_Cornucopia v1.0.rms
-526,one,land id,rms/misc/Sandbank.rms
-527,several,case; brace,rms/misc/Crossroads.rms
-528,one,wrong place,rms/misc/Marketplace.rms
-529,two lines,grouping,rms/Zetnus/ZN@LakeNomad.rms
-530,one,exclusive,rms/Zetnus/ZN@Rivulet_3TC.rms
-531,several,end_random; lots,rms/Zetnus/ZN@HiddenLake.rms
-532,one,gaia,rms/Zetnus/ZN@RingNothing3.rms
-533,sound,,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_DM_GA.rms
-534,one,no value,rms/misc/Random World.rms
-535,two lines,misspelt name,rms/misc/Serengeti.rms
-536,several,grouping; slashes; misspelt word,rms/Zetnus/ZN@Wheel.rms
-537,one,spare brace,rms/Zetnus/ZN@Rivulet_3TC.rms
-538,one,stuck remark,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
-539,several,end_random; start random,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Islands_v3(MR).rms
-540,one,gaia,rms/Zetnus/ZN@RingNothing3.rms
-541,one,space in rnd,rms/Zetnus/ZN@Canberra.rms
-542,several,percent; both,rms/Zetnus/ZN@GlacialSprings.rms
-543,one,const,rms/misc/Nile Delta.rms
-544,sound,,rms/misc/SeizeTheMountain.rms
-545,one,heading,rms/misc/Sardis.rms
-546,one,heading,rms/aoc-rms-master/data/Mongolia.rms
-547,several,heading; land id,rms/Zetnus/ZN@UpliftNomad.rms
-548,one,slashes,rms/Zetnus/ZN@Wheel.rms
-549,two lines,misspelt name,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
-550,one,land id,rms/Zetnus/ZN@Umm-al-Samim.rms
-551,several,exclusive; elseif,rms/Zetnus/ZN@Rivulet_1TC.rms
-552,one,const,rms/misc/BR_BattleontheIce.rms
-553,sound,,rms/misc/Random World.rms
-554,one,outside,rms/misc/Wade.rms
-555,two lines,start random,rms/Zetnus/ZN@Wheel.rms
-556,several,heading; endif,rms/misc/The_Passage.rms
-557,one,lots,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Ghost_Lake.rms
-558,one,gaia,rms/Zetnus/ZN@Sheepfold.rms
-559,several,open remark; brace; case,rms/Zetnus/ZN@RiceTerraces.rms
-560,one,wrong place,rms/misc/Rivers.rms
-561,one,grouping,rms/misc/Ruin Rumble.rms
-562,several,both; open remark; elseif; spare brace,rms/misc/Islands.rms
-563,one,no value,rms/misc/Isthmus.rms
-564,sound,,rms/misc/Dunesprings.rms
-565,one,exclusive,rms/misc/TeamMoats.rms
-566,one,end_random,rms/misc/Thames.rms
-567,several,gaia; distances,rms/Zetnus/ZN@RingNothing3.rms
-568,one,space in rnd,rms/aoc-rms-master/data/SYNC2017/SYNC_Two_Rivers.rms
-569,two lines,grouping,rms/Zetnus/ZN@Elysium.rms
-570,one,misspelt word,rms/misc/Graveyards.rms
-571,several,percent; outside; wrong place; case,rms/misc/Alpine_Lakes.rms
-572,one,slashes,rms/misc/special_map_sprawlingstreams.rms
-573,sound,,rms/misc/Shrubland.rms
-574,one,no value,rms/misc/fortified_clearing.rms
-575,two lines,stuck remark,rms/misc/SeizeTheMountain.rms
-576,several,endif; outside; percent; misspelt name,rms/misc/Ruin Rumble.rms
-577,one,grouping,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Yucatan_v2(MR).rms
-578,one,spare brace,rms/misc/Aquarena.rms
-579,several,exclusive; distances,rms/aoc-rms-master/data/SYNC2017/SYNC_Seize_the_Hump.rms
-580,one,lots,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Pond_Arena_v2.rms
-581,one,space in rnd,rms/misc/BR_FallofAxum.rms
-582,several,misspelt word; stuck remark,rms/misc/SeizeTheMountain.rms
-583,one,brace,rms/misc/fortified_clearing.rms
-584,sound,,rms/Zetnus/ZN@Namib.rms
-585,one,both,rms/misc/real_world_india.rms
-586,one,open remark,rms/Zetnus/ZN@Rivulet_1TC.rms
-587,several,misspelt word; outside,rms/misc/CoastalForest.rms
-588,one,spare brace,rms/misc/Rampart.rms
-589,two lines,no value,rms/Zetnus/ZN@Rivulet_1TC.rms
-590,one,space in rnd,rms/Zetnus/ZN@Frontier_SP.rms
-591,several,gaia; grouping,rms/Zetnus/ZN@Rivulet_1TC.rms
-592,one,land id,rms/Zetnus/ZN@RingNomad.rms
-593,sound,,rms/Zetnus/ZN@Meteor.rms
-594,one,heading,rms/aoc-rms-master/data/ES/ES@Shipwreck_v2.rms
-595,two lines,slashes,rms/Zetnus/ZN@PalisadeArena.rms
-596,several,exclusive; grouping,rms/Zetnus/ZN@DryGraveyards.rms
-597,one,exclusive,rms/Zetnus/ZN@RingNomad.rms
-598,one,percent,rms/misc/Seasons.rms
-599,several,both; case; wrong place; no value,rms/misc/Shipwreck.rms
-600,one,land id,rms/Zetnus/ZN@RingNothing3.rms
-601,one,elseif,rms/Zetnus/ZN@ElysiumNomad.rms
-602,several,const; open remark,rms/misc/real_world_australia.rms
-603,one,brace,rms/misc/real_world_indonesia.rms
-604,sound,,rms/misc/Dorothea Quarry.rms
-605,one,percent,rms/misc/real_world_byzantium.rms
-606,one,misspelt name,rms/misc/Random World_v3.2 (frozen).rms
-607,several,case; spare brace,rms/misc/real_world_manchuria.rms
-608,one,space in rnd,rms/Zetnus/ZN@Wheel.rms
-609,two lines,misspelt word,rms/misc/Wade.rms
-610,one,slashes,rms/Zetnus/ZN@Umm-al-Samim.rms
-611,several,stuck remark; outside,rms/misc/real_world_britain.rms
-612,one,gaia,rms/aoc-rms-master/data/Fortress.rms
-613,sound,,rms/misc/special_map_farout.rms
-614,one,brace,rms/misc/Rampart.rms
-615,two lines,misspelt word,rms/misc/River_Divide.rms
-616,several,distances; open remark,rms/aoc-rms-master/data/ES/ES@Shipwreck_v2.rms
-617,one,space in rnd,rms/misc/BR_TheMajapahitEmpire.rms
-618,one,const,rms/misc/real_world_westafrica.rms
-619,several,heading; exclusive; grouping,rms/aoc-rms-master/data/SYNC2017/SYNC_Oasis.rms
-620,one,wrong place,rms/Zetnus/ZN@Umm-al-Samim.rms
-621,one,endif,rms/misc/Eruption.rms
-622,several,both; wrong place; brace,rms/misc/Isthmus.rms
-623,one,case,rms/misc/Forest Breach.rms
-624,sound,,rms/aoc-rms-master/data/SYNC2017/SYNC_Yucatan.rms
-625,one,spare brace,rms/misc/Shipwreck.rms
-626,one,elseif,rms/aoc-rms-master/data/Team Islands.rms
-627,several,const; misspelt name,rms/misc/real_world_mideast.rms
-628,one,distances,rms/Zetnus/ZN@Eye.rms
-629,two lines,start random,rms/Zetnus/ZN@ElysiumNomad.rms
-630,one,gaia,rms/aoc-rms-master/data/BOP/BOP_Steppe.rms
-631,several,percent; both,rms/misc/SacredSprings.rms
-632,one,no value,rms/misc/Rampart.rms
-633,sound,,rms/misc/Ghost_Lake.rms
-634,one,endif,rms/misc/Nomad Ruins.rms
-635,two lines,stuck remark,rms/aoc-rms-master/data/MRC/MRC_Ring Nomad v2.1.rms
-636,several,percent; no value; misspelt word; spare brace,rms/misc/Dingos.rms
-637,one,slashes,rms/Zetnus/ZN@Danakil.rms
-638,one,distances,rms/Zetnus/ZN@Canberra.rms
-639,several,const; elseif; outside,rms/misc/Nile Delta.rms
-640,one,gaia,rms/aoc-rms-master/data/ES/ES@Team_Glaciers_v2.rms
-641,one,endif,rms/Zetnus/ZN@Namib.rms
-642,several,elseif; open remark; misspelt name,rms/Zetnus/ZN@LakeNomad.rms
-643,one,const,rms/misc/Michi.rms
-644,sound,,rms/misc/Nomad Ruins.rms
-645,one,lots,rms/Zetnus/ZN@BarrierReef.rms
-646,one,exclusive,rms/misc/real_world_world.rms
-647,several,land id; slashes; outside; open remark,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Atacama.rms
-648,one,endif,rms/misc/Michi.rms
-649,two lines,start random,rms/Zetnus/ZN@Eye.rms
-650,one,grouping,rms/Zetnus/ZN@Pangea.rms
-651,several,case; misspelt name,rms/misc/Random World_v3.rms
-652,one,space in rnd,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Team Islands_v3(MR).rms
-653,sound,,rms/misc/Ghost_Lake.rms
-654,one,end_random,rms/Zetnus/ZN@BF_Rivers.rms
-655,two lines,start random,rms/Zetnus/ZN@Deadwood.rms
-656,several,stuck remark; brace; misspelt word,rms/Zetnus/ZN@Starfish.rms
-657,one,wrong place,rms/misc/Team Glaciers.rms
-658,one,slashes,rms/misc/BR_TheMajapahitEmpire.rms
-659,several,land id; both; wrong place,rms/aoc-rms-master/data/EGC/EGC_Migration_Plus.rms
-660,one,stuck remark,rms/misc/Wolf_Hill.rms
-661,one,brace,rms/misc/FourLakes.rms
-662,several,open remark; no value; slashes; misspelt name,rms/Zetnus/ZN@BarrierReef.rms
-663,one,elseif,rms/aoc-rms-master/data/Islands.rms
-664,sound,,rms/misc/SeizeTheMountain.rms
-665,one,land id,rms/aoc-rms-master/data/MRC/MRC_Kingless Hill v1.3.rms
-666,one,const,rms/Zetnus/ZN@WaterWars.rms
-667,several,endif; stuck remark; elseif,rms/misc/Fortress.rms
-668,one,case,rms/aoc-rms-master/data/EGC/EGC_Migration_Plus.rms
-669,two lines,percent,rms/misc/fortified_clearing.rms
-670,one,heading,rms/misc/Rampart.rms
-671,several,both; outside; spare brace; endif,rms/misc/Team_Islands.rms
-672,one,const,rms/misc/special_map_journeysouth.rms
-673,sound,,rms/misc/Great Plains.rms
-674,one,percent,rms/misc/Bay Battle.rms
-675,two lines,grouping,rms/Zetnus/ZN@MountGambier.rms
-676,several,exclusive; open remark; case,rms/misc/CoastalForest.rms
-677,one,lots,rms/misc/Scandanavia.rms
-678,one,space in rnd,rms/Zetnus/ZN@LakeNomad_SP.rms
-679,several,distances; gaia; misspelt word,rms/Zetnus/ZN@RingNothing3.rms
-680,one,space in rnd,rms/aoc-rms-master/data/SYNC2017/SYNC_Islands.rms
-681,one,exclusive,rms/Zetnus/ZN@ElysiumNomad.rms
-682,several,gaia; distances; grouping; exclusive,rms/Zetnus/ZN@KingOfTheHole.rms
-683,one,const,rms/misc/Canals.rms
-684,sound,,rms/misc/Mired.rms
-685,one,end_random,rms/Zetnus/ZN@Frontier.rms
-686,one,land id,rms/Zetnus/ZN@Mesas.rms
-687,several,wrong place; slashes,rms/misc/AmazonTunnel.rms
-688,one,const,rms/misc/real_world_france.rms
-689,two lines,stuck remark,rms/misc/Forest River.rms
-690,one,end_random,rms/misc/Capricious.rms
-691,several,brace; outside,rms/Zetnus/ZN@CoastalBeaches.rms
-692,one,space in rnd,rms/Zetnus/ZN@PerfectForest.rms
-693,sound,,rms/aoc-rms-master/data/ES/ES@Prairie_v2.rms
-694,one,misspelt name,rms/misc/BR_TheMajapahitEmpire.rms
+1,whole map,stuck remark,rms/misc/special_map_ringofwater.rms
+2,whole map,brace; start random; both,rms/misc/Crater_Lake.rms
+3,whole map,no value; exclusive,rms/misc/real_world_nippon.rms
+4,whole map,case; spare brace; grouping,rms/aoc-rms-master/data/SYNC2017/SYNC_Bedouins.rms
+5,whole map,open remark; wrong place; misspelt word,rms/misc/special_map_holyline.rms
+6,whole map,outside,rms/misc/real_world_byzantium.rms
+7,whole map,const; distances; endif,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Houseboat.rms
+8,whole map,percent; slashes,rms/misc/real_world_antarctica.rms
+9,whole map,land id,rms/misc/Mangrove_Jungle.rms
+10,whole map,heading; const; both,rms/misc/real_world_aralsea.rms
+11,whole map,spare brace,rms/misc/special_map_canyons.rms
+12,whole map,elseif,rms/misc/Water_Nomad.rms
+13,whole map,misspelt name; end_random; exclusive,rms/aoc-rms-master/data/CoT/CoT_FluffyNomad.rms
+14,whole map,lots,rms/misc/Mediterranean.rms
+15,whole map,misspelt word; lots,rms/misc/Salt_Marsh.rms
+16,whole map,outside; case; brace,rms/misc/Ravines.rms
+17,whole map,percent; distances,rms/misc/real_world_britain.rms
+18,whole map,slashes; end_random,rms/misc/Blind_Random.rms
+19,whole map,gaia; grouping,rms/misc/Alpine Lakes.rms
+20,whole map,stuck remark; no value,rms/misc/real_world_mideast.rms
+21,whole map,open remark,rms/misc/real_world_jutland.rms
+22,whole map,gaia,rms/aoc-rms-master/data/SYNC2017/SYNC_Migration.rms
+23,whole map,misspelt name; wrong place,rms/aoc-rms-master/data/SYNC2017/SYNC_Decentring.rms
+24,whole map,endif,rms/misc/Bog_Islands.rms
+25,whole map,land id; heading,rms/aoc-rms-master/data/Mongolia.rms
+26,whole map,const,rms/misc/real_world_france.rms
+27,whole map,slashes,rms/misc/real_world_caucasus.rms
+28,whole map,start random; case; no value,rms/misc/special_map_openplains.rms
+29,two lines,space in rnd,rms/Zetnus/ZN@ElysiumNomad.rms
+30,one,space in rnd,single_maps/CM_Map_Pack_v2/CM_RIPPLES.rms
+31,several,brace; exclusive,rms/misc/Islands.rms
+32,one,misspelt word,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Land_of_Lakes.rms
+33,sound,,single_maps/GigaRandom_Standard/MINERAL_RING.rms
+34,one,elseif,rms/misc/Bogland.rms
+35,two lines,grouping,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Coastal.rms
+36,several,misspelt name; spare brace,single_maps/GigaRandom_Standard/EYE_OF_SAURON.rms
+37,one,stuck remark,rms/Zetnus/ZN@LinearArena.rms
+38,one,both,single_maps/Turk_Map_Pack/TURK_YUCATAN.rms
+39,several,open remark; outside,rms/Zetnus/ZN@BF_Rivers.rms
+40,one,gaia,rms/Zetnus/ZN@RingNothing3.rms
+41,one,percent,rms/Zetnus/ZN@Umm-al-Samim.rms
+42,several,endif; wrong place; brace; slashes,rms/aoc-rms-master/data/Arabia.rms
+43,one,start random,rms/misc/Wolf_Hill.rms
+44,sound,,rms/Zetnus/ZN@RandomRiver.rms
+45,one,no value,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Ontario.rms
+46,one,lots,single_maps/GigaRandom_Standard/KINGF.rms
+47,several,case; wrong place; open remark; spare brace,rms/Zetnus/ZN@Umm-al-Samim.rms
+48,one,elseif,rms/misc/Dunesprings.rms
+49,two lines,percent,rms/misc/Cliffbound.rms
+50,one,both,rms/misc/Atacama.rms
+51,several,end_random; stuck remark,single_maps/CoT/DesertArabia_v4.rms
+52,one,space in rnd,rms/Zetnus/ZN@Sheepfold.rms
+53,sound,,single_maps/CM_Individual_Maps/CM_Continental.rms
+54,one,distances,rms/Zetnus/ZN@Eye.rms
+55,two lines,elseif,rms/misc/special_map_swirlingriver.rms
+56,several,misspelt name; outside,single_maps/CM_Map_Pack_v2/CM_COASTAL.rms
+57,one,land id,single_maps/CM_Individual_Maps/CM_Hunger Games.rms
+58,one,misspelt word,rms/misc/CoastalForest.rms
+59,several,spare brace; percent; wrong place,rms/misc/Islands.rms
+60,one,misspelt word,rms/misc/Loch Ness.rms
+61,one,stuck remark,rms/Zetnus/ZN@CircleArena.rms
+62,several,distances; gaia; exclusive,single_maps/Mad_Random_Cup_Mappack/JUNGLE_SWAMP.rms
+63,one,land id,single_maps/GigaRandom_Standard/OUTWARDBOUND.rms
+64,sound,,rms/Zetnus/ZN@RingNothing3.rms
+65,one,grouping,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Reservoir_v4.rms
+66,one,space in rnd,rms/Zetnus/ZN@Danakil.rms
+67,several,heading; case; both; open remark,single_maps/Water_Map_Pack/GREATLAKE.rms
+68,one,start random,single_maps/CM_Map_Pack_v2/CM_JDGROSSROX.rms
+69,two lines,grouping,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Regicide_Fortress_v2.rms
+70,one,brace,rms/misc/Kilimanjaro.rms
+71,several,land id; no value; outside,rms/misc/VolcanicIsland.rms
+72,one,distances,rms/aoc-rms-master/data/SYNC2017/SYNC_Team_Islands.rms
+73,sound,,rms/Zetnus/ZN@Rivulet_1TC.rms
+74,one,endif,rms/Zetnus/ZN@ElysiumNomad.rms
+75,two lines,misspelt name,rms/misc/special_map_junglelanes.rms
+76,several,gaia; distances; misspelt word; wrong place,rms/Zetnus/ZN@RingNothing3.rms
+77,one,lots,rms/Zetnus/ZN@HiddenLake.rms
+78,one,end_random,rms/Zetnus/ZN@DesertOases.rms
+79,several,elseif; slashes; open remark; outside,rms/misc/SeizeTheMountain.rms
+80,one,const,rms/Zetnus/ZN@WaterWars.rms
+81,one,heading,single_maps/Water_Map_Pack/TEAMISLANDS.rms
+82,several,exclusive; grouping; no value,rms/aoc-rms-master/data/Salt Marsh.rms
+83,one,space in rnd,single_maps/Mad_Random_Cup_Mappack/NOMAD_OASIS.rms
+84,sound,,rms/Zetnus/ZN@Extraterrestrial.rms
+85,one,spare brace,single_maps/GigaRandom_Standard/NC_COLD_RIVERS.rms
+86,one,exclusive,single_maps/CM_Map_Pack_v2/CM_ATOLL.rms
+87,several,endif; const; case; land id,rms/Zetnus/ZN@RingNothing3.rms
+88,one,endif,single_maps/CM_Map_Pack_v2/CM_COASTAL.rms
+89,two lines,percent,rms/misc/Moats.rms
+90,one,brace,rms/aoc-rms-master/data/ES/ES@Team_Glaciers_v2.rms
+91,several,slashes; misspelt name,rms/Zetnus/ZN@Deadwood.rms
+92,one,lots,single_maps/WiC_Map_Pack_v4/CARRIBBEAN.rms
+93,sound,,single_maps/GigaRandom_Standard/SCATTEREDISLETS.rms
+94,one,start random,rms/Zetnus/ZN@SnowArabia.rms
+95,two lines,stuck remark,rms/Zetnus/ZN@CoastalBeaches.rms
+96,several,both; land id; brace,rms/misc/Serengeti.rms
+97,one,elseif,rms/misc/Random World.rms
+98,one,case,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Arena.rms
+99,several,const; no value; exclusive,rms/misc/special_map_junglelanes.rms
+100,one,wrong place,single_maps/GigaRandom_Standard/PONTOON.rms
+101,one,heading,rms/aoc-rms-master/data/Islands.rms
+102,several,heading; outside,rms/misc/Cliffbound.rms
+103,one,gaia,rms/aoc-rms-master/data/SYNC2017/SYNC_Microphone.rms
+104,sound,,single_maps/Turk_Map_Pack/TURK_DESERTFOX.rms
+105,one,space in rnd,single_maps/WiC_Map_Pack_v4/TEAM_CONTINENTS.rms
+106,one,spare brace,rms/misc/BR_FallofRome.rms
+107,several,distances; both; const; percent,rms/misc/real_world_world.rms
+108,one,misspelt name,rms/misc/special_map_junglelanes.rms
+109,two lines,slashes,rms/aoc-rms-master/data/ES/ES@Moats_v2.rms
+110,one,misspelt word,single_maps/SLU_Map_Pack_v2/LR_SOUL.rms
+111,several,stuck remark; elseif; grouping,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Atacama_v2(MR).rms
+112,one,end_random,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Caribbean_v2.rms
+113,sound,,rms/misc/Alpine_Lakes.rms
+114,one,no value,rms/misc/Seasons.rms
+115,two lines,misspelt word,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Chaos_Pit_v4.rms
+116,several,spare brace; both; outside; case,rms/misc/real_world_blacksea.rms
+117,one,space in rnd,rms/aoc-rms-master/data/ES/ES@Sherwood_Forest_v2.rms
+118,one,open remark,rms/Zetnus/ZN@Pangea.rms
+119,several,open remark; distances,rms/misc/Great Plains.rms
+120,one,endif,single_maps/CM_Map_Pack_v2/CM_MIGRATION.rms
+121,one,percent,rms/misc/Thames.rms
+122,several,misspelt name; no value; percent; spare brace,rms/Zetnus/ZN@RingNothing2.rms
+123,one,gaia,rms/Zetnus/ZN@Canberra.rms
+124,sound,,single_maps/CM_Map_Pack_v2/CM_HIPPOS_BELLY.rms
+125,one,stuck remark,rms/Zetnus/ZN@Pag.rms
+126,one,endif,rms/misc/Canals.rms
+127,several,brace; slashes,rms/Zetnus/ZN@Starfish.rms
+128,one,grouping,rms/Zetnus/ZN@ElysiumNomad.rms
+129,two lines,start random,rms/Zetnus/ZN@Frontier.rms
+130,one,case,rms/misc/Random World_v3.2 (frozen).rms
+131,several,elseif; wrong place; outside; open remark,rms/misc/Islands.rms
+132,one,brace,rms/misc/Meadow.rms
+133,sound,,single_maps/SLU_Map_Pack_v2/SY_SEIZE_THE_HUMP.rms
+134,one,wrong place,rms/Zetnus/ZN@Canberra.rms
+135,two lines,space in rnd,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Wet Web.rms
+136,several,stuck remark; endif; misspelt word,rms/misc/special_map_theeye.rms
+137,one,slashes,rms/misc/SeizeTheMountain.rms
+138,one,elseif,rms/misc/Paradise Island.rms
+139,several,end_random; no value; spare brace,rms/misc/Thames.rms
+140,one,space in rnd,rms/Zetnus/ZN@Sheepfold.rms
+141,one,misspelt name,rms/misc/VolcanicIsland.rms
+142,several,gaia; exclusive,rms/Zetnus/ZN@PalisadeArena.rms
+143,one,land id,rms/aoc-rms-master/data/SYNC2017/SYNC_Team_Acropolis.rms
+144,sound,,single_maps/GigaRandom_Standard/DUNES_.rms
+145,one,lots,single_maps/GigaRandom_Standard/PARALLEL_WORLDS.rms
+146,one,elseif,single_maps/GigaRandom_Standard/SCATTEREDISLETS.rms
+147,several,grouping; stuck remark,rms/aoc-rms-master/data/ES/ES@The_Unknown_v2.rms
+148,one,misspelt word,rms/misc/AfricanClearing.rms
+149,two lines,case,rms/Zetnus/ZN@Rivulet_3TC.rms
+150,one,wrong place,rms/misc/MountainRange.rms
+151,several,brace; endif,rms/misc/Atacama.rms
+152,one,const,rms/misc/Moats.rms
+153,sound,,rms/misc/Random World_v3.2 (frozen).rms
+154,one,both,single_maps/GigaRandom_Standard/BRAZILIAN.rms
+155,two lines,start random,single_maps/CM_Map_Pack_v2/CM_CONTINENTAL.rms
+156,several,slashes; misspelt name; percent; outside,rms/Zetnus/ZN@Rivulet_3TC.rms
+157,one,open remark,rms/Zetnus/ZN@Sheepfold.rms
+158,one,both,rms/Zetnus/ZN@Mesas.rms
+159,several,outside; no value; case; percent,rms/misc/Crater.rms
+160,one,end_random,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Team Islands_v3(MR).rms
+161,one,lots,rms/misc/Mountain_Ridge.rms
+162,several,lots; const; both,rms/misc/Capricious.rms
+163,one,distances,rms/aoc-rms-master/data/ES/ES@Shipwreck_v2.rms
+164,sound,,single_maps/GigaRandom_Standard/SILENT.rms
+165,one,brace,rms/misc/Shoals.rms
+166,one,wrong place,rms/misc/Dunesprings.rms
+167,several,spare brace; misspelt word; stuck remark,rms/misc/Nomad Ruins.rms
+168,one,end_random,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Hideout.rms
+169,two lines,grouping,rms/Zetnus/ZN@LakeNomad.rms
+170,one,both,rms/misc/Loch Ness.rms
+171,several,heading; exclusive; grouping,rms/aoc-rms-master/data/SYNC2017/SYNC_Hideout.rms
+172,one,misspelt name,rms/misc/real_world_eastafrica.rms
+173,sound,,rms/Zetnus/ZN@MountGambier.rms
+174,one,slashes,rms/Zetnus/ZN@Sheepfold.rms
+175,two lines,misspelt name,single_maps/GigaRandom_Standard/ANCIENT_LAKE_AP.rms
+176,several,exclusive; outside,rms/Zetnus/ZN@Pangea.rms
+177,one,start random,single_maps/GigaRandom_Standard/ATLANTIC.rms
+178,one,endif,single_maps/CM_Individual_Maps/CM_Arabia.rms
+179,several,open remark; no value,rms/misc/Nomad Ruins.rms
+180,one,elseif,rms/misc/v2.rms
+181,one,heading,rms/misc/Marketplace.rms
+182,several,stuck remark; brace; wrong place; percent,rms/Zetnus/ZN@Rivulet_3TC.rms
+183,one,gaia,single_maps/SY_Map_Pack_v5/SY_ATOLL.rms
+184,sound,,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Golden_Hill.rms
+185,one,space in rnd,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+186,one,case,rms/misc/GoldenSwamp.rms
+187,several,distances; exclusive,rms/misc/Sandbank.rms
+188,one,end_random,rms/misc/v2.rms
+189,two lines,misspelt word,single_maps/Turk_Map_Pack/TURK_OASIS.rms
+190,one,space in rnd,rms/Zetnus/ZN@BarrierReef.rms
+191,several,elseif; endif,rms/misc/Random World_v3.rms
+192,one,spare brace,single_maps/SY_Map_Pack_v5/SY_PONDARENA.rms
+193,sound,,rms/misc/BR_BattleontheIce.rms
+194,one,open remark,rms/misc/real_world_manchuria.rms
+195,two lines,misspelt word,rms/misc/Loch Ness.rms
+196,several,start random; land id; wrong place; case,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Hippo's_Belly.rms
+197,one,brace,single_maps/CM_Individual_Maps/CM_Continental.rms
+198,one,heading,single_maps/GigaRandom_Standard/TEAM_ISLANDS_.rms
+199,several,spare brace; both; no value; percent,rms/misc/Paradise Island.rms
+200,one,grouping,rms/aoc-rms-master/data/ES/ES@Seasons_v2.rms
+201,one,gaia,rms/Zetnus/ZN@LinearArena.rms
+202,several,endif; grouping,single_maps/Water_Map_Pack/STARDOM.rms
+203,one,const,rms/misc/BR_TheMajapahitEmpire.rms
+204,sound,,rms/misc/Forest Breach.rms
+205,one,gaia,single_maps/SLU_Map_Pack_v2/COT_FORTRESS.rms
+206,one,exclusive,rms/aoc-rms-master/data/ES/ES@Sherwood_Forest_v2.rms
+207,several,percent; misspelt word; spare brace; case,rms/misc/Seasons.rms
+208,one,lots,single_maps/SY_Map_Pack_v5/SY_PONDARENA.rms
+209,two lines,space in rnd,rms/aoc-rms-master/data/SYNC2017/SYNC_Two_Rivers.rms
+210,one,slashes,rms/misc/real_world_texas.rms
+211,several,end_random; distances,rms/Zetnus/ZN@LinearArena.rms
+212,one,outside,rms/misc/Forest Breach.rms
+213,sound,,single_maps/SY_Map_Pack_v5/SY_PONDARENA.rms
+214,one,distances,single_maps/Mad_Random_Cup_Mappack/CORNUCOPIA.rms
+215,two lines,start random,rms/Zetnus/ZN@Kraken.rms
+216,several,slashes; misspelt name; no value; percent,rms/Zetnus/ZN@SnowArabia.rms
+217,one,land id,single_maps/GigaRandom_Standard/TWINPUDDLES.rms
+218,one,misspelt name,rms/misc/Random World_v3.2 (frozen).rms
+219,several,exclusive; grouping,single_maps/GigaRandom_Standard/EYE_OF_SAURON.rms
+220,one,elseif,rms/misc/v2.rms
+221,one,distances,single_maps/SLU_Map_Pack_v2/OASIS_V4.rms
+222,several,gaia; brace; wrong place; no value,rms/Zetnus/ZN@RingNothing1.rms
+223,one,heading,rms/misc/Dorothea Quarry.rms
+224,sound,,single_maps/GigaRandom_Standard/LOCKEDTREASURES.rms
+225,one,open remark,rms/Zetnus/ZN@SacredGlades.rms
+226,one,elseif,rms/aoc-rms-master/data/EGC/EGC_Migration_Plus.rms
+227,several,both; outside; case; brace,rms/misc/Forest Breach.rms
+228,one,stuck remark,rms/misc/Mountain_Ridge.rms
+229,two lines,space in rnd,rms/Zetnus/ZN@Rivulet_1TC.rms
+230,one,endif,single_maps/GigaRandom_Standard/TEAM_ISLANDS_.rms
+231,several,spare brace; endif; misspelt word; no value,rms/misc/Oasis.rms
+232,one,outside,rms/misc/Arabia.rms
+233,sound,,rms/misc/FourLakes.rms
+234,one,elseif,rms/misc/Dunesprings.rms
+235,two lines,stuck remark,single_maps/WSVG_Single_Maps_v2/WSVG_Chaos Pit.rms
+236,several,gaia; distances,rms/aoc-rms-master/data/BOP/BOP_Steppe.rms
+237,one,open remark,rms/Zetnus/ZN@PondInspection_x3.rms
+238,one,slashes,rms/aoc-rms-master/data/Mediterranean.rms
+239,several,exclusive; grouping,single_maps/GigaRandom_Standard/SCATTEREDISLETS.rms
+240,one,space in rnd,rms/misc/Fortress.rms
+241,one,stuck remark,rms/misc/Atacama.rms
+242,several,const; land id,single_maps/GigaRandom_Standard/ISLA_AURORA.rms
+243,one,lots,rms/Zetnus/ZN@RiceTerraces.rms
+244,sound,,rms/Zetnus/ZN@Pag.rms
+245,one,open remark,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+246,one,space in rnd,rms/Zetnus/ZN@Wheel.rms
+247,several,heading; land id; both,single_maps/GigaRandom_Standard/TINY_LAKES_.rms
+248,one,lots,rms/Zetnus/ZN@Elysium.rms
+249,two lines,misspelt name,single_maps/WiC_Map_Pack_v4/TEAM_MIGRATION.rms
+250,one,wrong place,single_maps/WiC_Map_Pack_v4/RESERVOIR.rms
+251,several,wrong place; outside; case; no value,rms/misc/The_Passage.rms
+252,one,both,rms/misc/Oasis.rms
+253,sound,,rms/aoc-rms-master/data/SYNC2017/SYNC_Windmill.rms
+254,one,spare brace,rms/misc/Crossroads.rms
+255,two lines,misspelt word,rms/misc/Sandrift.rms
+256,several,end_random; start random; slashes; stuck remark,rms/Zetnus/ZN@BF_Rivers.rms
+257,one,space in rnd,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+258,one,gaia,rms/aoc-rms-master/data/SYNC2017/SYNC_Twin_Puddles.rms
+259,one,endif,rms/aoc-rms-master/data/Team Islands.rms
+260,one,land id,rms/Zetnus/ZN@Canberra.rms
+261,one,misspelt name,rms/misc/Alpine_Lakes.rms
+262,several,lots; end_random; brace,rms/Zetnus/ZN@Rivulet_1TC.rms
+263,one,slashes,rms/Zetnus/ZN@PondInspection_x2.rms
+264,sound,,single_maps/GigaRandom_Standard/LOSTINBOGS.rms
+265,one,exclusive,rms/Zetnus/ZN@LakeNomad.rms
+266,one,percent,rms/misc/fortified_clearing.rms
+267,several,elseif; percent,rms/misc/Shrubland.rms
+268,one,open remark,rms/misc/Shoals.rms
+269,two lines,start random,single_maps/GigaRandom_Standard/BULTROMAP.rms
+270,one,distances,rms/Zetnus/ZN@Antarctica.rms
+271,several,gaia; exclusive; grouping,rms/aoc-rms-master/data/SYNC2017/SYNC_Fortress.rms
+272,one,case,rms/misc/special_map_journeysouth.rms
+273,sound,,rms/Zetnus/ZN@Sheepfold.rms
+274,one,end_random,rms/misc/AfricanClearing.rms
+275,two lines,misspelt word,single_maps/CM_Map_Pack_v2/CM_TEAM_ISLANDS.rms
+276,several,heading; start random; gaia,single_maps/Turk_Map_Pack/TURK_ARABIA.rms
+277,one,const,rms/misc/Oasis.rms
+278,one,lots,rms/Zetnus/ZN@Starfish.rms
+279,several,distances; grouping,rms/aoc-rms-master/data/SYNC2017/SYNC_Yucatan.rms
+280,one,land id,single_maps/GigaRandom_Standard/CLIFFY_ARENA.rms
+281,one,wrong place,rms/misc/real_world_australia.rms
+282,several,heading; outside; elseif; endif,rms/misc/NorthernIsles.rms
+283,one,heading,rms/Zetnus/ZN@DesertOases.rms
+284,sound,,rms/aoc-rms-master/data/SYNC2017/SYNC_Cross.rms
+285,one,brace,single_maps/GigaRandom_Standard/JUNGLE_SWAMP.rms
+286,one,slashes,rms/Zetnus/ZN@Frontier_SP.rms
+287,several,misspelt name; spare brace; outside; no value,rms/aoc-rms-master/data/SYNC2017/SYNC_JDGrossrox.rms
+288,one,both,single_maps/CM_Map_Pack_v2/CM_ISLANDS.rms
+289,two lines,percent,single_maps/GigaRandom_Standard/CONNECTED_ISLANDS.rms
+290,one,const,rms/Zetnus/ZN@Kraken.rms
+291,several,const; land id,rms/Zetnus/ZN@RingNomad.rms
+292,one,start random,single_maps/GigaRandom_Standard/DIAMONDFIELD.rms
+293,sound,,rms/misc/Aquarena.rms
+294,one,misspelt name,rms/misc/Random World.rms
+295,two lines,start random,single_maps/GigaRandom_Standard/SCATTEREDISLETS.rms
+296,several,both; misspelt word,single_maps/Turk_Map_Pack/TURK_SAND_MAZE.rms
+297,one,brace,single_maps/GigaRandom_Standard/CRISS_CROSS.rms
+298,one,lots,rms/Zetnus/ZN@Meteor.rms
+299,several,distances; exclusive; spare brace; wrong place,rms/Zetnus/ZN@ElysiumNomad.rms
+300,one,heading,rms/aoc-rms-master/data/BOP/BOP_Loch_Ness.rms
+301,one,end_random,single_maps/CM_Individual_Maps/CM_Raft.rms
+302,several,case; no value,rms/misc/Islands.rms
+303,one,const,rms/misc/real_world_india.rms
+304,sound,,rms/aoc-rms-master/data/SYNC2017/SYNC_Yucatan.rms
+305,one,end_random,single_maps/GigaRandom_Standard/AOFE_BUDAPEST.rms
+306,one,const,rms/misc/BR_BattleontheIce.rms
+307,several,const; elseif,rms/misc/Mired.rms
+308,one,space in rnd,rms/Zetnus/ZN@NileDelta.rms
+309,two lines,misspelt word,rms/misc/Forest Breach.rms
+310,one,end_random,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Sahara.rms
+311,several,land id; open remark; endif; both,rms/Zetnus/ZN@DeforestNothing.rms
+312,one,stuck remark,rms/misc/real_world_australia.rms
+313,sound,,rms/misc/real_world_manchuria.rms
+314,one,heading,single_maps/GigaRandom_Standard/MFO_DOUBLEMEDI.rms
+315,two lines,percent,rms/misc/Paradise Island.rms
+316,several,gaia; stuck remark; slashes,rms/Zetnus/ZN@TradeWinds.rms
+317,one,start random,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_AP_Two_Rivers.rms
+318,one,land id,single_maps/GigaRandom_Standard/SEAHAVEN.rms
+319,several,spare brace; case,rms/misc/Forest Breach.rms
+320,one,lots,rms/Zetnus/ZN@Wheel.rms
+321,one,distances,rms/aoc-rms-master/data/Fortress.rms
+322,several,land id; misspelt name,single_maps/WiC_Map_Pack_v4/TEAM_CONTINENTS.rms
+323,one,brace,rms/misc/Marketplace.rms
+324,sound,,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+325,one,lots,rms/aoc-rms-master/data/BOP/BOP_Steppe.rms
+326,one,open remark,single_maps/GigaRandom_Standard/CANALS.rms
+327,several,wrong place; outside; no value,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Regicide_Fortress.rms
+328,one,gaia,rms/aoc-rms-master/data/BOP/BOP_Steppe.rms
+329,two lines,misspelt name,rms/misc/Alpine_Lakes.rms
+330,one,endif,single_maps/SLU_Map_Pack_v2/COT_FORTRESS.rms
+331,several,brace; misspelt word; wrong place,rms/misc/CoastalForest.rms
+332,one,elseif,single_maps/GigaRandom_Standard/SCATTEREDISLETS.rms
+333,sound,,rms/misc/AmazonTunnel.rms
+334,one,heading,rms/aoc-rms-master/data/SYNC2017/SYNC_Ghost_Lake.rms
+335,two lines,percent,rms/misc/real_world_australia.rms
+336,several,case; spare brace; outside,rms/Zetnus/ZN@PondInspection_x2.rms
+337,one,land id,single_maps/GigaRandom_Standard/POPPYFIELD.rms
+338,one,space in rnd,rms/misc/BR_ElDorado.rms
+339,several,open remark; misspelt word; no value,rms/Zetnus/ZN@BR_Cornucopia.rms
+340,one,grouping,rms/Zetnus/ZN@Namib.rms
+341,one,both,single_maps/GigaRandom_Standard/WATERLAND.rms
+342,several,endif; both; outside; spare brace,rms/misc/Seasons.rms
+343,one,brace,rms/aoc-rms-master/data/Yucatan.rms
+344,sound,,rms/misc/Graupel.rms
+345,one,const,rms/misc/special_map_jungleislands.rms
+346,one,exclusive,single_maps/WSVG_Single_Maps_v2/WSVG_El Dorado.rms
+347,several,heading; elseif,rms/misc/The_Passage.rms
+348,one,const,rms/misc/fortified_clearing.rms
+349,two lines,start random,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Oasis_v2(MR).rms
+350,one,slashes,rms/aoc-rms-master/data/Black Forest.rms
+351,several,lots; const; land id; wrong place,single_maps/GigaRandom_Standard/POND_ARENA.rms
+352,one,stuck remark,rms/misc/SacredSprings.rms
+353,sound,,rms/Zetnus/ZN@Wheel.rms
+354,one,endif,rms/misc/Mountain_Dunes.rms
+355,two lines,start random,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Raft.rms
+356,several,distances; slashes; elseif,rms/Zetnus/ZN@CoastalBeaches.rms
+357,one,misspelt name,single_maps/CM_Individual_Maps/CM_Islands.rms
+358,one,case,rms/misc/Shipwreck.rms
+359,several,heading; open remark; percent; land id,single_maps/GigaRandom_Standard/RESERVOIR2.rms
+360,one,percent,rms/misc/Dingos.rms
+361,one,stuck remark,single_maps/Turk_Map_Pack/TURK_DESERTFOX.rms
+362,several,open remark; no value; spare brace,single_maps/GigaRandom_Standard/RAINFOREST_AP.rms
+363,one,elseif,single_maps/GigaRandom_Standard/PARALLEL_WORLDS.rms
+364,sound,,rms/Zetnus/ZN@Namib.rms
+365,one,misspelt name,rms/misc/Random World_v3.rms
+366,one,exclusive,rms/aoc-rms-master/data/ES/ES@Capricious_v2.rms
+367,several,wrong place; brace; open remark,rms/misc/Migration.rms
+368,one,grouping,single_maps/GigaRandom_Standard/SCATTEREDISLETS.rms
+369,two lines,slashes,rms/Zetnus/ZN@Pangea.rms
+370,one,misspelt word,rms/misc/Rampart.rms
+371,several,end_random; exclusive; grouping; endif,rms/misc/Rivers.rms
+372,one,stuck remark,rms/misc/Random World.rms
+373,sound,,rms/aoc-rms-master/data/Coastal.rms
+374,one,const,rms/misc/Socotra.rms
+375,two lines,const,rms/misc/Mountain Pass.rms
+376,several,distances; case; stuck remark,rms/Zetnus/ZN@HiddenLake.rms
+377,one,space in rnd,rms/misc/Crater.rms
+378,one,gaia,single_maps/WiC_Map_Pack_v4/RESERVOIR.rms
+379,several,end_random; slashes; both; endif,rms/misc/Rivers.rms
+380,one,outside,single_maps/GigaRandom_Standard/WOODLAND.rms
+381,one,misspelt word,rms/misc/Random World_v3.rms
+382,several,case; misspelt name; percent,rms/Zetnus/ZN@Sheepfold.rms
+383,one,open remark,rms/aoc-rms-master/data/EGC/EGC_Desert.rms
+384,sound,,rms/Zetnus/ZN@Meteor.rms
+385,one,space in rnd,rms/aoc-rms-master/data/ES/ES@The_Unknown_v2.rms
+386,one,brace,rms/misc/Marketplace.rms
+387,several,heading; outside; no value; elseif,single_maps/GigaRandom_Standard/NC_COLD_RIVERS.rms
+388,one,both,rms/misc/Crater.rms
+389,two lines,misspelt word,single_maps/SY_Map_Pack_v5/SY_CONTINENTAL.rms
+390,one,wrong place,single_maps/GigaRandom_Standard/LANDBRIDGE.rms
+391,several,grouping; slashes,rms/Zetnus/ZN@Mesas.rms
+392,one,spare brace,rms/misc/real_world_manchuria.rms
+393,sound,,rms/misc/Haboob.rms
+394,one,both,rms/misc/Capricious.rms
+395,two lines,case,rms/Zetnus/ZN@Eye.rms
+396,several,percent; spare brace; misspelt word,rms/misc/Kawasan.rms
+397,one,space in rnd,rms/misc/Nomad Ruins.rms
+398,one,gaia,single_maps/SY_Map_Pack_v4/SY_HIPPOS_BELLY.rms
+399,several,outside; no value; wrong place,rms/misc/Shipwreck.rms
+400,one,lots,rms/aoc-rms-master/data/ES/ES@Team_Glaciers_v2.rms
+401,one,brace,rms/misc/Rampart.rms
+402,several,stuck remark; slashes; both,rms/Zetnus/ZN@MountGambier.rms
+403,one,exclusive,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Arena.rms
+404,sound,,rms/Zetnus/ZN@Umm-al-Samim.rms
+405,one,elseif,rms/misc/Kawasan.rms
+406,one,end_random,rms/Zetnus/ZN@RiceTerraces.rms
+407,several,land id; open remark; percent; wrong place,single_maps/GigaRandom_Standard/MFO_OVERTHERIVER.rms
+408,one,lots,rms/misc/Michi.rms
+409,two lines,misspelt name,rms/misc/Serengeti.rms
+410,one,no value,rms/misc/Hollow_Woodlands.rms
+411,several,const; spare brace,rms/Zetnus/ZN@LakeNomad.rms
+412,one,exclusive,rms/Zetnus/ZN@RandomRiver.rms
+413,sound,,rms/Zetnus/ZN@DryGraveyards.rms
+414,one,grouping,rms/aoc-rms-master/data/Black Forest.rms
+415,two lines,space in rnd,rms/aoc-rms-master/data/ES/ES@Prairie_v2.rms
+416,several,heading; outside; brace,rms/misc/Shipwreck.rms
+417,one,misspelt name,single_maps/GigaRandom_Standard/OUTWARDBOUND.rms
+418,one,endif,single_maps/WSVG_Single_Maps_v2/WSVG_El Dorado.rms
+419,several,land id; open remark,single_maps/SLU_Map_Pack_v2/SY_SEIZE_THE_HUMP.rms
+420,one,distances,rms/aoc-rms-master/data/SYNC2017/SYNC_Ghost_Lake.rms
+421,one,start random,single_maps/SLU_Map_Pack_v2/SY_PILGRIMS_V2.rms
+422,several,end_random; distances; grouping; stuck remark,rms/Zetnus/ZN@CircleArena.rms
+423,one,lots,single_maps/GigaRandom_Standard/ENSNARED_AP.rms
+424,sound,,single_maps/GigaRandom_Standard/PACIFIC_BEACH.rms
+425,one,exclusive,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Migration.rms
+426,one,space in rnd,rms/Zetnus/ZN@RingNomad.rms
+427,several,case; misspelt name; percent,rms/Zetnus/ZN@PondInspection_x2.rms
+428,one,endif,rms/misc/TeamMoats.rms
+429,two lines,start random,rms/misc/Pilgrims.rms
+430,one,case,rms/misc/Thames.rms
+431,several,distances; slashes; misspelt word,rms/Zetnus/ZN@Frontier.rms
+432,one,land id,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Crater.rms
+433,sound,,rms/misc/Nomad Ruins.rms
+434,one,elseif,rms/misc/Team Glaciers.rms
+435,two lines,stuck remark,rms/misc/Fortress.rms
+436,several,start random; end_random; grouping; open remark,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Islands_v3(MR).rms
+437,one,wrong place,rms/misc/Dorothea Quarry.rms
+438,one,no value,rms/misc/Arabia.rms
+439,several,gaia; distances; grouping,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Ancient Lake_v4.rms
+440,one,gaia,rms/aoc-rms-master/data/SYNC2017/SYNC_Team_Acropolis.rms
+441,one,lots,rms/Zetnus/ZN@DryGraveyards.rms
+442,several,both; spare brace; elseif; wrong place,rms/misc/Eruption.rms
+443,one,end_random,single_maps/GigaRandom_Standard/GANKSNEAKIN.rms
+444,sound,,rms/misc/Graveyards.rms
+445,one,space in rnd,single_maps/WSVG_Single_Maps_v2/WSVG_El Dorado.rms
+446,one,space in rnd,rms/aoc-rms-master/data/ES/ES@The_Unknown_v2.rms
+447,several,lots; gaia; distances; brace,rms/aoc-rms-master/data/BOP/BOP_Steppe.rms
+448,one,misspelt word,rms/misc/Kawasan.rms
+449,two lines,no value,rms/aoc-rms-master/data/EGC/EGC_Dry_Arabia.rms
+450,one,land id,single_maps/GigaRandom_Standard/MFO_DOUBLEBF.rms
+451,several,outside; percent; spare brace,rms/misc/Pilgrims.rms
+452,one,space in rnd,rms/aoc-rms-master/data/EGC/EGC_Slippery_Springs.rms
+453,sound,,rms/Zetnus/ZN@PenguinNothing.rms
+454,one,case,rms/misc/real_world_westafrica.rms
+455,two lines,elseif,rms/misc/Dunesprings.rms
+456,several,slashes; outside,rms/misc/Rivers.rms
+457,one,start random,single_maps/WiC_Map_Pack_v4/EL_DORADO.rms
+458,one,endif,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Oasis.rms
+459,several,heading; land id,rms/Zetnus/ZN@UpliftNomad.rms
+460,one,stuck remark,rms/Zetnus/ZN@Danakil.rms
+461,one,both,single_maps/GigaRandom_Standard/CRISS_CROSS.rms
+462,several,endif; brace; case,single_maps/WiC_Map_Pack_v4/TEAM_CONTINENTS.rms
+463,one,exclusive,rms/misc/Scandanavia.rms
+464,sound,,single_maps/2015_Map_Pack/TEAM_MIGRATION.rms
+465,one,misspelt word,rms/misc/Thames.rms
+466,one,end_random,rms/Zetnus/ZN@HiddenLake.rms
+467,several,open remark; slashes; misspelt name; spare brace,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Oasis.rms
+468,one,percent,rms/misc/special_map_sprawlingstreams.rms
+469,two lines,misspelt name,single_maps/GigaRandom_Standard/SEA__.rms
+470,one,lots,single_maps/GigaRandom_Standard/GANDALF_CANYONLANDS.rms
+471,several,gaia; exclusive,rms/Zetnus/ZN@Canberra.rms
+472,one,stuck remark,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_DM_GA.rms
+473,sound,,rms/misc/Shoals.rms
+474,one,gaia,rms/Zetnus/ZN@PenguinNothing.rms
+475,two lines,grouping,rms/aoc-rms-master/data/ES/ES@Shipwreck_v2.rms
+476,several,exclusive; grouping; wrong place,rms/misc/special_map_journeysouth.rms
+477,one,slashes,rms/misc/special_map_journeysouth.rms
+478,one,const,rms/misc/real_world_bohemia.rms
+479,several,brace; outside; both,rms/misc/Ghost_Lake.rms
+480,one,no value,rms/misc/Gold_Rush.rms
+481,one,start random,single_maps/Water_Map_Pack/CARIBBEAN.rms
+482,several,end_random; start random; lots; endif,single_maps/CM_Individual_Maps/CM_Islands.rms
+483,one,distances,single_maps/CM_Map_Pack_v2/CM_CONTINENTAL.rms
+484,sound,,rms/misc/Canals.rms
+485,one,percent,rms/misc/Shrubland.rms
+486,one,stuck remark,rms/misc/SeizeTheMountain.rms
+487,several,open remark; wrong place; spare brace; no value,rms/Zetnus/ZN@TradeWinds.rms
+488,one,outside,rms/misc/Mired.rms
+489,two lines,start random,single_maps/GigaRandom_Standard/ALIGATOR.rms
+490,one,open remark,rms/misc/Nomad Ruins.rms
+491,several,heading; exclusive; case,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Ancient Lake_v4.rms
+492,one,both,rms/misc/Shipwreck.rms
+493,sound,,rms/misc/Marketplace.rms
+494,one,space in rnd,rms/Zetnus/ZN@Danakil.rms
+495,two lines,elseif,rms/aoc-rms-master/data/ES/ES@The_Unknown_v2.rms
+496,several,end_random; endif,rms/aoc-rms-master/data/SYNC2017/SYNC_JDGrossrox.rms
+497,one,gaia,rms/aoc-rms-master/data/SYNC2017/SYNC_Fortress.rms
+498,one,lots,rms/aoc-rms-master/data/SYNC2017/SYNC_Twin_Puddles.rms
+499,several,gaia; distances; exclusive,single_maps/SLU_Map_Pack_v2/LR_MEATBALLS_V2.rms
+500,one,distances,rms/Zetnus/ZN@CircleArena.rms
+501,one,misspelt name,rms/Zetnus/ZN@Eye.rms
+502,several,end_random; grouping,rms/Zetnus/ZN@RiceTerraces.rms
+503,one,gaia,rms/Zetnus/ZN@MountGambier.rms
+504,sound,,rms/aoc-rms-master/data/MRC/MRC_Ring Nomad v2.1.rms
+505,one,elseif,rms/misc/FrigidLake.rms
+506,one,misspelt word,rms/misc/special_map_jungleislands.rms
+507,several,brace; case; wrong place; no value,rms/misc/Crownwood.rms
+508,one,const,rms/misc/BR_TheMajapahitEmpire.rms
+509,two lines,stuck remark,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Atacama.rms
+510,one,space in rnd,rms/Zetnus/ZN@LakeNomad_SP.rms
+511,several,endif; both; outside,single_maps/CM_Map_Pack_v2/CM_OASIS.rms
+512,one,lots,rms/Zetnus/ZN@BF_Rivers.rms
+513,sound,,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+514,one,spare brace,rms/misc/real_world_india.rms
+515,two lines,slashes,single_maps/GigaRandom_Standard/CHEESE.rms
+516,several,percent; elseif,rms/Zetnus/ZN@Meteor.rms
+517,one,heading,single_maps/SY_Map_Pack_v5/SY_RIPPLES.rms
+518,one,slashes,rms/misc/Mountain_Ridge.rms
+519,several,land id; misspelt word,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Ripples.rms
+520,one,space in rnd,rms/Zetnus/ZN@DryGraveyards.rms
+521,one,brace,rms/Zetnus/ZN@SacredGlades.rms
+522,several,wrong place; misspelt word,rms/misc/Aftermath.rms
+523,one,outside,rms/misc/Mountain_Dunes.rms
+524,sound,,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Raft.rms
+525,one,stuck remark,rms/misc/special_map_yinyang.rms
+526,one,space in rnd,rms/misc/Karsts.rms
+527,several,gaia; no value,rms/Zetnus/ZN@RingNothing1.rms
+528,one,misspelt name,rms/Zetnus/ZN@Pag.rms
+529,two lines,case,rms/Zetnus/ZN@Danakil.rms
+530,one,open remark,rms/aoc-rms-master/data/ES/ES@Shipwreck_v2.rms
+531,several,heading; misspelt name; spare brace; open remark,single_maps/Water_Map_Pack/ISLANDS_.rms
+532,one,elseif,rms/misc/Eruption.rms
+533,sound,,rms/misc/special_map_jungleislands.rms
+534,one,land id,single_maps/WSVG_Single_Maps_v2/WSVG_Hamburger.rms
+535,two lines,percent,rms/Zetnus/ZN@PerfectForest.rms
+536,several,start random; land id; both,single_maps/GigaRandom_Standard/SEASONS.rms
+537,one,brace,rms/misc/AmazonTunnel.rms
+538,one,const,single_maps/GigaRandom_Standard/GORGE.rms
+539,several,endif; outside,rms/misc/Mired.rms
+540,one,grouping,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+541,one,percent,rms/Zetnus/ZN@RiceTerraces.rms
+542,several,const; case; misspelt word; both,rms/misc/special_map_enemyarchipelago.rms
+543,one,heading,single_maps/Mad_Random_Cup_Mappack/MOUNTAINSIDE.rms
+544,sound,,rms/misc/BR_BattleontheIce.rms
+545,one,heading,single_maps/GigaRandom_Standard/RIVAL_CITIES.rms
+546,one,grouping,rms/misc/Islands.rms
+547,several,const; slashes; stuck remark,rms/Zetnus/ZN@Kraken.rms
+548,one,exclusive,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Migration.rms
+549,two lines,space in rnd,rms/Zetnus/ZN@UpliftNomad.rms
+550,one,elseif,rms/aoc-rms-master/data/Rivers.rms
+551,several,brace; spare brace; open remark; endif,single_maps/GigaRandom_Standard/EYE_OF_SAURON.rms
+552,one,end_random,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Team_Continental_v3.rms
+553,sound,,single_maps/CM_Individual_Maps/CM_Atoll.rms
+554,one,no value,rms/misc/Thames.rms
+555,two lines,grouping,rms/Zetnus/ZN@Wheel.rms
+556,several,no value; percent; spare brace,rms/misc/Dingos.rms
+557,one,lots,rms/Zetnus/ZN@MountGambier.rms
+558,one,misspelt name,single_maps/CoT/TreasureIslands_v4.rms
+559,several,heading; exclusive; wrong place,rms/misc/Sardis.rms
+560,one,brace,rms/misc/Seasons.rms
+561,one,both,rms/misc/Wade.rms
+562,several,heading; slashes,rms/misc/FOREST NOTHING AI.rms
+563,one,land id,single_maps/Turk_Map_Pack/TURK_PLAINS.rms
+564,sound,,rms/Zetnus/ZN@UpliftNomad.rms
+565,one,misspelt word,rms/misc/Yucatan.rms
+566,one,endif,single_maps/GigaRandom_Standard/EYE_OF_SAURON.rms
+567,several,stuck remark; case; outside; wrong place,rms/misc/FourLakes.rms
+568,one,gaia,rms/Zetnus/ZN@Antarctica.rms
+569,two lines,grouping,rms/Zetnus/ZN@HiddenLake.rms
+570,one,spare brace,rms/misc/Bogland.rms
+571,several,exclusive; stuck remark; slashes; grouping,rms/Zetnus/ZN@PerfectForest.rms
+572,one,misspelt name,single_maps/GigaRandom_Standard/ICY_FOREST.rms
+573,sound,,rms/Zetnus/ZN@LakeNomad.rms
+574,one,both,rms/misc/Isthmus.rms
+575,two lines,no value,rms/misc/nomad.rms
+576,several,heading; land id; open remark,rms/Zetnus/ZN@PenguinNothing.rms
+577,one,outside,rms/misc/Pilgrims.rms
+578,one,distances,rms/Zetnus/ZN@CircleArena.rms
+579,several,percent; case; misspelt word; spare brace,rms/misc/real_world_manchuria.rms
+580,one,const,rms/misc/Graupel.rms
+581,one,start random,single_maps/GigaRandom_Standard/CASPIAN.rms
+582,several,elseif; brace; wrong place,rms/misc/Arabia.rms
+583,one,misspelt name,single_maps/GigaRandom_Standard/RESERVOIR2.rms
+584,sound,,rms/Zetnus/ZN@Elysium.rms
+585,one,lots,single_maps/GigaRandom_Standard/GREAT_LAKE.rms
+586,one,wrong place,rms/misc/Sandrift.rms
+587,several,elseif; no value; brace,rms/misc/nomad.rms
+588,one,distances,rms/Zetnus/ZN@RingNothing3.rms
+589,two lines,start random,rms/misc/Socotra.rms
+590,one,misspelt word,rms/misc/Aquarena.rms
+591,several,stuck remark; outside,single_maps/SLU_Map_Pack_v2/LR_HAMBURGER.rms
+592,one,space in rnd,rms/misc/Aquarena.rms
+593,sound,,rms/Zetnus/ZN@AnyWallArena.rms
+594,one,distances,single_maps/CM_Map_Pack_v2/CM_CHAOS_PIT.rms
+595,two lines,slashes,rms/Zetnus/ZN@Meteor.rms
+596,several,gaia; exclusive; distances; open remark,single_maps/WiC_Map_Pack_v4/TEAM_MIGRATION.rms
+597,one,case,rms/misc/Paradise Island.rms
+598,one,land id,single_maps/CoT/Artificial_v4.rms
+599,several,distances; misspelt word,rms/Zetnus/ZN@DesertOases.rms
+600,one,space in rnd,rms/aoc-rms-master/data/ES/ES@Sherwood_Heroes_v2.rms
+601,one,const,rms/misc/Chaos Pit.rms
+602,several,gaia; exclusive; distances,rms/aoc-rms-master/data/ES/ES@Sherwood_Heroes_v2.rms
+603,one,heading,single_maps/GigaRandom_Standard/TEAM_MIGRATION.rms
+604,sound,,rms/Zetnus/ZN@RiceTerraces.rms
+605,one,both,rms/misc/Black_Forest.rms
+606,one,space in rnd,rms/Zetnus/ZN@Frontier.rms
+607,several,misspelt name; percent; outside,rms/aoc-rms-master/data/SYNC2017/SYNC_Cross.rms
+608,one,const,rms/misc/Nile Delta.rms
+609,two lines,grouping,rms/Zetnus/ZN@PalisadeArena.rms
+610,one,endif,rms/misc/FOREST NOTHING AI.rms
+611,several,land id; case; wrong place; misspelt name,single_maps/GigaRandom_Standard/STRANDED.rms
+612,one,const,rms/misc/special_map_farout.rms
+613,sound,,rms/misc/BR_TheMajapahitEmpire.rms
+614,one,gaia,rms/aoc-rms-master/data/SYNC2017/SYNC_Microphone.rms
+615,two lines,percent,rms/misc/special_map_jungleislands.rms
+616,several,const; both,rms/misc/Seasons.rms
+617,one,const,single_maps/GigaRandom_Standard/VALLEY_OF_KINGS.rms
+618,one,exclusive,rms/Zetnus/ZN@Frontier_SP.rms
+619,several,gaia; distances,rms/Zetnus/ZN@RingNothing3.rms
+620,one,stuck remark,rms/Zetnus/ZN@Danakil.rms
+621,one,elseif,rms/misc/BR_FallofAxum.rms
+622,several,land id; open remark,single_maps/GigaRandom_Standard/NC_WHITE_ARABIA.rms
+623,one,space in rnd,rms/Zetnus/ZN@Kraken.rms
+624,sound,,rms/Zetnus/ZN@DryGraveyards.rms
+625,one,heading,rms/misc/GoldenSwamp.rms
+626,one,heading,single_maps/Turk_Map_Pack/TURK_YUCATAN.rms
+627,several,slashes; endif; open remark,rms/misc/AmazonTunnel.rms
+628,one,grouping,rms/Zetnus/ZN@Umm-al-Samim.rms
+629,two lines,start random,single_maps/GigaRandom_Standard/RAFT_AP.rms
+630,one,end_random,rms/Zetnus/ZN@MountGambier.rms
+631,several,gaia; spare brace; no value,rms/Zetnus/ZN@RingNothing1.rms
+632,one,brace,single_maps/Water_Map_Pack/SEAHAVEN.rms
+633,sound,,rms/misc/Forest Breach.rms
+634,one,lots,rms/misc/Coastal.rms
+635,two lines,slashes,rms/Zetnus/ZN@Mesas.rms
+636,several,const; brace; percent,rms/misc/special_map_motherland.rms
+637,one,exclusive,rms/Zetnus/ZN@PalisadeArena.rms
+638,one,const,rms/Zetnus/ZN@RingNomad.rms
+639,several,endif; stuck remark; elseif; misspelt name,single_maps/SY_Map_Pack_v4/SY_MFOPLATEAU.rms
+640,one,wrong place,rms/misc/River_Divide.rms
+641,one,heading,rms/misc/VolcanicIsland.rms
+642,several,grouping; exclusive,rms/Zetnus/ZN@Frontier_SP.rms
+643,one,land id,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Yucatan_v2(MR).rms
+644,sound,,single_maps/GigaRandom_Standard/ROCKY_POUND.rms
+645,one,space in rnd,single_maps/CoT/Woodland_v4.rms
+646,one,end_random,rms/Zetnus/ZN@BF_Rivers_LR.rms
+647,several,both; spare brace,rms/misc/Lowland.rms
+648,one,misspelt word,rms/Zetnus/ZN@PalisadeArena.rms
+649,two lines,no value,rms/misc/Ghost_Lake.rms
+650,one,distances,rms/misc/real_world_westafrica.rms
+651,several,gaia; stuck remark; case; slashes,rms/Zetnus/ZN@CircleArena.rms
+652,one,space in rnd,rms/misc/Ghost_Lake.rms
+653,sound,,rms/aoc-rms-master/data/SYNC2017/SYNC_Oasis.rms
+654,one,land id,rms/misc/BR_ElDorado.rms
+655,two lines,case,rms/misc/Greenland.rms
+656,several,outside; open remark; exclusive; grouping,rms/Zetnus/ZN@RingNomad.rms
+657,one,elseif,rms/misc/SeizeTheMountain.rms
+658,one,space in rnd,single_maps/CoT/Vanishedlake_v4.rms
+659,several,gaia; outside; brace; no value,rms/Zetnus/ZN@RingNothing1.rms
+660,one,land id,single_maps/GigaRandom_Standard/AGGRESSION.rms
+661,one,misspelt word,rms/Zetnus/ZN@Wheel.rms
+662,several,both; wrong place; open remark,rms/misc/BR_FallofAxum.rms
+663,one,spare brace,single_maps/GigaRandom_Standard/VALLEY_OF_KINGS.rms
+664,sound,,rms/misc/Great Plains.rms
+665,one,exclusive,rms/Zetnus/ZN@Wheel.rms
+666,one,endif,rms/aoc-rms-master/data/ES/ES@Shipwreck_v2.rms
+667,several,stuck remark; percent,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_MFOFourseas.rms
+668,one,endif,rms/misc/Pilgrims.rms
+669,two lines,misspelt name,rms/Zetnus/ZN@NileDelta.rms
+670,one,slashes,rms/Zetnus/ZN@RandomRiver.rms
+671,several,lots; heading; const,single_maps/CM_Map_Pack_v2/CM_POND_ARENA.rms
+672,one,elseif,single_maps/GigaRandom_Standard/NC_FAIR_SALTMARSH.rms
+673,sound,,rms/aoc-rms-master/data/SYNC2017/SYNC_Baltic.rms
+674,one,const,rms/misc/real_world_australia.rms
+675,two lines,no value,rms/misc/Highland.rms
+676,several,outside; case; wrong place; spare brace,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_TreasureIslands_v5.rms
+677,one,misspelt word,rms/Zetnus/ZN@Kraken.rms
+678,one,gaia,rms/Zetnus/ZN@RingNothing1.rms
+679,several,misspelt name; both; endif; brace,single_maps/GigaRandom_Standard/RESERVOIR.rms
+680,one,elseif,rms/misc/Nomad Ruins.rms
+681,one,distances,single_maps/GigaRandom_Standard/EYE_OF_SAURON.rms
+682,several,slashes; open remark; const; spare brace,rms/Zetnus/ZN@Kraken.rms
+683,one,const,rms/misc/Rampart.rms
+684,sound,,rms/misc/fortified_clearing.rms
+685,one,space in rnd,rms/Zetnus/ZN@BR_Cornucopia.rms
+686,one,grouping,rms/Zetnus/ZN@UpliftNomad.rms
+687,several,stuck remark; percent; no value; outside,rms/Zetnus/ZN@Pag.rms
+688,one,misspelt word,rms/misc/BR_FallofRome.rms
+689,two lines,case,rms/misc/VolcanicIsland.rms
+690,one,brace,rms/misc/Ghost_Lake.rms
+691,several,endif; both; wrong place,single_maps/CM_Individual_Maps/CM_Arabia.rms
+692,one,percent,rms/misc/Hollow_Woodlands.rms
+693,sound,,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Cliffy_Arena.rms
+694,one,slashes,rms/misc/SeizeTheMountain.rms
 695,two lines,start random,rms/Zetnus/ZN@BF_Rivers.rms
-696,several,heading; land id; both; const,rms/Zetnus/ZN@DryGraveyards.rms
-697,one,gaia,rms/Zetnus/ZN@RingNothing1.rms
-698,one,spare brace,rms/Zetnus/ZN@Frontier_SP.rms
-699,several,lots; end_random; no value; percent,rms/Zetnus/ZN@BF_Rivers_LR.rms
-700,one,wrong place,rms/misc/BR_FallofRome.rms
-701,one,endif,rms/misc/Socotra.rms
-702,several,misspelt name; case; brace; no value,rms/Zetnus/ZN@Mesas.rms
-703,one,both,rms/misc/AmazonTunnel.rms
-704,sound,,rms/aoc-rms-master/data/SYNC2017/SYNC_Shallow_Web.rms
-705,one,elseif,rms/misc/Forest River.rms
-706,one,distances,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_High_Seas_v2.rms
-707,several,distances; slashes; const,rms/Zetnus/ZN@Meteor.rms
-708,one,lots,rms/Zetnus/ZN@Pag.rms
-709,two lines,misspelt word,rms/misc/Cliffbound.rms
-710,one,grouping,rms/Zetnus/ZN@NileDelta.rms
-711,several,endif; outside,rms/aoc-rms-master/data/ES/ES@Seasons_v2.rms
-712,one,spare brace,rms/Zetnus/ZN@PalisadeArena.rms
-713,sound,,rms/Zetnus/ZN@DesertOases.rms
-714,one,exclusive,rms/Zetnus/ZN@AnyWallArena.rms
-715,two lines,grouping,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_High_Seas_v2.rms
-716,several,end_random; elseif; const; brace,rms/misc/Wolf_Hill.rms
-717,one,stuck remark,rms/misc/special_map_jungleislands.rms
-718,one,endif,rms/misc/Gold_Rush.rms
-719,several,gaia; exclusive; open remark; distances,rms/Zetnus/ZN@Mesas.rms
-720,one,space in rnd,rms/misc/BR_ElDorado.rms
-721,one,start random,rms/Zetnus/ZN@DryGraveyards.rms
-722,several,outside; wrong place,rms/misc/Meadow.rms
-723,one,case,rms/misc/Crossroads.rms
-724,sound,,rms/aoc-rms-master/data/ES/ES@Metropolis_v2.rms
-725,one,no value,rms/misc/Islands.rms
-726,one,slashes,rms/Zetnus/ZN@Pag.rms
-727,several,elseif; spare brace,rms/Zetnus/ZN@BR_Cornucopia.rms
-728,one,misspelt word,rms/misc/Marketplace.rms
-729,two lines,space in rnd,rms/misc/Karsts.rms
-730,one,heading,rms/aoc-rms-master/data/MRC/Mad_Random_Cup_Mappack.rms
-731,several,wrong place; case; brace,rms/misc/Forest Breach.rms
-732,one,percent,rms/misc/Team Glaciers.rms
-733,sound,,rms/misc/Eruption.rms
-734,one,exclusive,rms/Zetnus/ZN@Wheel.rms
-735,two lines,grouping,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
-736,several,stuck remark; misspelt word; slashes; spare brace,rms/Zetnus/ZN@SnowArabia.rms
-737,one,both,rms/misc/Hollow_Woodlands.rms
-738,one,misspelt name,rms/Zetnus/ZN@LakeNomad.rms
-739,several,open remark; outside; endif; elseif,rms/Zetnus/ZN@Namib.rms
-740,one,misspelt name,rms/Zetnus/ZN@UpliftNomad.rms
-741,one,heading,rms/Zetnus/ZN@BarrierReef.rms
-742,several,stuck remark; no value,rms/Zetnus/ZN@Danakil.rms
-743,one,lots,rms/Zetnus/ZN@HiddenLake.rms
-744,sound,,rms/misc/fortified_clearing.rms
-745,one,const,rms/misc/real_world_world.rms
-746,one,grouping,rms/Zetnus/ZN@Frontier.rms
-747,several,percent; both,rms/misc/Mountain_Ridge.rms
-748,one,heading,rms/misc/Dorothea Quarry.rms
-749,two lines,space in rnd,rms/Zetnus/ZN@RingNothing1.rms
-750,one,open remark,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Oasis.rms
-751,several,endif; percent; misspelt word,rms/misc/Seasons.rms
-752,one,spare brace,rms/Zetnus/ZN@PondInspection_x3.rms
-753,sound,,rms/misc/AmazonTunnel.rms
-754,one,both,rms/misc/Haboob.rms
-755,two lines,elseif,rms/misc/Eruption.rms
-756,several,case; outside; no value,rms/misc/Hengehold.rms
-757,one,wrong place,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Black Forest.rms
-758,one,end_random,rms/Zetnus/ZN@Kraken.rms
-759,several,brace; slashes,rms/Zetnus/ZN@Pag.rms
-760,one,both,rms/misc/Mired.rms
-761,one,exclusive,rms/Zetnus/ZN@Extraterrestrial.rms
-762,several,misspelt name; case; brace,rms/aoc-rms-master/data/ES/ES@Metropolis_v2.rms
-763,one,open remark,rms/Zetnus/ZN@Danakil.rms
-764,sound,,rms/Zetnus/ZN@Meteor.rms
-765,one,stuck remark,rms/Zetnus/ZN@GlacialSprings.rms
-766,one,heading,rms/misc/VolcanicIsland.rms
-767,several,start random; slashes; outside; no value,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
-768,one,spare brace,rms/misc/SacredSprings.rms
-769,two lines,misspelt name,rms/aoc-rms-master/data/ES/ES@Pilgrims_v2.rms
-770,one,endif,rms/misc/Meadow.rms
-771,several,misspelt word; open remark; percent; wrong place,rms/misc/special_map_jungleislands.rms
-772,one,const,rms/misc/special_map_innercircle.rms
-773,sound,,rms/Zetnus/ZN@Frontier_SP.rms
-774,one,both,rms/misc/Alpine_Lakes.rms
-775,two lines,start random,rms/Zetnus/ZN@Starfish.rms
-776,several,elseif; misspelt word; wrong place,rms/misc/Chaos Pit.rms
-777,one,space in rnd,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Merry_Go_Round.rms
-778,one,lots,rms/misc/Pilgrims.rms
-779,several,spare brace; outside; percent,rms/misc/Sandrift.rms
-780,one,space in rnd,rms/misc/Aquarena.rms
-781,one,land id,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Yucatan_v2(MR).rms
-782,several,exclusive; grouping,rms/aoc-rms-master/data/EGC/EGC_Migration_Plus.rms
-783,one,case,rms/misc/special_map_journeysouth.rms
-784,sound,,rms/misc/TeamMoats.rms
-785,one,land id,rms/Zetnus/ZN@Pangea.rms
-786,one,brace,rms/misc/Nile Delta.rms
-787,several,land id; stuck remark; slashes; no value,rms/misc/BR_TheMajapahitEmpire.rms
-788,one,misspelt name,rms/misc/Serengeti.rms
-789,two lines,stuck remark,rms/Zetnus/ZN@Pamirs.rms
-790,one,open remark,rms/Zetnus/ZN@BR_Cornucopia.rms
-791,several,both; case; spare brace; misspelt word,rms/misc/Paradise Island.rms
-792,one,lots,rms/misc/Graveyards.rms
-793,sound,,rms/misc/Scandanavia.rms
-794,one,no value,rms/misc/Murkwood.rms
-795,two lines,space in rnd,rms/misc/Ruin Rumble.rms
-796,several,elseif; brace,rms/misc/special_map_snakeforest.rms
-797,one,endif,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Oasis.rms
-798,one,const,rms/misc/real_world_nippon.rms
-799,several,end_random; start random,rms/aoc-rms-master/data/BOP/BOP_Steppe.rms
-800,one,land id,rms/Zetnus/ZN@Starfish.rms
-801,one,wrong place,rms/misc/Oasis.rms
-802,several,percent; misspelt name; slashes,rms/misc/FourLakes.rms
-803,one,grouping,rms/misc/Bay Battle.rms
-804,sound,,rms/misc/Great Plains.rms
-805,one,distances,rms/misc/real_world_world.rms
-806,one,outside,rms/misc/Loch Ness.rms
-807,several,grouping; open remark,rms/Zetnus/ZN@LakeNomad.rms
-808,one,heading,rms/misc/Metropolis.rms
-809,two lines,const,rms/misc/Nile Delta.rms
-810,one,misspelt word,rms/misc/Hollow_Woodlands.rms
-811,several,exclusive; stuck remark,rms/Zetnus/ZN@Kraken.rms
-812,one,land id,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Merry_Go_Round.rms
-813,sound,,rms/Zetnus/ZN@Pamirs.rms
-814,one,heading,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_High_Seas_v2.rms
-815,two lines,start random,rms/Zetnus/ZN@PerfectForest.rms
-816,several,endif; misspelt name,rms/misc/Pacific_Islands.rms
-817,one,elseif,rms/misc/Golden_Stream.rms
-818,one,wrong place,rms/misc/Capricious.rms
-819,several,end_random; lots; start random,rms/misc/Serengeti.rms
-820,one,lots,rms/Zetnus/ZN@MountGambier.rms
-821,one,gaia,rms/aoc-rms-master/data/ES/ES@Prairie_v2.rms
-822,several,open remark; percent; outside,rms/Zetnus/ZN@Meteor.rms
-823,one,no value,rms/aoc-rms-master/data/MRC/Mad_Random_Cup_Mappack.rms
-824,sound,,rms/misc/Prairie.rms
-825,one,end_random,rms/misc/real_world_eastafrica.rms
-826,one,spare brace,rms/Zetnus/ZN@Pag.rms
-827,several,case; brace,rms/misc/BR_FallofAxum.rms
-828,one,both,rms/misc/Thames.rms
-829,two lines,const,rms/misc/Graveyards.rms
-830,one,space in rnd,rms/misc/Karsts.rms
-831,several,gaia; brace,rms/Zetnus/ZN@RingNothing1.rms
-832,one,elseif,rms/misc/BR_FallofAxum.rms
-833,sound,,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Reservoir_v4.rms
-834,one,spare brace,rms/misc/Glacis.rms
-835,two lines,space in rnd,rms/Zetnus/ZN@Extraterrestrial.rms
-836,several,slashes; wrong place,rms/Zetnus/ZN@Frontier_SP.rms
-837,one,endif,rms/Zetnus/ZN@BF_RandomRiver.rms
-838,one,land id,rms/Zetnus/ZN@BR_Cornucopia.rms
-839,several,elseif; misspelt word,rms/misc/LandMadness.rms
-840,one,percent,rms/misc/GoldenSwamp.rms
-841,one,distances,rms/misc/Forest Michi.rms
-842,several,outside; case; no value; misspelt name,rms/misc/Mountain_Ridge.rms
-843,one,const,rms/Zetnus/ZN@Kraken.rms
-844,sound,,rms/Zetnus/ZN@BF_Rivers.rms
-845,one,grouping,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_DM_GA.rms
-846,one,land id,rms/misc/River_Divide.rms
-847,several,const; endif,rms/misc/Scandanavia.rms
-848,one,end_random,rms/Zetnus/ZN@DesertOases.rms
-849,two lines,stuck remark,rms/misc/Bay Battle.rms
-850,one,both,rms/misc/Yucatan.rms
-851,several,exclusive; grouping,rms/Zetnus/ZN@RingNomad.rms
-852,one,open remark,rms/Zetnus/ZN@Rivulet_3TC.rms
-853,sound,,rms/Zetnus/ZN@RiceTerraces.rms
-854,one,endif,rms/aoc-rms-master/data/ES/ES@Seasons_v2.rms
-855,two lines,slashes,rms/Zetnus/ZN@MountGambier.rms
-856,several,no value; misspelt word; percent,rms/misc/Bogland.rms
-857,one,both,rms/misc/FrigidLake.rms
-858,one,stuck remark,rms/misc/special_map_journeysouth.rms
-859,several,outside; spare brace; misspelt name,rms/misc/special_map_jungleislands.rms
-860,one,lots,rms/aoc-rms-master/data/ES/ES@Dingos_v2.rms
-861,one,brace,rms/misc/FrigidLake.rms
-862,several,case; wrong place; brace; outside,rms/misc/Forest Breach.rms
-863,one,grouping,rms/Zetnus/ZN@BarrierReef.rms
-864,sound,,rms/misc/Team Glaciers.rms
-865,one,distances,rms/aoc-rms-master/data/ES/ES@Prairie_v2.rms
-866,one,open remark,rms/misc/v2.rms
-867,several,gaia; distances; no value,rms/aoc-rms-master/data/SYNC2017/SYNC_Two_Rivers.rms
-868,one,distances,rms/misc/BR_TheMajapahitEmpire.rms
-869,two lines,start random,rms/aoc-rms-master/data/SYNC2017/SYNC_Twin_Puddles.rms
-870,one,stuck remark,rms/misc/Nile Delta.rms
-871,several,exclusive; spare brace,rms/Zetnus/ZN@Pangea.rms
-872,one,slashes,rms/aoc-rms-master/data/CoT/CoT_DoubleArabia.rms
-873,sound,,rms/Zetnus/ZN@DryGraveyards.rms
-874,one,space in rnd,rms/misc/SeizeTheMountain.rms
-875,two lines,case,rms/misc/Shipwreck.rms
-876,several,both; misspelt word; wrong place,rms/misc/VolcanicIsland.rms
-877,one,heading,rms/aoc-rms-master/data/Oasis.rms
-878,one,end_random,rms/misc/Random World_v3.2 (frozen).rms
-879,several,percent; misspelt word; brace,rms/misc/TeamMoats.rms
-880,one,const,rms/misc/real_world_caribbean.rms
-881,one,gaia,rms/aoc-rms-master/data/EGC/EGC_Steppe.rms
-882,several,elseif; open remark; percent,rms/Zetnus/ZN@PondInspection_x3.rms
-883,one,endif,rms/misc/Seasons.rms
-884,sound,,rms/Zetnus/ZN@BF_RandomRiver.rms
-885,one,lots,rms/Zetnus/ZN@MountGambier.rms
-886,one,grouping,rms/Zetnus/ZN@Wheel.rms
-887,several,exclusive; stuck remark; elseif; case,rms/aoc-rms-master/data/Black Forest.rms
-888,one,const,rms/misc/real_world_malacca.rms
-889,two lines,misspelt name,rms/misc/v2.rms
-890,one,slashes,rms/misc/special_map_swirlingriver.rms
-891,several,gaia; distances; exclusive,rms/aoc-rms-master/data/SYNC2017/SYNC_Black_Forest.rms
-892,one,gaia,rms/aoc-rms-master/data/SYNC2017/SYNC_Chaos_Pit.rms
-893,sound,,rms/Zetnus/ZN@CoastalBeaches.rms
-894,one,both,rms/misc/Shrubland.rms
-895,two lines,stuck remark,rms/misc/Bay Battle.rms
-896,several,exclusive; grouping; no value,rms/Zetnus/ZN@LakeNomad.rms
-897,one,heading,rms/Zetnus/ZN@AnyWallArena.rms
-898,one,land id,rms/aoc-rms-master/data/SYNC2017/SYNC_Islands.rms
-899,several,heading; outside,rms/Zetnus/ZN@Canberra.rms
-900,one,wrong place,rms/misc/special_map_junglelanes.rms
-901,one,end_random,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_AP_Two_Rivers.rms
-902,several,endif; spare brace,rms/misc/Wade.rms
-903,one,heading,rms/misc/Forest Breach.rms
-904,sound,,rms/misc/Pacific_Islands.rms
-905,one,open remark,rms/misc/special_map_snakeforest.rms
-906,one,elseif,rms/misc/Loch Ness.rms
-907,several,spare brace; case; outside,rms/misc/BR_FallofRome.rms
-908,one,no value,rms/misc/Dorothea Quarry.rms
-909,two lines,misspelt word,rms/misc/Paradise Island.rms
-910,one,brace,rms/misc/special_map_jungleislands.rms
-911,several,exclusive; grouping,rms/aoc-rms-master/data/CoT/CoT_FluffyNomad.rms
-912,one,start random,rms/Zetnus/ZN@GlacialSprings.rms
-913,sound,,rms/misc/Marketplace.rms
-914,one,heading,rms/aoc-rms-master/data/CoT/CoT_FluffyNomad.rms
-915,two lines,misspelt name,rms/misc/special_map_journeysouth.rms
-916,several,slashes; wrong place; open remark,rms/misc/Ghost_Lake.rms
-917,one,space in rnd,rms/Zetnus/ZN@Rivulet_3TC.rms
-918,one,gaia,rms/aoc-rms-master/data/SYNC2017/SYNC_Shallow_Web.rms
-919,several,misspelt name; case; no value; misspelt word,rms/misc/v2.rms
-920,one,space in rnd,rms/misc/BR_BattleontheIce.rms
-921,one,lots,rms/Zetnus/ZN@Meteor.rms
-922,several,percent; spare brace; case; no value,rms/misc/Moats.rms
-923,one,both,rms/misc/real_world_australia.rms
-924,sound,,rms/misc/FourLakes.rms
-925,one,space in rnd,rms/misc/Islands.rms
-926,one,const,rms/misc/Mired.rms
-927,several,elseif; wrong place; brace,rms/misc/Thames.rms
-928,one,const,rms/misc/BR_BattleontheIce.rms
-929,two lines,percent,rms/misc/Aquarena.rms
-930,one,both,rms/misc/Crossroads.rms
-931,several,endif; elseif; brace,rms/misc/Dunesprings.rms
-932,one,lots,rms/aoc-rms-master/data/EGC/EGC_Steppe.rms
-933,sound,,rms/misc/v2.rms
-934,one,endif,rms/misc/Oasis.rms
-935,two lines,slashes,rms/Zetnus/ZN@ElysiumNomad.rms
-936,several,outside; misspelt word,rms/misc/Seasons.rms
-937,one,space in rnd,rms/Zetnus/ZN@TradeWinds.rms
-938,one,exclusive,rms/Zetnus/ZN@ElysiumNomad.rms
-939,several,stuck remark; slashes; spare brace,rms/misc/Forest Michi.rms
-940,one,start random,rms/Zetnus/ZN@GlacialSprings.rms
-941,one,misspelt name,rms/misc/CoastalForest.rms
-942,several,stuck remark; wrong place; outside; slashes,rms/Zetnus/ZN@KingOfTheHole.rms
-943,one,heading,rms/aoc-rms-master/data/MRC/MRC_Flooded Cross v1.0.rms
-944,sound,,rms/misc/Socotra.rms
-945,one,heading,rms/Zetnus/ZN@NileDelta.rms
-946,one,both,rms/misc/real_world_westafrica.rms
-947,several,open remark; elseif,rms/Zetnus/ZN@DryGraveyards.rms
-948,one,distances,rms/Zetnus/ZN@Canberra.rms
-949,two lines,misspelt name,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Ontario.rms
-950,one,open remark,rms/misc/Alpine_Lakes.rms
-951,several,endif; spare brace; case; brace,rms/misc/BR_FallofAxum.rms
-952,one,heading,rms/aoc-rms-master/data/SYNC2017/SYNC_Hideout.rms
-953,sound,,rms/aoc-rms-master/data/CoT/Hamburger (LR).rms
-954,one,const,rms/misc/Seasons.rms
-955,two lines,const,rms/misc/GoldenSwamp.rms
-956,several,percent; misspelt word; outside,rms/misc/Shipwreck.rms
-957,one,exclusive,rms/Zetnus/ZN@BF_Rivers.rms
-958,one,stuck remark,rms/Zetnus/ZN@BF_Rivers.rms
-959,several,no value; both,rms/Zetnus/ZN@BR_Cornucopia.rms
-960,one,percent,rms/misc/Marketplace.rms
-961,one,open remark,rms/Zetnus/ZN@Kraken.rms
-962,several,wrong place; misspelt name; outside,rms/misc/Greenland.rms
-963,one,misspelt word,rms/misc/Pilgrims.rms
-964,sound,,rms/misc/Bay Battle.rms
-965,one,end_random,rms/Zetnus/ZN@Frontier.rms
-966,one,space in rnd,rms/misc/Aquarena.rms
-967,several,elseif; both; wrong place; percent,rms/misc/Sandrift.rms
-968,one,case,rms/misc/Kilimanjaro.rms
-969,two lines,space in rnd,rms/aoc-rms-master/data/EGC/EGC_Chaos.rms
-970,one,heading,rms/Zetnus/ZN@PenguinNothing.rms
-971,several,endif; stuck remark,rms/Zetnus/ZN@HiddenLake.rms
-972,one,brace,rms/misc/real_world_blacksea.rms
-973,sound,,rms/misc/Cliffbound.rms
-974,one,end_random,rms/Zetnus/ZN@Meteor.rms
-975,two lines,slashes,rms/Zetnus/ZN@Namib.rms
-976,several,heading; no value; misspelt name; slashes,rms/Zetnus/ZN@Extraterrestrial.rms
-977,one,endif,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Team Islands.rms
-978,one,start random,rms/Zetnus/ZN@Starfish.rms
-979,several,stuck remark; spare brace; misspelt name,rms/Zetnus/ZN@TradeWinds.rms
-980,one,elseif,rms/misc/Greenland.rms
-981,one,open remark,rms/misc/Shoals.rms
-982,several,spare brace; elseif,rms/misc/Loch Ness.rms
-983,one,heading,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Hill.rms
-984,sound,,rms/misc/Migration.rms
-985,one,both,rms/aoc-rms-master/data/Fortress.rms
-986,one,brace,rms/misc/Hollow_Woodlands.rms
-987,several,lots; end_random,rms/Zetnus/ZN@TradeWinds.rms
-988,one,case,rms/misc/VolcanicIsland.rms
-989,two lines,misspelt word,rms/misc/AmazonTunnel.rms
-990,one,land id,rms/aoc-rms-master/data/SYNC2017/SYNC_Seize_the_Hump.rms
-991,several,slashes; no value; outside; wrong place,rms/Zetnus/ZN@UpliftNomad.rms
-992,one,land id,rms/Zetnus/ZN@DesertOases.rms
-993,sound,,rms/misc/Rivers.rms
-994,one,lots,rms/Zetnus/ZN@HiddenLake.rms
-995,two lines,const,rms/misc/Stonefront.rms
-996,several,const; percent,rms/misc/fortified_clearing.rms
-997,one,start random,rms/misc/Coastal.rms
-998,one,case,rms/misc/special_map_yinyang.rms
-999,several,open remark; spare brace; percent,rms/aoc-rms-master/data/ES/ES@Shipwreck_v2.rms
-1000,one,distances,rms/Zetnus/ZN@CircleArena.rms
+696,several,grouping; elseif,single_maps/SY_Map_Pack_v5/SY_CARIBBEAN.rms
+697,one,open remark,rms/Zetnus/ZN@Danakil.rms
+698,one,misspelt name,rms/Zetnus/ZN@LinearArena.rms
+699,several,no value; misspelt name,rms/misc/real_world_westafrica.rms
+700,one,misspelt word,rms/Zetnus/ZN@Eye.rms
+701,one,land id,rms/Zetnus/ZN@Deadwood.rms
+702,several,wrong place; case; brace,single_maps/CM_Map_Pack_v2/CM_POND_ARENA.rms
+703,one,end_random,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Zero.rms
+704,sound,,rms/misc/Scandanavia.rms
+705,one,grouping,rms/Zetnus/ZN@LakeNomad.rms
+706,one,stuck remark,rms/misc/special_map_snakeforest.rms
+707,several,exclusive; open remark; spare brace,rms/Zetnus/ZN@BF_Rivers.rms
+708,one,land id,single_maps/GigaRandom_Standard/VITAL_RIVER.rms
+709,two lines,percent,rms/misc/Rampart.rms
+710,one,distances,rms/Zetnus/ZN@DesertOases.rms
+711,several,exclusive; grouping,rms/misc/Islands.rms
+712,one,space in rnd,rms/Zetnus/ZN@SnowArabia.rms
+713,sound,,single_maps/CoT/TreasureIslands_v4.rms
+714,one,gaia,rms/Zetnus/ZN@RingNothing1.rms
+715,two lines,case,rms/misc/SeizeTheMountain.rms
+716,several,distances; slashes,rms/misc/Great Plains.rms
+717,one,heading,single_maps/GigaRandom_Standard/GANDALF_CANYONLANDS.rms
+718,one,start random,rms/Zetnus/ZN@GlacialSprings.rms
+719,several,land id; both,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_TreasureIslands_v5.rms
+720,one,elseif,rms/misc/Eruption.rms
+721,one,no value,rms/misc/Thames.rms
+722,several,heading; outside,rms/Zetnus/ZN@Canberra.rms
+723,one,space in rnd,rms/misc/BR_ElDorado.rms
+724,sound,,single_maps/Turk_Map_Pack/TURK_ARENA.rms
+725,one,stuck remark,single_maps/GigaRandom_Standard/GOLDENHILL.rms
+726,one,percent,rms/misc/real_world_manchuria.rms
+727,several,outside; brace,rms/misc/special_map_jungleislands.rms
+728,one,wrong place,rms/misc/Vulpine.rms
+729,two lines,misspelt word,rms/misc/Seasons.rms
+730,one,land id,rms/Zetnus/ZN@Starfish.rms
+731,several,land id; spare brace,single_maps/CoT/Waterhole_v4.rms
+732,one,misspelt name,rms/misc/Sardis.rms
+733,sound,,single_maps/GigaRandom_Standard/AQUAPOLIS.rms
+734,one,both,single_maps/GigaRandom_Standard/AOFE_CENOTES.rms
+735,two lines,misspelt word,rms/aoc-rms-master/data/ES/ES@Graveyards_v2.rms
+736,several,endif; open remark,rms/misc/Archipelago.rms
+737,one,lots,rms/aoc-rms-master/data/SYNC2017/SYNC_Microphone.rms
+738,one,distances,single_maps/Mad_Random_Cup_Mappack/MOUNTAINSIDE.rms
+739,several,case; brace; outside,rms/misc/Shrubland.rms
+740,one,heading,rms/misc/Team Glaciers.rms
+741,one,gaia,rms/aoc-rms-master/data/SYNC2017/SYNC_Islands.rms
+742,several,gaia; distances; exclusive; misspelt name,rms/aoc-rms-master/data/SYNC2017/SYNC_Windmill.rms
+743,one,slashes,single_maps/CoT/DesertArabia_v4.rms
+744,sound,,rms/Zetnus/ZN@DryGraveyards.rms
+745,one,percent,rms/misc/Serengeti.rms
+746,one,heading,rms/aoc-rms-master/data/SYNC2017/SYNC_Arabia.rms
+747,several,endif; no value; wrong place,rms/misc/AmazonTunnel.rms
+748,one,exclusive,single_maps/Turk_Map_Pack/TURK_YUCATAN.rms
+749,two lines,percent,rms/misc/Mountain_Ridge.rms
+750,one,end_random,rms/aoc-rms-master/data/ES/ES@Sherwood_Heroes_v2.rms
+751,several,const; stuck remark; spare brace; both,single_maps/GigaRandom_Standard/FARMISHING.rms
+752,one,const,rms/misc/real_world_indochina.rms
+753,sound,,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_TreasureIslands_v5.rms
+754,one,spare brace,rms/misc/Isthmus.rms
+755,two lines,space in rnd,rms/aoc-rms-master/data/Oasis.rms
+756,several,elseif; stuck remark,rms/aoc-rms-master/data/ES/ES@The_Unknown_v2.rms
+757,one,end_random,rms/misc/Serengeti.rms
+758,one,wrong place,rms/misc/Loch Ness.rms
+759,several,elseif; slashes; land id; both,rms/Zetnus/ZN@DesertOases.rms
+760,one,space in rnd,rms/misc/Karsts.rms
+761,one,distances,rms/misc/Crater.rms
+762,several,lots; open remark; misspelt word,single_maps/GigaRandom_Standard/DEVASTATION_AP.rms
+763,one,grouping,rms/aoc-rms-master/data/EGC/EGC_Migration_Plus.rms
+764,sound,,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Migration.rms
+765,one,no value,rms/aoc-rms-master/data/SYNC2017/SYNC_Islands.rms
+766,one,brace,rms/misc/Dunesprings.rms
+767,several,endif; const,rms/misc/Hengehold.rms
+768,one,misspelt name,rms/misc/AmazonTunnel.rms
+769,two lines,grouping,rms/Zetnus/ZN@SacredGlades.rms
+770,one,case,rms/Zetnus/ZN@Pag.rms
+771,several,gaia; distances; slashes; open remark,rms/aoc-rms-master/data/ES/ES@Team_Glaciers_v2.rms
+772,one,elseif,single_maps/GigaRandom_Standard/BCC3_FORTRESS.rms
+773,sound,,single_maps/GigaRandom_Standard/MOATS.rms
+774,one,endif,rms/aoc-rms-master/data/ES/ES@Seasons_v2.rms
+775,two lines,stuck remark,rms/Zetnus/ZN@BR_Cornucopia.rms
+776,several,heading; outside; land id,single_maps/Mad_Random_Cup_Mappack/CORNUCOPIA.rms
+777,one,percent,single_maps/GigaRandom_Standard/PARALLEL_WORLDS.rms
+778,one,gaia,rms/misc/Team_Islands.rms
+779,several,case; stuck remark,rms/Zetnus/ZN@HiddenLake.rms
+780,one,const,rms/misc/Stonefront.rms
+781,one,both,rms/misc/Archipelago.rms
+782,several,misspelt word; brace,rms/misc/Marketplace.rms
+783,one,elseif,rms/misc/Meadow.rms
+784,sound,,rms/Zetnus/ZN@PenguinNothing.rms
+785,one,no value,single_maps/SY_Map_Pack_v5/SY_SEIZE_THE_HUMP.rms
+786,one,exclusive,rms/misc/real_world_indochina.rms
+787,several,grouping; wrong place; const,rms/misc/Nile Delta.rms
+788,one,spare brace,rms/misc/real_world_malacca.rms
+789,two lines,space in rnd,rms/Zetnus/ZN@Mesas.rms
+790,one,outside,rms/misc/fortified_clearing.rms
+791,several,no value; percent,rms/misc/real_world_manchuria.rms
+792,one,case,rms/misc/Glacis.rms
+793,sound,,rms/misc/Michi.rms
+794,one,endif,rms/misc/TeamMoats.rms
+795,two lines,grouping,single_maps/SY_Map_Pack_v4/SY_SEIZE_THE_HUMP.rms
+796,several,open remark; land id,single_maps/GigaRandom_Standard/PROMONTORIES.rms
+797,one,slashes,rms/aoc-rms-master/data/ES/ES@The_Unknown_v2.rms
+798,one,open remark,single_maps/GigaRandom_Standard/TREASURE_ISLANDS.rms
+799,several,both; outside,rms/misc/Dunesprings.rms
+800,one,misspelt name,rms/misc/Pacific_Islands.rms
+801,one,gaia,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_El_Dorado_v4.rms
+802,several,start random; misspelt word; spare brace; wrong place,rms/misc/real_world_eastafrica.rms
+803,one,heading,rms/misc/Isthmus.rms
+804,sound,,single_maps/GigaRandom_Standard/SIDEWOOD.rms
+805,one,start random,rms/Zetnus/ZN@RiceTerraces.rms
+806,one,distances,single_maps/SLU_Map_Pack_v2/LR_SLIPPERY_SPRINGS.rms
+807,several,lots; end_random,single_maps/GigaRandom_Standard/STRANDED.rms
+808,one,exclusive,rms/misc/real_world_bohemia.rms
+809,two lines,case,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Cliffy_Arena.rms
+810,one,misspelt name,rms/misc/special_map_journeysouth.rms
+811,several,elseif; brace; no value; both,rms/misc/special_map_swirlingriver.rms
+812,one,misspelt word,rms/misc/Murkwood.rms
+813,sound,,rms/misc/Fortress.rms
+814,one,outside,rms/misc/special_map_swirlingriver.rms
+815,two lines,percent,rms/aoc-rms-master/data/ES/ES@Sherwood_Heroes_v2.rms
+816,several,land id; misspelt name; brace,single_maps/Water_Map_Pack/STARDOM.rms
+817,one,space in rnd,rms/misc/BR_FallofAxum.rms
+818,one,spare brace,rms/misc/Aquarena.rms
+819,several,distances; gaia; grouping,rms/aoc-rms-master/data/SYNC2017/SYNC_Scandinavia.rms
+820,one,exclusive,rms/aoc-rms-master/data/SYNC2017/SYNC_Black_Forest.rms
+821,one,end_random,rms/aoc-rms-master/data/ES/ES@Dingos_v2.rms
+822,several,start random; stuck remark; slashes; endif,rms/Zetnus/ZN@Eye.rms
+823,one,const,rms/misc/Team Glaciers.rms
+824,sound,,rms/misc/BR_FallofRome.rms
+825,one,wrong place,rms/misc/Kawasan.rms
+826,one,stuck remark,rms/aoc-rms-master/data/MRC/MRC_Mountainside v1.4.rms
+827,several,lots; open remark,rms/Zetnus/ZN@GlacialSprings.rms
+828,one,distances,rms/aoc-rms-master/data/SYNC2017/SYNC_Shallow_Web.rms
+829,two lines,slashes,rms/misc/Gold_Rush.rms
+830,one,space in rnd,rms/misc/real_world_texas.rms
+831,several,endif; spare brace,rms/Zetnus/ZN@PondInspection_x2.rms
+832,one,case,rms/misc/Glacis.rms
+833,sound,,rms/misc/Nile Delta.rms
+834,one,space in rnd,rms/misc/BR_TheMajapahitEmpire.rms
+835,two lines,elseif,rms/aoc-rms-master/data/EGC/EGC_Chaos.rms
+836,several,grouping; stuck remark; misspelt word; slashes,rms/Zetnus/ZN@Canberra.rms
+837,one,gaia,rms/misc/GoldenSwamp.rms
+838,one,no value,rms/misc/Hollow_Woodlands.rms
+839,several,land id; open remark; percent,rms/Zetnus/ZN@Namib.rms
+840,one,const,rms/misc/special_map_innercircle.rms
+841,one,brace,rms/misc/AmazonTunnel.rms
+842,several,heading; elseif; misspelt name,single_maps/SLU_Map_Pack_v2/SY_MFOPLATEAU_V2.rms
+843,one,wrong place,rms/Zetnus/ZN@Starfish.rms
+844,sound,,single_maps/SLU_Map_Pack_v2/SY_PILGRIMS_V2.rms
+845,one,exclusive,rms/Zetnus/ZN@Extraterrestrial.rms
+846,one,outside,rms/misc/Karsts.rms
+847,several,misspelt word; no value; case,rms/Zetnus/ZN@Eye.rms
+848,one,endif,rms/Zetnus/ZN@BF_RandomRiver.rms
+849,two lines,percent,rms/misc/Team Glaciers.rms
+850,one,both,single_maps/GigaRandom_Standard/VITAL_RIVER.rms
+851,several,outside; endif; both,rms/misc/MountainRange.rms
+852,one,heading,single_maps/Turk_Map_Pack/TURK_MONGOLIA.rms
+853,sound,,rms/misc/Team_Islands.rms
+854,one,brace,rms/Zetnus/ZN@BR_Cornucopia.rms
+855,two lines,no value,single_maps/GigaRandom_Standard/SEAHAVEN.rms
+856,several,spare brace; wrong place; misspelt name,single_maps/GigaRandom_Standard/COASTAL_.rms
+857,one,space in rnd,rms/misc/Socotra.rms
+858,one,exclusive,single_maps/SY_Map_Pack_v5/SY_HIDEOUT.rms
+859,several,open remark; misspelt word,rms/misc/Alpine_Lakes.rms
+860,one,distances,rms/misc/Great Plains.rms
+861,one,spare brace,rms/misc/Rampart.rms
+862,several,land id; both,single_maps/GigaRandom_Standard/LEAF_LAKES_AP.rms
+863,one,grouping,rms/Zetnus/ZN@Mesas.rms
+864,sound,,rms/aoc-rms-master/data/EGC/EGC_Chaos.rms
+865,one,slashes,rms/misc/BR_BattleontheIce.rms
+866,one,exclusive,rms/aoc-rms-master/data/SYNC2017/SYNC_Black_Forest.rms
+867,several,case; brace; outside,rms/misc/Loch Ness.rms
+868,one,percent,rms/misc/Murkwood.rms
+869,two lines,no value,rms/misc/Aftermath.rms
+870,one,heading,single_maps/Mad_Random_Cup_Mappack/NOMAD_OASIS.rms
+871,several,gaia; grouping; stuck remark; slashes,rms/Zetnus/ZN@BF_RandomRiver.rms
+872,one,heading,single_maps/GigaRandom_Standard/SAVANNA.rms
+873,sound,,single_maps/GigaRandom_Standard/JUNGLE_DIVE.rms
+874,one,distances,rms/Zetnus/ZN@NileDelta.rms
+875,two lines,case,rms/misc/VolcanicIsland.rms
+876,several,wrong place; misspelt name; both,rms/misc/real_world_australia.rms
+877,one,elseif,rms/misc/Loch Ness.rms
+878,one,endif,rms/misc/Wade.rms
+879,several,exclusive; stuck remark; grouping; wrong place,single_maps/Mad_Random_Cup_Mappack/NOMAD_OASIS.rms
+880,one,end_random,rms/Zetnus/ZN@Deadwood.rms
+881,one,const,rms/misc/real_world_eastafrica.rms
+882,several,open remark; elseif; brace; grouping,rms/misc/Wolf_Hill.rms
+883,one,start random,rms/misc/Graveyards.rms
+884,sound,,rms/Zetnus/ZN@CoastalBeaches.rms
+885,one,percent,single_maps/GigaRandom_Standard/J_RNVI_R_AP.rms
+886,one,heading,rms/aoc-rms-master/data/EGC/EGC_Chaos.rms
+887,several,open remark; misspelt name; spare brace; outside,single_maps/GigaRandom_Standard/PARALLEL_WORLDS.rms
+888,one,misspelt word,rms/misc/Mountain Pass.rms
+889,two lines,const,rms/misc/Nile Delta.rms
+890,one,elseif,rms/misc/Meadow.rms
+891,several,stuck remark; endif,rms/Zetnus/ZN@Meteor.rms
+892,one,heading,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Hill.rms
+893,sound,,rms/aoc-rms-master/data/SYNC2017/SYNC_Seize_the_Hump.rms
+894,one,distances,rms/Zetnus/ZN@LinearArena.rms
+895,two lines,no value,rms/misc/BR_TheMajapahitEmpire.rms
+896,several,spare brace; case,rms/misc/Mired.rms
+897,one,heading,rms/misc/Crossroads.rms
+898,one,space in rnd,rms/misc/Sardis.rms
+899,several,slashes; misspelt name; endif,rms/Zetnus/ZN@Extraterrestrial.rms
+900,one,gaia,rms/aoc-rms-master/data/SYNC2017/SYNC_Chaos_Pit.rms
+901,one,lots,rms/Zetnus/ZN@PerfectForest.rms
+902,several,gaia; distances; brace,rms/aoc-rms-master/data/SYNC2017/SYNC_Shallow_Web.rms
+903,one,misspelt word,rms/misc/real_world_india.rms
+904,sound,,single_maps/GigaRandom_Standard/LOCKEDTREASURES.rms
+905,one,heading,single_maps/GigaRandom_Standard/COASTAL_GOLDRUSH.rms
+906,one,space in rnd,rms/Zetnus/ZN@Pamirs.rms
+907,several,heading; gaia; outside; grouping,rms/aoc-rms-master/data/ES/ES@Capricious_v2.rms
+908,one,exclusive,single_maps/WiC_Map_Pack_v4/NC_DECENTRING.rms
+909,two lines,percent,rms/misc/real_world_indochina.rms
+910,one,space in rnd,rms/misc/Great Plains.rms
+911,several,distances; open remark; elseif,rms/Zetnus/ZN@AnyWallArena.rms
+912,one,lots,rms/Zetnus/ZN@Pag.rms
+913,sound,,single_maps/WiC_Map_Pack_v4/TREASUREISLANDS.rms
+914,one,wrong place,rms/misc/Runestones.rms
+915,two lines,no value,rms/misc/special_map_journeysouth.rms
+916,several,gaia; distances; spare brace; misspelt word,rms/aoc-rms-master/data/SYNC2017/SYNC_Windmill.rms
+917,one,both,rms/misc/Acclivity.rms
+918,one,exclusive,rms/aoc-rms-master/data/ES/ES@Capricious_v2.rms
+919,several,land id; heading; slashes; case,rms/aoc-rms-master/data/ES/ES@Shipwreck_v2.rms
+920,one,brace,rms/misc/BR_ElDorado.rms
+921,one,outside,rms/misc/Wolf_Hill.rms
+922,several,land id; stuck remark,single_maps/WiC_Map_Pack_v4/TWO_RIVERS.rms
+923,one,end_random,single_maps/CM_Individual_Maps/CM_Caribbean.rms
+924,sound,,rms/misc/BR_TheMajapahitEmpire.rms
+925,one,exclusive,rms/Zetnus/ZN@CircleArena.rms
+926,one,start random,single_maps/GigaRandom_Standard/BASIN_.rms
+927,several,percent; elseif; misspelt name,rms/misc/GoldenSwamp.rms
+928,one,lots,single_maps/WiC_Map_Pack_v4/ATACAMA.rms
+929,two lines,space in rnd,rms/Zetnus/ZN@SnowArabia.rms
+930,one,end_random,rms/misc/Scandanavia.rms
+931,several,both; wrong place; endif,rms/misc/Sardis.rms
+932,one,percent,rms/misc/Socotra.rms
+933,sound,,rms/misc/Sardis.rms
+934,one,open remark,rms/Zetnus/ZN@DryGraveyards.rms
+935,two lines,case,single_maps/GigaRandom_Standard/DOUBLE_MIGRATION.rms
+936,several,no value; misspelt word; elseif,rms/misc/Haboob.rms
+937,one,outside,rms/misc/Glacis.rms
+938,one,exclusive,rms/aoc-rms-master/data/ES/ES@Prairie_v2.rms
+939,several,start random; const,rms/misc/Socotra.rms
+940,one,const,rms/Zetnus/ZN@HiddenLake.rms
+941,one,grouping,rms/misc/real_world_bohemia.rms
+942,several,gaia; stuck remark,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Ancient Lake_v4.rms
+943,one,land id,rms/misc/Sandbank.rms
+944,sound,,single_maps/GigaRandom_Standard/REVERSE_ARENA.rms
+945,one,slashes,rms/Zetnus/ZN@LinearArena.rms
+946,one,land id,single_maps/GigaRandom_Standard/TEAM_GLACIERS.rms
+947,several,gaia; distances,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Dry Arabia.rms
+948,one,slashes,rms/misc/AfricanClearing.rms
+949,two lines,misspelt name,single_maps/Mad_Random_Cup_Mappack/BOG.rms
+950,one,brace,single_maps/GigaRandom_Standard/TREASURE_ISLANDS.rms
+951,several,wrong place; stuck remark; both,rms/misc/Pacific_Islands.rms
+952,one,start random,single_maps/CoT/Fairrivers_v4.rms
+953,sound,,rms/misc/special_map_jungleislands.rms
+954,one,end_random,rms/Zetnus/ZN@BarrierReef.rms
+955,two lines,space in rnd,rms/misc/special_map_borderstones.rms
+956,several,spare brace; wrong place,rms/misc/Aquarena.rms
+957,one,distances,rms/aoc-rms-master/data/BOP/BOP_Steppe.rms
+958,one,heading,rms/Zetnus/ZN@Extraterrestrial.rms
+959,several,grouping; exclusive,rms/misc/real_world_world.rms
+960,one,heading,rms/Zetnus/ZN@BarrierReef.rms
+961,one,endif,single_maps/GigaRandom_Standard/CANYONS.rms
+962,several,lots; open remark; slashes,single_maps/CoT/Pizza_v4.rms
+963,one,case,rms/misc/Prairie.rms
+964,sound,,rms/Zetnus/ZN@NileDelta.rms
+965,one,start random,single_maps/GigaRandom_Standard/STRANDED.rms
+966,one,land id,single_maps/GigaRandom_Standard/MFO_TRIPLEARABIA.rms
+967,several,gaia; misspelt word,rms/aoc-rms-master/data/SYNC2017/SYNC_Hideout.rms
+968,one,brace,single_maps/GigaRandom_Standard/DARKBRIDGE.rms
+969,two lines,start random,single_maps/GigaRandom_Standard/DESERT__.rms
+970,one,endif,rms/misc/Dorothea Quarry.rms
+971,several,misspelt name; spare brace,rms/misc/Greenland.rms
+972,one,end_random,single_maps/GigaRandom_Standard/INNOVATION_AP.rms
+973,sound,,single_maps/GigaRandom_Standard/EL_DORADO_V5.rms
+974,one,no value,rms/misc/Arabia.rms
+975,two lines,percent,rms/misc/Michi.rms
+976,several,open remark; outside; both,rms/Zetnus/ZN@Mesas.rms
+977,one,const,single_maps/GigaRandom_Standard/GOLDEN_GHOST.rms
+978,one,space in rnd,rms/Zetnus/ZN@DesertOases.rms
+979,several,lots; distances; stuck remark,rms/Zetnus/ZN@Meteor.rms
+980,one,space in rnd,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Reservoir_v4.rms
+981,one,const,rms/misc/fortified_clearing.rms
+982,several,outside; distances; wrong place; spare brace,rms/Zetnus/ZN@NileDelta.rms
+983,one,land id,single_maps/CoT/Woodland_v4.rms
+984,sound,,rms/misc/fortified_clearing.rms
+985,one,end_random,single_maps/2015_Map_Pack/SEIZE_THE_HUMP.rms
+986,one,exclusive,rms/misc/TeamMoats.rms
+987,several,elseif; case,rms/Zetnus/ZN@Extraterrestrial.rms
+988,one,grouping,rms/Zetnus/ZN@UpliftNomad.rms
+989,two lines,stuck remark,single_maps/Mad_Random_Cup_Mappack/MOUNTAINSIDE.rms
+990,one,both,rms/misc/Sandrift.rms
+991,several,lots; open remark,rms/misc/Coastal.rms
+992,one,const,rms/misc/BR_ElDorado.rms
+993,sound,,rms/misc/Ghost_Lake.rms
+994,one,land id,single_maps/GigaRandom_Standard/ULTIMA1.rms
+995,two lines,no value,rms/misc/Mountain_Ridge.rms
+996,several,brace; percent; misspelt word; spare brace,rms/misc/Mongolia.rms
+997,one,space in rnd,rms/aoc-rms-master/data/SYNC2017/SYNC_Shallow_Web.rms
+998,one,misspelt name,rms/misc/BR_FallofAxum.rms
+999,several,elseif; wrong place,single_maps/GigaRandom_Standard/TREE_FORTS.rms
+1000,one,endif,single_maps/GigaRandom_Standard/SALTMARSH_.rms

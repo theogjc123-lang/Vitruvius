@@ -22,3 +22,9 @@ The owner asks for this each time, so that nothing is invented. Do not rely on m
 - Never put a question, an answer or a map of `exam/` into `training/`.
 - Other people's maps are used with credit, in the `_sources.csv` files.
 - No private data, no keys, in this public repository.
+
+## Packs of maps
+
+- Hundreds of files in `rms/` hold many maps and throw dice to choose one, even when the file has the name of a single map (AP_, CM_, CoT). Never take such a file for one map. Use `split_packs.all_maps()` or `split_packs.halls()`; the single maps stand in `single_maps/`.
+- An exam map is held back with its whole family, not by its file name. `tests/test_split.py` guards this.
+- Build in this order: `split_packs.py`, `wound_lessons.py`, then `piece_shelf.py` and `join_lessons.py`, then `clean_exam.py`.

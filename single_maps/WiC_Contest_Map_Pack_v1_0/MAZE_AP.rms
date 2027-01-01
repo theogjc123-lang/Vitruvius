@@ -1,0 +1,1181 @@
+#define MAZE_AP
+
+<LAND_GENERATION>
+base_terrain GRASS
+
+create_player_lands
+{
+      terrain_type GRASS2
+      land_percent 25
+	base_size 14
+	border_fuzziness 15
+      clumping_factor 20
+	set_zone_randomly
+}
+
+/* **************************************** */
+<TERRAIN_GENERATION>
+create_terrain DIRT3
+{
+	base_terrain GRASS
+	land_percent 10
+	number_of_clumps 34
+	set_scale_by_groups
+	set_avoid_player_start_areas
+}
+
+/* BASE FOREST */
+create_terrain PINE_FOREST
+{
+  base_terrain GRASS2
+  spacing_to_other_terrain_types 1
+  land_percent 4 /* was 3% */
+  number_of_clumps 6 /* was 5% */
+  set_avoid_player_start_areas
+  set_scale_by_groups
+}
+
+create_terrain FOREST
+{
+  base_terrain GRASS
+  spacing_to_other_terrain_types 1
+  land_percent 4
+  number_of_clumps 10 /* was 10% */
+  set_avoid_player_start_areas
+  set_scale_by_groups
+}
+
+create_terrain PINE_FOREST
+{
+  base_terrain GRASS
+  spacing_to_other_terrain_types 2
+  land_percent 2
+  number_of_clumps 20
+  set_avoid_player_start_areas
+  set_scale_by_groups
+}
+
+<OBJECTS_GENERATION>
+start_random
+percent_chance 95 #define TCMODE
+percent_chance 5 #define NOTCMODE
+end_random
+
+if TCMODE
+create_object TOWN_CENTER
+{
+  set_place_for_every_player
+  group_placement_radius 18
+  min_distance_to_players 0
+  max_distance_to_players 0
+}
+elseif NOTCMODE
+endif
+
+if NOTCMODE #define NIC
+else
+start_random
+percent_chance 3 #define VEZICKA
+percent_chance 1 #define BUMVEZICKA
+percent_chance 94 #define NIC
+percent_chance 1 #define MALAVEZICKA
+percent_chance 1 #define MODERNIVEZICKA
+end_random
+
+start_random
+percent_chance 50 #define JUSTONE
+percent_chance 30 #define JUSTTWO
+percent_chance 20 #define JUSTTHREE
+end_random
+
+if VEZICKA
+create_object WATCH_TOWER
+{
+if JUSTONE
+	number_of_objects 1
+elseif JUSTTWO
+	number_of_objects 2
+elseif JUSTTHREE
+	number_of_objects 3
+endif
+
+  set_place_for_every_player
+  min_distance_to_players 13
+  max_distance_to_players 15
+  min_distance_group_placement 3
+}
+elseif BUMVEZICKA
+create_object BOMBARD_TOWER
+{
+if JUSTONE
+	number_of_objects 1
+elseif JUSTTWO
+	number_of_objects 2
+elseif JUSTTHREE
+	number_of_objects 3
+endif
+
+  set_place_for_every_player
+  min_distance_to_players 13
+  max_distance_to_players 15
+  min_distance_group_placement 3
+}
+elseif NIC
+elseif MALAVEZICKA
+create_object OUTPOST
+{
+if JUSTONE
+	number_of_objects 1
+elseif JUSTTWO
+	number_of_objects 2
+elseif JUSTTHREE
+	number_of_objects 3
+endif
+
+  set_place_for_every_player
+  min_distance_to_players 13
+  max_distance_to_players 15
+  min_distance_group_placement 3
+}
+elseif MODERNIVEZICKA
+create_object KEEP
+{
+if JUSTONE
+	number_of_objects 1
+elseif JUSTTWO
+	number_of_objects 2
+elseif JUSTTHREE
+	number_of_objects 3
+endif
+
+  set_place_for_every_player
+  min_distance_to_players 13
+  max_distance_to_players 15
+  min_distance_group_placement 3
+}
+endif
+
+endif
+ #define HOVINKO
+start_random
+percent_chance 10 #define MOREVILLS
+percent_chance 90 #define NORMALVILLS
+end_random
+
+if MOREVILLS
+create_object VILLAGER
+{
+  set_place_for_every_player
+if NOTCMODE
+if VEZICKA
+  min_distance_to_players 6
+  max_distance_to_players 6
+elseif BUMVEZICKA
+  min_distance_to_players 6
+  max_distance_to_players 6
+elseif MODERNIVEZICKA
+  min_distance_to_players 6
+  max_distance_to_players 6
+else
+  min_distance_to_players 6
+  max_distance_to_players 15
+endif
+
+else
+  min_distance_to_players 6
+  max_distance_to_players 6
+endif
+
+ }
+
+create_object VILLAGER
+{
+number_of_objects 3
+  set_place_for_every_player
+if NOTCMODE
+if VEZICKA
+  min_distance_to_players 6
+  max_distance_to_players 6
+elseif BUMVEZICKA
+  min_distance_to_players 6
+  max_distance_to_players 6
+elseif MODERNIVEZICKA
+  min_distance_to_players 6
+  max_distance_to_players 6
+else
+  min_distance_to_players 6
+  max_distance_to_players 15
+endif
+
+else
+  min_distance_to_players 6
+  max_distance_to_players 6
+endif
+
+ }
+elseif NORMALVILLS
+create_object VILLAGER
+{
+  set_place_for_every_player
+if NOTCMODE
+if VEZICKA
+  min_distance_to_players 6
+  max_distance_to_players 6
+elseif BUMVEZICKA
+  min_distance_to_players 6
+  max_distance_to_players 6
+elseif MODERNIVEZICKA
+  min_distance_to_players 6
+  max_distance_to_players 6
+else
+  min_distance_to_players 6
+  max_distance_to_players 15
+endif
+
+else
+  min_distance_to_players 6
+  max_distance_to_players 6
+endif
+
+ }
+endif
+
+start_random
+percent_chance 80 #define IWANTSC
+percent_chance 1 #define NOSCFORME
+percent_chance 2 #define DOUBLESCOUTING
+percent_chance 2 #define DRUSH
+percent_chance 2 #define SPEARS
+percent_chance 2 #define SCYTHIAN_WOMAN
+percent_chance 2 #define FASTKING
+percent_chance 2 #define PERSIANKING
+percent_chance 2 #define EWSC
+percent_chance 1 #define EWDOUBLE
+percent_chance 2 #define THROWER
+percent_chance 2 #define MEMORIES
+end_random
+
+if IWANTSC
+create_object SCOUT
+{
+if NOTCMODE
+	number_of_objects 0
+else
+	number_of_objects 1
+endif
+
+  set_place_for_every_player
+  min_distance_to_players 7
+  max_distance_to_players 9
+}
+elseif DOUBLESCOUTING
+create_object SCOUT
+{
+if NOTCMODE
+	number_of_objects 0
+else
+	number_of_objects 2
+endif
+
+  set_place_for_every_player
+  min_distance_to_players 7
+  max_distance_to_players 9
+}
+elseif NOSCFORME
+elseif DRUSH
+create_object MILITIA
+{
+if NOTCMODE
+	number_of_objects 0
+else
+	number_of_objects 1
+endif
+
+  set_place_for_every_player
+  min_distance_to_players 7
+  max_distance_to_players 9
+}
+elseif SPEARS
+create_object SPEARMAN
+{
+if NOTCMODE
+	number_of_objects 0
+else
+	number_of_objects 1
+endif
+
+  set_place_for_every_player
+  min_distance_to_players 7
+  max_distance_to_players 9
+}
+elseif SCYTHIAN_WOMAN
+create_object SCYTHIAN_WILD_WOMAN
+{
+if NOTCMODE
+	number_of_objects 0
+else
+	number_of_objects 1
+endif
+
+  set_place_for_every_player
+  min_distance_to_players 7
+  max_distance_to_players 9
+}
+elseif FASTKING
+create_object KING
+if REGICIDE
+create_object SCOUT
+endif
+
+{
+if NOTCMODE
+	number_of_objects 0
+else
+	number_of_objects 1
+endif
+
+  set_place_for_every_player
+  min_distance_to_players 7
+  max_distance_to_players 9
+}
+elseif PERSIANKING
+create_object SHAH
+if REGICIDE
+create_object SCOUT
+endif
+
+{
+if NOTCMODE
+	number_of_objects 0
+else
+	number_of_objects 1
+endif
+
+  set_place_for_every_player
+  min_distance_to_players 7
+  max_distance_to_players 9
+}
+elseif EWSC
+create_object EAGLE_WARRIOR
+{
+if NOTCMODE
+	number_of_objects 0
+else
+	number_of_objects 1
+endif
+
+  set_place_for_every_player
+  min_distance_to_players 7
+  max_distance_to_players 9
+}
+elseif EWDOUBLE
+create_object EAGLE_WARRIOR
+{
+if NOTCMODE
+	number_of_objects 0
+else
+	number_of_objects 2
+endif
+
+  set_place_for_every_player
+  min_distance_to_players 7
+  max_distance_to_players 9
+}
+elseif THROWER
+create_object SKIRMISHER
+{
+if NOTCMODE
+	number_of_objects 0
+else
+ 	number_of_objects 1
+endif
+
+  set_place_for_every_player
+  min_distance_to_players 7
+  max_distance_to_players 9
+}
+elseif MEMORIES	/* Can only be used in AoFE. If AoC version is used, you'll get no scout. */
+
+#const LEGIONARY 1
+create_object LEGIONARY
+{
+if NOTCMODE
+	number_of_objects 0
+else
+	number_of_objects 1
+endif
+
+  set_place_for_every_player
+  min_distance_to_players 7
+  max_distance_to_players 9
+ }
+endif
+
+start_random
+percent_chance 2 #define CASTLE_GG
+percent_chance 5 #define HOUSE_GG
+percent_chance 5 #define YURT_GG
+percent_chance 88 #define NEITHER_GG
+end_random
+
+start_random
+percent_chance 3 #define BARRACKS_GG
+percent_chance 3 #define MARKET_GG
+percent_chance 3 #define BLACKSMITH_GG
+percent_chance 3 #define SCHOOL_GG
+percent_chance 88 #define NONE_GG
+end_random
+
+if CASTLE_GG
+create_object CASTLE
+{
+if NOTCMODE
+	number_of_objects 0
+else
+	number_of_objects 1
+endif
+
+     set_place_for_every_player
+     min_distance_to_players 10
+     max_distance_to_players 10
+}
+elseif HOUSE_GG
+create_object HOUSE
+{
+if JUSTONE
+	number_of_objects 1
+elseif JUSTTWO
+	number_of_objects 2
+elseif JUSTTHREE
+	number_of_objects 3
+endif
+
+  set_loose_grouping
+  set_place_for_every_player
+  min_distance_to_players 12
+  max_distance_to_players 12
+}
+elseif YURT_GG
+create_object YURT3
+{
+if JUSTONE
+	number_of_objects 1
+elseif JUSTTWO
+	number_of_objects 2
+elseif JUSTTHREE
+	number_of_objects 3
+endif
+
+  set_loose_grouping
+  set_place_for_every_player
+  min_distance_to_players 12
+  max_distance_to_players 12
+}
+elseif NEITHER_GG
+endif
+
+if BARRACKS_GG
+create_object BARRACKS
+{
+if NOTCMODE
+	number_of_objects 0
+else
+	number_of_objects 1
+endif
+
+  set_place_for_every_player
+  min_distance_to_players 8
+  max_distance_to_players 14
+}
+elseif MARKET_GG
+create_object MARKET
+{
+if NOTCMODE
+	number_of_objects 0
+else
+	number_of_objects 1
+endif
+
+  set_place_for_every_player
+  min_distance_to_players 8
+  max_distance_to_players 14
+}
+elseif BLACKSMITH_GG
+create_object BLACK_SMITH
+{
+if NOTCMODE
+	number_of_objects 0
+else
+	number_of_objects 1
+endif
+
+  set_place_for_every_player
+  min_distance_to_players 8
+  max_distance_to_players 14
+}
+elseif SCHOOL_GG
+create_object UNIVERSITY
+{
+if NOTCMODE
+	number_of_objects 0
+else
+	number_of_objects 1
+endif
+
+  set_place_for_every_player
+  min_distance_to_players 8
+  max_distance_to_players 14
+}
+elseif NONE_GG
+endif
+
+if REGICIDE
+create_object VILLAGER
+{
+  number_of_objects 7
+  set_place_for_every_player
+  min_distance_to_players 6
+  max_distance_to_players 6
+}
+
+create_object KING
+{
+  set_place_for_every_player
+  min_distance_to_players 6
+  max_distance_to_players 6
+}
+
+create_object CASTLE
+{
+  set_place_for_every_player
+  min_distance_to_players 10
+  max_distance_to_players 10
+}
+endif
+
+if DEATH_MATCH
+else
+start_random
+percent_chance 20 #define AMERICANSTYLE
+percent_chance 80 #define EUROPEANSTYLE
+end_random
+
+start_random
+percent_chance 5 #define FOODHUGE
+percent_chance 5 #define FOODBIG
+percent_chance 15 #define FOODCOOL
+percent_chance 25 #define FOODNORMAL
+percent_chance 20 #define FOODBAD
+percent_chance 20 #define FOODTERRIBLE
+percent_chance 10 #define FOODROTTEN
+end_random
+
+if AMERICANSTYLE
+create_object TURKEY
+{
+if FOODHUGE
+   number_of_objects 8
+elseif FOODBIG
+   number_of_objects 7
+elseif FOODCOOL
+   number_of_objects 6
+elseif FOODNORMAL
+   number_of_objects 5
+elseif FOODBAD
+   number_of_objects 4
+elseif FOODTERRIBLE
+   number_of_objects 3
+elseif FOODROTTEN
+   number_of_objects 2
+endif
+
+number_of_groups 1
+   set_loose_grouping
+   set_gaia_object_only
+   set_place_for_every_player
+   min_distance_to_players 2
+   max_distance_to_players 12
+}
+else
+create_object SHEEP
+{
+if FOODHUGE
+   number_of_objects 8
+elseif FOODBIG
+   number_of_objects 7
+elseif FOODCOOL
+   number_of_objects 6
+elseif FOODNORMAL
+   number_of_objects 5
+elseif FOODBAD
+   number_of_objects 4
+elseif FOODTERRIBLE
+   number_of_objects 3
+elseif FOODROTTEN
+   number_of_objects 2
+endif
+
+number_of_groups 1
+   set_loose_grouping
+   set_gaia_object_only
+   set_place_for_every_player
+   min_distance_to_players 2
+   max_distance_to_players 12
+endif
+
+}
+endif
+
+if AMERICANSTYLE
+create_object TURKEY
+{
+if FOODHUGE
+   number_of_objects 4
+elseif FOODBIG
+   number_of_objects 3
+elseif FOODCOOL
+   number_of_objects 2
+elseif FOODNORMAL
+   number_of_objects 2
+elseif FOODBAD
+   number_of_objects 2
+elseif FOODTERRIBLE
+   number_of_objects 2
+elseif FOODROTTEN
+   number_of_objects 0
+endif
+
+number_of_groups 1
+   set_loose_grouping
+   set_gaia_object_only
+   set_place_for_every_player
+   min_distance_to_players 12
+   max_distance_to_players 30
+}
+else
+create_object SHEEP
+{
+if FOODHUGE
+   number_of_objects 4
+elseif FOODBIG
+   number_of_objects 3
+elseif FOODCOOL
+   number_of_objects 2
+elseif FOODNORMAL
+   number_of_objects 2
+elseif FOODBAD
+   number_of_objects 2
+elseif FOODTERRIBLE
+   number_of_objects 2
+elseif FOODROTTEN
+   number_of_objects 0
+endif
+
+number_of_groups 1
+   set_loose_grouping
+   set_gaia_object_only
+   set_place_for_every_player
+   min_distance_to_players 12
+   max_distance_to_players 30
+endif
+
+}
+if DEATH_MATCH
+else
+start_random
+percent_chance 25 #define JELENBIG
+percent_chance 10 #define JELENROCKS
+percent_chance 10 #define JELENSUCKS
+percent_chance 10 #define JELENULTRA
+percent_chance 10 #define JELENNOTSOBIG
+percent_chance 10 #define JELENCOOL
+percent_chance 9 #define JELENNORMAL
+percent_chance 8 #define JELENBAD
+percent_chance 5 #define JELENTERRIBLE
+percent_chance 3 #define JELENROTTEN
+end_random
+
+create_object DEER
+{
+if JELENBIG
+start_random
+percent_chance 10
+number_of_objects 8
+number_of_groups 2
+percent_chance 20
+number_of_objects 7
+number_of_groups 2
+percent_chance 30
+number_of_objects 6
+number_of_groups 2
+percent_chance 40
+number_of_objects 5
+number_of_groups 2
+end_random
+
+elseif JELENROCKS
+number_of_objects 8
+number_of_groups 1
+elseif JELENSUCKS
+number_of_objects 7
+number_of_groups 1
+elseif JELENULTRA
+number_of_objects 6
+number_of_groups 1
+elseif JELENNOTSOBIG
+number_of_objects 5
+number_of_groups 1
+elseif JELENCOOL
+number_of_objects 4
+number_of_groups 1
+elseif JELENNORMAL
+number_of_objects 3
+number_of_groups 1
+elseif JELENBAD
+number_of_objects 2
+number_of_groups 1
+elseif JELENTERRIBLE
+number_of_objects 1
+number_of_groups 1
+elseif JELENROTTEN
+number_of_objects 0
+number_of_groups 1
+endif
+
+endif
+
+if JELENBIG
+start_random
+percent_chance 10
+number_of_objects 8
+number_of_groups 2
+percent_chance 20
+number_of_objects 7
+number_of_groups 2
+percent_chance 30
+number_of_objects 6
+number_of_groups 2
+percent_chance 40
+number_of_objects 5
+number_of_groups 2
+end_random
+
+elseif JELENROCKS
+number_of_objects 8
+number_of_groups 1
+elseif JELENSUCKS
+number_of_objects 7
+number_of_groups 1
+elseif JELENULTRA
+number_of_objects 6
+number_of_groups 1
+elseif JELENNOTSOBIG
+number_of_objects 5
+number_of_groups 1
+elseif JELENCOOL
+number_of_objects 4
+number_of_groups 1
+elseif JELENNORMAL
+number_of_objects 3
+number_of_groups 1
+elseif JELENBAD
+number_of_objects 2
+number_of_groups 1
+elseif JELENTERRIBLE
+number_of_objects 1
+number_of_groups 1
+elseif JELENROTTEN
+number_of_objects 0
+number_of_groups 1
+endif
+
+	set_loose_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 10
+  max_distance_to_players 22
+}
+if DEATH_MATCH
+else
+if JELENBIG
+start_random
+percent_chance 40 #define PIGNORMAL
+percent_chance 30 #define PIGBAD
+percent_chance 20 #define PIGTERRIBLE
+percent_chance 10 #define PIGROTTEN
+end_random
+
+else
+start_random
+percent_chance 5 #define PIGBIG
+percent_chance 15 #define PIGNOTSOBIG
+percent_chance 15 #define PIGCOOL
+percent_chance 25 #define PIGNORMAL
+percent_chance 15 #define PIGBAD
+percent_chance 15 #define PIGTERRIBLE
+percent_chance 10 #define PIGROTTEN
+end_random
+
+endif
+
+endif
+
+if JELENBIG
+start_random
+percent_chance 40 #define PIGNORMAL
+percent_chance 30 #define PIGBAD
+percent_chance 20 #define PIGTERRIBLE
+percent_chance 10 #define PIGROTTEN
+end_random
+
+else
+start_random
+percent_chance 5 #define PIGBIG
+percent_chance 15 #define PIGNOTSOBIG
+percent_chance 15 #define PIGCOOL
+percent_chance 25 #define PIGNORMAL
+percent_chance 15 #define PIGBAD
+percent_chance 15 #define PIGTERRIBLE
+percent_chance 10 #define PIGROTTEN
+end_random
+
+endif
+
+create_object BOAR
+{
+if PIGBIG
+   number_of_objects 4
+number_of_groups 1
+elseif PIGNOTSOBIG
+   number_of_objects 3
+number_of_groups 1
+elseif PIGCOOL
+   number_of_objects 2
+number_of_groups 1
+elseif PIGNORMAL
+   number_of_objects 2
+number_of_groups 1
+elseif PIGBAD
+   number_of_objects 1
+number_of_groups 1
+elseif PIGTERRIBLE
+   number_of_objects 1
+number_of_groups 1
+elseif PIGROTTEN
+   number_of_objects 0
+number_of_groups 0
+endif
+
+set_loose_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 12
+  max_distance_to_players 22
+}
+if DEATH_MATCH #define APPLESROTTEN
+else
+start_random
+percent_chance 2 #define APPLESHUGE
+percent_chance 4 #define APPLESBIG
+percent_chance 10 #define APPLESCOOL
+percent_chance 34 #define APPLESNORMAL
+percent_chance 25 #define APPLESBAD
+percent_chance 15 #define APPLESTERRIBLE
+percent_chance 10 #define APPLESROTTEN
+end_random
+
+endif
+
+start_random
+percent_chance 2 #define APPLESHUGE
+percent_chance 4 #define APPLESBIG
+percent_chance 10 #define APPLESCOOL
+percent_chance 34 #define APPLESNORMAL
+percent_chance 25 #define APPLESBAD
+percent_chance 15 #define APPLESTERRIBLE
+percent_chance 10 #define APPLESROTTEN
+end_random
+ /* endif DEATHMATCH */
+
+/* NEAR FORAGE */
+
+create_object FORAGE
+{
+if APPLESHUGE
+  number_of_objects 10
+  number_of_groups 1
+elseif APPLESBIG
+  number_of_objects 6
+  number_of_groups 1
+elseif APPLESCOOL
+  number_of_objects 8
+  number_of_groups 1
+elseif APPLESNORMAL
+  number_of_objects 7
+  number_of_groups 1
+elseif APPLESBAD
+  number_of_objects 4
+  number_of_groups 1
+elseif APPLESTERRIBLE
+  number_of_objects 2
+  number_of_groups 1
+elseif APPLESROTTEN
+  number_of_objects 0
+  number_of_groups 0
+endif
+
+  group_placement_radius 3
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 8
+  max_distance_to_players 18
+  min_distance_group_placement 6
+}
+}
+
+/* FAR STONE */
+
+create_object STONE
+{
+	group_placement_radius 2
+	set_tight_grouping
+	set_gaia_object_only
+	min_distance_to_players 30
+	min_distance_group_placement 20
+      max_distance_to_other_zones 7
+}
+start_random
+percent_chance 10 #define RELICLIKESHIT
+percent_chance 20 #define RELICCOOL
+percent_chance 40 #define RELICFEW
+percent_chance 30 #define RELICNONE
+end_random
+
+create_object RELIC
+{
+if RELICLIKESHIT
+  number_of_objects 1
+  number_of_groups 25
+elseif RELICCOOL
+  number_of_objects 1
+  number_of_groups 10
+elseif RELICFEW
+  number_of_objects 1
+  number_of_groups 4
+elseif RELICNONE
+  number_of_objects 1
+  number_of_groups 0
+endif
+
+  group_placement_radius 3
+  set_tight_grouping
+  set_gaia_object_only
+	min_distance_to_players 25
+  min_distance_group_placement 20
+}
+start_random
+percent_chance 20 #define CAPTAINFINGRAND
+percent_chance 20 #define CAPTAINFINGOOD
+percent_chance 20 #define CAPTAINFINDECENT
+percent_chance 20 #define CAPTAINFINBAD
+percent_chance 20 #define CAPTAINFINOUCH
+end_random
+
+create_object DORADO
+{
+if CAPTAINFINGRAND
+  number_of_objects 22
+elseif CAPTAINFINGOOD
+  number_of_objects 19
+elseif CAPTAINFINDECENT
+  number_of_objects 16
+elseif CAPTAINFINBAD
+  number_of_objects 13
+elseif CAPTAINFINOUCH
+  number_of_objects 10
+endif
+
+  set_scaling_to_map_size
+  set_gaia_object_only
+  max_distance_to_other_zones 5
+     min_distance_group_placement 4
+}
+create_object TUNA
+{
+if CAPTAINFINGRAND
+  number_of_objects 22
+elseif CAPTAINFINGOOD
+  number_of_objects 19
+elseif CAPTAINFINDECENT
+  number_of_objects 16
+elseif CAPTAINFINBAD
+  number_of_objects 13
+elseif CAPTAINFINOUCH
+  number_of_objects 10
+endif
+
+  set_scaling_to_map_size
+  set_gaia_object_only
+  max_distance_to_other_zones 4
+     min_distance_group_placement 4
+}
+create_object SNAPPER
+{
+if CAPTAINFINGRAND
+  number_of_objects 22
+elseif CAPTAINFINGOOD
+  number_of_objects 19
+elseif CAPTAINFINDECENT
+  number_of_objects 16
+elseif CAPTAINFINBAD
+  number_of_objects 13
+elseif CAPTAINFINOUCH
+  number_of_objects 10
+endif
+
+  set_scaling_to_map_size
+  set_gaia_object_only
+  max_distance_to_other_zones 5
+     min_distance_group_placement 4
+}
+start_random
+percent_chance 50
+create_object MARLIN1
+{
+if CAPTAINFINGRAND
+  number_of_objects 8
+elseif CAPTAINFINGOOD
+  number_of_objects 7
+elseif CAPTAINFINDECENT
+  number_of_objects 6
+elseif CAPTAINFINBAD
+  number_of_objects 5
+elseif CAPTAINFINOUCH
+  number_of_objects 4
+endif
+
+  set_scaling_to_map_size
+  set_gaia_object_only
+  min_distance_group_placement 10
+  max_distance_to_other_zones 7
+}
+percent_chance 50
+create_object MARLIN2
+{
+if CAPTAINFINGRAND
+  number_of_objects 8
+elseif CAPTAINFINGOOD
+  number_of_objects 7
+elseif CAPTAINFINDECENT
+  number_of_objects 6
+elseif CAPTAINFINBAD
+  number_of_objects 5
+elseif CAPTAINFINOUCH
+  number_of_objects 4
+endif
+
+  set_scaling_to_map_size
+  set_gaia_object_only
+  min_distance_group_placement 10
+  max_distance_to_other_zones 7
+}
+end_random
+
+create_object SHORE_FISH
+{
+  number_of_objects 25
+     set_scaling_to_map_size
+     min_distance_group_placement 5
+     set_gaia_object_only
+}
+
+/* *****RESOURCES BY MAP***** */
+
+create_object OAKTREE
+{
+  number_of_objects 2
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 4
+  max_distance_to_players 5
+  min_distance_group_placement 2
+}
+
+create_object OAKTREE
+{
+  number_of_objects 3
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 6
+  max_distance_to_players 8
+  min_distance_group_placement 2
+}
+if DEATH_MATCH
+else
+if NOTCMODE
+create_object SHEEP
+{
+   number_of_objects 1
+if HUGE_MAP
+   number_of_groups 40
+elseif LARGE_MAP
+   number_of_groups 30
+else
+   number_of_groups 20
+endif
+
+   set_loose_grouping
+   set_gaia_object_only
+}
+endif
+
+endif
+
+start_random
+percent_chance 33 #define AVIAN_SQUAD_ONE
+percent_chance 33 #define AVIAN_SQUAD_TWO
+percent_chance 33 #define AVIAN_SQUAD_THREE
+percent_chance 1 #define AVIAN_SQUAD_FOUR
+end_random
+
+#const STORMY_DOG 862
+if AVIAN_SQUAD_ONE
+create_object HAWK
+{
+   number_of_objects 2
+	number_of_objects 10
+}
+
+create_object MACAW
+{
+   number_of_objects 2
+	number_of_objects 10
+}
+elseif AVIAN_SQUAD_TWO
+create_object HAWK
+{
+   number_of_objects 2
+	number_of_objects 10
+}
+elseif AVIAN_SQUAD_THREE
+create_object MACAW
+{
+   number_of_objects 2
+	number_of_objects 10
+}
+elseif AVIAN_SQUAD_FOUR
+if TINY_MAP
+create_object HAWK
+{
+   number_of_objects 1
+}
+else
+create_object STORMY_DOG
+{
+   number_of_objects 1
+}
+endif
+
+endif
+ #define SMOOTH

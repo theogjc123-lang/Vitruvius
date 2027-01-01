@@ -168,7 +168,7 @@ def build():
     with ProcessPoolExecutor(4) as pool:
         for name, xs in pool.map(harvest, teach, chunksize=8):
             for k, c in xs:
-                if plain(k, c): shelf[k].setdefault(W.squeeze(c), (c, name))
+                if plain(k, c) and not W.split_shapes(c) & W.exam_shapes(): shelf[k].setdefault(W.squeeze(c), (c, name))
     shelf = {k: rng.sample(list(shelf[k].values()), len(shelf[k])) for k in KINDS}
     for k, (title, home, _, _, _, asks) in KINDS.items():
         seen = set()
@@ -179,7 +179,7 @@ def build():
             seen.add(facts if facts not in seen else facts + c); i = len(seen)
             q = asks[i % 2] if i < 3 else rng.choice(asks) + rng.choice([' Another version than the usual one.', ' Something from a real map, please.', ' Keep it short.', ' And tell me what the numbers do.', ' One I can paste as it is.'])
             out.append((q, f'Under `<{home}_GENERATION>`:\n\n{fence(dress(k, c))}\n\n{facts}\n\n{NEED[k]} This piece comes from the real map {Path(name).stem}.', 'piece', k, name, name))
-    hosts = [(n, W.tidy(t)) for n, t in teach]; hosts = [(n, t) for n, t in hosts if 900 < len(t) < 6500 and not W.found(t) and not W.missing(t) and '#include' not in t and 'TOWN_CENTER' in t and not re.search(r'@\w|https?:|www\.|discord', t, re.I)]; rng.shuffle(hosts); done = collections.Counter(); busy = collections.Counter()
+    hosts = [(n, W.tidy(t)) for n, t in teach]; hosts = [(n, t) for n, t in hosts if 900 < len(t) < 6500 and not W.found(t) and not W.missing(t) and not W.split_shapes(t) & W.exam_shapes() and '#include' not in t and 'TOWN_CENTER' in t and not re.search(r'@\w|https?:|www\.|discord', t, re.I)]; rng.shuffle(hosts); done = collections.Counter(); busy = collections.Counter()
     for turn in range(7):
         for n, whole_host in hosts:
             for k in sorted(LACKS, key=lambda k: (done[k], rng.random())):

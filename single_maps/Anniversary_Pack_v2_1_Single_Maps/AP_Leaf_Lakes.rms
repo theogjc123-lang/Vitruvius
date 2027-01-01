@@ -1,0 +1,581 @@
+/* Anniversary Pack by HJ */
+/* Project from 2013-2015 */
+----------------------------
+/* Anniversary Pack is a project I started in the beginning of 2013. The idea behind this map pack was to create some new cool maps
+and then post them on the 13th anniversary year for AoC (August 26th). */
+
+/* Big thanks to Autechre, Aphex Twin, Boards of Canada and Warp Records(C) for their music and inspiration. Also big thanks to Nolife Radio (http://nolife-radio.com/) for the great music! */
+
+/* Special thanks to: [LoS]ayase_chihaya(CH_Wired), Mega(Megakhan), musky, lecture, Old magic, raptor and Mounstrosity
+for helping me out with this project. Thanks for playtesting and support! */
+
+/* In addition: Thanks to The_Prophet for letting me use the MegaRandom(WCL 7) resource engine/script (Sheeps, Boar, Gold, Berries etc) for my map pack. */
+
+/* ************************************ */
+<PLAYER_SETUP>
+  random_placement #define LEAF_LAKES_AP
+/* ****************************************************** */
+<LAND_GENERATION>
+base_terrain LEAVES
+create_player_lands
+{
+      terrain_type GRASS2
+      land_percent 10
+	base_size 14
+	border_fuzziness 15
+      clumping_factor 20
+}
+create_land
+{
+	terrain_type WATER
+	land_percent 100
+	top_border 30
+	bottom_border 30
+	right_border 30
+	left_border 30
+}
+if TINY_MAP
+else
+create_land
+{
+	terrain_type WATER
+	land_percent 100
+	top_border 35
+	bottom_border 55
+	right_border 5
+	left_border 85
+}
+endif
+
+if TINY_MAP
+else
+create_land
+{
+	terrain_type WATER
+	land_percent 100
+	top_border 55
+	bottom_border 35
+	right_border 85
+	left_border 5
+}
+endif
+
+if TINY_MAP
+else
+create_land
+{
+	terrain_type WATER
+	land_percent 100
+	top_border 5
+	bottom_border 85
+	right_border 35
+	left_border 55
+}
+endif
+
+if TINY_MAP
+else
+create_land
+{
+	terrain_type WATER
+	land_percent 100
+	top_border 85
+	bottom_border 5
+	right_border 55
+	left_border 35
+}
+endif
+
+create_land
+{
+	terrain_type WATER
+	land_percent 100
+	top_border 75
+	bottom_border 12
+	right_border 12
+	left_border 75
+}
+create_land
+{
+	terrain_type WATER
+	land_percent 100
+	top_border 12
+	bottom_border 75
+	right_border 75
+	left_border 12
+}
+/* ****************************************************** */
+<TERRAIN_GENERATION>
+create_terrain PALM_DESERT
+{
+    base_terrain LEAVES
+    land_percent 15
+    number_of_clumps 45
+    spacing_to_other_terrain_types 3
+    set_avoid_player_start_areas
+    set_scale_by_group
+}
+if HILL_NOMAD_AP
+
+<LAND_GENERATION>
+base_terrain GRASS
+
+create_player_lands
+{
+ terrain_type GRASS3
+ base_size 12
+ base_elevation 10
+ number_of_tiles 1000
+ clumping_factor 20
+if TINY_MAP
+ other_zone_avoidance_distance 30
+endif
+
+set_zone_by_team
+}
+
+<ELEVATION_GENERATION>
+
+<TERRAIN_GENERATION>
+
+create_terrain FOREST
+{
+     base_terrain GRASS
+     spacing_to_other_terrain_types 6
+     land_percent 16
+     number_of_clumps 10
+     clumping_factor 20
+     set_avoid_player_start_areas
+     set_scale_by_groups
+}
+endif
+
+/* ********************************************************************** */
+
+<OBJECTS_GENERATION> #define STANDARD_RESOURCES #define INGENTING #define NIC
+start_random
+percent_chance 50 #define JUSTONE
+percent_chance 30 #define JUSTTWO
+percent_chance 20 #define JUSTTHREE
+end_random
+ #define NORMALVILLS
+create_object VILLAGER
+{
+  set_place_for_every_player
+} #define NEITHER_GG
+if REGICIDE
+create_object VILLAGER
+{
+  number_of_objects 7
+  set_place_for_every_player
+  min_distance_to_players 6
+  max_distance_to_players 6
+}
+
+create_object KING
+{
+  set_place_for_every_player
+  min_distance_to_players 6
+  max_distance_to_players 6
+}
+
+create_object CASTLE
+{
+  set_place_for_every_player
+  min_distance_to_players 10
+  max_distance_to_players 10
+}
+endif
+
+start_random
+percent_chance 20 #define CAPTAINFINGRAND
+percent_chance 20 #define CAPTAINFINGOOD
+percent_chance 20 #define CAPTAINFINDECENT
+percent_chance 20 #define CAPTAINFINBAD
+percent_chance 20 #define CAPTAINFINOUCH
+end_random
+
+create_object DORADO
+{
+if CAPTAINFINGRAND
+  number_of_objects 22
+elseif CAPTAINFINGOOD
+  number_of_objects 19
+elseif CAPTAINFINDECENT
+  number_of_objects 16
+elseif CAPTAINFINBAD
+  number_of_objects 13
+elseif CAPTAINFINOUCH
+  number_of_objects 10
+endif
+
+  set_scaling_to_map_size
+  set_gaia_object_only
+  max_distance_to_other_zones 5
+     min_distance_group_placement 4
+}
+create_object TUNA
+{
+if CAPTAINFINGRAND
+  number_of_objects 22
+elseif CAPTAINFINGOOD
+  number_of_objects 19
+elseif CAPTAINFINDECENT
+  number_of_objects 16
+elseif CAPTAINFINBAD
+  number_of_objects 13
+elseif CAPTAINFINOUCH
+  number_of_objects 10
+endif
+
+  set_scaling_to_map_size
+  set_gaia_object_only
+  max_distance_to_other_zones 4
+     min_distance_group_placement 4
+}
+create_object SNAPPER
+{
+if CAPTAINFINGRAND
+  number_of_objects 22
+elseif CAPTAINFINGOOD
+  number_of_objects 19
+elseif CAPTAINFINDECENT
+  number_of_objects 16
+elseif CAPTAINFINBAD
+  number_of_objects 13
+elseif CAPTAINFINOUCH
+  number_of_objects 10
+endif
+
+  set_scaling_to_map_size
+  set_gaia_object_only
+  max_distance_to_other_zones 5
+     min_distance_group_placement 4
+}
+start_random
+percent_chance 50
+create_object MARLIN1
+{
+if CAPTAINFINGRAND
+  number_of_objects 8
+elseif CAPTAINFINGOOD
+  number_of_objects 7
+elseif CAPTAINFINDECENT
+  number_of_objects 6
+elseif CAPTAINFINBAD
+  number_of_objects 5
+elseif CAPTAINFINOUCH
+  number_of_objects 4
+endif
+
+  set_scaling_to_map_size
+  set_gaia_object_only
+  min_distance_group_placement 10
+  max_distance_to_other_zones 7
+}
+percent_chance 50
+create_object MARLIN2
+{
+if CAPTAINFINGRAND
+  number_of_objects 8
+elseif CAPTAINFINGOOD
+  number_of_objects 7
+elseif CAPTAINFINDECENT
+  number_of_objects 6
+elseif CAPTAINFINBAD
+  number_of_objects 5
+elseif CAPTAINFINOUCH
+  number_of_objects 4
+endif
+
+  set_scaling_to_map_size
+  set_gaia_object_only
+  min_distance_group_placement 10
+  max_distance_to_other_zones 7
+}
+end_random
+
+create_object SHORE_FISH
+{
+  number_of_objects 25
+     set_scaling_to_map_size
+     min_distance_group_placement 5
+     set_gaia_object_only
+}
+start_random
+percent_chance 20 #define AMERICANSTYLE
+percent_chance 80 #define EUROPEANSTYLE
+end_random
+
+start_random
+percent_chance 5 #define FOODHUGE
+percent_chance 5 #define FOODBIG
+percent_chance 15 #define FOODCOOL
+percent_chance 25 #define FOODNORMAL
+percent_chance 20 #define FOODBAD
+percent_chance 20 #define FOODTERRIBLE
+percent_chance 10 #define FOODROTTEN
+end_random
+
+if DEATH_MATCH
+else
+start_random
+percent_chance 25 #define JELENBIG
+percent_chance 10 #define JELENROCKS
+percent_chance 10 #define JELENSUCKS
+percent_chance 10 #define JELENULTRA
+percent_chance 10 #define JELENNOTSOBIG
+percent_chance 10 #define JELENCOOL
+percent_chance 9 #define JELENNORMAL
+percent_chance 8 #define JELENBAD
+percent_chance 5 #define JELENTERRIBLE
+percent_chance 3 #define JELENROTTEN
+end_random
+
+endif
+
+	set_loose_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 10
+  max_distance_to_players 22
+}
+if DEATH_MATCH
+else
+if JELENBIG
+start_random
+percent_chance 40 #define PIGNORMAL
+percent_chance 30 #define PIGBAD
+percent_chance 20 #define PIGTERRIBLE
+percent_chance 10 #define PIGROTTEN
+end_random
+
+else
+start_random
+percent_chance 5 #define PIGBIG
+percent_chance 15 #define PIGNOTSOBIG
+percent_chance 15 #define PIGCOOL
+percent_chance 25 #define PIGNORMAL
+percent_chance 15 #define PIGBAD
+percent_chance 15 #define PIGTERRIBLE
+percent_chance 10 #define PIGROTTEN
+end_random
+
+endif
+
+endif
+
+if DEATH_MATCH #define STONELIKESHIT
+else
+start_random
+percent_chance 8 #define STONELIKESHIT
+percent_chance 10 #define STONELIKECRAP
+percent_chance 12 #define STONEALOT
+percent_chance 13 #define STONEENOUGH
+percent_chance 14 #define STONEGOOD
+percent_chance 13 #define STONENOTSOGOOD
+percent_chance 12 #define STONETOOLITTLE
+percent_chance 10 #define STONEALMOSTGONE
+percent_chance 8 #define RANOUTOFSTONEDAMMIT
+end_random
+
+endif
+
+if DEATH_MATCH #define APPLESROTTEN
+else
+start_random
+percent_chance 2 #define APPLESHUGE
+percent_chance 4 #define APPLESBIG
+percent_chance 10 #define APPLESCOOL
+percent_chance 34 #define APPLESNORMAL
+percent_chance 25 #define APPLESBAD
+percent_chance 15 #define APPLESTERRIBLE
+percent_chance 10 #define APPLESROTTEN
+end_random
+
+endif
+
+start_random
+percent_chance 10 #define RELICLIKESHIT
+percent_chance 20 #define RELICCOOL
+percent_chance 40 #define RELICFEW
+percent_chance 30 #define RELICVERYFEW
+end_random
+
+create_object RELIC
+{
+if RELICLIKESHIT
+  number_of_objects 1
+  number_of_groups 10
+elseif RELICCOOL
+  number_of_objects 1
+  number_of_groups 7
+elseif RELICFEW
+  number_of_objects 1
+  number_of_groups 4
+elseif RELICVERYFEW
+  number_of_objects 1
+start_random
+percent_chance 50
+  number_of_groups 3
+percent_chance 50
+  number_of_groups 2
+end_random
+
+endif
+
+  group_placement_radius 3
+  set_tight_grouping
+  set_gaia_object_only
+  min_distance_to_players 25
+  temp_min_distance_group_placement 20
+}
+start_random
+percent_chance 33 #define AVIAN_SQUAD_ONE
+percent_chance 33 #define AVIAN_SQUAD_TWO
+percent_chance 33 #define AVIAN_SQUAD_THREE
+percent_chance 1 #define AVIAN_SQUAD_FOUR
+end_random
+
+#const STORMY_DOG 862
+if AVIAN_SQUAD_ONE
+create_object HAWK
+{
+   number_of_objects 2
+}
+
+create_object MACAW
+{
+   number_of_objects 2
+}
+elseif AVIAN_SQUAD_TWO
+create_object HAWK
+{
+   number_of_objects 2
+}
+elseif AVIAN_SQUAD_THREE
+create_object MACAW
+{
+   number_of_objects 2
+}
+elseif AVIAN_SQUAD_FOUR
+create_object STORMY_DOG
+{
+   number_of_objects 1
+}
+endif
+
+create_object SCOUT
+{
+  set_place_for_every_player
+  min_distance_to_players 7
+  max_distance_to_players 9
+}
+
+create_object SHEEP
+{
+   number_of_objects 4
+   number_of_groups 1
+   set_loose_grouping
+   set_gaia_object_only
+   set_place_for_every_player
+   min_distance_to_players 9
+   max_distance_to_players 11
+}
+
+create_object SHEEP
+{
+   number_of_objects 2
+   number_of_groups 1
+   set_loose_grouping
+   set_gaia_object_only
+   set_place_for_every_player
+   min_distance_to_players 12
+   max_distance_to_players 30
+}
+
+create_object SHEEP
+{
+   number_of_objects 2
+   number_of_groups 1
+   set_loose_grouping
+   set_gaia_object_only
+   set_place_for_every_player
+   min_distance_to_players 12
+   max_distance_to_players 30
+}
+
+create_object DEER
+{
+  number_of_objects 4
+  number_of_groups 1
+  set_loose_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 14
+  max_distance_to_players 30
+}
+
+create_object BOAR
+{
+  number_of_objects 1
+  number_of_groups 1
+  set_loose_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 16
+  max_distance_to_players 22
+}
+
+create_object BOAR
+{
+  number_of_objects 1
+  number_of_groups 1
+  set_loose_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 16
+  max_distance_to_players 22
+}
+
+/* NEAR STONE */
+create_object STONE
+{
+  number_of_objects          5
+  group_placement_radius     2
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players    14
+  max_distance_to_players    18
+  min_distance_group_placement  7
+  max_distance_to_other_zones  7
+}
+
+/* FAR STONE */
+create_object STONE
+{
+  number_of_objects          4
+  number_of_groups           1
+  group_placement_radius     2
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players       20
+  max_distance_to_players       26
+  min_distance_group_placement  7
+  max_distance_to_other_zones  7
+}
+
+/* NEAR FORAGE */
+create_object FORAGE
+{
+  number_of_objects          6
+  group_placement_radius     3
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players    10
+  max_distance_to_players    12
+  min_distance_group_placement  6
+}

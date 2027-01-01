@@ -2,20 +2,20 @@
 
 Section `<OBJECTS_GENERATION>`. Nearer sheep are found at once, farther ones must be scouted.
 
-## 1. From ZN@AnyWallArena
+## 1. From WSVG_Hamburger
 
-- Sheep: 4 for each player, 4 to 6 tiles away.
-- Sheep: 2 groups of 2 for each player, 13 to 17 tiles away.
+- Sheep: 4 for each player, 4 to 8 tiles away.
+- Sheep: 2 groups of 2 for each player, 4 to 8 tiles away.
 
 ```rms
 create_object SHEEP {
   number_of_objects 4
+  number_of_groups 1
   set_loose_grouping
   set_gaia_object_only
   set_place_for_every_player
   min_distance_to_players 4
-  max_distance_to_players 6
-  set_circular_placement
+  max_distance_to_players 8
 }
 
 create_object SHEEP {
@@ -24,69 +24,16 @@ create_object SHEEP {
   set_loose_grouping
   set_gaia_object_only
   set_place_for_every_player
-  min_distance_to_players 13
-  max_distance_to_players 17
-  avoid_forest_zone 2
-  min_distance_group_placement 1
+  min_distance_to_players 4
+  max_distance_to_players 8
 }
 ```
 
-## 2. From CM_Atoll
+## 2. From SY_Accessible_Oasis
 
-- Sheep: 4 for each player, 10 to 12 tiles away.
-- Sheep: 2 groups of 2 for each player, 14 to 30 tiles away.
-
-```rms
-create_object SHEEP {
-  number_of_objects 4
-  set_loose_grouping
-  set_gaia_object_only
-  set_place_for_every_player
-  min_distance_to_players 10
-  max_distance_to_players 12
-}
-
-create_object SHEEP {
-  number_of_objects 2
-  number_of_groups 2
-  set_loose_grouping
-  set_gaia_object_only
-  set_place_for_every_player
-  min_distance_to_players 14
-  max_distance_to_players 30
-}
-```
-
-## 3. From ES@Capricious_v2
-
-- Sheep: 8 for each player, 10 to 12 tiles away.
-- Sheep: 4 groups of 2 for each player, 14 to 30 tiles away.
-
-```rms
-create_object SHEEP {
-  number_of_objects 8
-  set_loose_grouping
-  set_gaia_object_only
-  set_place_for_every_player
-  min_distance_to_players 10
-  max_distance_to_players 12
-}
-
-create_object SHEEP {
-  number_of_objects 2
-  number_of_groups 4
-  set_loose_grouping
-  set_gaia_object_only
-  set_place_for_every_player
-  min_distance_to_players 14
-  max_distance_to_players 30
-}
-```
-
-## 4. From WiC_Map_Pack_v4
-
-- Sheep: 4 for each player, 10 to 12 tiles away.
-- Sheep: 2 groups of 2 for each player, 12 to 25 tiles away.
+- Sheep: 4 for each player, 9 to 11 tiles away.
+- Sheep: 2 for each player, 12 to 30 tiles away.
+- Sheep: 2 for each player, 12 to 30 tiles away.
 
 ```rms
 create_object SHEEP {
@@ -95,82 +42,35 @@ create_object SHEEP {
   set_loose_grouping
   set_gaia_object_only
   set_place_for_every_player
-  min_distance_to_players 10
-  max_distance_to_players 12
+  min_distance_to_players 9
+  max_distance_to_players 11
+  terrain_to_place_on DIRT
 }
 
 create_object SHEEP {
   number_of_objects 2
-  number_of_groups 2
+  number_of_groups 1
   set_loose_grouping
   set_gaia_object_only
   set_place_for_every_player
   min_distance_to_players 12
-  max_distance_to_players 25
+  max_distance_to_players 30
+  terrain_to_place_on DIRT
 }
-```
 
-## 5. From GigaRandom(Standard)
-
-- Sheep: 2 groups of 2 for each player, 10 to 20 tiles away.
-
-```rms
 create_object SHEEP {
   number_of_objects 2
-  number_of_groups 2
-  group_placement_radius 2
-  set_gaia_object_only
-  set_place_for_every_player
-  min_distance_to_players 10
-  max_distance_to_players 20
-  terrain_to_place_on GRASS2
-}
-```
-
-## 6. From ES@Sherwood_Forest_v2
-
-- Sheep: 4 for each player, 7 to 9 tiles away.
-- Sheep: 2 groups of 2 for each player, 17 to 22 tiles away.
-
-```rms
-create_object SHEEP {
   number_of_groups 1
-  number_of_objects 4
-  min_distance_to_players 7
-  max_distance_to_players 9
-  set_gaia_object_only
-  set_place_for_every_player
-  min_distance_group_placement 4
-}
-
-create_object SHEEP {
-  number_of_groups 2
-  number_of_objects 2
-  min_distance_to_players 17
-  max_distance_to_players 22
-  set_gaia_object_only
-  set_place_for_every_player
-  min_distance_group_placement 4
-}
-```
-
-## 7. From WiC Contest Map Pack v1.0
-
-- Sheep: 2 groups of 2 for each player, 14 to 30 tiles away.
-
-```rms
-create_object SHEEP {
-  number_of_objects 2
-  number_of_groups 2
   set_loose_grouping
   set_gaia_object_only
   set_place_for_every_player
-  min_distance_to_players 14
+  min_distance_to_players 12
   max_distance_to_players 30
+  terrain_to_place_on DIRT
 }
 ```
 
-## 8. From GigaRandom(Standard)
+## 3. From VITAL_RIVER
 
 - Sheep: 3 for each player, 9 to 11 tiles away.
 
@@ -186,7 +86,60 @@ create_object SHEEP {
 }
 ```
 
-## 9. From SYNC_Two_Rivers
+## 4. From WSVG_El Dorado
+
+- Sheep: 4 for each player, 8 tiles away.
+- Sheep: 2 groups of 2 for each player, 14 to 30 tiles away.
+
+```rms
+create_object SHEEP {
+  number_of_objects 4
+  set_loose_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 8
+  max_distance_to_players 8
+}
+
+create_object SHEEP {
+  number_of_objects 2
+  number_of_groups 2
+  set_loose_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 14
+  max_distance_to_players 30
+}
+```
+
+## 5. From BOP_Steppe
+
+- Sheep: 4 for each player, 8 to 11 tiles away.
+- Sheep: 2 groups of 2 for each player, 14 to 20 tiles away.
+
+```rms
+create_object SHEEP {
+  number_of_objects 4
+  number_of_groups 1
+  set_loose_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 8
+  max_distance_to_players 11
+}
+
+create_object SHEEP {
+  number_of_objects 2
+  number_of_groups 2
+  set_loose_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 14
+  max_distance_to_players 20
+}
+```
+
+## 6. From SYNC_Two_Rivers
 
 - Sheep: 4 for each player, 9 to 10 tiles away.
 - Sheep: 2 groups of 2 for each player, 14 to 20 tiles away.
@@ -212,14 +165,96 @@ create_object SHEEP {
 }
 ```
 
-## 10. From SYNC_Black_Forest
+## 7. From EGC_Migration_Plus
 
-- Sheep: 4 for each player, 9 to 11 tiles away.
-- Sheep: 2 groups of 2 for each player, 14 to 27 tiles away.
+- Sheep: 4 groups of 1 for each player, 2 to 4 tiles away.
+
+```rms
+create_object SHEEP {
+  number_of_objects 1
+  number_of_groups 4
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 2
+  max_distance_to_players 4
+}
+```
+
+## 8. From LR_SLIPPERY_SPRINGS
+
+- Sheep: 4 for each player, 2 to 12 tiles away.
+- Sheep: 2 groups of 2 for each player, 12 to 22 tiles away.
 
 ```rms
 create_object SHEEP {
   number_of_objects 4
+  number_of_groups 1
+  set_loose_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 2
+  max_distance_to_players 12
+}
+
+create_object SHEEP {
+  number_of_objects 2
+  number_of_groups 2
+  set_loose_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 12
+  max_distance_to_players 22
+}
+```
+
+## 9. From CM_Burning Plains_v2
+
+- Sheep: 4 for each player, 9 to 11 tiles away.
+- Sheep: 2 for each player, 12 to 27 tiles away.
+- Sheep: 2 for each player, 12 to 27 tiles away.
+
+```rms
+create_object SHEEP {
+  number_of_objects 4
+  number_of_groups 1
+  set_loose_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 9
+  max_distance_to_players 11
+}
+
+create_object SHEEP {
+  number_of_objects 2
+  number_of_groups 1
+  set_loose_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 12
+  max_distance_to_players 27
+}
+
+create_object SHEEP {
+  number_of_objects 2
+  number_of_groups 1
+  set_loose_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 12
+  max_distance_to_players 27
+}
+```
+
+## 10. From SY_MFOPlateau_v2
+
+- Sheep: 4 for each player, 9 to 11 tiles away.
+- Sheep: 2 groups of 2 for each player, 12 to 30 tiles away.
+
+```rms
+create_object SHEEP {
+  number_of_objects 4
+  number_of_groups 1
   set_loose_grouping
   set_gaia_object_only
   set_place_for_every_player
@@ -233,17 +268,42 @@ create_object SHEEP {
   set_loose_grouping
   set_gaia_object_only
   set_place_for_every_player
+  min_distance_to_players 12
+  max_distance_to_players 30
+}
+```
+
+## 11. From SYNC_Arabia
+
+- Sheep: 4 for each player, 9 to 10 tiles away.
+- Sheep: 2 groups of 2 for each player, 14 to 26 tiles away.
+
+```rms
+create_object SHEEP {
+  number_of_objects 4
+  set_loose_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 9
+  max_distance_to_players 10
+}
+
+create_object SHEEP {
+  number_of_objects 2
+  number_of_groups 2
+  set_loose_grouping
+  set_gaia_object_only
+  set_place_for_every_player
   min_distance_to_players 14
-  max_distance_to_players 27
+  max_distance_to_players 26
   min_distance_group_placement 3
 }
 ```
 
-## 11. From 2015 Map Pack
+## 12. From SYNC_Golden_Crater
 
-- Sheep: 4 for each player, 2 to 6 tiles away.
-- Sheep: 2 for each player, 12 to 30 tiles away.
-- Sheep: 2 for each player, 12 to 30 tiles away.
+- Sheep: 4 for each player, 9 to 10 tiles away.
+- Sheep: 2 groups of 2 for each player, 14 to 23 tiles away.
 
 ```rms
 create_object SHEEP {
@@ -252,44 +312,17 @@ create_object SHEEP {
   set_loose_grouping
   set_gaia_object_only
   set_place_for_every_player
-  min_distance_to_players 2
-  max_distance_to_players 6
+  min_distance_to_players 9
+  max_distance_to_players 10
 }
 
-create_object SHEEP {
-  number_of_objects 2
-  number_of_groups 1
-  set_loose_grouping
-  set_gaia_object_only
-  set_place_for_every_player
-  min_distance_to_players 12
-  max_distance_to_players 30
-}
-
-create_object SHEEP {
-  number_of_objects 2
-  number_of_groups 1
-  set_loose_grouping
-  set_gaia_object_only
-  set_place_for_every_player
-  min_distance_to_players 12
-  max_distance_to_players 30
-}
-```
-
-## 12. From CM_Atoll
-
-- Sheep: 2 groups of 2 for each player, 16 to 24 tiles away, and 4 tiles between the groups.
-
-```rms
 create_object SHEEP {
   number_of_objects 2
   number_of_groups 2
   set_loose_grouping
   set_gaia_object_only
   set_place_for_every_player
-  min_distance_to_players 16
-  max_distance_to_players 24
-  temp_min_distance_group_placement 4
+  min_distance_to_players 14
+  max_distance_to_players 23
 }
 ```

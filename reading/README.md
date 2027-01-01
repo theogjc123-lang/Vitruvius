@@ -1,6 +1,6 @@
 # The lessons of Vitruvius, for reading
 
-All 9,616 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
+All 9,630 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
 
 ## Facts: units, technologies, terrain, commands
 
@@ -79,64 +79,64 @@ All 9,616 lessons, as pages that fit a phone. Where a map or script is long, its
 
 ## Pieces that work together: guards, islands, prizes, whole maps
 
-432 lessons.
+435 lessons.
 
-- [Lessons 1 to 55](joined_v1_01.md)
-- [Lessons 56 to 106](joined_v1_02.md)
-- [Lessons 107 to 165](joined_v1_03.md)
-- [Lessons 166 to 218](joined_v1_04.md)
-- [Lessons 219 to 275](joined_v1_05.md)
-- [Lessons 276 to 327](joined_v1_06.md)
-- [Lessons 328 to 382](joined_v1_07.md)
-- [Lessons 383 to 432](joined_v1_08.md)
+- [Lessons 1 to 56](joined_v1_01.md)
+- [Lessons 57 to 113](joined_v1_02.md)
+- [Lessons 114 to 165](joined_v1_03.md)
+- [Lessons 166 to 220](joined_v1_04.md)
+- [Lessons 221 to 276](joined_v1_05.md)
+- [Lessons 277 to 328](joined_v1_06.md)
+- [Lessons 329 to 383](joined_v1_07.md)
+- [Lessons 384 to 433](joined_v1_08.md)
+- [Lessons 434 to 435](joined_v1_09.md)
 
 ## Map pieces, and how to fit them into a map
 
-184 lessons.
+195 lessons.
 
-- [Lessons 1 to 70](pieces_v1_01.md)
-- [Lessons 71 to 150](pieces_v1_02.md)
-- [Lessons 151 to 184](pieces_v1_03.md)
+- [Lessons 1 to 73](pieces_v1_01.md)
+- [Lessons 74 to 151](pieces_v1_02.md)
+- [Lessons 152 to 195](pieces_v1_03.md)
 
 ## Bug and cure: real maps, broken and mended
 
 1,000 lessons.
 
-- [Lessons 1 to 45](wounds_v1_01.md)
-- [Lessons 46 to 75](wounds_v1_02.md)
-- [Lessons 76 to 102](wounds_v1_03.md)
-- [Lessons 103 to 133](wounds_v1_04.md)
-- [Lessons 134 to 161](wounds_v1_05.md)
-- [Lessons 162 to 191](wounds_v1_06.md)
-- [Lessons 192 to 220](wounds_v1_07.md)
-- [Lessons 221 to 246](wounds_v1_08.md)
-- [Lessons 247 to 276](wounds_v1_09.md)
-- [Lessons 277 to 303](wounds_v1_10.md)
-- [Lessons 304 to 329](wounds_v1_11.md)
-- [Lessons 330 to 358](wounds_v1_12.md)
-- [Lessons 359 to 387](wounds_v1_13.md)
-- [Lessons 388 to 415](wounds_v1_14.md)
-- [Lessons 416 to 443](wounds_v1_15.md)
-- [Lessons 444 to 468](wounds_v1_16.md)
-- [Lessons 469 to 498](wounds_v1_17.md)
-- [Lessons 499 to 531](wounds_v1_18.md)
-- [Lessons 532 to 561](wounds_v1_19.md)
-- [Lessons 562 to 590](wounds_v1_20.md)
-- [Lessons 591 to 620](wounds_v1_21.md)
-- [Lessons 621 to 653](wounds_v1_22.md)
-- [Lessons 654 to 680](wounds_v1_23.md)
-- [Lessons 681 to 712](wounds_v1_24.md)
-- [Lessons 713 to 738](wounds_v1_25.md)
-- [Lessons 739 to 767](wounds_v1_26.md)
-- [Lessons 768 to 794](wounds_v1_27.md)
-- [Lessons 795 to 824](wounds_v1_28.md)
-- [Lessons 825 to 852](wounds_v1_29.md)
-- [Lessons 853 to 880](wounds_v1_30.md)
-- [Lessons 881 to 910](wounds_v1_31.md)
-- [Lessons 911 to 937](wounds_v1_32.md)
-- [Lessons 938 to 968](wounds_v1_33.md)
-- [Lessons 969 to 994](wounds_v1_34.md)
-- [Lessons 995 to 1000](wounds_v1_35.md)
+- [Lessons 1 to 44](wounds_v1_01.md)
+- [Lessons 45 to 71](wounds_v1_02.md)
+- [Lessons 72 to 99](wounds_v1_03.md)
+- [Lessons 100 to 130](wounds_v1_04.md)
+- [Lessons 131 to 157](wounds_v1_05.md)
+- [Lessons 158 to 183](wounds_v1_06.md)
+- [Lessons 184 to 214](wounds_v1_07.md)
+- [Lessons 215 to 245](wounds_v1_08.md)
+- [Lessons 246 to 270](wounds_v1_09.md)
+- [Lessons 271 to 300](wounds_v1_10.md)
+- [Lessons 301 to 328](wounds_v1_11.md)
+- [Lessons 329 to 355](wounds_v1_12.md)
+- [Lessons 356 to 382](wounds_v1_13.md)
+- [Lessons 383 to 412](wounds_v1_14.md)
+- [Lessons 413 to 442](wounds_v1_15.md)
+- [Lessons 443 to 471](wounds_v1_16.md)
+- [Lessons 472 to 498](wounds_v1_17.md)
+- [Lessons 499 to 529](wounds_v1_18.md)
+- [Lessons 530 to 558](wounds_v1_19.md)
+- [Lessons 559 to 587](wounds_v1_20.md)
+- [Lessons 588 to 617](wounds_v1_21.md)
+- [Lessons 618 to 642](wounds_v1_22.md)
+- [Lessons 643 to 671](wounds_v1_23.md)
+- [Lessons 672 to 702](wounds_v1_24.md)
+- [Lessons 703 to 733](wounds_v1_25.md)
+- [Lessons 734 to 766](wounds_v1_26.md)
+- [Lessons 767 to 800](wounds_v1_27.md)
+- [Lessons 801 to 827](wounds_v1_28.md)
+- [Lessons 828 to 858](wounds_v1_29.md)
+- [Lessons 859 to 887](wounds_v1_30.md)
+- [Lessons 888 to 916](wounds_v1_31.md)
+- [Lessons 917 to 945](wounds_v1_32.md)
+- [Lessons 946 to 979](wounds_v1_33.md)
+- [Lessons 980 to 1000](wounds_v1_34.md)
 
 ## AI scripts: every command, the laws, mendings, and whole AIs
 

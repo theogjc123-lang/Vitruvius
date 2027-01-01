@@ -2,22 +2,44 @@
 
 Section `<LAND_GENERATION>`. The land of the players must leave room for it in the middle.
 
-## 1. From Sardis
+## 1. From SYNC_Team_Acropolis
 
-The land begins on the exact middle, `land_position 50 50`, and is made of `DLC_ROADGRAVEL`.
+The land begins on the exact middle, `land_position 50 50`, and is made of `DESERT`.
 
 ```rms
 create_land {
-  terrain_type DLC_ROADGRAVEL
-  land_percent 100
+  terrain_type DESERT
+  base_elevation 0
   land_position 50 50
-  land_id 1
-  clumping_factor 35
-  other_zone_avoidance_distance 1
+  base_size 12
+  left_border 42
+  right_border 42
+  top_border 42
+  bottom_border 42
 }
 ```
 
-## 2. From ZN@HiddenLake
+## 2. From ZN@Danakil
+
+The land begins on the exact middle, `land_position 50 50`, and is made of `DLC_DRYGRASS`.
+
+```rms
+create_land {
+  terrain_type DLC_DRYGRASS
+  land_percent 15
+  right_border 35
+  left_border 35
+  top_border 35
+  bottom_border 35
+  base_size 14
+  zone 1
+  land_id 1
+  land_position 50 50
+  base_elevation 4
+}
+```
+
+## 3. From ZN@HiddenLake
 
 The land begins on the exact middle, `land_position 50 50`, and is made of `PALM_DESERT`.
 
@@ -38,55 +60,90 @@ create_land {
 }
 ```
 
-## 3. From ZN@Starfish
+## 4. From ZN@RingNomad
 
-The land begins on the exact middle, `land_position 50 50`, and is made of `GRAVEL_DESERT`.
+The land begins on the exact middle, `land_position 50 50`, and is made of `GRASS2`.
 
 ```rms
 create_land {
-  terrain_type GRAVEL_DESERT
   land_percent 100
-  base_size 1
-  top_border 22
-  right_border 22
-  left_border 22
-  bottom_border 22
-  border_fuzziness 100
+  terrain_type GRASS2
   land_position 50 50
+  left_border 22
+  right_border 22
+  top_border 22
+  bottom_border 22
 }
 ```
 
-## 4. From AmazonTunnel
+## 5. From Metropolis
 
-The land begins on the exact middle, `land_position 50 50`, and is made of `LAYER_A`.
+The land begins on the exact middle, `land_position 50 50`, and is made of `WATER_SHALLOW`.
 
 ```rms
 create_land {
-  terrain_type LAYER_A
+  terrain_type WATER_SHALLOW
+  land_percent 100
+  base_size 2
+  top_border 28
+  left_border 28
+  right_border 28
+  bottom_border 28
+  border_fuzziness 8
+  land_position 50 50
+  land_id 420
+}
+```
+
+## 6. From Loch Ness
+
+The land begins on the exact middle, `land_position 50 50`, and is made of `SHALLOWS`.
+
+```rms
+create_land {
+  terrain_type SHALLOWS
   number_of_tiles 0
   base_size 0
   land_position 50 50
-  land_id 40
+  land_id 420
 }
 ```
 
-## 5. From ZN@Wheel
+## 7. From ZN@PerfectForest
 
-The land begins on the exact middle, `land_position 50 50`, and is made of `DLC_RAINFOREST`.
+The land begins on the exact middle, `land_position 50 50`, and is made of `GRASS2`.
 
 ```rms
 create_land {
-  land_percent 100
-  terrain_type DLC_RAINFOREST
+  terrain_type GRASS2
+  number_of_tiles 641
+  base_size 10
   land_position 50 50
-  left_border 22
-  right_border 22
-  top_border 22
-  bottom_border 22
 }
 ```
 
-## 6. From Kilimanjaro
+## 8. From ZN@GlacialSprings
+
+The land begins on the exact middle, `land_position 50 50`, and is made of `DESERT`.
+
+```rms
+create_land {
+  terrain_type DESERT
+  land_percent 100
+  base_size 1
+  top_border 45
+  right_border 45
+  left_border 45
+  bottom_border 45
+  border_fuzziness 100
+  base_elevation 7
+  land_position 50 50
+  zone 1
+  other_zone_avoidance_distance 2
+}
+```
+
+## 9. From Kilimanjaro
 
 The land begins on the exact middle, `land_position 50 50`, and is made of `SNOW`.
 
@@ -105,98 +162,54 @@ create_land {
 }
 ```
 
-## 7. From BR_FallofAxum
+## 10. From Paradise Island
+
+The land begins on the exact middle, `land_position 50 50`, and is made of `SHALLOWS`.
+
+```rms
+create_land {
+  terrain_type SHALLOWS
+  land_percent 100
+  base_size 2
+  clumping_factor 15
+  top_border 44
+  left_border 44
+  right_border 44
+  bottom_border 44
+  land_position 50 50
+  land_id 420
+}
+```
+
+## 11. From ZN@Meteor
 
 The land begins on the exact middle, `land_position 50 50`, and is made of `DIRT`.
 
 ```rms
 create_land {
   terrain_type DIRT
-  number_of_tiles 0
+  land_percent 100
   base_size 1
-  base_elevation 7
+  top_border 40
+  right_border 40
+  left_border 40
+  bottom_border 40
+  border_fuzziness 100
   land_position 50 50
-  zone 4
+  land_id 2
 }
 ```
 
-## 8. From AmazonTunnel
-
-The land begins on the exact middle, `land_position 50 50`, and is made of `LAYER_A`.
-
-```rms
-create_land {
-  terrain_type LAYER_A
-  land_percent 1
-  base_size 2
-  land_position 50 50
-}
-```
-
-## 9. From ZN@RingNomad
+## 12. From BR_ElDorado
 
 The land begins on the exact middle, `land_position 50 50`, and is made of `GRASS2`.
 
 ```rms
 create_land {
-  land_percent 100
   terrain_type GRASS2
+  number_of_tiles 6
+  land_id 108
   land_position 50 50
-  left_border 22
-  right_border 22
-  top_border 22
-  bottom_border 22
-}
-```
-
-## 10. From BR_TheMajapahitEmpire
-
-The land begins on the exact middle, `land_position 50 50`, and is made of `DLC_DESERTGRAVEL`.
-
-```rms
-create_land {
-  terrain_type DLC_DESERTGRAVEL
-  number_of_tiles 12
-  land_position 50 50
-  base_size 0
-  zone 98
-  other_zone_avoidance_distance 0
-}
-```
-
-## 11. From ZN@Mesas
-
-The land begins on the exact middle, `land_position 50 50`, and is made of `ICE`.
-
-```rms
-create_land {
-  terrain_type ICE
-  land_percent 100
-  zone 1
-  land_position 50 50
-  left_border 18
-  top_border 18
-  right_border 18
-  bottom_border 18
-  clumping_factor 1
-}
-```
-
-## 12. From Ruin Rumble
-
-The land begins on the exact middle, `land_position 50 50`, and is made of `DLC_ROADGRAVEL`.
-
-```rms
-create_land {
-  terrain_type DLC_ROADGRAVEL
-  land_percent 100
-  land_position 50 50
-  left_border 28
-  right_border 28
-  top_border 28
-  bottom_border 28
-  border_fuzziness 100
-  clumping_factor 40
-  land_id 11
+  zone 40
 }
 ```

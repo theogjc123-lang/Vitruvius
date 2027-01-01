@@ -303,7 +303,7 @@ def shelf_of(teach):
     with ProcessPoolExecutor(4) as pool:
         for name, xs in pool.map(P.harvest, teach, chunksize=8):
             for k, c in xs:
-                if k in ('home_mines', 'herd', 'hunt', 'far_mines') and P.plain(k, c): shelf[k].setdefault(W.squeeze(c), (c, name))
+                if k in ('home_mines', 'herd', 'hunt', 'far_mines') and P.plain(k, c) and not W.split_shapes(c) & W.exam_shapes(): shelf[k].setdefault(W.squeeze(c), (c, name))
     return {k: list(v.values()) for k, v in shelf.items()}
 
 
@@ -324,6 +324,7 @@ def build():
         put(f'{ask}\n\n{fence(bad)}', f'{why}\n\n{cure}\n\n{fence(code)}\n\nEverything else was sound, and I left it alone.', 'wound', name)
     hosts = [(n, W.tidy(t)) for n, t in teach if len(t) < 16000 and not re.search(r'@\w|https?:|www\.|discord', t, re.I)]; rng.shuffle(hosts)
     for n, t in hosts:
+        if W.split_shapes(t) & W.exam_shapes(): continue
         got = guard(t, rng)
         if not got: continue
         whole, old, new, facts, who = got; full = len(t) < 6500 and rng.random() < .5; facts = '\n'.join('- ' + x for x in facts)

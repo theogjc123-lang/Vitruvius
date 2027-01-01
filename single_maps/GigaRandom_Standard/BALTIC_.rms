@@ -1,0 +1,379 @@
+﻿/* GigaRandom made by HJ - 350 Maps Version 1.0 October 2015 */
+
+/* First of all I'd like to thank The_Prophet the creator of MegaRandom which got me inspired to make this map pack.
+His excellent work on MegaRandom is what gave me the idea of this project and map pack. I am grateful for everything you have done for the community, thank you.
+I would like to thank all the great map makers who contributed with their maps. Special thanks to:
+- MadCADer
+- Biz
+- nC Eru
+- The_Prophet
+- Papaya
+- MFO_Mapster
+- Gandalf
+- AoFE TEAM
+- ORCA
+- Etc
+Thank you guys this map pack would not exist if it weren't for you.
+GigaRandom is the sequel to Megarandom, this means more content and more maps in this map pack.
+I decided to include both Standard resources and Random resources in this map pack. This gives the players
+an opportunity to choose which version they want to play. And of course big thanks to Ensemble Studios for making this possible and for this great game!
+
+An update might come in the future to fix problems/add more content/making better code
+
+Enjoy!
+
+*/
+
+/*
+List of Maps included in GigaRandom:
+- Standard AoC Maps
+- Ultrarandom (UR)
+- Clash of Titans (CoT)
+- Light Random (LR)
+- MFO Maps
+- ES@ Maps
+- EC Maps
+- Mad Random
+- MegaRandom (MR)
+- Biz Maps
+- nC Maps
+- Anniversary Pack (AP)
+- AoFE Maps
+- SY Maps
+- WiC Maps
+- SY / WiC map contest maps
+- BBC3
+- RF Gandalf Maps
+
+Change Log:
+
+October 1st:
+Small update. Edited resources on following maps:
+LOST_IN_BOGS
+CIVIL_WAR
+CIVIL_NOMAD
+TEAM_ACROPOLIS
+AOFE_ACROPOLIS
+NC_VEG_ZONES
+
+October 2nd:
+Fixed Fish on BEDOUINS.
+
+*/
+
+/* ****************************************************** */
+<PLAYER_SETUP>
+random_placement #define BALTIC_
+
+/* ****************************************************** */
+
+/* ********* BALTIC ********** */
+/* 21 DEC 99 */
+
+#include_drs random_map.def 54000
+start_random
+percent_chance 50
+  #define FROZEN_MAP
+percent_chance 50
+  #define ALPINE_MAP
+end_random
+
+<LAND_GENERATION>
+if ALPINE_MAP
+  base_terrain GRASS2
+else
+  base_terrain SNOW
+endif
+
+/* CREATE THE INLAND SEA */
+
+create_land
+{
+  terrain_type                     WATER
+  land_percent                     85
+  left_border                      10
+  right_border                     10
+  top_border                       10
+  bottom_border                    10
+  border_fuzziness                 40
+  zone 16
+}
+
+create_player_lands
+{
+if ALPINE_MAP
+  terrain_type                     GRASS2
+else
+  terrain_type                     SNOW
+endif
+
+  land_percent                     50
+  base_size                        9
+  other_zone_avoidance_distance    7
+  set_zone_by_team
+}
+
+/* ****************************************************** */
+<TERRAIN_GENERATION>
+
+create_terrain MED_WATER
+{
+base_terrain WATER
+number_of_clumps               3
+spacing_to_other_terrain_types 1
+land_percent 40
+}
+
+create_terrain DEEP_WATER
+{
+base_terrain MED_WATER
+number_of_clumps               6
+spacing_to_other_terrain_types 3
+land_percent 25
+}
+
+create_terrain MED_WATER
+{
+base_terrain DEEP_WATER
+number_of_clumps               6
+spacing_to_other_terrain_types 1
+land_percent 1
+}
+if ALPINE_MAP
+create_terrain PINE_FOREST
+{
+  base_terrain                   GRASS2
+  spacing_to_other_terrain_types 5
+  land_percent                   9
+  number_of_clumps               12
+  set_avoid_player_start_areas
+  set_scale_by_groups
+}
+else
+create_terrain SNOW_FOREST
+{
+  base_terrain                   SNOW
+  spacing_to_other_terrain_types 5
+  land_percent                   9
+  number_of_clumps               12
+  set_avoid_player_start_areas
+  set_scale_by_groups
+}
+endif
+
+if ALPINE_MAP
+create_terrain GRASS3
+{
+  base_terrain                   GRASS2
+  number_of_clumps               8
+  spacing_to_other_terrain_types 0
+  land_percent                   6
+  set_scale_by_size
+}
+else
+create_terrain GRASS_SNOW
+{
+  base_terrain                   SNOW
+  number_of_clumps               8
+  spacing_to_other_terrain_types 0
+  land_percent                   9
+  set_scale_by_size
+}
+endif
+
+if ALPINE_MAP
+create_terrain FOREST
+{
+  base_terrain                   GRASS
+  spacing_to_other_terrain_types 3
+  land_percent                   1
+  number_of_clumps               3
+  set_avoid_player_start_areas
+  set_scale_by_groups
+}
+else
+create_terrain PINE_FOREST
+{
+  base_terrain                   GRASS_SNOW
+  spacing_to_other_terrain_types 3
+  land_percent                   1
+  number_of_clumps               3
+  set_avoid_player_start_areas
+  set_scale_by_groups
+}
+endif
+
+if ALPINE_MAP
+create_terrain DIRT3
+{
+  base_terrain                   GRASS2
+  number_of_clumps               24
+  spacing_to_other_terrain_types 0
+  land_percent                   2
+  set_scale_by_size
+}
+else
+create_terrain DIRT_SNOW
+{
+  base_terrain                   SNOW
+  number_of_clumps               24
+  spacing_to_other_terrain_types 0
+  land_percent                   2
+  set_scale_by_size
+}
+endif
+
+if ALPINE_MAP
+create_terrain GRASS
+{
+  base_terrain                   GRASS2
+  number_of_clumps               30
+  spacing_to_other_terrain_types 0
+  land_percent                   2
+  set_scale_by_size
+}
+else
+create_terrain GRASS2
+{
+  base_terrain                   GRASS_SNOW
+  number_of_clumps               30
+  spacing_to_other_terrain_types 0
+  land_percent                   2
+  set_scale_by_size
+}
+endif
+
+/* ****************************************************** */
+
+<CLIFF_GENERATION>
+
+min_number_of_cliffs 5
+max_number_of_cliffs 10
+min_length_of_cliff  4
+max_length_of_cliff  10
+cliff_curliness      10
+min_distance_cliffs  3 #define STANDARD_RESOURCES
+
+/* ****************************************************** */
+
+<OBJECTS_GENERATION> #define INGENTING
+if MEMORIES	/* Can only be used in AoFE. If AoC version is used, you'll get no scout. */
+
+#const LEGIONARY 1
+create_object LEGIONARY
+{
+	number_of_objects 1
+  set_place_for_every_player
+  min_distance_to_players 7
+  max_distance_to_players 9
+ }
+elseif CAMEL_ANIMAL
+#const CAMEL_ 897
+create_object CAMEL_
+{
+	number_of_objects 1
+  set_place_for_every_player
+  min_distance_to_players 7
+  max_distance_to_players 9
+}
+endif
+ #define NIC
+start_random
+percent_chance 50 #define JUSTONE
+percent_chance 30 #define JUSTTWO
+percent_chance 20 #define JUSTTHREE
+end_random
+
+start_random
+percent_chance 33 #define AVIAN_SQUAD_ONE
+percent_chance 33 #define AVIAN_SQUAD_TWO
+percent_chance 33 #define AVIAN_SQUAD_THREE
+percent_chance 1 #define AVIAN_SQUAD_FOUR
+end_random
+
+#const STORMY_DOG 862
+if AVIAN_SQUAD_ONE
+create_object HAWK
+{
+   number_of_objects 3
+}
+create_object MACAW
+{
+   number_of_objects 3
+}
+elseif AVIAN_SQUAD_TWO
+create_object HAWK
+{
+   number_of_objects 3
+}
+elseif AVIAN_SQUAD_THREE
+create_object MACAW
+{
+   number_of_objects 3
+}
+elseif AVIAN_SQUAD_FOUR
+create_object STORMY_DOG
+{
+   number_of_objects 1
+}
+endif
+
+create_object DORADO
+{
+  set_scaling_to_map_size
+  set_gaia_object_only
+  max_distance_to_other_zones 5
+     min_distance_group_placement 4
+}
+create_object TUNA
+{
+  set_scaling_to_map_size
+  set_gaia_object_only
+  max_distance_to_other_zones 4
+     min_distance_group_placement 4
+}
+create_object SNAPPER
+{
+  set_scaling_to_map_size
+  set_gaia_object_only
+  max_distance_to_other_zones 5
+     min_distance_group_placement 4
+}
+start_random
+percent_chance 50
+create_object MARLIN1
+{
+  set_scaling_to_map_size
+  set_gaia_object_only
+  min_distance_group_placement 10
+  max_distance_to_other_zones 7
+}
+percent_chance 50
+create_object MARLIN2
+{
+  set_scaling_to_map_size
+  set_gaia_object_only
+  min_distance_group_placement 10
+  max_distance_to_other_zones 7
+}
+end_random
+
+create_object SHORE_FISH
+{
+  number_of_objects 25
+     set_scaling_to_map_size
+     min_distance_group_placement 5
+     set_gaia_object_only
+}
+create_object RELIC
+{
+   number_of_objects            5
+   min_distance_to_players     25
+   temp_min_distance_group_placement 20
+}
+create_object SCOUT
+{
+  set_place_for_every_player
+  min_distance_to_players 7
+  max_distance_to_players 9
+}

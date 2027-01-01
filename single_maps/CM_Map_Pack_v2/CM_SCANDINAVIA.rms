@@ -1,0 +1,240 @@
+/* Clan Masters: The Final Showdown (CM) Map Pack 41 Maps by HJ. */
+/* Made for new tournament Clan Masters and for community after the event */
+/* www.Aoczone.net */
+
+1087955536
+
+<PLAYER_SETUP>
+random_placement #define CM_SCANDINAVIA
+
+/******************************************************/
+
+/* ****************************************************** */
+
+/* ************ SCANDINAVIA ************ */
+/* 21 DEC 99 */
+
+#include_drs random_map.def 54000
+
+<PLAYER_SETUP>
+ai_info_map_type SCANDANAVIA 0 0 1
+
+<LAND_GENERATION>
+
+#define FROZEN_MAP
+
+base_terrain WATER
+
+create_player_lands
+{
+  terrain_type                     SNOW
+  land_percent                       80
+  base_size                          15
+  border_fuzziness                   5
+start_random
+percent_chance 50
+    left_border                     12
+    right_border                    12
+percent_chance 50
+    top_border                      12
+    bottom_border                   12
+end_random
+
+}
+
+/* ****************************************************** */
+<TERRAIN_GENERATION>
+
+/* MIXING WATER */
+
+create_terrain MED_WATER
+{
+base_terrain WATER
+number_of_clumps               10
+spacing_to_other_terrain_types 1
+land_percent 10
+}
+
+create_terrain DEEP_WATER
+{
+base_terrain MED_WATER
+number_of_clumps               8
+spacing_to_other_terrain_types 3
+land_percent 5
+}
+
+create_terrain MED_WATER
+{
+base_terrain DEEP_WATER
+number_of_clumps               5
+spacing_to_other_terrain_types 1
+land_percent 1
+}
+
+create_terrain WATER
+{
+base_terrain MED_WATER
+number_of_clumps               5
+spacing_to_other_terrain_types 1
+land_percent 10
+}
+
+create_terrain ICE
+{
+base_terrain WATER
+land_percent                     2
+number_of_clumps                 10
+spacing_to_other_terrain_types   1
+set_flat_terrain_only
+}
+start_random
+percent_chance 50
+
+create_terrain ICE
+{
+base_terrain SNOW
+land_percent                     4
+number_of_clumps                 1
+spacing_to_other_terrain_types   1
+set_avoid_player_start_areas
+set_flat_terrain_only
+}
+
+create_terrain ICE
+{
+base_terrain SNOW
+land_percent                     1
+number_of_clumps                 1
+spacing_to_other_terrain_types   1
+set_avoid_player_start_areas
+set_flat_terrain_only
+}
+start_random
+percent_chance 50
+create_terrain ICE
+{
+base_terrain SNOW
+land_percent                     1
+number_of_clumps                 1
+spacing_to_other_terrain_types   1
+set_avoid_player_start_areas
+set_flat_terrain_only
+}
+end_random
+
+end_random
+
+/* PRIMARY FOREST */
+
+create_terrain SNOW_FOREST
+{
+  base_terrain                   SNOW
+  spacing_to_other_terrain_types 5
+  land_percent                   12
+  number_of_clumps               8
+  set_avoid_player_start_areas
+  set_scale_by_groups
+}
+
+create_terrain SNOW_FOREST
+{
+  base_terrain                   SNOW
+  spacing_to_other_terrain_types 5
+  land_percent                   5
+  number_of_clumps               20
+  set_avoid_player_start_areas
+  set_scale_by_groups
+}
+
+/* PRIMARY PATCH */
+
+create_terrain GRASS_SNOW
+{
+  base_terrain                   SNOW
+  number_of_clumps               20
+  spacing_to_other_terrain_types 1
+  land_percent                   9
+  set_scale_by_size
+}
+
+/* SECONDARY PATCH */
+
+create_terrain DIRT_SNOW
+{
+  base_terrain                   SNOW
+  number_of_clumps               24
+  spacing_to_other_terrain_types 1
+  land_percent                   2
+  set_scale_by_size
+}
+
+/* TERTIARY PATCH */
+
+create_terrain GRASS2
+{
+  base_terrain                   GRASS_SNOW
+  number_of_clumps               10
+  spacing_to_other_terrain_types 1
+  land_percent                   2
+  set_scale_by_size
+} /* endif maps */
+
+/* ****************************************************** */
+
+<OBJECTS_GENERATION>
+create_object RELIC
+{
+   number_of_objects            5
+   min_distance_to_players     25
+   temp_min_distance_group_placement 20
+}
+start_random
+percent_chance 34 #define AVIAN_SQUAD_ONE
+percent_chance 33 #define AVIAN_SQUAD_TWO
+percent_chance 33 #define AVIAN_SQUAD_THREE
+end_random
+
+if AVIAN_SQUAD_ONE
+create_object HAWK
+{
+start_random
+percent_chance 50
+   number_of_objects 4
+percent_chance 50
+   number_of_objects 6
+end_random
+
+}
+create_object MACAW
+{
+start_random
+percent_chance 50
+   number_of_objects 4
+percent_chance 50
+   number_of_objects 6
+end_random
+
+}
+elseif AVIAN_SQUAD_TWO
+create_object HAWK
+{
+start_random
+percent_chance 50
+   number_of_objects 4
+percent_chance 50
+   number_of_objects 6
+end_random
+
+}
+elseif AVIAN_SQUAD_THREE
+create_object MACAW
+{
+start_random
+percent_chance 50
+   number_of_objects 4
+percent_chance 50
+   number_of_objects 6
+end_random
+
+}
+endif

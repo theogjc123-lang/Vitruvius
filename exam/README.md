@@ -36,3 +36,5 @@ Save his answers as `{"id": "A1", "answer": "..."}`, one on each line, then run 
 `wounds.jsonl`: 24 pieces of real maps worth 48 marks, 21 broken and 3 sound, from maps that no lesson of bug and cure uses. Marked by `python3 scripts/wound_lessons.py mark answers.jsonl`.
 
 `joined.jsonl`: 18 tasks worth 54 marks on guards, islands and whole maps made of pieces. Marked by `python3 scripts/join_lessons.py mark answers.jsonl`.
+
+`workshop_3.jsonl`: 27 clean tasks for the workshop (6 wishes, 21 parts), for the run after Sextus; made by `scripts/clean_exam.py`, marked like the other two. **The first paper, `workshop.jsonl`, is spoilt:** many files in `rms/` are whole packs under the name of one map, so the same code reached the lessons under other names, and 17 of its 32 parts share at least half of their blocks with them. Judge Sextus by `workshop_2.jsonl`, where it is 3 of 27.

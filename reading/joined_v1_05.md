@@ -1,115 +1,65 @@
-# Pieces that work together: guards, islands, prizes, whole maps, page 5 of 8
-
-### 219
-
-> **They ask:** Make me a whole map: snowy land: relics guarded by knights and crossbowmen, a mill with deer for each player and some hills.
-
-**Vitruvius:** Here it is, complete.
-
-- **The guards:** one knight and one crossbowman for each relic, bound to it by the area 6060.
-- **The camps:** Each player gets a mill 14 to 19 tiles from home, with the area 305 around it.
-
-> *[Map of 5,111 characters, whole in the lesson itself.]*
-
-The home mines and herds come from real maps: SYNC_Golden_Hill, SYNC_Shallow_Web, SYNC_Twin_Puddles and WiC_Ancient Lake_v4. The whole is read by a program, not yet played. Make one map of each size you care for, and tell me what stands badly.
-
----
-
-### 220
-
-> **They ask:** Build this for me, finished and ready to paste: dry land: relics guarded by watch towers.
-
-**Vitruvius:** Dictum, factum. The whole map:
-
-- **The guards:** one watch tower for each relic, bound to it by the area 3050.
-
-> *[Map of 4,272 characters, whole in the lesson itself.]*
-
-The home mines and herds come from real maps: EGC_Desert, ES@Graveyards_v2, Forest River and GigaRandom(Standard). The whole is read by a program, not yet played. Make one map of each size you care for, and tell me what stands badly.
-
----
+# Pieces that work together: guards, islands, prizes, whole maps, page 5 of 9
 
 ### 221
 
-> **They ask:** Check these lands, please.
->
-> ```rms
-> base_terrain WATER
->
-> create_player_lands {
->   terrain_type SNOW
->   land_percent 50
->   base_size 9
->   left_border 6
->   right_border 6
->   top_border 6
->   bottom_border 6
->   clumping_factor 15
->   land_id 51
->   set_zone_by_team
->   other_zone_avoidance_distance 10
-> }
-> ```
+> **They ask:** Build this for me, finished and ready to paste: dry islands: an island for each player and a neutral one in the middle, a prize of gold on the middle one and fish in the sea.
 
-**Vitruvius:** `land_id` in `create_player_lands` takes the lands away from `set_place_for_every_player`. The islands appear, but no Town Center, no villagers and no mines.
+**Vitruvius:** Every section is there.
 
-Take `land_id` out of the players' lands. It belongs on neutral lands only.
+- **The lands:** The players have no `zone` of theirs written, so each has his own. The middle land has `zone 2`, which no player has.
+- **The prize:** On the island in the middle: 5 gold.
 
-```rms
-base_terrain WATER
+> *[Map of 4,186 characters, whole in the lesson itself.]*
 
-create_player_lands {
-  terrain_type SNOW
-  land_percent 50
-  base_size 9
-  left_border 6
-  right_border 6
-  top_border 6
-  bottom_border 6
-  clumping_factor 15
-  set_zone_by_team
-  other_zone_avoidance_distance 10
-}
-```
-
-Everything else was sound, and I left it alone.
+The home mines and herds come from real maps: SYNC_Hideout, SYNC_Migration and ZN@WaterWars. The whole is read by a program, not yet played. Make one map of each size you care for, and tell me what stands badly.
 
 ---
 
 ### 222
 
-> **They ask:** Let one spearman and one archer guard the relics of this map. Only the part that changes.
+> **They ask:** My guarded treasures do not come out right. What is wrong?
 >
-> > *[Map of 4,089 characters, whole in the lesson itself.]*
+> ```rms
+> create_object STONE {
+>   number_of_objects 5
+>   number_of_groups 4
+>   set_tight_grouping
+>   set_gaia_object_only
+>   min_distance_to_players 35
+>   temp_min_distance_group_placement 40
+>   actor_area 1234
+>   actor_area_radius 6
+> }
+>
+> create_object SPEARMAN {
+>   number_of_objects 9320
+>   set_gaia_object_only
+>   actor_area_to_place_in 1234
+>   temp_min_distance_group_placement 22
+> }
+>
+> create_object ARCHER {
+>   number_of_objects 9320
+>   set_gaia_object_only
+>   actor_area_to_place_in 1234
+>   temp_min_distance_group_placement 22
+> }
+> ```
 
-**Vitruvius:** This block goes out:
+**Vitruvius:** These guards guard nothing: soldiers of Gaia join the first player who finds them, and he gets the men and the treasure.
+
+Add `set_gaia_unconvertible` after `set_gaia_object_only`.
 
 ```rms
-create_object RELIC
-{
-  number_of_objects 1
-  number_of_groups 150
-  group_placement_radius 3
+create_object STONE {
+  number_of_objects 5
+  number_of_groups 4
   set_tight_grouping
   set_gaia_object_only
-  min_distance_to_players 15
-  temp_min_distance_group_placement 49
-}
-```
-
-These go in, at the same place:
-
-```rms
-create_object RELIC {
-  number_of_objects 1
-  number_of_groups 150
-  group_placement_radius 3
-  set_tight_grouping
-  min_distance_to_players 15
-  set_gaia_object_only
-  temp_min_distance_group_placement 49
+  min_distance_to_players 35
+  temp_min_distance_group_placement 40
   actor_area 1234
-  actor_area_radius 5
+  actor_area_radius 6
 }
 
 create_object SPEARMAN {
@@ -117,10 +67,61 @@ create_object SPEARMAN {
   set_gaia_object_only
   set_gaia_unconvertible
   actor_area_to_place_in 1234
-  temp_min_distance_group_placement 18
+  temp_min_distance_group_placement 22
 }
 
 create_object ARCHER {
+  number_of_objects 9320
+  set_gaia_object_only
+  set_gaia_unconvertible
+  actor_area_to_place_in 1234
+  temp_min_distance_group_placement 22
+}
+```
+
+Everything else was sound, and I left it alone.
+
+---
+
+### 223
+
+> **They ask:** The relics on this map are too easy to take. Put two light cavalry beside each. Only the part that changes.
+>
+> > *[Map of 5,564 characters, whole in the lesson itself.]*
+
+**Vitruvius:** This block goes out:
+
+```rms
+create_object RELIC
+{
+number_of_objects 5
+min_distance_to_players 25
+min_distance_group_placement 5
+temp_min_distance_group_placement 20
+}
+```
+
+These go in, at the same place:
+
+```rms
+create_object RELIC {
+  number_of_objects 5
+  min_distance_to_players 25
+  set_gaia_object_only
+  temp_min_distance_group_placement 30
+  actor_area 1234
+  actor_area_radius 5
+}
+
+create_object LIGHT_CAVALRY {
+  number_of_objects 9320
+  set_gaia_object_only
+  set_gaia_unconvertible
+  actor_area_to_place_in 1234
+  temp_min_distance_group_placement 18
+}
+
+create_object LIGHT_CAVALRY {
   number_of_objects 9320
   set_gaia_object_only
   set_gaia_unconvertible
@@ -130,86 +131,86 @@ create_object ARCHER {
 ```
 
 - The relics come first, and each makes an area 1234, 5 tiles on every side.
-- After them stand the guards, one spearman and one archer for each relic, bound to that area by `actor_area_to_place_in 1234`.
+- After them stand the guards, two light cavalry for each relic, bound to that area by `actor_area_to_place_in 1234`.
+- I set the relics 30 tiles apart, where they had 20, so that the camps do not run into each other.
 - `set_gaia_unconvertible` keeps them enemies of everyone. Without it they would join the first player who finds them. I have read it, not played it.
-
----
-
-### 223
-
-> **They ask:** Make me a whole map: green islands: an island for each player and a neutral one in the middle, a prize of gold and relics on the middle one and fish in the sea.
-
-**Vitruvius:** Finished, from the first section to the last line.
-
-- **The lands:** The players have no `zone` of theirs written, so each has his own. The middle land has `zone 2`, which no player has.
-- **The prize:** On the island in the middle: 8 gold and one relic.
-
-> *[Map of 3,903 characters, whole in the lesson itself.]*
-
-The home mines and herds come from real maps: GigaRandom(Standard), SY_Map_Pack_v5 and WiC_Map_Pack_v4. The whole is read by a program, not yet played. Make one map of each size you care for, and tell me what stands badly.
 
 ---
 
 ### 224
 
-> **They ask:** Make me a whole map: green land: stone mines guarded by knights and crossbowmen, a mill with deer for each player and some hills.
+> **They ask:** Make me a whole map: green islands: one ring of land shared by all the players, with an island in the middle, a prize of gold and relics on the middle one, fish in the sea and some hills.
 
-**Vitruvius:** Here it is, complete.
+**Vitruvius:** Finished, from the first section to the last line.
 
-- **The guards:** one knight and one crossbowman for each mine, bound to it by the area 2100.
-- **The camps:** Each player gets a mill 16 to 21 tiles from home, with the area 8 around it.
+- **The lands:** `zone 1` is the same for all players, so their lands grow together. The middle has `zone 2` and stays apart.
+- **The prize:** On the island in the middle: 5 gold and one relic.
 
-> *[Map of 5,131 characters, whole in the lesson itself.]*
+> *[Map of 4,656 characters, whole in the lesson itself.]*
 
-The home mines and herds come from real maps: GigaRandom(Standard), SLU_Map_Pack_v2, SYNC_Hideout and SYNC_JDGrossrox. The whole is read by a program, not yet played. Make one map of each size you care for, and tell me what stands badly.
+The home mines and herds come from real maps: LAND_OF_LAKES, SYNC_Team_Acropolis and ZN@WaterWars. The whole is read by a program, not yet played. Make one map of each size you care for, and tell me what stands badly.
 
 ---
 
 ### 225
 
-> **They ask:** Build this for me, finished and ready to paste: green land: relics guarded by long swordsmen and archers and a lumber camp with villagers at the nearest wood for each player.
+> **They ask:** Build this for me, finished and ready to paste: snowy land: relics guarded by watch towers and some hills.
 
 **Vitruvius:** Finished, from the first section to the last line.
 
-- **The guards:** two long swordsmen and one archer for each relic, bound to it by the area 4400.
-- **The camps:** `place_on_forest_zone` and `find_closest` together put the lumber camp at the nearest wood.
+- **The guards:** one watch tower for each relic, bound to it by the area 1234.
 
-> *[Map of 4,970 characters, whole in the lesson itself.]*
+> *[Map of 4,473 characters, whole in the lesson itself.]*
 
-The home mines and herds come from real maps: CM_Atoll, Forest River, GigaRandom(Standard) and Water Map Pack. The whole is read by a program, not yet played. Make one map of each size you care for, and tell me what stands badly.
+The home mines and herds come from real maps: EGC_Steppe, NC_XMAS_TREE, STARDOM and SYNC_Yucatan. The whole is read by a program, not yet played. Make one map of each size you care for, and tell me what stands badly.
 
 ---
 
 ### 226
 
-> **They ask:** Build this for me, finished and ready to paste: dry islands: one island for each team, fish in the sea, stone mines guarded by knights and some hills.
+> **They ask:** Make me a whole map: dry land: relics guarded by knights and some hills.
 
 **Vitruvius:** Finished, from the first section to the last line.
 
-- **The lands:** `set_zone_by_team` gives allies the same zone, so their lands may touch. Enemies have another zone and stay apart.
-- **The guards:** two knights for each mine, bound to it by the area 6060.
+- **The guards:** two knights for each relic, bound to it by the area 1234.
 
-> *[Map of 4,159 characters, whole in the lesson itself.]*
+> *[Map of 4,407 characters, whole in the lesson itself.]*
 
-The home mines and herds come from real maps: SYNC_Twin_Puddles and WiC_Caribbean_v4. The whole is read by a program, not yet played. Make one map of each size you care for, and tell me what stands badly.
+The home mines and herds come from real maps: SYNC_Arabia, SYNC_Hideout, SYNC_Two_Rivers and WiC_Ancient Lake_v4. The whole is read by a program, not yet played. Make one map of each size you care for, and tell me what stands badly.
 
 ---
 
 ### 227
 
-> **They ask:** I want a complete map with green land: relics guarded by wolves.
+> **They ask:** A whole script, please: snowy land: relics guarded by skirmishers and spearmen and a lumber camp with villagers at the nearest wood for each player.
 
 **Vitruvius:** Dictum, factum. The whole map:
 
-- **The guards:** one wolf for each relic, bound to it by the area 3050.
+- **The guards:** two skirmishers and one spearman for each relic, bound to it by the area 1201.
+- **The camps:** `place_on_forest_zone` and `find_closest` together put the lumber camp at the nearest wood.
 
-> *[Map of 4,328 characters, whole in the lesson itself.]*
+> *[Map of 4,748 characters, whole in the lesson itself.]*
 
-The home mines and herds come from real maps: CM_Atoll, GigaRandom(Standard), SYNC_JDGrossrox and Water Map Pack. The whole is read by a program, not yet played. Make one map of each size you care for, and tell me what stands badly.
+The home mines and herds come from real maps: ES@Graveyards_v2, MRC_Ring Nomad v2.1, SYNC_Ghost_Lake and SYNC_Scandinavia. The whole is read by a program, not yet played. Make one map of each size you care for, and tell me what stands badly.
 
 ---
 
 ### 228
+
+> **They ask:** Make me a whole map: desert islands: an island for each player and a neutral one in the middle, a prize of gold on the middle one, watched by wolves and fish in the sea.
+
+**Vitruvius:** Here it is, complete.
+
+- **The lands:** The players have no `zone` of theirs written, so each has his own. The middle land has `zone 2`, which no player has.
+- **The prize:** On the island in the middle: 7 gold and three wolves.
+
+> *[Map of 4,296 characters, whole in the lesson itself.]*
+
+The home mines and herds come from real maps: SAND_MAZE, SYNC_Twin_Puddles and TWINPUDDLES. The whole is read by a program, not yet played. Make one map of each size you care for, and tell me what stands badly.
+
+---
+
+### 229
 
 > **They ask:** These should be islands, but something is wrong. What?
 >
@@ -309,103 +310,66 @@ Everything else was sound, and I left it alone.
 
 ---
 
-### 229
+### 230
 
-> **They ask:** I want a complete map with desert land: relics guarded by wolves and some hills.
+> **They ask:** Make me a whole map: snowy islands: one ring of land shared by all the players, with an island in the middle, a prize of gold on the middle one and fish in the sea.
 
 **Vitruvius:** Dictum, factum. The whole map:
 
-- **The guards:** two wolves for each relic, bound to it by the area 4400.
+- **The lands:** `zone 1` is the same for all players, so their lands grow together. The middle has `zone 2` and stays apart.
+- **The prize:** On the island in the middle: 8 gold.
 
-> *[Map of 4,768 characters, whole in the lesson itself.]*
+> *[Map of 3,914 characters, whole in the lesson itself.]*
 
-The home mines and herds come from real maps: GigaRandom(Standard), SLU_Map_Pack_v2 and Water Map Pack. The whole is read by a program, not yet played. Make one map of each size you care for, and tell me what stands badly.
-
----
-
-### 230
-
-> **They ask:** The relics on this map are too easy to take. Put one long swordsman and one archer beside each. Only the part that changes.
->
-> > *[Map of 10,958 characters, whole in the lesson itself.]*
-
-**Vitruvius:** This block goes out:
-
-```rms
-create_object RELIC
-{
-   number_of_objects            5
-   min_distance_to_players     25
-   temp_min_distance_group_placement 20
-}
-```
-
-These go in, at the same place:
-
-```rms
-create_object RELIC {
-  number_of_objects 5
-  min_distance_to_players 25
-  set_gaia_object_only
-  temp_min_distance_group_placement 30
-  actor_area 1234
-  actor_area_radius 5
-}
-
-create_object LONG_SWORDSMAN {
-  number_of_objects 9320
-  set_gaia_object_only
-  set_gaia_unconvertible
-  actor_area_to_place_in 1234
-  temp_min_distance_group_placement 18
-}
-
-create_object ARCHER {
-  number_of_objects 9320
-  set_gaia_object_only
-  set_gaia_unconvertible
-  actor_area_to_place_in 1234
-  temp_min_distance_group_placement 18
-}
-```
-
-- The relics come first, and each makes an area 1234, 5 tiles on every side.
-- After them stand the guards, one long swordsman and one archer for each relic, bound to that area by `actor_area_to_place_in 1234`.
-- I set the relics 30 tiles apart, where they had 20, so that the camps do not run into each other.
-- `set_gaia_unconvertible` keeps them enemies of everyone. Without it they would join the first player who finds them. I have read it, not played it.
+The home mines and herds come from real maps: SYNC_Decentring, SYNC_Migration and WSVG_Hamburger. The whole is read by a program, not yet played. Make one map of each size you care for, and tell me what stands badly.
 
 ---
 
 ### 231
 
-> **They ask:** A whole script, please: green islands: an island for each player and small ones between them for treasure, a prize of gold and relics on each small island, fish in the sea and some hills.
+> **They ask:** Build this for me, finished and ready to paste: desert islands: an island for each player and a neutral one in the middle, a prize of gold on the middle one, fish in the sea and some hills.
 
-**Vitruvius:** Here it is, complete.
+**Vitruvius:** Dictum, factum. The whole map:
 
-- **The lands:** The players have no `zone` written, so each has his own. The five small lands each have a different `zone`: without it they would all share one and could grow together.
-- **The prize:** On each small island: 8 gold and one relic. All the small islands have the same `land_id`, so each of them gets all of this.
+- **The lands:** The players have no `zone` of theirs written, so each has his own. The middle land has `zone 2`, which no player has.
+- **The prize:** On the island in the middle: 5 gold.
 
-> *[Map of 5,117 characters, whole in the lesson itself.]*
+> *[Map of 5,014 characters, whole in the lesson itself.]*
 
-The home mines and herds come from real maps: 2015 Map Pack, ES@Metropolis_v2 and GigaRandom(Standard). The whole is read by a program, not yet played. Make one map of each size you care for, and tell me what stands badly.
+The home mines and herds come from real maps: LAND_OF_LAKES, SYNC_Islands and SYNC_Seize_the_Hump. The whole is read by a program, not yet played. Make one map of each size you care for, and tell me what stands badly.
 
 ---
 
 ### 232
 
-> **They ask:** Make me a whole map: desert land: stone mines guarded by long swordsmen and archers.
+> **They ask:** A whole script, please: green islands: one island for each team, fish in the sea and gold mines guarded by knights.
 
 **Vitruvius:** Finished, from the first section to the last line.
 
-- **The guards:** two long swordsmen and one archer for each mine, bound to it by the area 6060.
+- **The lands:** `set_zone_by_team` gives allies the same zone, so their lands may touch. Enemies have another zone and stay apart.
+- **The guards:** two knights for each mine, bound to it by the area 6060.
 
-> *[Map of 5,292 characters, whole in the lesson itself.]*
+> *[Map of 3,819 characters, whole in the lesson itself.]*
 
-The home mines and herds come from real maps: BOP_Clearing, GigaRandom(Standard), ZN@KingOfTheHole and ZN@PerfectForest. The whole is read by a program, not yet played. Make one map of each size you care for, and tell me what stands badly.
+The home mines and herds come from real maps: SYNC_JDGrossrox and ZN@WaterWars. The whole is read by a program, not yet played. Make one map of each size you care for, and tell me what stands badly.
 
 ---
 
 ### 233
+
+> **They ask:** I want a complete map with green land: stone mines guarded by jaguars and some hills.
+
+**Vitruvius:** Dictum, factum. The whole map:
+
+- **The guards:** two jaguars for each mine, bound to it by the area 1234.
+
+> *[Map of 4,751 characters, whole in the lesson itself.]*
+
+The home mines and herds come from real maps: SYNC_Golden_Crater, SYNC_Twin_Puddles and ZN@PerfectForest. The whole is read by a program, not yet played. Make one map of each size you care for, and tell me what stands badly.
+
+---
+
+### 234
 
 > **They ask:** I expected guards at every treasure, and it does not work. Find the fault.
 >
@@ -471,26 +435,66 @@ Everything else was sound, and I left it alone.
 
 ---
 
-### 234
+### 235
 
-> **They ask:** The relics on this map are too easy to take. Put one knight beside each. Give me the whole file.
+> **They ask:** Let one spearman and one archer guard the relics of this map. Only the part that changes.
 >
-> > *[Map of 5,565 characters, whole in the lesson itself.]*
+> > *[Map of 7,064 characters, whole in the lesson itself.]*
 
-**Vitruvius:** - The relics come first, and each makes an area 1234, 4 tiles on every side.
-- After them stand the guards, one knight for each relic, bound to that area by `actor_area_to_place_in 1234`.
-- Your relics had `min_distance_group_placement 5`. That holds off every later object too, so the guards could never have come near. I made it `temp_min_distance_group_placement 30`, which holds for the relics alone.
-- `set_gaia_unconvertible` keeps them enemies of everyone. Without it they would join the first player who finds them.
+**Vitruvius:** This block goes out:
 
-The whole map:
+```rms
+create_object RELIC
+{
+  number_of_objects 1
+  number_of_groups 150
+  group_placement_radius 3
+  set_tight_grouping
+  set_gaia_object_only
+  temp_min_distance_group_placement 50
+  avoid_forest_zone 1
+}
+```
 
-> *[Map of 5,771 characters, whole in the lesson itself.]*
+These go in, at the same place:
 
-The rest I left as it was. I have read it, not played it.
+```rms
+create_object RELIC {
+  number_of_objects 1
+  number_of_groups 150
+  group_placement_radius 3
+  set_tight_grouping
+  avoid_forest_zone 1
+  set_gaia_object_only
+  temp_min_distance_group_placement 50
+  actor_area 1234
+  actor_area_radius 4
+}
+
+create_object SPEARMAN {
+  number_of_objects 9320
+  set_gaia_object_only
+  set_gaia_unconvertible
+  actor_area_to_place_in 1234
+  temp_min_distance_group_placement 18
+}
+
+create_object ARCHER {
+  number_of_objects 9320
+  set_gaia_object_only
+  set_gaia_unconvertible
+  actor_area_to_place_in 1234
+  temp_min_distance_group_placement 18
+}
+```
+
+- The relics come first, and each makes an area 1234, 4 tiles on every side.
+- After them stand the guards, one spearman and one archer for each relic, bound to that area by `actor_area_to_place_in 1234`.
+- `set_gaia_unconvertible` keeps them enemies of everyone. Without it they would join the first player who finds them. I have read it, not played it.
 
 ---
 
-### 235
+### 236
 
 > **They ask:** I expected guards at every treasure, and it does not work. Find the fault.
 >
@@ -554,7 +558,7 @@ Everything else was sound, and I left it alone.
 
 ---
 
-### 236
+### 237
 
 > **They ask:** Give me the lands for this: an island for each player and small ones between them for treasure.
 
@@ -613,7 +617,7 @@ Untested in the game. On a small map with many players, lower the gap or the isl
 
 ---
 
-### 237
+### 238
 
 > **They ask:** I expected guards at every treasure, and it does not work. Find the fault.
 >
@@ -661,7 +665,7 @@ Everything else was sound, and I left it alone.
 
 ---
 
-### 238
+### 239
 
 > **They ask:** Each player should start with a lumber camp at the nearest wood, and villagers there. And tell me why it works.
 
@@ -693,7 +697,7 @@ Untested in the game.
 
 ---
 
-### 239
+### 240
 
 > **They ask:** My guarded treasures do not come out right. What is wrong?
 >
@@ -776,7 +780,7 @@ Everything else was sound, and I left it alone.
 
 ---
 
-### 240
+### 241
 
 > **They ask:** I expected guards at every treasure, and it does not work. Find the fault.
 >
@@ -856,21 +860,22 @@ Everything else was sound, and I left it alone.
 
 ---
 
-### 241
+### 242
 
-> **They ask:** Build this for me, finished and ready to paste: green land: stone mines guarded by knights.
+> **They ask:** Build this for me, finished and ready to paste: green islands: an island for each player and a neutral one in the middle, a prize of gold and relics on the middle one, watched by wolves and fish in the sea.
 
-**Vitruvius:** Finished, from the first section to the last line.
+**Vitruvius:** Dictum, factum. The whole map:
 
-- **The guards:** two knights for each mine, bound to it by the area 3050.
+- **The lands:** The players have no `zone` of theirs written, so each has his own. The middle land has `zone 2`, which no player has.
+- **The prize:** On the island in the middle: 5 gold, one relic and three wolves.
 
-> *[Map of 4,285 characters, whole in the lesson itself.]*
+> *[Map of 4,301 characters, whole in the lesson itself.]*
 
-The home mines and herds come from real maps: MRC_Bog v1.2, SYNC_Two_Rivers, SYNC_Yucatan and ZN@WaterWars. The whole is read by a program, not yet played. Make one map of each size you care for, and tell me what stands badly.
+The home mines and herds come from real maps: DROUGHT, LAND_OF_LAKES and POPPYFIELD. The whole is read by a program, not yet played. Make one map of each size you care for, and tell me what stands badly.
 
 ---
 
-### 242
+### 243
 
 > **They ask:** I want every neutral gold mine guarded by two long swordsmen and one archer. Write it.
 
@@ -922,7 +927,7 @@ The order matters: nothing may stand in the file between the treasure and its gu
 
 ---
 
-### 243
+### 244
 
 > **They ask:** Guard each neutral stone mine: one knight and one crossbowman. There should be 6 of them on the map.
 
@@ -966,7 +971,7 @@ The order matters: nothing may stand in the file between the treasure and its gu
 
 ---
 
-### 244
+### 245
 
 > **They ask:** Give me the lands for this: an island for each player and small ones between them for treasure. The ground should be desert.
 
@@ -1034,7 +1039,7 @@ Untested in the game. On a small map with many players, lower the gap or the isl
 
 ---
 
-### 245
+### 246
 
 > **They ask:** I expected guards at every treasure, and it does not work. Find the fault.
 >
@@ -1104,20 +1109,20 @@ Everything else was sound, and I left it alone.
 
 ---
 
-### 246
+### 247
 
-> **They ask:** Relics: `temp_min_distance_group_placement 60`, `actor_area_radius 6`. What spacing do I give the guards so that no relic stays bare and none gets two from one block?
+> **They ask:** Relics: `temp_min_distance_group_placement 30`, `actor_area_radius 3`. What spacing do I give the guards so that no relic stays bare and none gets two from one block?
 
-**Vitruvius:** More than 12, and at most 48.
+**Vitruvius:** More than 6, and at most 24.
 
-- **More than 12:** the area reaches 6 tiles on each side, so it is 12 tiles across. Guards farther apart than that cannot both stand in it. (Measured from corner to corner it is a little more, so do not go close to 12.)
-- **At most 48:** two relics are 60 tiles apart or more, and each guard may stand up to 6 tiles to the wrong side. 60 less 6 less 6 is 48. Above that, a guard at one relic can keep the next relic from getting one.
+- **More than 6:** the area reaches 3 tiles on each side, so it is 6 tiles across. Guards farther apart than that cannot both stand in it. (Measured from corner to corner it is a little more, so do not go close to 6.)
+- **At most 24:** two relics are 30 tiles apart or more, and each guard may stand up to 3 tiles to the wrong side. 30 less 3 less 3 is 24. Above that, a guard at one relic can keep the next relic from getting one.
 
-I would take 31. This is reckoning on the rules of the guide, not a measurement in the game.
+I would take 16. This is reckoning on the rules of the guide, not a measurement in the game.
 
 ---
 
-### 247
+### 248
 
 > **They ask:** I want one island for each team. How do I lay out the lands? And tell me why it works.
 
@@ -1147,7 +1152,7 @@ Untested in the game. On a small map with many players, lower the gap or the isl
 
 ---
 
-### 248
+### 249
 
 > **They ask:** I expected guards at every treasure, and it does not work. Find the fault.
 >
@@ -1211,7 +1216,7 @@ Everything else was sound, and I left it alone.
 
 ---
 
-### 249
+### 250
 
 > **They ask:** Give me the lands for this: an island for each player.
 
@@ -1242,37 +1247,35 @@ Untested in the game. On a small map with many players, lower the gap or the isl
 
 ---
 
-### 250
-
-> **They ask:** I want a complete map with snowy islands: one island for each team, fish in the sea and relics guarded by watch towers and spearmen.
-
-**Vitruvius:** Every section is there.
-
-- **The lands:** `set_zone_by_team` gives allies the same zone, so their lands may touch. Enemies have another zone and stay apart.
-- **The guards:** one watch tower and one spearman for each relic, bound to it by the area 1201.
-
-> *[Map of 4,282 characters, whole in the lesson itself.]*
-
-The home mines and herds come from real maps: ES@Sherwood_Forest_v2, MRC_Bog v1.2 and ZN@Wheel. The whole is read by a program, not yet played. Make one map of each size you care for, and tell me what stands badly.
-
----
-
 ### 251
 
-> **They ask:** A whole script, please: green islands: an island for each player and a neutral one in the middle, a prize of gold on the middle one, watched by wolves, fish in the sea and some hills.
+> **They ask:** I want a complete map with green islands: an island for each player and a neutral one in the middle, a prize of gold and relics on the middle one, fish in the sea and some hills.
 
-**Vitruvius:** Every section is there.
+**Vitruvius:** Here it is, complete.
 
 - **The lands:** The players have no `zone` of theirs written, so each has his own. The middle land has `zone 2`, which no player has.
-- **The prize:** On the island in the middle: 5 gold and three wolves.
+- **The prize:** On the island in the middle: 6 gold and one relic.
 
-> *[Map of 4,296 characters, whole in the lesson itself.]*
+> *[Map of 4,573 characters, whole in the lesson itself.]*
 
-The home mines and herds come from real maps: GigaRandom(Standard), WiC Contest Map Pack v1.0 and WiC_Ancient Lake_v4. The whole is read by a program, not yet played. Make one map of each size you care for, and tell me what stands badly.
+The home mines and herds come from real maps: SYNC_Golden_Hill, WiC_TreasureIslands_v5 and ZN@WaterWars. The whole is read by a program, not yet played. Make one map of each size you care for, and tell me what stands badly.
 
 ---
 
 ### 252
+
+> **They ask:** My relics stand 50 tiles apart, each with an actor area of radius 5. How far apart should I keep the guards, if each relic is to get one?
+
+**Vitruvius:** More than 10, and at most 40.
+
+- **More than 10:** the area reaches 5 tiles on each side, so it is 10 tiles across. Guards farther apart than that cannot both stand in it. (Measured from corner to corner it is a little more, so do not go close to 10.)
+- **At most 40:** two relics are 50 tiles apart or more, and each guard may stand up to 5 tiles to the wrong side. 50 less 5 less 5 is 40. Above that, a guard at one relic can keep the next relic from getting one.
+
+I would take 26. This is reckoning on the rules of the guide, not a measurement in the game.
+
+---
+
+### 253
 
 > **They ask:** I want deer to stand right beside each player's mill. How? And tell me why it works.
 
@@ -1303,7 +1306,7 @@ Untested in the game.
 
 ---
 
-### 253
+### 254
 
 > **They ask:** I want every neutral gold mine guarded by one knight and one crossbowman. Write it.
 
@@ -1347,24 +1350,24 @@ The order matters: nothing may stand in the file between the treasure and its gu
 
 ---
 
-### 254
+### 255
 
-> **They ask:** Make me a whole map: snowy land: stone mines guarded by knights and a lumber camp with villagers at the nearest wood for each player.
+> **They ask:** Build this for me, finished and ready to paste: desert islands: one ring of land shared by all the players, with an island in the middle, a prize of gold and relics on the middle one and fish in the sea.
 
-**Vitruvius:** Here it is, complete.
+**Vitruvius:** Finished, from the first section to the last line.
 
-- **The guards:** two knights for each mine, bound to it by the area 1201.
-- **The camps:** `place_on_forest_zone` and `find_closest` together put the lumber camp at the nearest wood.
+- **The lands:** `zone 1` is the same for all players, so their lands grow together. The middle has `zone 2` and stays apart.
+- **The prize:** On the island in the middle: 6 gold and two relics.
 
-> *[Map of 5,402 characters, whole in the lesson itself.]*
+> *[Map of 3,895 characters, whole in the lesson itself.]*
 
-The home mines and herds come from real maps: 2015 Map Pack, GigaRandom(Standard), SYNC_Oasis and WiC_Map_Pack_v4. The whole is read by a program, not yet played. Make one map of each size you care for, and tell me what stands badly.
+The home mines and herds come from real maps: BOP_Loch_Ness, ES@Graveyards_v2 and SYNC_Arena. The whole is read by a program, not yet played. Make one map of each size you care for, and tell me what stands badly.
 
 ---
 
-### 255
+### 256
 
-> **They ask:** Write the land section for an island for each player and small ones between them for treasure.
+> **They ask:** I want an island for each player. How do I lay out the lands?
 
 **Vitruvius:** Under `<LAND_GENERATION>`:
 
@@ -1372,56 +1375,28 @@ The home mines and herds come from real maps: 2015 Map Pack, GigaRandom(Standard
 base_terrain WATER
 
 create_player_lands {
-  terrain_type GRASS3
-  land_percent 35
-  base_size 9
-  left_border 6
-  right_border 6
-  top_border 6
-  bottom_border 6
-  circle_radius 36 0
+  terrain_type GRASS2
+  land_percent 55
+  base_size 12
+  left_border 5
+  right_border 5
+  top_border 5
+  bottom_border 5
+  circle_radius 38 0
   clumping_factor 15
-  other_zone_avoidance_distance 7
-}
-
-create_land {
-  terrain_type GRASS2
-  land_percent 1
-  base_size 4
-  zone 2
-  land_id 13
-  other_zone_avoidance_distance 7
-}
-
-create_land {
-  terrain_type GRASS2
-  land_percent 1
-  base_size 4
-  zone 3
-  land_id 13
-  other_zone_avoidance_distance 7
-}
-
-create_land {
-  terrain_type GRASS2
-  land_percent 1
-  base_size 4
-  zone 4
-  land_id 13
-  other_zone_avoidance_distance 7
+  other_zone_avoidance_distance 12
 }
 ```
 
-- The players have no `zone` written, so each has his own. The three small lands each have a different `zone`: without it they would all share one and could grow together.
-- `other_zone_avoidance_distance 7` stops the growth 7 tiles before a land of another zone. Every land must have this line, or it does not hold.
-- `circle_radius 36 0` sets all players at the same distance from the middle. That, and the same size for all, is what makes it fair.
-- `land_id 13` is the name by which you place objects on these islands later.
+- No `zone` is written. That is the secret: each player then has a zone of his own, and lands of different zones keep apart.
+- `other_zone_avoidance_distance 12` stops the growth 12 tiles before a land of another zone.
+- `circle_radius 38 0` sets all players at the same distance from the middle. That, and the same size for all, is what makes it fair.
 
 Untested in the game. On a small map with many players, lower the gap or the islands will be thin.
 
 ---
 
-### 256
+### 257
 
 > **They ask:** I want every neutral stone mine guarded by two crossbowmen and one spearman. Write it.
 
@@ -1473,26 +1448,60 @@ The order matters: nothing may stand in the file between the treasure and its gu
 
 ---
 
-### 257
+### 258
 
-> **They ask:** Let one knight guard the relics of this map. Give me the whole file.
+> **They ask:** Let one spearman and one archer guard the relics of this map. Only the part that changes.
 >
-> > *[Map of 5,505 characters, whole in the lesson itself.]*
+> > *[Map of 4,396 characters, whole in the lesson itself.]*
 
-**Vitruvius:** - The relics come first, and each makes an area 1234, 4 tiles on every side.
-- After them stand the guards, one knight for each relic, bound to that area by `actor_area_to_place_in 1234`.
-- I set the relics 30 tiles apart, where they had 20, so that the camps do not run into each other.
-- `set_gaia_unconvertible` keeps them enemies of everyone. Without it they would join the first player who finds them.
+**Vitruvius:** This block goes out:
 
-The whole map:
+```rms
+create_object RELIC
+{
+number_of_objects 5
+min_distance_to_players 20
+min_distance_group_placement 5
+temp_min_distance_group_placement 30
+}
+```
 
-> *[Map of 5,718 characters, whole in the lesson itself.]*
+These go in, at the same place:
 
-The rest I left as it was. I have read it, not played it.
+```rms
+create_object RELIC {
+  number_of_objects 5
+  min_distance_to_players 20
+  set_gaia_object_only
+  temp_min_distance_group_placement 30
+  actor_area 1234
+  actor_area_radius 5
+}
+
+create_object SPEARMAN {
+  number_of_objects 9320
+  set_gaia_object_only
+  set_gaia_unconvertible
+  actor_area_to_place_in 1234
+  temp_min_distance_group_placement 20
+}
+
+create_object ARCHER {
+  number_of_objects 9320
+  set_gaia_object_only
+  set_gaia_unconvertible
+  actor_area_to_place_in 1234
+  temp_min_distance_group_placement 20
+}
+```
+
+- The relics come first, and each makes an area 1234, 5 tiles on every side.
+- After them stand the guards, one spearman and one archer for each relic, bound to that area by `actor_area_to_place_in 1234`.
+- `set_gaia_unconvertible` keeps them enemies of everyone. Without it they would join the first player who finds them. I have read it, not played it.
 
 ---
 
-### 258
+### 259
 
 > **They ask:** Make 6 relics, each with three wolves around it, so that nobody takes one for free.
 
@@ -1538,7 +1547,7 @@ The order matters: nothing may stand in the file between the treasure and its gu
 
 ---
 
-### 259
+### 260
 
 > **They ask:** Find the fault in my land section.
 >
@@ -1585,34 +1594,28 @@ Everything else was sound, and I left it alone.
 
 ---
 
-### 260
-
-> **They ask:** My relics stand 44 tiles apart, each with an actor area of radius 3. How far apart should I keep the guards, if each relic is to get one?
-
-**Vitruvius:** More than 6, and at most 38.
-
-- **More than 6:** the area reaches 3 tiles on each side, so it is 6 tiles across. Guards farther apart than that cannot both stand in it. (Measured from corner to corner it is a little more, so do not go close to 6.)
-- **At most 38:** two relics are 44 tiles apart or more, and each guard may stand up to 3 tiles to the wrong side. 44 less 3 less 3 is 38. Above that, a guard at one relic can keep the next relic from getting one.
-
-I would take 23. This is reckoning on the rules of the guide, not a measurement in the game.
-
----
-
 ### 261
 
-> **They ask:** I want a complete map with snowy land: relics guarded by wolves and some hills.
+> **They ask:** Relics: `temp_min_distance_group_placement 30`, `actor_area_radius 4`. What spacing do I give the guards so that no relic stays bare and none gets two from one block?
 
-**Vitruvius:** Here it is, complete.
+**Vitruvius:** More than 8, and at most 22.
 
-- **The guards:** one wolf for each relic, bound to it by the area 2100.
+- **More than 8:** the area reaches 4 tiles on each side, so it is 8 tiles across. Guards farther apart than that cannot both stand in it. (Measured from corner to corner it is a little more, so do not go close to 8.)
+- **At most 22:** two relics are 30 tiles apart or more, and each guard may stand up to 4 tiles to the wrong side. 30 less 4 less 4 is 22. Above that, a guard at one relic can keep the next relic from getting one.
 
-> *[Map of 4,216 characters, whole in the lesson itself.]*
-
-The home mines and herds come from real maps: CM_Atoll, GigaRandom(Standard), SYNC_Twin_Puddles and WiC_Ancient Lake_v4. The whole is read by a program, not yet played. Make one map of each size you care for, and tell me what stands badly.
+I would take 16. This is reckoning on the rules of the guide, not a measurement in the game.
 
 ---
 
 ### 262
+
+> **They ask:** `place_on_specific_land_id 13` with `set_place_for_every_player` in one block: is that allowed?
+
+**Vitruvius:** No, they exclude each other. The first places the object on the lands with the number 13, the second on the land of each player. Write two blocks if you want both.
+
+---
+
+### 263
 
 > **They ask:** Look over this block before I use it.
 >
@@ -1678,7 +1681,7 @@ Everything else was sound, and I left it alone.
 
 ---
 
-### 263
+### 264
 
 > **They ask:** How do I put two wolves beside each relic?
 
@@ -1717,60 +1720,56 @@ The order matters: nothing may stand in the file between the treasure and its gu
 
 ---
 
-### 264
-
-> **They ask:** Relics: `temp_min_distance_group_placement 40`, `actor_area_radius 7`. What spacing do I give the guards so that no relic stays bare and none gets two from one block?
-
-**Vitruvius:** More than 14, and at most 26.
-
-- **More than 14:** the area reaches 7 tiles on each side, so it is 14 tiles across. Guards farther apart than that cannot both stand in it. (Measured from corner to corner it is a little more, so do not go close to 14.)
-- **At most 26:** two relics are 40 tiles apart or more, and each guard may stand up to 7 tiles to the wrong side. 40 less 7 less 7 is 26. Above that, a guard at one relic can keep the next relic from getting one.
-
-I would take 21. This is reckoning on the rules of the guide, not a measurement in the game.
-
----
-
 ### 265
 
-> **They ask:** Relics: `temp_min_distance_group_placement 46`, `actor_area_radius 6`. What spacing do I give the guards so that no relic stays bare and none gets two from one block?
+> **They ask:** Relics: `temp_min_distance_group_placement 50`, `actor_area_radius 7`. What spacing do I give the guards so that no relic stays bare and none gets two from one block?
 
-**Vitruvius:** More than 12, and at most 34.
+**Vitruvius:** More than 14, and at most 36.
 
-- **More than 12:** the area reaches 6 tiles on each side, so it is 12 tiles across. Guards farther apart than that cannot both stand in it. (Measured from corner to corner it is a little more, so do not go close to 12.)
-- **At most 34:** two relics are 46 tiles apart or more, and each guard may stand up to 6 tiles to the wrong side. 46 less 6 less 6 is 34. Above that, a guard at one relic can keep the next relic from getting one.
+- **More than 14:** the area reaches 7 tiles on each side, so it is 14 tiles across. Guards farther apart than that cannot both stand in it. (Measured from corner to corner it is a little more, so do not go close to 14.)
+- **At most 36:** two relics are 50 tiles apart or more, and each guard may stand up to 7 tiles to the wrong side. 50 less 7 less 7 is 36. Above that, a guard at one relic can keep the next relic from getting one.
 
-I would take 24. This is reckoning on the rules of the guide, not a measurement in the game.
+I would take 26. This is reckoning on the rules of the guide, not a measurement in the game.
 
 ---
 
 ### 266
 
-> **They ask:** Build this for me, finished and ready to paste: dry islands: an island for each player, fish in the sea and some hills.
+> **They ask:** Build this for me, finished and ready to paste: green islands: an island for each player, fish in the sea and gold mines guarded by knights and crossbowmen.
 
-**Vitruvius:** Every section is there.
+**Vitruvius:** Finished, from the first section to the last line.
 
 - **The lands:** No `zone` is written. That is the secret: each player then has a zone of his own, and lands of different zones keep apart.
+- **The guards:** one knight and one crossbowman for each mine, bound to it by the area 3050.
 
-> *[Map of 4,694 characters, whole in the lesson itself.]*
+> *[Map of 4,661 characters, whole in the lesson itself.]*
 
-The home mines and herds come from real maps: EGC_Steppe, SYNC_Two_Rivers and WiC_Map_Pack_v4. The whole is read by a program, not yet played. Make one map of each size you care for, and tell me what stands badly.
+The home mines and herds come from real maps: NC_XMAS_TREE, SYNC_Golden_Hill and SYNC_Team_Acropolis. The whole is read by a program, not yet played. Make one map of each size you care for, and tell me what stands badly.
 
 ---
 
 ### 267
 
-> **They ask:** My relics stand 32 tiles apart, each with an actor area of radius 6. How far apart should I keep the guards, if each relic is to get one?
+> **They ask:** Why do my `create_actor_area` numbers fit one map size and not the others?
 
-**Vitruvius:** More than 12, and at most 20.
-
-- **More than 12:** the area reaches 6 tiles on each side, so it is 12 tiles across. Guards farther apart than that cannot both stand in it. (Measured from corner to corner it is a little more, so do not go close to 12.)
-- **At most 20:** two relics are 32 tiles apart or more, and each guard may stand up to 6 tiles to the wrong side. 32 less 6 less 6 is 20. Above that, a guard at one relic can keep the next relic from getting one.
-
-I would take 17. This is reckoning on the rules of the guide, not a measurement in the game.
+**Vitruvius:** Because they are tiles, not percent. The middle is `60 60` on a Tiny map of 120 tiles, but `100 100` on a Large one of 200. Write one line for each size, inside `if TINY_MAP`, `elseif SMALL_MAP` and so on.
 
 ---
 
 ### 268
+
+> **They ask:** Relics: `temp_min_distance_group_placement 60`, `actor_area_radius 8`. What spacing do I give the guards so that no relic stays bare and none gets two from one block?
+
+**Vitruvius:** More than 16, and at most 44.
+
+- **More than 16:** the area reaches 8 tiles on each side, so it is 16 tiles across. Guards farther apart than that cannot both stand in it. (Measured from corner to corner it is a little more, so do not go close to 16.)
+- **At most 44:** two relics are 60 tiles apart or more, and each guard may stand up to 8 tiles to the wrong side. 60 less 8 less 8 is 44. Above that, a guard at one relic can keep the next relic from getting one.
+
+I would take 31. This is reckoning on the rules of the guide, not a measurement in the game.
+
+---
+
+### 269
 
 > **They ask:** I want one ring of land shared by all the players, with an island in the middle. How do I lay out the lands? The gap between them: 10 tiles.
 
@@ -1813,22 +1812,22 @@ Untested in the game. On a small map with many players, lower the gap or the isl
 
 ---
 
-### 269
+### 270
 
-> **They ask:** Make me a whole map: green land: relics guarded by long swordsmen and archers and a mill with deer for each player.
+> **They ask:** I want a complete map with green islands: an island for each player, fish in the sea and relics guarded by wolves.
 
 **Vitruvius:** Every section is there.
 
-- **The guards:** two long swordsmen and one archer for each relic, bound to it by the area 1234.
-- **The camps:** Each player gets a mill 14 to 18 tiles from home, with the area 8 around it.
+- **The lands:** No `zone` is written. That is the secret: each player then has a zone of his own, and lands of different zones keep apart.
+- **The guards:** one wolf for each relic, bound to it by the area 1201.
 
-> *[Map of 4,676 characters, whole in the lesson itself.]*
+> *[Map of 4,356 characters, whole in the lesson itself.]*
 
-The home mines and herds come from real maps: GigaRandom(Standard) and ZN@KingOfTheHole. The whole is read by a program, not yet played. Make one map of each size you care for, and tell me what stands badly.
+The home mines and herds come from real maps: EGC_Desert, SYNC_JDGrossrox and ZN@Wheel. The whole is read by a program, not yet played. Make one map of each size you care for, and tell me what stands badly.
 
 ---
 
-### 270
+### 271
 
 > **They ask:** I expected guards at every treasure, and it does not work. Find the fault.
 >
@@ -1896,7 +1895,7 @@ Everything else was sound, and I left it alone.
 
 ---
 
-### 271
+### 272
 
 > **They ask:** How do I make a fair water map with an island for each player and a neutral one in the middle? And tell me why it works.
 
@@ -1938,7 +1937,7 @@ Untested in the game. On a small map with many players, lower the gap or the isl
 
 ---
 
-### 272
+### 273
 
 > **They ask:** Check these lands, please.
 >
@@ -2005,7 +2004,7 @@ Everything else was sound, and I left it alone.
 
 ---
 
-### 273
+### 274
 
 > **They ask:** In what order do I write a guarded treasure?
 
@@ -2013,36 +2012,62 @@ Everything else was sound, and I left it alone.
 
 ---
 
-### 274
+### 275
 
-> **They ask:** The relics on this map are too easy to take. Put one spearman and one archer beside each. Give me the whole file.
+> **They ask:** The relics on this map are too easy to take. Put one watch tower beside each. Only the part that changes.
 >
-> > *[Map of 5,007 characters, whole in the lesson itself.]*
+> > *[Map of 11,384 characters, whole in the lesson itself.]*
 
-**Vitruvius:** - The relics come first, and each makes an area 1234, 5 tiles on every side.
-- After them stand the guards, one spearman and one archer for each relic, bound to that area by `actor_area_to_place_in 1234`.
-- I set the relics 30 tiles apart, where they had 25, so that the camps do not run into each other.
-- `set_gaia_unconvertible` keeps them enemies of everyone. Without it they would join the first player who finds them.
+**Vitruvius:** This block goes out:
 
-The whole map:
+```rms
+create_object RELIC
+{
+  number_of_objects        5
+  min_distance_to_players      25
+  temp_min_distance_group_placement 20
+}
+```
 
-> *[Map of 5,385 characters, whole in the lesson itself.]*
+These go in, at the same place:
 
-The rest I left as it was. I have read it, not played it.
+```rms
+create_object RELIC {
+  number_of_objects 5
+  min_distance_to_players 25
+  set_gaia_object_only
+  temp_min_distance_group_placement 30
+  actor_area 1234
+  actor_area_radius 4
+}
+
+create_object WATCH_TOWER {
+  number_of_objects 9320
+  set_gaia_object_only
+  set_gaia_unconvertible
+  actor_area_to_place_in 1234
+  temp_min_distance_group_placement 20
+}
+```
+
+- The relics come first, and each makes an area 1234, 4 tiles on every side.
+- After them stand the guards, one watch tower for each relic, bound to that area by `actor_area_to_place_in 1234`.
+- I set the relics 30 tiles apart, where they had 20, so that the camps do not run into each other.
+- `set_gaia_unconvertible` keeps them enemies of everyone. Without it they would join the first player who finds them. I have read it, not played it.
 
 ---
 
-### 275
+### 276
 
-> **They ask:** A whole script, please: snowy land: stone mines guarded by wolves and some hills.
+> **They ask:** I want a complete map with desert islands: one island for each team and fish in the sea.
 
 **Vitruvius:** Finished, from the first section to the last line.
 
-- **The guards:** two wolves for each mine, bound to it by the area 5150.
+- **The lands:** `set_zone_by_team` gives allies the same zone, so their lands may touch. Enemies have another zone and stay apart.
 
-> *[Map of 4,269 characters, whole in the lesson itself.]*
+> *[Map of 3,988 characters, whole in the lesson itself.]*
 
-The home mines and herds come from real maps: SLU_Map_Pack_v2, SYNC_Oasis, WiC Contest Map Pack v1.0 and ZN@WaterWars. The whole is read by a program, not yet played. Make one map of each size you care for, and tell me what stands badly.
+The home mines and herds come from real maps: SYNC_Arabia and TWINPUDDLES. The whole is read by a program, not yet played. Make one map of each size you care for, and tell me what stands badly.
 
 ---
 
