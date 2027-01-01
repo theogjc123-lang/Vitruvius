@@ -1,0 +1,185 @@
+line,form,kind,map,piece_from
+1,piece,roads,rms/aoc-rms-master/data/SYNC2017/SYNC_Black_Forest.rms,rms/aoc-rms-master/data/SYNC2017/SYNC_Black_Forest.rms
+2,piece,fish,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC_Map_Pack_v4.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC_Map_Pack_v4.rms
+3,piece,trees,rms/aoc-rms-master/data/SYNC2017/SYNC_Valley.rms,rms/aoc-rms-master/data/SYNC2017/SYNC_Valley.rms
+4,fitted,herd,rms/aoc-rms-master/data/SYNC2017/SYNC_Hideout.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+5,fitted,herd,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Hill.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+6,fitted,trees,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Hill.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Atoll.rms
+7,piece,hills,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+8,piece,trees,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC Contest Map Pack v1.0.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC Contest Map Pack v1.0.rms
+9,piece,hunt,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Atoll.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Atoll.rms
+10,piece,herd,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+11,piece,trees,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Anniversary Pack v2.1 Single Maps/AP_Agricultural(MR).rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Anniversary Pack v2.1 Single Maps/AP_Agricultural(MR).rms
+12,piece,regicide,rms/Zetnus/ZN@BF_Rivers.rms,rms/Zetnus/ZN@BF_Rivers.rms
+13,whole,center,rms/aoc-rms-master/data/SYNC2017/SYNC_JDGrossrox.rms,rms/misc/Paradise Island.rms
+14,whole,home_mines,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Hill.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC_Map_Pack_v4.rms
+15,piece,roads,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+16,piece,home_mines,rms/aoc-rms-master/data/SYNC2017/SYNC_Yucatan.rms,rms/aoc-rms-master/data/SYNC2017/SYNC_Yucatan.rms
+17,fitted,cliffs,rms/aoc-rms-master/data/SYNC2017/SYNC_Two_Rivers.rms,rms/aoc-rms-master/data/SYNC2017/SYNC_Mongolia.rms
+18,piece,cliffs,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Dry_Arabia.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Dry_Arabia.rms
+19,fitted,start,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Houseboat.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Houseboat_v2.rms
+20,whole,home_mines,rms/aoc-rms-master/data/SYNC2017/SYNC_Hideout.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC_Map_Pack_v4.rms
+21,piece,relics,rms/aoc-rms-master/data/EGC/EGC_Chaos.rms,rms/aoc-rms-master/data/EGC/EGC_Chaos.rms
+22,piece,relics,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Wet Web.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Wet Web.rms
+23,whole,fish,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Houseboat.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+24,fitted,hills,rms/aoc-rms-master/data/SYNC2017/SYNC_Two_Rivers.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+25,piece,roads,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Anniversary Pack v2.1 Single Maps/AP_Agricultural(MR).rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Anniversary Pack v2.1 Single Maps/AP_Agricultural(MR).rms
+26,whole,fords,rms/aoc-rms-master/data/SYNC2017/SYNC_Twin_Puddles.rms,rms/aoc-rms-master/data/BOP/BOP_Clearing.rms
+27,piece,far_mines,rms/aoc-rms-master/data/SYNC2017/SYNC_Hideout.rms,rms/aoc-rms-master/data/SYNC2017/SYNC_Hideout.rms
+28,fitted,fish,rms/aoc-rms-master/data/SYNC2017/SYNC_Two_Rivers.rms,rms/misc/real_world_byzantium.rms
+29,piece,hunt,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Caribbean_v4.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Caribbean_v4.rms
+30,piece,hunt,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Atoll.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Atoll.rms
+31,piece,far_mines,rms/Zetnus/ZN@KingOfTheHole.rms,rms/Zetnus/ZN@KingOfTheHole.rms
+32,piece,herd,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Atoll.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Atoll.rms
+33,piece,cliffs,rms/misc/Cliffbound.rms,rms/misc/Cliffbound.rms
+34,piece,relics,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Hunger Games.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Hunger Games.rms
+35,piece,center,rms/Zetnus/ZN@HiddenLake.rms,rms/Zetnus/ZN@HiddenLake.rms
+36,fitted,hunt,rms/aoc-rms-master/data/SYNC2017/SYNC_Hideout.rms,rms/aoc-rms-master/data/ES/ES@Moats_v2.rms
+37,piece,trees,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC Contest Map Pack v1.0.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC Contest Map Pack v1.0.rms
+38,piece,hills,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+39,piece,start,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC Contest Map Pack v1.0.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC Contest Map Pack v1.0.rms
+40,piece,relics,rms/misc/AfricanClearing.rms,rms/misc/AfricanClearing.rms
+41,piece,fish,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+42,piece,home_mines,rms/aoc-rms-master/data/SYNC2017/SYNC_Arena.rms,rms/aoc-rms-master/data/SYNC2017/SYNC_Arena.rms
+43,piece,home_mines,rms/aoc-rms-master/data/ES/ES@Graveyards_v2.rms,rms/aoc-rms-master/data/ES/ES@Graveyards_v2.rms
+44,piece,hunt,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Atoll.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Atoll.rms
+45,piece,fish,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Atoll.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Atoll.rms
+46,whole,roads,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Houseboat.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+47,piece,center,rms/misc/AmazonTunnel.rms,rms/misc/AmazonTunnel.rms
+48,fitted,relics,rms/aoc-rms-master/data/SYNC2017/SYNC_Two_Rivers.rms,rms/misc/Atacama.rms
+49,piece,regicide,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+50,piece,start,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Ripples.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Ripples.rms
+51,piece,regicide,rms/Zetnus/ZN@BF_RandomRiver.rms,rms/Zetnus/ZN@BF_RandomRiver.rms
+52,piece,start,rms/aoc-rms-master/data/ES/ES@Shipwreck_v2.rms,rms/aoc-rms-master/data/ES/ES@Shipwreck_v2.rms
+53,fitted,relics,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Crater.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Wet Web.rms
+54,fitted,home_mines,rms/aoc-rms-master/data/SYNC2017/SYNC_Windmill.rms,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Hill.rms
+55,piece,hunt,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Twinpuddles_v3_GO.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Twinpuddles_v3_GO.rms
+56,piece,home_mines,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC_Map_Pack_v4.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC_Map_Pack_v4.rms
+57,whole,relics,rms/aoc-rms-master/data/SYNC2017/SYNC_Windmill.rms,rms/aoc-rms-master/data/SYNC2017/SYNC_Shallow_Web.rms
+58,fitted,fish,rms/aoc-rms-master/data/SYNC2017/SYNC_JDGrossrox.rms,rms/aoc-rms-master/data/MRC/MRC_Island Cities v1.1.rms
+59,piece,start,rms/aoc-rms-master/data/SYNC2017/SYNC_Chaos_Pit.rms,rms/aoc-rms-master/data/SYNC2017/SYNC_Chaos_Pit.rms
+60,piece,start,rms/aoc-rms-master/data/ES/ES@ParadiseIsland_v2.rms,rms/aoc-rms-master/data/ES/ES@ParadiseIsland_v2.rms
+61,piece,trees,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+62,whole,wolves,rms/aoc-rms-master/data/SYNC2017/SYNC_Seize_the_Hump.rms,rms/Zetnus/ZN@CircleArena.rms
+63,piece,fish,rms/misc/real_world_nippon.rms,rms/misc/real_world_nippon.rms
+64,whole,relics,rms/aoc-rms-master/data/SYNC2017/SYNC_Mongolia.rms,rms/misc/Atacama.rms
+65,piece,regicide,rms/Zetnus/ZN@AnyWallArena.rms,rms/Zetnus/ZN@AnyWallArena.rms
+66,piece,center,rms/misc/AmazonTunnel.rms,rms/misc/AmazonTunnel.rms
+67,piece,far_mines,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+68,fitted,home_mines,rms/aoc-rms-master/data/SYNC2017/SYNC_Seize_the_Hump.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC Contest Map Pack v1.0.rms
+69,piece,hunt,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Atoll.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Atoll.rms
+70,whole,fish,rms/aoc-rms-master/data/SYNC2017/SYNC_Migration.rms,rms/aoc-rms-master/data/SYNC2017/SYNC_Two_Rivers.rms
+71,piece,hills,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+72,piece,far_mines,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Atoll.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Atoll.rms
+73,fitted,home_mines,rms/aoc-rms-master/data/SYNC2017/SYNC_Ghost_Lake.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC Contest Map Pack v1.0.rms
+74,fitted,wolves,rms/aoc-rms-master/data/SYNC2017/SYNC_Hideout.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/2015 Map Pack.rms
+75,piece,roads,rms/misc/Sandbank.rms,rms/misc/Sandbank.rms
+76,whole,relics,rms/aoc-rms-master/data/SYNC2017/SYNC_Hideout.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Golden_Hill.rms
+77,piece,home_mines,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC Contest Map Pack v1.0.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC Contest Map Pack v1.0.rms
+78,piece,herd,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC_Map_Pack_v4.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC_Map_Pack_v4.rms
+79,piece,start,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+80,fitted,trees,rms/aoc-rms-master/data/SYNC2017/SYNC_Ghost_Lake.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Atoll.rms
+81,fitted,trees,rms/aoc-rms-master/data/SYNC2017/SYNC_Seize_the_Hump.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC Contest Map Pack v1.0.rms
+82,piece,center,rms/misc/Sardis.rms,rms/misc/Sardis.rms
+83,fitted,start,rms/aoc-rms-master/data/SYNC2017/SYNC_Mongolia.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Migration.rms
+84,fitted,cliffs,rms/aoc-rms-master/data/SYNC2017/SYNC_Migration.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Migration.rms
+85,fitted,hunt,rms/aoc-rms-master/data/SYNC2017/SYNC_Ghost_Lake.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC Contest Map Pack v1.0.rms
+86,piece,herd,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+87,whole,cliffs,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Houseboat.rms,rms/misc/Shrubland.rms
+88,piece,fish,rms/misc/real_world_byzantium.rms,rms/misc/real_world_byzantium.rms
+89,piece,hills,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+90,fitted,hunt,rms/aoc-rms-master/data/SYNC2017/SYNC_Migration.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Atoll.rms
+91,whole,relics,rms/aoc-rms-master/data/SYNC2017/SYNC_Migration.rms,rms/misc/AfricanClearing.rms
+92,piece,cliffs,rms/misc/Crater_Lake.rms,rms/misc/Crater_Lake.rms
+93,piece,roads,rms/Zetnus/ZN@BR_ForestNothing.rms,rms/Zetnus/ZN@BR_ForestNothing.rms
+94,fitted,fords,rms/aoc-rms-master/data/SYNC2017/SYNC_Migration.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Water Map Pack.rms
+95,fitted,herd,rms/aoc-rms-master/data/SYNC2017/SYNC_JDGrossrox.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+96,fitted,roads,rms/aoc-rms-master/data/SYNC2017/SYNC_Migration.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+97,piece,wolves,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SLU_Map_Pack_v2.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SLU_Map_Pack_v2.rms
+98,piece,wolves,rms/aoc-rms-master/data/MRC/MRC_Flooded Cross v1.0.rms,rms/aoc-rms-master/data/MRC/MRC_Flooded Cross v1.0.rms
+99,piece,fords,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+100,piece,cliffs,rms/aoc-rms-master/data/Mongolia.rms,rms/aoc-rms-master/data/Mongolia.rms
+101,fitted,roads,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Crater.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Atoll.rms
+102,fitted,wolves,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Hill.rms,rms/aoc-rms-master/data/SYNC2017/SYNC_Black_Forest.rms
+103,fitted,start,rms/aoc-rms-master/data/SYNC2017/SYNC_Migration.rms,rms/aoc-rms-master/data/SYNC2017/SYNC_Black_Forest.rms
+104,piece,regicide,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC_Map_Pack_v4.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC_Map_Pack_v4.rms
+105,fitted,cliffs,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Hill.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_El_Dorado_v4.rms
+106,piece,far_mines,rms/aoc-rms-master/data/SYNC2017/SYNC_Twin_Puddles.rms,rms/aoc-rms-master/data/SYNC2017/SYNC_Twin_Puddles.rms
+107,whole,start,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Hill.rms,rms/aoc-rms-master/data/SYNC2017/SYNC_Black_Forest.rms
+108,fitted,home_mines,rms/aoc-rms-master/data/SYNC2017/SYNC_Mongolia.rms,rms/aoc-rms-master/data/ES/ES@Metropolis_v2.rms
+109,fitted,center,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Crater.rms,rms/misc/Michi.rms
+110,whole,trees,rms/aoc-rms-master/data/SYNC2017/SYNC_Hideout.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Islands_v3(MR).rms
+111,piece,roads,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+112,fitted,hills,rms/aoc-rms-master/data/SYNC2017/SYNC_Windmill.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+113,piece,roads,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Atoll.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Atoll.rms
+114,whole,fish,rms/aoc-rms-master/data/SYNC2017/SYNC_Windmill.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+115,whole,fish,rms/aoc-rms-master/data/SYNC2017/SYNC_Twin_Puddles.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Atoll.rms
+116,piece,fish,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+117,whole,wolves,rms/aoc-rms-master/data/SYNC2017/SYNC_Windmill.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC Contest Map Pack v1.0.rms
+118,piece,center,rms/misc/BR_FallofAxum.rms,rms/misc/BR_FallofAxum.rms
+119,whole,hills,rms/aoc-rms-master/data/SYNC2017/SYNC_JDGrossrox.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+120,fitted,center,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Houseboat.rms,rms/misc/Paradise Island.rms
+121,fitted,center,rms/aoc-rms-master/data/SYNC2017/SYNC_Seize_the_Hump.rms,rms/misc/Metropolis.rms
+122,piece,fords,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+123,fitted,wolves,rms/aoc-rms-master/data/SYNC2017/SYNC_Two_Rivers.rms,rms/aoc-rms-master/data/MRC/MRC_Flooded Cross v1.0.rms
+124,fitted,start,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Crater.rms,rms/409972_New Forest Maze 全新迷宫小树林/resources/_common/random-map-scripts/New Forest Maze 256x.rms
+125,fitted,center,rms/aoc-rms-master/data/SYNC2017/SYNC_Mongolia.rms,rms/misc/AmazonTunnel.rms
+126,piece,relics,rms/misc/Atacama.rms,rms/misc/Atacama.rms
+127,piece,fords,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Atoll.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Atoll.rms
+128,piece,fords,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Anniversary Pack v2.1 Single Maps/AP_Agricultural(MR).rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Anniversary Pack v2.1 Single Maps/AP_Agricultural(MR).rms
+129,fitted,trees,rms/aoc-rms-master/data/SYNC2017/SYNC_Twin_Puddles.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Atoll.rms
+130,whole,herd,rms/aoc-rms-master/data/SYNC2017/SYNC_Mongolia.rms,rms/aoc-rms-master/data/BOP/BOP_Steppe.rms
+131,piece,wolves,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY Nations Cup v4 SIngle Maps/SY_Accessible_Oasis.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY Nations Cup v4 SIngle Maps/SY_Accessible_Oasis.rms
+132,whole,hunt,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Houseboat.rms,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Hill.rms
+133,fitted,hunt,rms/aoc-rms-master/data/SYNC2017/SYNC_Two_Rivers.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Atoll.rms
+134,piece,regicide,rms/Zetnus/ZN@SnowArabia.rms,rms/Zetnus/ZN@SnowArabia.rms
+135,whole,wolves,rms/aoc-rms-master/data/SYNC2017/SYNC_JDGrossrox.rms,rms/aoc-rms-master/data/SYNC2017/SYNC_Ghost_Lake.rms
+136,fitted,fish,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Hill.rms,rms/aoc-rms-master/data/SYNC2017/SYNC_Oasis.rms
+137,fitted,wolves,rms/aoc-rms-master/data/SYNC2017/SYNC_Twin_Puddles.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC Contest Map Pack v1.0.rms
+138,whole,roads,rms/aoc-rms-master/data/SYNC2017/SYNC_Mongolia.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Anniversary Pack v2.1 Single Maps/AP_Agricultural(MR).rms
+139,piece,trees,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+140,whole,relics,rms/aoc-rms-master/data/SYNC2017/SYNC_Ghost_Lake.rms,rms/aoc-rms-master/data/EGC/EGC_Chaos.rms
+141,fitted,center,rms/aoc-rms-master/data/SYNC2017/SYNC_Windmill.rms,rms/Zetnus/ZN@RingNomad.rms
+142,whole,home_mines,rms/aoc-rms-master/data/SYNC2017/SYNC_Twin_Puddles.rms,rms/Zetnus/ZN@PerfectForest.rms
+143,whole,hunt,rms/aoc-rms-master/data/SYNC2017/SYNC_Twin_Puddles.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC Contest Map Pack v1.0.rms
+144,piece,relics,rms/aoc-rms-master/data/SYNC2017/SYNC_Shallow_Web.rms,rms/aoc-rms-master/data/SYNC2017/SYNC_Shallow_Web.rms
+145,piece,trees,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Atoll.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Atoll.rms
+146,piece,center,rms/Zetnus/ZN@Wheel.rms,rms/Zetnus/ZN@Wheel.rms
+147,whole,trees,rms/aoc-rms-master/data/SYNC2017/SYNC_Mongolia.rms,rms/aoc-rms-master/data/ES/ES@Prairie_v2.rms
+148,piece,start,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Houseboat_v2.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Houseboat_v2.rms
+149,piece,fish,rms/aoc-rms-master/data/MRC/MRC_Ring Nomad v2.1.rms,rms/aoc-rms-master/data/MRC/MRC_Ring Nomad v2.1.rms
+150,piece,fords,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+151,piece,trees,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Yucatan_v2(MR).rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Yucatan_v2(MR).rms
+152,fitted,center,rms/aoc-rms-master/data/SYNC2017/SYNC_Ghost_Lake.rms,rms/Zetnus/ZN@Starfish.rms
+153,piece,wolves,rms/aoc-rms-master/data/SYNC2017/SYNC_Mongolia.rms,rms/aoc-rms-master/data/SYNC2017/SYNC_Mongolia.rms
+154,fitted,fords,rms/aoc-rms-master/data/SYNC2017/SYNC_JDGrossrox.rms,rms/aoc-rms-master/data/BOP/BOP_Clearing.rms
+155,fitted,start,rms/aoc-rms-master/data/SYNC2017/SYNC_Windmill.rms,rms/aoc-rms-master/data/SYNC2017/SYNC_Migration.rms
+156,piece,cliffs,rms/misc/Coastal.rms,rms/misc/Coastal.rms
+157,piece,center,rms/Zetnus/ZN@Starfish.rms,rms/Zetnus/ZN@Starfish.rms
+158,whole,wolves,rms/aoc-rms-master/data/SYNC2017/SYNC_Ghost_Lake.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC Contest Map Pack v1.0.rms
+159,piece,regicide,rms/Zetnus/ZN@CircleArena.rms,rms/Zetnus/ZN@CircleArena.rms
+160,piece,home_mines,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Hill.rms,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Hill.rms
+161,whole,hunt,rms/aoc-rms-master/data/SYNC2017/SYNC_Seize_the_Hump.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC Contest Map Pack v1.0.rms
+162,piece,roads,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+163,whole,fords,rms/aoc-rms-master/data/SYNC2017/SYNC_Two_Rivers.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+164,fitted,fords,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Houseboat.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+165,whole,trees,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Crater.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+166,piece,cliffs,rms/Zetnus/ZN@Deadwood.rms,rms/Zetnus/ZN@Deadwood.rms
+167,whole,cliffs,rms/aoc-rms-master/data/SYNC2017/SYNC_Twin_Puddles.rms,rms/Zetnus/ZN@Kraken.rms
+168,fitted,cliffs,rms/aoc-rms-master/data/SYNC2017/SYNC_Seize_the_Hump.rms,rms/aoc-rms-master/data/EGC/EGC_Dry_Arabia.rms
+169,fitted,herd,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Crater.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+170,fitted,roads,rms/aoc-rms-master/data/SYNC2017/SYNC_JDGrossrox.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Anniversary Pack v2.1 Single Maps/AP_Agricultural(MR).rms
+171,piece,wolves,rms/aoc-rms-master/data/SYNC2017/SYNC_Fortress.rms,rms/aoc-rms-master/data/SYNC2017/SYNC_Fortress.rms
+172,fitted,herd,rms/aoc-rms-master/data/SYNC2017/SYNC_Seize_the_Hump.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Atoll.rms
+173,piece,home_mines,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC_Map_Pack_v4.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC_Map_Pack_v4.rms
+174,fitted,cliffs,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Crater.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Gold Rush.rms
+175,piece,fish,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Hunger Games.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Hunger Games.rms
+176,fitted,start,rms/aoc-rms-master/data/SYNC2017/SYNC_Ghost_Lake.rms,rms/aoc-rms-master/data/ES/ES@ParadiseIsland_v2.rms
+177,piece,fords,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/GigaRandom(Standard)/GigaRandom(Standard).rms
+178,piece,hills,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC Contest Map Pack v1.0.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC Contest Map Pack v1.0.rms
+179,fitted,roads,rms/aoc-rms-master/data/SYNC2017/SYNC_Hideout.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC Contest Map Pack v1.0.rms
+180,piece,wolves,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY Nations Cup v4 SIngle Maps/SY_Accessible_Oasis.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY Nations Cup v4 SIngle Maps/SY_Accessible_Oasis.rms
+181,piece,regicide,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC Contest Map Pack v1.0.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC Contest Map Pack v1.0.rms
+182,piece,herd,rms/Zetnus/ZN@AnyWallArena.rms,rms/Zetnus/ZN@AnyWallArena.rms
+183,piece,herd,rms/aoc-rms-master/data/ES/ES@Capricious_v2.rms,rms/aoc-rms-master/data/ES/ES@Capricious_v2.rms
+184,piece,hunt,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC Contest Map Pack v1.0.rms,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC Contest Map Pack v1.0.rms
