@@ -1,6 +1,6 @@
 # The lessons of Vitruvius, for reading
 
-All 11,283 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
+All 11,935 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
 
 ## Facts: units, technologies, terrain, commands
 
@@ -178,6 +178,47 @@ All 11,283 lessons, as pages that fit a phone. Where a map or script is long, it
 - [Lessons 654 to 671](grow_v1_32.md)
 - [Lessons 672 to 690](grow_v1_33.md)
 - [Lessons 691 to 697](grow_v1_34.md)
+
+## For the next class: small wishes about a real map, number by number
+
+645 lessons.
+
+- [Lessons 1 to 21](tune_v1_01.md)
+- [Lessons 22 to 41](tune_v1_02.md)
+- [Lessons 42 to 64](tune_v1_03.md)
+- [Lessons 65 to 88](tune_v1_04.md)
+- [Lessons 89 to 110](tune_v1_05.md)
+- [Lessons 111 to 129](tune_v1_06.md)
+- [Lessons 130 to 148](tune_v1_07.md)
+- [Lessons 149 to 167](tune_v1_08.md)
+- [Lessons 168 to 193](tune_v1_09.md)
+- [Lessons 194 to 217](tune_v1_10.md)
+- [Lessons 218 to 237](tune_v1_11.md)
+- [Lessons 238 to 258](tune_v1_12.md)
+- [Lessons 259 to 280](tune_v1_13.md)
+- [Lessons 281 to 300](tune_v1_14.md)
+- [Lessons 301 to 325](tune_v1_15.md)
+- [Lessons 326 to 347](tune_v1_16.md)
+- [Lessons 348 to 367](tune_v1_17.md)
+- [Lessons 368 to 391](tune_v1_18.md)
+- [Lessons 392 to 418](tune_v1_19.md)
+- [Lessons 419 to 440](tune_v1_20.md)
+- [Lessons 441 to 459](tune_v1_21.md)
+- [Lessons 460 to 479](tune_v1_22.md)
+- [Lessons 480 to 503](tune_v1_23.md)
+- [Lessons 504 to 528](tune_v1_24.md)
+- [Lessons 529 to 549](tune_v1_25.md)
+- [Lessons 550 to 571](tune_v1_26.md)
+- [Lessons 572 to 597](tune_v1_27.md)
+- [Lessons 598 to 618](tune_v1_28.md)
+- [Lessons 619 to 639](tune_v1_29.md)
+- [Lessons 640 to 645](tune_v1_30.md)
+
+## For the next class: more chapters of giant maps
+
+7 lessons.
+
+- [Lessons 1 to 7](great_v2_01.md)
 
 ## Map pieces, and how to fit them into a map
 

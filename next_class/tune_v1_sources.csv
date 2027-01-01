@@ -1,0 +1,646 @@
+line,form,kind,map
+1,by line,deer nearer or farther,single_maps/Turk_Map_Pack/TURK_SAND_MAZE.rms
+2,by line,"gold at home, stone nearer or farther",single_maps/WiC_Map_Pack_v4/EL_DORADO.rms
+3,by line,"woods farther, woods farther",rms/misc/Mountain Pass.rms
+4,by line,woods in larger or smaller pieces,single_maps/GigaRandom_Standard/WOODLAND.rms
+5,by hand,"gold at home, sheep at home",single_maps/GigaRandom_Standard/POPPYFIELD.rms
+6,by line,richer piles,rms/misc/Alpine Lakes.rms
+7,by line,relics,single_maps/GigaRandom_Standard/THEDIVIDE.rms
+8,by line,woods farther,rms/misc/Shrubland.rms
+9,by line,woods in larger or smaller pieces,rms/misc/Shoals.rms
+10,by line,"beasts, fish, deer at home",single_maps/WiC_Map_Pack_v4/TWINPUDDLES.rms
+11,by line,berry bushes nearer or farther,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Coastal.rms
+12,by line,hills higher or lower,rms/misc/Forest Breach.rms
+13,by line,hills more or fewer,rms/aoc-rms-master/data/ES/ES@Sherwood_Forest_v2.rms
+14,by line,players on the circle,rms/misc/fortified_clearing.rms
+15,by line,relics scattered,rms/Zetnus/ZN@DryGraveyards.rms
+16,by line,woods more or less,rms/misc/FrigidLake.rms
+17,by hand,woods more or less,single_maps/GigaRandom_Standard/BATTLEFIELD.rms
+18,by line,"fish, fish",rms/Zetnus/ZN@Frontier_SP.rms
+19,by line,fish,single_maps/Turk_Map_Pack/TURK_OASIS.rms
+20,by line,player lands,single_maps/GigaRandom_Standard/ULTIMA1.rms
+21,by hand,beasts farther,rms/aoc-rms-master/data/SYNC2017/SYNC_Hideout.rms
+22,by line,sheep at home,rms/Zetnus/ZN@UrbanBrawl.rms
+23,by line,player lands,single_maps/GigaRandom_Standard/GREAT_FOREST_AP.rms
+24,by line,beasts,rms/Zetnus/ZN@Rivulet_1TC.rms
+25,by line,"hills higher or lower, woods farther",single_maps/GigaRandom_Standard/REVERSE_ARENA.rms
+26,by line,woods more or less,single_maps/GigaRandom_Standard/WOODLAND.rms
+27,by line,"player lands, woods more or less",single_maps/GigaRandom_Standard/MAELSTROM.rms
+28,by hand,"deer at home, berry bushes nearer or farther",rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Reservoir_v4.rms
+29,by line,woods more or less,single_maps/GigaRandom_Standard/WETWOODLAND.rms
+30,by line,gold nearer or farther,single_maps/GigaRandom_Standard/TEAM_MIGRATION.rms
+31,by line,stone nearer or farther,single_maps/Water_Map_Pack/STARDOM.rms
+32,by line,deer at home,single_maps/GigaRandom_Standard/SEIZE_THE_HUMP.rms
+33,by line,deer at home,single_maps/GigaRandom_Standard/TINY_LAKES_.rms
+34,by line,"beasts, relics scattered",rms/aoc-rms-master/data/SYNC2017/SYNC_Migration.rms
+35,by hand,"stone nearer or farther, deer nearer or farther",single_maps/SY_Map_Pack_v5/SY_RIPPLES.rms
+36,by line,richer piles,single_maps/GigaRandom_Standard/TEAM_CONTINENTS.rms
+37,by line,woods in larger or smaller pieces,rms/misc/Stonefront.rms
+38,by line,"woods farther, woods farther",rms/misc/Border Dispute.rms
+39,by line,woods farther,rms/Zetnus/ZN@Sheepfold.rms
+40,by line,woods more or less,rms/misc/Vulpine.rms
+41,by line,hills higher or lower,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Crater.rms
+42,by line,woods more or less,single_maps/GigaRandom_Standard/AOFE_BUDAPEST.rms
+43,by line,berry bushes nearer or farther,rms/aoc-rms-master/data/Yucatan.rms
+44,by hand,beasts,rms/aoc-rms-master/data/SYNC2017/SYNC_Mongolia.rms
+45,by line,berry bushes at home,rms/Zetnus/ZN@Wheel.rms
+46,by line,richer piles,single_maps/GigaRandom_Standard/EMIGRATION.rms
+47,by hand,hills more or fewer,rms/aoc-rms-master/data/SYNC2017/SYNC_Hideout.rms
+48,by line,boars nearer or farther,rms/Zetnus/ZN@WaterWars.rms
+49,by line,hills higher or lower,rms/misc/Seasons.rms
+50,by line,richer piles,single_maps/Water_Map_Pack/STARDOM.rms
+51,by line,deer nearer or farther,rms/aoc-rms-master/data/ES/ES@Sherwood_Forest_v2.rms
+52,by line,woods more or less,rms/misc/Kawasan.rms
+53,by hand,relics,rms/aoc-rms-master/data/SYNC2017/SYNC_Baltic.rms
+54,by line,deer nearer or farther,single_maps/WiC_Map_Pack_v4/SAND_MAZE.rms
+55,by line,woods more or less,single_maps/GigaRandom_Standard/ICE_MOUND.rms
+56,by line,woods farther,rms/Zetnus/ZN@BF_RandomRiver.rms
+57,by line,relics,rms/misc/Chaos Pit.rms
+58,by line,"stone at home, berry bushes nearer or farther",single_maps/SY_Map_Pack_v5/SY_RIPPLES.rms
+59,by line,richer piles,rms/Zetnus/ZN@MountGambier.rms
+60,by line,woods in larger or smaller pieces,single_maps/GigaRandom_Standard/MFO_DOUBLECOASTAL.rms
+61,by line,fish,rms/Zetnus/ZN@Frontier_SP.rms
+62,by line,woods in larger or smaller pieces,single_maps/GigaRandom_Standard/MFO_DOUBLEBF.rms
+63,by line,scaling,single_maps/GigaRandom_Standard/DEADLYCRACK.rms
+64,by line,player lands,single_maps/GigaRandom_Standard/MOATS.rms
+65,by hand,"hills more or fewer, player lands",single_maps/Turk_Map_Pack/TURK_MONGOLIA.rms
+66,by line,woods farther,single_maps/GigaRandom_Standard/BULTROMAP.rms
+67,by hand,deer nearer or farther,rms/aoc-rms-master/data/SYNC2017/SYNC_Two_Rivers.rms
+68,by line,deer at home,single_maps/Turk_Map_Pack/TURK_ATACAMA.rms
+69,by line,woods in larger or smaller pieces,single_maps/GigaRandom_Standard/SHELLSHOCKED.rms
+70,by line,woods in larger or smaller pieces,rms/misc/Meadow.rms
+71,by line,fish,rms/Zetnus/ZN@Elysium.rms
+72,by hand,beasts farther,rms/aoc-rms-master/data/SYNC2017/SYNC_Baltic.rms
+73,by line,stone nearer or farther,rms/Zetnus/ZN@TradeWinds.rms
+74,by hand,relics,rms/aoc-rms-master/data/SYNC2017/SYNC_Hideout.rms
+75,by hand,"stone nearer or farther, berry bushes nearer or farther",rms/aoc-rms-master/data/SYNC2017/SYNC_Twin_Puddles.rms
+76,by line,"gold nearer or farther, richer piles",rms/Zetnus/ZN@TradeWinds.rms
+77,by hand,"hills higher or lower, woods farther",single_maps/GigaRandom_Standard/AMBUSH.rms
+78,by hand,"hills higher or lower, stone nearer or farther",rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Hill.rms
+79,by hand,scaling,rms/aoc-rms-master/data/SYNC2017/SYNC_Arabia.rms
+80,by line,berry bushes nearer or farther,single_maps/2015_Map_Pack/TEAM_MIGRATION.rms
+81,by line,hills more or fewer,rms/misc/Rampart.rms
+82,by line,berry bushes nearer or farther,rms/Zetnus/ZN@Rivulet_3TC.rms
+83,by hand,berry bushes nearer or farther,rms/aoc-rms-master/data/ES/ES@Sherwood_Forest_v2.rms
+84,by line,woods in larger or smaller pieces,rms/misc/Glacis.rms
+85,by line,"deer at home, berry bushes at home",rms/aoc-rms-master/data/EGC/EGC_Chaos.rms
+86,by line,relics scattered,rms/Zetnus/ZN@Umm-al-Samim.rms
+87,by line,boars at home,single_maps/GigaRandom_Standard/CONNECTED_ISLANDS.rms
+88,by line,fish,rms/Zetnus/ZN@Frontier_SP.rms
+89,by line,deer nearer or farther,rms/aoc-rms-master/data/SYNC2017/SYNC_Baltic.rms
+90,by line,woods more or less,single_maps/GigaRandom_Standard/SAND_RIVER_AP.rms
+91,by hand,"berry bushes at home, deer nearer or farther",single_maps/Mad_Random_Cup_Mappack/MOUNTAINSIDE.rms
+92,by line,scaling,single_maps/GigaRandom_Standard/RESERVOIR.rms
+93,by line,"beasts farther, gold at home",rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Migration.rms
+94,by line,woods farther,rms/misc/Kawasan.rms
+95,by line,"player lands, woods more or less",single_maps/GigaRandom_Standard/AMAZONWIDE.rms
+96,by line,berry bushes at home,rms/aoc-rms-master/data/SYNC2017/SYNC_Arabia.rms
+97,by line,"richer piles, richer piles",rms/Zetnus/ZN@Kraken.rms
+98,by line,fish,single_maps/GigaRandom_Standard/LOCH_NESS.rms
+99,by line,player lands,single_maps/SY_Map_Pack_v5/SY_JDGROSSROX.rms
+100,by line,"richer piles, berry bushes at home",rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Islands.rms
+101,by hand,fish,rms/aoc-rms-master/data/SYNC2017/SYNC_Arabia.rms
+102,by line,"relics, player lands",single_maps/GigaRandom_Standard/REVERSEDSOUL.rms
+103,by line,hills more or fewer,single_maps/GigaRandom_Standard/MFO_TRIPLEARABIA.rms
+104,by line,richer piles,single_maps/GigaRandom_Standard/ARTIFICIAL.rms
+105,by line,woods farther,single_maps/WiC_Map_Pack_v4/ATACAMA.rms
+106,by line,player lands,single_maps/SY_Map_Pack_v5/SY_SAHARA.rms
+107,by line,gold at home,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Crater.rms
+108,by line,woods in larger or smaller pieces,single_maps/GigaRandom_Standard/AOFE_BUDAPEST.rms
+109,by line,deer nearer or farther,rms/aoc-rms-master/data/Salt Marsh.rms
+110,by line,gold nearer or farther,single_maps/WiC_Map_Pack_v4/EL_DORADO.rms
+111,by hand,"richer piles, relics farther, richer piles",rms/aoc-rms-master/data/SYNC2017/SYNC_Twin_Puddles.rms
+112,by line,"gold at home, stone at home, boars nearer or farther",single_maps/GigaRandom_Standard/EL_DORADO_V5.rms
+113,by line,hills higher or lower,rms/aoc-rms-master/data/ES/ES@Team_Glaciers_v2.rms
+114,by line,woods more or less,rms/Zetnus/ZN@LakeNomad_SP.rms
+115,by line,boars at home,single_maps/SY_Map_Pack_v5/SY_SEIZE_THE_HUMP.rms
+116,by line,woods in larger or smaller pieces,rms/misc/Golden_Stream.rms
+117,by line,woods farther,single_maps/GigaRandom_Standard/AOFE_STEPPE.rms
+118,by hand,"relics farther, stone at home, berry bushes nearer or farther",rms/aoc-rms-master/data/SYNC2017/SYNC_Team_Acropolis.rms
+119,by line,woods farther,rms/misc/Bogland.rms
+120,by line,woods in larger or smaller pieces,single_maps/GigaRandom_Standard/PONTOON.rms
+121,by line,woods more or less,rms/misc/Aftermath.rms
+122,why,rules,
+123,by line,berry bushes nearer or farther,rms/Zetnus/ZN@DryGraveyards.rms
+124,by hand,"deer at home, hills higher or lower, fish",rms/aoc-rms-master/data/SYNC2017/SYNC_Migration.rms
+125,by line,gold nearer or farther,single_maps/GigaRandom_Standard/MIGRATION_PLUS.rms
+126,by line,berry bushes at home,single_maps/GigaRandom_Standard/CENTRALSMASH.rms
+127,by line,relics,rms/misc/Rampart.rms
+128,by line,deer nearer or farther,single_maps/WiC_Map_Pack_v4/RESERVOIR.rms
+129,by line,"boars at home, sheep at home, relics farther",rms/Zetnus/ZN@WaterWars.rms
+130,by line,player lands,single_maps/GigaRandom_Standard/GREEN_ARABIA.rms
+131,by line,woods farther,rms/misc/fortified_clearing.rms
+132,by hand,woods farther,single_maps/GigaRandom_Standard/POPPYFIELD.rms
+133,by line,relics scattered,rms/aoc-rms-master/data/Migration.rms
+134,by line,woods farther,single_maps/GigaRandom_Standard/EYE_OF_SAURON.rms
+135,by line,player lands,single_maps/GigaRandom_Standard/SHOSHOLOZA.rms
+136,by line,"relics scattered, woods farther",rms/misc/Dorothea Quarry.rms
+137,by line,"beasts farther, cliffs",rms/aoc-rms-master/data/Migration.rms
+138,by line,"hills higher or lower, woods farther",rms/misc/Vulpine.rms
+139,by line,fish,single_maps/GigaRandom_Standard/ICY_FOREST.rms
+140,by line,woods in larger or smaller pieces,single_maps/GigaRandom_Standard/SAND_RIVER_AP.rms
+141,by line,"deer nearer or farther, hills higher or lower",single_maps/GigaRandom_Standard/VALLEY_OF_GOLD.rms
+142,by line,deer at home,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Oasis.rms
+143,by line,scaling,single_maps/GigaRandom_Standard/TEAM_CONTINENTS.rms
+144,by line,berry bushes nearer or farther,rms/Zetnus/ZN@PerfectForest.rms
+145,by line,relics farther,rms/misc/Great Plains.rms
+146,by line,woods more or less,rms/misc/Oasis.rms
+147,by line,"hills higher or lower, woods in larger or smaller pieces",rms/misc/Sherwood Forest.rms
+148,by line,woods in larger or smaller pieces,single_maps/GigaRandom_Standard/BRAZILIAN.rms
+149,by line,"fish, deer nearer or farther, fish",single_maps/WiC_Map_Pack_v4/TWINPUDDLES.rms
+150,by line,"berry bushes at home, gold nearer or farther, stone nearer or farther",rms/aoc-rms-master/data/SYNC2017/SYNC_Two_Rivers.rms
+151,by line,woods in larger or smaller pieces,rms/misc/MountainRange.rms
+152,by line,berry bushes at home,single_maps/GigaRandom_Standard/RIPPLES.rms
+153,by line,deer nearer or farther,single_maps/2015_Map_Pack/SEIZE_THE_HUMP.rms
+154,by line,player lands,single_maps/GigaRandom_Standard/BAZAAR_WAR_AP.rms
+155,by line,"berry bushes nearer or farther, woods in larger or smaller pieces",single_maps/GigaRandom_Standard/JUNGLE_DIVE.rms
+156,by line,"richer piles, hills higher or lower",single_maps/GigaRandom_Standard/SHIPWRECK_.rms
+157,by line,relics scattered,single_maps/GigaRandom_Standard/CONNECTED_ISLANDS.rms
+158,by line,cliffs,single_maps/GigaRandom_Standard/ARENA_.rms
+159,by line,deer nearer or farther,single_maps/SY_Map_Pack_v5/SY_SEIZE_THE_HUMP.rms
+160,by line,"woods farther, player lands",single_maps/GigaRandom_Standard/LOSTINBOGS.rms
+161,by hand,hills more or fewer,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Crater.rms
+162,by hand,relics,rms/aoc-rms-master/data/SYNC2017/SYNC_Two_Rivers.rms
+163,by line,berry bushes at home,single_maps/GigaRandom_Standard/PIZZA.rms
+164,by line,boars nearer or farther,rms/Zetnus/ZN@AnyWallArena.rms
+165,by line,"richer piles, sheep at home, richer piles",single_maps/GigaRandom_Standard/EYE_OF_SAURON.rms
+166,by hand,player lands,single_maps/GigaRandom_Standard/GOLDEN_ATOLL.rms
+167,by line,"scaling, richer piles",rms/Zetnus/ZN@Umm-al-Samim.rms
+168,by line,scaling,rms/aoc-rms-master/data/SYNC2017/SYNC_Baltic.rms
+169,by line,woods more or less,single_maps/GigaRandom_Standard/DIAMONDFIELD.rms
+170,by line,fish,rms/Zetnus/ZN@ElysiumNomad.rms
+171,by line,woods in larger or smaller pieces,single_maps/GigaRandom_Standard/MFO_DOUBLERIVERS.rms
+172,by line,player lands,single_maps/Water_Map_Pack/STARDOM.rms
+173,by line,cliffs,single_maps/GigaRandom_Standard/OASIS_.rms
+174,by line,players on the circle,rms/Zetnus/ZN@ForestNothingTeams.rms
+175,by line,woods more or less,rms/misc/Team Glaciers.rms
+176,by line,berry bushes nearer or farther,single_maps/GigaRandom_Standard/WATERHOLE.rms
+177,by hand,richer piles,single_maps/GigaRandom_Standard/CIVIL_WAR.rms
+178,by hand,hills more or fewer,single_maps/GigaRandom_Standard/COASTAL_GOLDRUSH.rms
+179,by line,woods farther,rms/Zetnus/ZN@TradeWinds.rms
+180,by line,"fish, berry bushes nearer or farther",single_maps/SY_Map_Pack_v5/SY_CARIBBEAN.rms
+181,by line,"berry bushes at home, boars nearer or farther",rms/Zetnus/ZN@RiceTerraces.rms
+182,by line,woods more or less,single_maps/GigaRandom_Standard/INNOVATION_AP.rms
+183,by hand,relics scattered,rms/aoc-rms-master/data/SYNC2017/SYNC_Seize_the_Hump.rms
+184,by line,relics scattered,single_maps/GigaRandom_Standard/EYE_OF_SAURON.rms
+185,by hand,hills higher or lower,single_maps/GigaRandom_Standard/COASTAL_GOLDRUSH.rms
+186,by line,richer piles,rms/Zetnus/ZN@TradeWinds.rms
+187,by line,berry bushes at home,single_maps/GigaRandom_Standard/NC_FAIR_SALTMARSH.rms
+188,by hand,richer piles,single_maps/GigaRandom_Standard/COASTAL_GOLDRUSH.rms
+189,by line,players on the circle,rms/Zetnus/ZN@Starfish.rms
+190,by line,woods farther,rms/misc/fortified_clearing.rms
+191,by line,hills higher or lower,rms/aoc-rms-master/data/ES/ES@Moats_v2.rms
+192,by line,richer piles,rms/aoc-rms-master/data/SYNC2017/SYNC_Migration.rms
+193,by hand,"berry bushes nearer or farther, woods farther",single_maps/GigaRandom_Standard/MINERAL_RING.rms
+194,by line,woods farther,rms/misc/Dunesprings.rms
+195,by hand,"richer piles, berry bushes at home, richer piles",rms/aoc-rms-master/data/SYNC2017/SYNC_JDGrossrox.rms
+196,by line,hills more or fewer,single_maps/GigaRandom_Standard/SERPENTINE.rms
+197,by hand,"stone at home, gold at home, scaling",rms/aoc-rms-master/data/EGC/EGC_Migration_Plus.rms
+198,by line,woods more or less,rms/misc/Loch Ness.rms
+199,by line,"relics scattered, player lands",single_maps/GigaRandom_Standard/BAMBOOWORLD.rms
+200,by hand,"richer piles, scaling, berry bushes at home",rms/aoc-rms-master/data/SYNC2017/SYNC_Windmill.rms
+201,by line,woods in larger or smaller pieces,single_maps/GigaRandom_Standard/PACIFIC_BEACH.rms
+202,by hand,"cliffs, relics, hills more or fewer",rms/aoc-rms-master/data/SYNC2017/SYNC_Mongolia.rms
+203,by line,berry bushes at home,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Coastal.rms
+204,by line,relics farther,rms/aoc-rms-master/data/Migration.rms
+205,by hand,deer at home,single_maps/GigaRandom_Standard/CIVIL_NOMAD.rms
+206,by line,woods more or less,rms/misc/SacredSprings.rms
+207,by line,woods in larger or smaller pieces,single_maps/GigaRandom_Standard/FLUCTUATE_AP.rms
+208,by line,woods farther,rms/Zetnus/ZN@Sheepfold.rms
+209,by line,woods more or less,rms/misc/Crownwood.rms
+210,by line,hills higher or lower,single_maps/GigaRandom_Standard/ARCTIC_CIRCLE.rms
+211,by hand,"relics, deer nearer or farther",rms/aoc-rms-master/data/SYNC2017/SYNC_Seize_the_Hump.rms
+212,by hand,fish,rms/aoc-rms-master/data/SYNC2017/SYNC_Windmill.rms
+213,by line,hills higher or lower,rms/misc/Moats.rms
+214,by hand,"stone nearer or farther, relics",rms/aoc-rms-master/data/SYNC2017/SYNC_Team_Acropolis.rms
+215,by line,stone nearer or farther,single_maps/WSVG_Single_Maps_v2/WSVG_El Dorado.rms
+216,by line,"deer at home, player lands",single_maps/GigaRandom_Standard/NC_XMAS_TREE.rms
+217,by line,hills more or fewer,single_maps/GigaRandom_Standard/RIPPLE.rms
+218,by line,"richer piles, stone nearer or farther, relics",rms/misc/Great Plains.rms
+219,by line,"gold nearer or farther, boars nearer or farther",rms/Zetnus/ZN@Canberra.rms
+220,by line,player lands,single_maps/GigaRandom_Standard/LAKES_.rms
+221,by line,player lands,single_maps/GigaRandom_Standard/AGRICULTURAL_AP.rms
+222,by line,woods farther,rms/misc/Rampart.rms
+223,by hand,woods farther,rms/aoc-rms-master/data/SYNC2017/SYNC_Windmill.rms
+224,by hand,fish,rms/aoc-rms-master/data/SYNC2017/SYNC_Baltic.rms
+225,by line,cliffs,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Team Islands_v3(MR).rms
+226,by line,"deer nearer or farther, fish, fish",single_maps/WiC_Map_Pack_v4/TWO_RIVERS.rms
+227,by line,relics farther,single_maps/GigaRandom_Standard/VALLEY_OF_KINGS.rms
+228,by line,fish,rms/aoc-rms-master/data/SYNC2017/SYNC_Twin_Puddles.rms
+229,by line,fish,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Islands_v3(MR).rms
+230,by line,hills higher or lower,single_maps/GigaRandom_Standard/AOFE_LOMBARDIA.rms
+231,by line,hills more or fewer,single_maps/GigaRandom_Standard/CHAOS.rms
+232,why,rules,
+233,by line,"relics, hills more or fewer",single_maps/GigaRandom_Standard/GANDALF_CANYONLANDS.rms
+234,by line,berry bushes nearer or farther,single_maps/GigaRandom_Standard/AOFE_HIDEOUT.rms
+235,by line,deer nearer or farther,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Oasis.rms
+236,by line,richer piles,rms/Zetnus/ZN@SacredGlades.rms
+237,by line,scaling,single_maps/GigaRandom_Standard/FAIR_RIVERS.rms
+238,by line,stone at home,single_maps/WSVG_Single_Maps_v2/WSVG_Meatballs_v2.rms
+239,by line,deer at home,single_maps/WiC_Map_Pack_v4/RESERVOIR.rms
+240,by line,hills higher or lower,single_maps/GigaRandom_Standard/GOLDEN_ATOLL.rms
+241,by line,"scaling, scaling",single_maps/GigaRandom_Standard/RESERVOIR2.rms
+242,by hand,"berry bushes nearer or farther, fish",rms/aoc-rms-master/data/ES/ES@Sherwood_Heroes_v2.rms
+243,by line,relics scattered,rms/Zetnus/ZN@Pag.rms
+244,by hand,deer nearer or farther,single_maps/GigaRandom_Standard/MERRY_GO_ROUND.rms
+245,why,rules,
+246,by line,woods in larger or smaller pieces,rms/misc/Thames.rms
+247,by line,stone nearer or farther,single_maps/WSVG_Single_Maps_v2/WSVG_Meatballs_v2.rms
+248,by line,stone at home,rms/aoc-rms-master/data/Migration.rms
+249,by line,sheep at home,rms/Zetnus/ZN@DesertOases.rms
+250,by line,"player lands, woods more or less",single_maps/GigaRandom_Standard/HIMALAYAS.rms
+251,by hand,hills higher or lower,rms/aoc-rms-master/data/SYNC2017/SYNC_Baltic.rms
+252,by line,deer nearer or farther,single_maps/GigaRandom_Standard/CANYONS.rms
+253,by line,relics,rms/misc/Nomad Ruins.rms
+254,by line,fish,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Oasis.rms
+255,by line,gold at home,rms/misc/Mired.rms
+256,by line,fish,single_maps/WiC_Map_Pack_v4/RESERVOIR.rms
+257,by line,hills higher or lower,rms/misc/Crownwood.rms
+258,by line,woods more or less,rms/misc/Kilimanjaro.rms
+259,by hand,"sheep at home, relics scattered",rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Houseboat.rms
+260,by line,woods in larger or smaller pieces,single_maps/GigaRandom_Standard/SIDEWOOD.rms
+261,by line,berry bushes at home,single_maps/GigaRandom_Standard/CIVIL_NOMAD.rms
+262,by line,"boars at home, relics",single_maps/Mad_Random_Cup_Mappack/MOUNTAINSIDE.rms
+263,by line,"deer at home, boars nearer or farther",single_maps/Turk_Map_Pack/TURK_OASIS.rms
+264,by line,woods farther,rms/misc/Graupel.rms
+265,by line,"beasts, relics farther, berry bushes nearer or farther",rms/aoc-rms-master/data/SYNC2017/SYNC_Oasis.rms
+266,by line,"cliffs, beasts farther",single_maps/CM_Individual_Maps/CM_Coastal.rms
+267,by line,"relics, player lands",single_maps/GigaRandom_Standard/SAVANNA.rms
+268,by line,woods in larger or smaller pieces,single_maps/GigaRandom_Standard/SWALLET.rms
+269,by line,woods farther,single_maps/GigaRandom_Standard/VALLEY_OF_KINGS.rms
+270,by line,woods farther,rms/misc/Dunesprings.rms
+271,by line,woods more or less,rms/misc/Shipwreck.rms
+272,by line,"deer at home, fish",rms/aoc-rms-master/data/SYNC2017/SYNC_Oasis.rms
+273,by hand,deer at home,rms/aoc-rms-master/data/SYNC2017/SYNC_Arabia.rms
+274,by line,relics scattered,rms/misc/Rampart.rms
+275,why,rules,
+276,by line,woods more or less,single_maps/GigaRandom_Standard/MFO_DOUBLECOASTAL.rms
+277,by line,woods more or less,single_maps/GigaRandom_Standard/KYZYL_KUM_AP.rms
+278,by hand,"stone nearer or farther, boars nearer or farther",rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Crater.rms
+279,by line,hills higher or lower,rms/misc/Mountain Pass.rms
+280,by line,woods more or less,single_maps/GigaRandom_Standard/LOSTINBOGS.rms
+281,by line,stone nearer or farther,rms/aoc-rms-master/data/SYNC2017/SYNC_Windmill.rms
+282,by line,deer at home,rms/Zetnus/ZN@PerfectForest.rms
+283,by line,"boars nearer or farther, players on the circle",rms/Zetnus/ZN@HiddenLake.rms
+284,by line,"gold at home, stone at home",single_maps/GigaRandom_Standard/MIGRATION_PLUS.rms
+285,by line,fish,rms/aoc-rms-master/data/ES/ES@Graveyards_v2.rms
+286,by line,woods more or less,single_maps/GigaRandom_Standard/RESERVOIR.rms
+287,by line,"fish, fish",rms/Zetnus/ZN@Frontier.rms
+288,by line,fish,single_maps/GigaRandom_Standard/POND_ARENA.rms
+289,by line,"hills higher or lower, woods farther",single_maps/GigaRandom_Standard/RIPPLE.rms
+290,by line,woods in larger or smaller pieces,rms/misc/Hengehold.rms
+291,by line,gold at home,single_maps/GigaRandom_Standard/TEAM_CONTINENTS.rms
+292,by line,hills more or fewer,single_maps/WiC_Map_Pack_v4/TEAM_MIGRATION.rms
+293,by line,woods in larger or smaller pieces,rms/misc/Pilgrims.rms
+294,by hand,deer nearer or farther,single_maps/GigaRandom_Standard/CIVIL_WAR.rms
+295,by line,stone nearer or farther,single_maps/GigaRandom_Standard/EMIGRATION.rms
+296,by line,player lands,single_maps/GigaRandom_Standard/CONTINENT.rms
+297,by line,"beasts farther, deer nearer or farther",rms/Zetnus/ZN@PerfectForest.rms
+298,by line,fish,rms/Zetnus/ZN@Eye.rms
+299,by hand,hills more or fewer,rms/aoc-rms-master/data/ES/ES@Sherwood_Heroes_v2.rms
+300,by line,gold nearer or farther,single_maps/GigaRandom_Standard/TEAM_CONTINENTS.rms
+301,by line,relics farther,rms/misc/Rampart.rms
+302,by line,woods in larger or smaller pieces,rms/misc/Canals.rms
+303,by line,woods farther,single_maps/GigaRandom_Standard/CROP_CIRCLES.rms
+304,by line,player lands,single_maps/GigaRandom_Standard/SEA__.rms
+305,by line,beasts,rms/Zetnus/ZN@Sheepfold.rms
+306,by line,fish,single_maps/GigaRandom_Standard/SAHARA.rms
+307,by hand,deer at home,single_maps/GigaRandom_Standard/DESERT__.rms
+308,by line,beasts,rms/aoc-rms-master/data/SYNC2017/SYNC_Seize_the_Hump.rms
+309,by hand,deer at home,single_maps/GigaRandom_Standard/MINERAL_RING.rms
+310,by line,richer piles,single_maps/SY_Map_Pack_v5/SY_RIPPLES.rms
+311,by line,fish,rms/aoc-rms-master/data/ES/ES@Shipwreck_v2.rms
+312,by line,woods more or less,rms/misc/Pilgrims.rms
+313,by hand,relics scattered,rms/aoc-rms-master/data/SYNC2017/SYNC_Mongolia.rms
+314,by hand,beasts farther,single_maps/2015_Map_Pack/GHOST_FOREST.rms
+315,by hand,deer at home,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Hill.rms
+316,by line,woods in larger or smaller pieces,rms/misc/Forest Breach.rms
+317,why,rules,
+318,by line,"boars nearer or farther, berry bushes nearer or farther",rms/Zetnus/ZN@CircleArena.rms
+319,by line,"players on the circle, hills higher or lower",rms/misc/Yucatan.rms
+320,by hand,boars nearer or farther,single_maps/Turk_Map_Pack/TURK_ATACAMA.rms
+321,by line,woods farther,rms/misc/Hollow_Woodlands.rms
+322,by hand,gold nearer or farther,rms/aoc-rms-master/data/SYNC2017/SYNC_JDGrossrox.rms
+323,by line,woods more or less,single_maps/GigaRandom_Standard/BASIN.rms
+324,by line,boars nearer or farther,rms/Zetnus/ZN@LinearArena.rms
+325,by hand,stone at home,rms/misc/Alpine Lakes.rms
+326,by line,berry bushes at home,rms/aoc-rms-master/data/SYNC2017/SYNC_Mongolia.rms
+327,by line,deer nearer or farther,single_maps/GigaRandom_Standard/TEAM_GLACIERS.rms
+328,by line,stone at home,rms/aoc-rms-master/data/ES/ES@Graveyards_v2.rms
+329,by line,"cliffs, berry bushes at home",single_maps/SY_Map_Pack_v5/SY_CONTINENTAL.rms
+330,by line,fish,single_maps/Turk_Map_Pack/TURK_YUCATAN.rms
+331,by hand,relics scattered,rms/aoc-rms-master/data/EGC/EGC_Chaos.rms
+332,by line,"relics, hills higher or lower",rms/aoc-rms-master/data/SYNC2017/SYNC_Ghost_Lake.rms
+333,by line,berry bushes at home,rms/Zetnus/ZN@LinearArena.rms
+334,by hand,hills more or fewer,single_maps/GigaRandom_Standard/BATTLEFIELD.rms
+335,by line,woods in larger or smaller pieces,single_maps/GigaRandom_Standard/GANKSNEAKIN.rms
+336,by line,woods farther,rms/misc/Isthmus.rms
+337,by line,"richer piles, woods farther",rms/Zetnus/ZN@SacredGlades.rms
+338,by line,player lands,single_maps/GigaRandom_Standard/VELBON.rms
+339,by line,hills more or fewer,single_maps/GigaRandom_Standard/GOLDEN_ATOLL.rms
+340,by line,"sheep at home, boars at home",rms/Zetnus/ZN@Sheepfold.rms
+341,by line,gold nearer or farther,single_maps/GigaRandom_Standard/CIVIL_WAR.rms
+342,by hand,deer nearer or farther,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Hill.rms
+343,by line,berry bushes at home,rms/aoc-rms-master/data/ES/ES@Shipwreck_v2.rms
+344,by line,woods more or less,rms/misc/Stonefront.rms
+345,by line,woods more or less,rms/misc/Nile Delta.rms
+346,by line,cliffs,rms/aoc-rms-master/data/ES/ES@Team_Glaciers_v2.rms
+347,by line,woods more or less,single_maps/GigaRandom_Standard/PRECUT_MICHI.rms
+348,by line,"players on the circle, berry bushes nearer or farther, woods farther",rms/Zetnus/ZN@Wheel.rms
+349,by line,player lands,single_maps/GigaRandom_Standard/JDGROSSROX.rms
+350,by line,woods in larger or smaller pieces,single_maps/GigaRandom_Standard/BASIN.rms
+351,by line,player lands,single_maps/GigaRandom_Standard/WATERHOLE.rms
+352,by line,woods in larger or smaller pieces,rms/misc/Isthmus.rms
+353,by line,player lands,single_maps/GigaRandom_Standard/LANTERN.rms
+354,by line,woods in larger or smaller pieces,rms/misc/Shipwreck.rms
+355,by line,"woods more or less, woods farther",rms/misc/Hollow_Woodlands.rms
+356,by line,player lands,single_maps/GigaRandom_Standard/LOCH_NESS.rms
+357,by hand,player lands,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_DM_GA.rms
+358,by line,"sheep at home, berry bushes at home",single_maps/GigaRandom_Standard/VITAL_RIVER.rms
+359,by line,"berry bushes nearer or farther, deer nearer or farther",single_maps/Turk_Map_Pack/TURK_YUCATAN.rms
+360,why,rules,
+361,by line,fish,rms/aoc-rms-master/data/SYNC2017/SYNC_Two_Rivers.rms
+362,by line,fish,single_maps/WiC_Map_Pack_v4/ATACAMA.rms
+363,by line,richer piles,rms/misc/Mired.rms
+364,by line,stone at home,rms/Zetnus/ZN@SacredGlades.rms
+365,by line,fish,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_El_Dorado_v4.rms
+366,by line,player lands,single_maps/GigaRandom_Standard/FAKESAFETY.rms
+367,by line,hills higher or lower,rms/misc/Murkwood.rms
+368,by line,"woods in larger or smaller pieces, hills higher or lower, woods farther",rms/misc/Border Dispute.rms
+369,by hand,players on the circle,rms/Zetnus/ZN@DeforestNothing.rms
+370,by line,woods in larger or smaller pieces,single_maps/GigaRandom_Standard/ANCIENT_LAKE_AP.rms
+371,by line,woods farther,rms/misc/RingFortress.rms
+372,by line,hills higher or lower,rms/misc/NorthernIsles.rms
+373,by hand,fish,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Hill.rms
+374,by line,hills more or fewer,single_maps/SY_Map_Pack_v5/SY_MFOPLATEAU.rms
+375,by line,"fish, fish",rms/Zetnus/ZN@Frontier.rms
+376,by line,"deer at home, berry bushes at home",single_maps/SY_Map_Pack_v5/SY_HIDEOUT.rms
+377,by line,woods in larger or smaller pieces,rms/misc/Marketplace.rms
+378,why,rules,
+379,by hand,deer nearer or farther,rms/aoc-rms-master/data/SYNC2017/SYNC_Arabia.rms
+380,by line,berry bushes nearer or farther,rms/aoc-rms-master/data/Salt Marsh.rms
+381,by line,fish,single_maps/WiC_Map_Pack_v4/TEAM_ISLANDS_.rms
+382,by line,berry bushes nearer or farther,single_maps/SY_Map_Pack_v5/SY_HIDEOUT.rms
+383,by line,woods more or less,rms/misc/Enclosed.rms
+384,by hand,"boars nearer or farther, gold nearer or farther",single_maps/GigaRandom_Standard/CIVIL_NOMAD.rms
+385,by line,"fish, fish",rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Houseboat.rms
+386,by hand,deer nearer or farther,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Crater.rms
+387,by line,woods more or less,single_maps/GigaRandom_Standard/BAZAAR_WAR_AP.rms
+388,by hand,hills more or fewer,rms/aoc-rms-master/data/EGC/EGC_Chaos.rms
+389,by line,relics,single_maps/GigaRandom_Standard/GREAT_LAKE.rms
+390,by line,scaling,single_maps/GigaRandom_Standard/PARALLEL_WORLDS.rms
+391,by line,woods farther,rms/Zetnus/ZN@LinearArena.rms
+392,by line,player lands,single_maps/GigaRandom_Standard/ARCHIPEL.rms
+393,by line,scaling,rms/aoc-rms-master/data/SYNC2017/SYNC_Seize_the_Hump.rms
+394,by line,woods more or less,single_maps/GigaRandom_Standard/WATER_HORSE.rms
+395,by line,woods in larger or smaller pieces,single_maps/GigaRandom_Standard/DUNES.rms
+396,by line,woods more or less,single_maps/Turk_Map_Pack/TURK_DESERTFOX.rms
+397,by line,berry bushes nearer or farther,single_maps/GigaRandom_Standard/RIPPLES.rms
+398,by line,"player lands, woods in larger or smaller pieces",single_maps/GigaRandom_Standard/KINGF.rms
+399,by line,berry bushes at home,rms/aoc-rms-master/data/Salt Marsh.rms
+400,by line,player lands,single_maps/GigaRandom_Standard/GHOST_SWAMP.rms
+401,by hand,"deer at home, hills higher or lower",rms/aoc-rms-master/data/SYNC2017/SYNC_Hideout.rms
+402,by line,woods in larger or smaller pieces,rms/misc/Thames.rms
+403,by line,player lands,single_maps/GigaRandom_Standard/ALIGATOR.rms
+404,by line,woods more or less,single_maps/GigaRandom_Standard/ULTIMA1.rms
+405,by line,player lands,single_maps/GigaRandom_Standard/NC_WHITE_ARABIA.rms
+406,by hand,gold nearer or farther,rms/aoc-rms-master/data/SYNC2017/SYNC_Migration.rms
+407,by line,player lands,single_maps/GigaRandom_Standard/MIXTURE_AP.rms
+408,by line,woods in larger or smaller pieces,single_maps/GigaRandom_Standard/WET_WEB.rms
+409,by line,"relics, stone at home",rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Hill.rms
+410,by line,woods farther,rms/Zetnus/ZN@WaterWars.rms
+411,by hand,hills higher or lower,rms/aoc-rms-master/data/ES/ES@Sherwood_Heroes_v2.rms
+412,by line,berry bushes nearer or farther,single_maps/GigaRandom_Standard/NC_FAIR_SALTMARSH.rms
+413,by line,"deer nearer or farther, berry bushes at home, fish",rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Reservoir_v4.rms
+414,by line,richer piles,single_maps/GigaRandom_Standard/POPPYFIELD.rms
+415,by line,hills higher or lower,rms/Zetnus/ZN@MountGambier.rms
+416,by hand,relics scattered,rms/aoc-rms-master/data/SYNC2017/SYNC_Baltic.rms
+417,by line,woods farther,rms/misc/MountainRange.rms
+418,by line,player lands,single_maps/GigaRandom_Standard/SEAHAVEN.rms
+419,by line,player lands,single_maps/GigaRandom_Standard/ATLANTIC.rms
+420,by line,"fish, woods more or less",single_maps/WiC_Map_Pack_v4/TREASUREISLANDS.rms
+421,by line,fish,rms/aoc-rms-master/data/Yucatan.rms
+422,by line,berry bushes at home,rms/Zetnus/ZN@AnyWallArena.rms
+423,by line,player lands,single_maps/GigaRandom_Standard/SAHARA.rms
+424,by line,woods farther,rms/Zetnus/ZN@BarrierReef.rms
+425,by hand,"berry bushes at home, deer at home",single_maps/GigaRandom_Standard/MERRY_GO_ROUND.rms
+426,by line,woods more or less,rms/misc/River_Divide.rms
+427,by line,deer nearer or farther,single_maps/GigaRandom_Standard/WATER_HORSE.rms
+428,by line,players on the circle,rms/Zetnus/ZN@RingNothing2.rms
+429,by line,deer nearer or farther,rms/aoc-rms-master/data/EGC/EGC_Arena.rms
+430,by line,"woods in larger or smaller pieces, hills more or fewer",single_maps/GigaRandom_Standard/EPICENTER.rms
+431,by hand,stone nearer or farther,rms/Zetnus/ZN@Canberra.rms
+432,by hand,"woods in larger or smaller pieces, player lands",single_maps/GigaRandom_Standard/MELTING_FJORDS.rms
+433,by line,"fish, player lands",rms/Zetnus/ZN@DesertOases.rms
+434,by line,"hills more or fewer, woods in larger or smaller pieces",single_maps/GigaRandom_Standard/FOREST_ROAD.rms
+435,by line,"woods farther, relics scattered, woods farther",rms/misc/Chaos Pit.rms
+436,by line,woods in larger or smaller pieces,rms/misc/FrigidLake.rms
+437,by line,hills higher or lower,single_maps/GigaRandom_Standard/VOLCANO.rms
+438,by hand,richer piles,single_maps/GigaRandom_Standard/DESERT__.rms
+439,by hand,boars nearer or farther,single_maps/GigaRandom_Standard/MINERAL_RING.rms
+440,by line,hills higher or lower,rms/misc/Capricious.rms
+441,by line,berry bushes nearer or farther,rms/Zetnus/ZN@Rivulet_1TC.rms
+442,by line,"beasts, relics scattered, deer nearer or farther",rms/aoc-rms-master/data/SYNC2017/SYNC_Ghost_Lake.rms
+443,by line,cliffs,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_MFO@Double Arabia.rms
+444,by line,woods in larger or smaller pieces,rms/misc/River_Divide.rms
+445,by line,"beasts, deer at home",rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Black Forest.rms
+446,by line,woods more or less,single_maps/GigaRandom_Standard/ROAD_TO_VICTORY_AP.rms
+447,by line,players on the circle,rms/misc/Murkwood.rms
+448,by line,woods in larger or smaller pieces,rms/misc/Graupel.rms
+449,by line,beasts farther,rms/aoc-rms-master/data/SYNC2017/SYNC_Oasis.rms
+450,by line,hills higher or lower,rms/misc/RingFortress.rms
+451,by line,"berry bushes at home, scaling",single_maps/GigaRandom_Standard/PARALLEL_WORLDS.rms
+452,by line,"stone nearer or farther, gold nearer or farther",single_maps/GigaRandom_Standard/ARTIFICIAL.rms
+453,by line,berry bushes nearer or farther,single_maps/SY_Map_Pack_v5/SY_CONTINENTAL.rms
+454,by line,hills higher or lower,single_maps/GigaRandom_Standard/MFO_TRIPLEARABIA.rms
+455,by line,hills higher or lower,single_maps/Turk_Map_Pack/TURK_MONGOLIA.rms
+456,by line,woods farther,rms/misc/Golden_Stream.rms
+457,by line,woods farther,rms/misc/Glacis.rms
+458,by hand,gold nearer or farther,single_maps/GigaRandom_Standard/POPPYFIELD.rms
+459,by line,fish,rms/aoc-rms-master/data/Salt Marsh.rms
+460,by line,"hills higher or lower, gold at home, stone at home",rms/Zetnus/ZN@Kraken.rms
+461,by line,woods in larger or smaller pieces,single_maps/GigaRandom_Standard/ICE_MOUND.rms
+462,by hand,berry bushes at home,rms/aoc-rms-master/data/SYNC2017/SYNC_Twin_Puddles.rms
+463,by line,deer nearer or farther,single_maps/GigaRandom_Standard/EMIGRATION.rms
+464,by line,"relics scattered, player lands",single_maps/GigaRandom_Standard/THEDIVIDE.rms
+465,by line,hills more or fewer,rms/aoc-rms-master/data/ES/ES@Capricious_v2.rms
+466,by line,"relics farther, stone nearer or farther, deer at home",rms/aoc-rms-master/data/SYNC2017/SYNC_JDGrossrox.rms
+467,by line,"deer nearer or farther, player lands",single_maps/GigaRandom_Standard/ACER.rms
+468,by hand,gold at home,single_maps/2015_Map_Pack/TEAM_MIGRATION.rms
+469,by line,"relics farther, woods in larger or smaller pieces",single_maps/GigaRandom_Standard/CANYON.rms
+470,by line,deer nearer or farther,single_maps/GigaRandom_Standard/SEASONS.rms
+471,by line,woods more or less,single_maps/GigaRandom_Standard/SHELLSHOCKED.rms
+472,by line,woods in larger or smaller pieces,single_maps/GigaRandom_Standard/BIG_BLUE_AP.rms
+473,by line,deer nearer or farther,single_maps/SY_Map_Pack_v5/SY_CLIFFY_ARENA.rms
+474,by line,woods farther,rms/misc/Kilimanjaro.rms
+475,by line,woods farther,rms/misc/Wade.rms
+476,by line,"berry bushes nearer or farther, deer nearer or farther",rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Arena.rms
+477,by hand,boars at home,single_maps/GigaRandom_Standard/MINERAL_RING.rms
+478,by hand,relics scattered,single_maps/Mad_Random_Cup_Mappack/MOUNTAINSIDE.rms
+479,by line,woods more or less,single_maps/GigaRandom_Standard/JDGROSSROX.rms
+480,by line,"gold at home, berry bushes at home",single_maps/GigaRandom_Standard/TEAM_MIGRATION.rms
+481,by line,player lands,single_maps/GigaRandom_Standard/KYZYL_KUM_AP.rms
+482,by hand,"fish, fish, fish",rms/aoc-rms-master/data/ES/ES@ParadiseIsland_v2.rms
+483,by line,deer nearer or farther,rms/aoc-rms-master/data/SYNC2017/SYNC_Hideout.rms
+484,by line,woods more or less,single_maps/GigaRandom_Standard/LAVA_LAKES.rms
+485,by line,player lands,rms/Zetnus/ZN@BF_Rivers_LR.rms
+486,by line,player lands,rms/Zetnus/ZN@BF_Rivers.rms
+487,by line,hills higher or lower,single_maps/SY_Map_Pack_v5/SY_HIPPOS_BELLY.rms
+488,by line,"players on the circle, hills higher or lower",rms/misc/nomad.rms
+489,by line,gold nearer or farther,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Islands.rms
+490,by line,woods in larger or smaller pieces,single_maps/GigaRandom_Standard/WETWOODLAND.rms
+491,by line,player lands,single_maps/GigaRandom_Standard/CLEARING_.rms
+492,by line,woods in larger or smaller pieces,rms/misc/Lowland.rms
+493,by line,woods in larger or smaller pieces,rms/misc/Loch Ness.rms
+494,by line,hills higher or lower,single_maps/SY_Map_Pack_v5/SY_HOUSE_BOAT.rms
+495,by line,relics,rms/Zetnus/ZN@Umm-al-Samim.rms
+496,by line,player lands,single_maps/GigaRandom_Standard/AOFE_STEPPE.rms
+497,by line,scaling,single_maps/GigaRandom_Standard/BRINKFACE.rms
+498,by hand,berry bushes nearer or farther,single_maps/GigaRandom_Standard/MERRY_GO_ROUND.rms
+499,by line,"gold at home, relics, fish",rms/aoc-rms-master/data/ES/ES@Graveyards_v2.rms
+500,by hand,gold nearer or farther,rms/aoc-rms-master/data/ES/ES@Graveyards_v2.rms
+501,by line,player lands,single_maps/GigaRandom_Standard/SILENT.rms
+502,by line,deer at home,single_maps/GigaRandom_Standard/MFO_DOUBLEMEDI.rms
+503,by line,woods more or less,single_maps/GigaRandom_Standard/EL_DORADO_V4.rms
+504,by hand,"beasts farther, relics farther, deer at home",rms/aoc-rms-master/data/SYNC2017/SYNC_Ghost_Lake.rms
+505,by hand,"relics farther, player lands",single_maps/GigaRandom_Standard/ACCESSIBLE_FOREST.rms
+506,by line,"richer piles, relics",rms/Zetnus/ZN@Pag.rms
+507,by line,woods in larger or smaller pieces,rms/misc/Aftermath.rms
+508,by line,player lands,rms/Zetnus/ZN@Starfish.rms
+509,by line,woods in larger or smaller pieces,single_maps/GigaRandom_Standard/DIAMONDFIELD.rms
+510,by line,woods more or less,single_maps/GigaRandom_Standard/WET_WEB.rms
+511,by line,cliffs,single_maps/Water_Map_Pack/TEAMISLANDS.rms
+512,by line,woods more or less,single_maps/GigaRandom_Standard/FLUCTUATE_AP.rms
+513,by line,beasts,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Migration.rms
+514,by line,woods in larger or smaller pieces,single_maps/GigaRandom_Standard/MFO_DOUBLEMEDI.rms
+515,by line,berry bushes at home,rms/Zetnus/ZN@PerfectForest.rms
+516,by line,"relics scattered, richer piles",rms/misc/Great Plains.rms
+517,by hand,"berry bushes nearer or farther, deer at home, fish",single_maps/Mad_Random_Cup_Mappack/MOUNTAINSIDE.rms
+518,by line,"relics, richer piles",rms/Zetnus/ZN@DryGraveyards.rms
+519,why,rules,
+520,by line,player lands,single_maps/GigaRandom_Standard/PROMONTORIES.rms
+521,by line,hills higher or lower,single_maps/GigaRandom_Standard/SERPENTINE.rms
+522,by line,player lands,single_maps/GigaRandom_Standard/FLOODED_BEACHES.rms
+523,by line,woods in larger or smaller pieces,rms/misc/Team Glaciers.rms
+524,by line,player lands,single_maps/WiC_Map_Pack_v4/TWO_RIVERS.rms
+525,by hand,relics,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Houseboat.rms
+526,by line,berry bushes nearer or farther,rms/Zetnus/ZN@AnyWallArena.rms
+527,by hand,beasts,rms/aoc-rms-master/data/ES/ES@ParadiseIsland_v2.rms
+528,by line,berry bushes nearer or farther,single_maps/GigaRandom_Standard/AOFE_LOMBARDIA.rms
+529,by line,player lands,single_maps/GigaRandom_Standard/CROP_CIRCLES.rms
+530,by hand,"hills higher or lower, woods more or less",single_maps/GigaRandom_Standard/LAGOON.rms
+531,by line,fish,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Team Islands_v3(MR).rms
+532,by line,berry bushes at home,rms/Zetnus/ZN@Rivulet_1TC.rms
+533,by line,"woods farther, woods in larger or smaller pieces",rms/misc/real_world_manchuria.rms
+534,by line,berry bushes at home,single_maps/GigaRandom_Standard/LOCKEDTREASURES.rms
+535,by line,woods more or less,single_maps/GigaRandom_Standard/GREEN_ARABIA.rms
+536,by line,"scaling, scaling",single_maps/WiC_Map_Pack_v4/TEAM_CONTINENTS.rms
+537,by line,woods in larger or smaller pieces,rms/Zetnus/ZN@Starfish.rms
+538,by line,scaling,rms/Zetnus/ZN@Pag.rms
+539,by line,"stone at home, gold at home",single_maps/GigaRandom_Standard/EMIGRATION.rms
+540,by line,woods more or less,single_maps/GigaRandom_Standard/SILENT.rms
+541,by line,woods farther,rms/misc/Mired.rms
+542,by line,woods farther,rms/misc/Enclosed.rms
+543,by hand,berry bushes nearer or farther,rms/aoc-rms-master/data/SYNC2017/SYNC_Arabia.rms
+544,by line,woods in larger or smaller pieces,single_maps/GigaRandom_Standard/VELBON.rms
+545,by line,"berry bushes at home, player lands",single_maps/GigaRandom_Standard/DESERTSTRIPES.rms
+546,by line,hills higher or lower,rms/aoc-rms-master/data/ES/ES@Capricious_v2.rms
+547,by hand,boars at home,rms/aoc-rms-master/data/EGC/EGC_Migration_Plus.rms
+548,by line,deer nearer or farther,single_maps/Turk_Map_Pack/TURK_OASIS.rms
+549,by line,woods farther,rms/misc/Lowland.rms
+550,by line,woods farther,rms/misc/Canals.rms
+551,by line,hills more or fewer,rms/aoc-rms-master/data/ES/ES@Team_Glaciers_v2.rms
+552,by line,fish,rms/Zetnus/ZN@Eye.rms
+553,by line,"berry bushes at home, deer nearer or farther",rms/Zetnus/ZN@Rivulet_3TC.rms
+554,by line,berry bushes at home,rms/Zetnus/ZN@CircleArena.rms
+555,by line,woods farther,rms/Zetnus/ZN@Canberra.rms
+556,by line,hills more or fewer,single_maps/GigaRandom_Standard/AMBUSH.rms
+557,by line,woods more or less,rms/misc/Graveyards.rms
+558,by line,player lands,single_maps/GigaRandom_Standard/ONTARIO.rms
+559,by hand,"gold at home, scaling",single_maps/GigaRandom_Standard/DESERT__.rms
+560,by line,woods in larger or smaller pieces,rms/misc/Morass.rms
+561,by line,players on the circle,rms/Zetnus/ZN@RingNothing1.rms
+562,by line,"richer piles, richer piles",rms/aoc-rms-master/data/Islands.rms
+563,by line,boars nearer or farther,rms/Zetnus/ZN@PerfectForest.rms
+564,by hand,deer nearer or farther,rms/aoc-rms-master/data/SYNC2017/SYNC_Migration.rms
+565,by line,relics farther,rms/misc/Nomad Ruins.rms
+566,by line,player lands,rms/Zetnus/ZN@LakeNomad_SP.rms
+567,by line,boars nearer or farther,single_maps/GigaRandom_Standard/CONNECTED_ISLANDS.rms
+568,by line,cliffs,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Continental.rms
+569,by line,woods more or less,single_maps/GigaRandom_Standard/REVERSE_ARENA.rms
+570,by line,hills more or fewer,single_maps/GigaRandom_Standard/VOLCANO.rms
+571,by line,deer nearer or farther,single_maps/SY_Map_Pack_v5/SY_HIDEOUT.rms
+572,by line,deer at home,single_maps/GigaRandom_Standard/LAVA_LAKES.rms
+573,by line,berry bushes at home,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Crater.rms
+574,by line,woods in larger or smaller pieces,rms/misc/SacredSprings.rms
+575,by hand,woods more or less,single_maps/GigaRandom_Standard/PACIFIC_BEACH.rms
+576,by line,hills higher or lower,single_maps/GigaRandom_Standard/BATTLEFIELD.rms
+577,by hand,"boars nearer or farther, deer at home",single_maps/Turk_Map_Pack/TURK_SAND_MAZE.rms
+578,by line,hills more or fewer,single_maps/GigaRandom_Standard/ARCTIC_CIRCLE.rms
+579,by line,hills more or fewer,single_maps/SY_Map_Pack_v5/SY_HOUSE_BOAT.rms
+580,by line,relics scattered,rms/misc/Nomad Ruins.rms
+581,by line,woods more or less,single_maps/GigaRandom_Standard/DUNES.rms
+582,by line,woods farther,single_maps/GigaRandom_Standard/BULTROMAP.rms
+583,by line,"gold at home, hills more or fewer",single_maps/GigaRandom_Standard/SHIPWRECK_.rms
+584,by line,berry bushes nearer or farther,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Hill.rms
+585,by line,relics,single_maps/GigaRandom_Standard/NICESLICE.rms
+586,by line,player lands,single_maps/GigaRandom_Standard/TINY_LAKES_.rms
+587,by line,woods more or less,single_maps/GigaRandom_Standard/NC_GOLDEN_ISLAND.rms
+588,by line,player lands,single_maps/Water_Map_Pack/SEAHAVEN.rms
+589,by line,woods farther,rms/Zetnus/ZN@RiceTerraces.rms
+590,by line,deer nearer or farther,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Black Forest.rms
+591,by line,woods farther,rms/misc/Shoals.rms
+592,by line,cliffs,rms/aoc-rms-master/data/ES/ES@Capricious_v2.rms
+593,by line,beasts,rms/aoc-rms-master/data/SYNC2017/SYNC_Arabia.rms
+594,by line,gold nearer or farther,rms/misc/Great Plains.rms
+595,by hand,stone nearer or farther,rms/aoc-rms-master/data/EGC/EGC_Migration_Plus.rms
+596,by line,hills higher or lower,single_maps/SY_Map_Pack_v5/SY_MFOPLATEAU.rms
+597,by hand,richer piles,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Crater.rms
+598,by line,gold nearer or farther,single_maps/GigaRandom_Standard/EL_DORADO_V5.rms
+599,by line,deer at home,single_maps/GigaRandom_Standard/INNOVATION_AP.rms
+600,by hand,player lands,rms/misc/Alpine Lakes.rms
+601,by line,woods more or less,single_maps/GigaRandom_Standard/CANALS.rms
+602,by line,hills higher or lower,rms/misc/Oasis.rms
+603,by line,"stone nearer or farther, boars nearer or farther",rms/Zetnus/ZN@MountGambier.rms
+604,by line,deer nearer or farther,rms/aoc-rms-master/data/Yucatan.rms
+605,by hand,richer piles,rms/Zetnus/ZN@Canberra.rms
+606,by line,gold at home,rms/Zetnus/ZN@SacredGlades.rms
+607,by hand,deer at home,rms/aoc-rms-master/data/SYNC2017/SYNC_Seize_the_Hump.rms
+608,by line,berry bushes at home,single_maps/SY_Map_Pack_v5/SY_CARIBBEAN.rms
+609,by line,players on the circle,rms/Zetnus/ZN@UrbanBrawl.rms
+610,by line,"gold at home, deer nearer or farther",single_maps/WSVG_Single_Maps_v2/WSVG_Meatballs_v2.rms
+611,by line,deer nearer or farther,rms/Zetnus/ZN@Rivulet_1TC.rms
+612,by line,berry bushes at home,rms/Zetnus/ZN@Meteor.rms
+613,by line,deer at home,single_maps/GigaRandom_Standard/RIPPLES.rms
+614,by line,hills higher or lower,rms/misc/Bogland.rms
+615,by line,"richer piles, relics scattered, berry bushes at home",rms/aoc-rms-master/data/SYNC2017/SYNC_Team_Acropolis.rms
+616,by hand,hills more or fewer,rms/aoc-rms-master/data/ES/ES@Moats_v2.rms
+617,by line,hills higher or lower,rms/misc/Graveyards.rms
+618,by line,berry bushes at home,single_maps/GigaRandom_Standard/LOCH_NESS.rms
+619,by line,"boars nearer or farther, woods farther",rms/Zetnus/ZN@PalisadeArena.rms
+620,by line,boars nearer or farther,rms/Zetnus/ZN@CoastalBeaches.rms
+621,by line,fish,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Land_of_Lakes.rms
+622,by line,woods in larger or smaller pieces,rms/misc/Nile Delta.rms
+623,by line,boars nearer or farther,single_maps/WiC_Map_Pack_v4/TEAM_MIGRATION.rms
+624,by line,woods more or less,single_maps/GigaRandom_Standard/PROMONTORIES.rms
+625,by line,stone at home,single_maps/GigaRandom_Standard/TEAM_MIGRATION.rms
+626,by line,deer nearer or farther,single_maps/GigaRandom_Standard/SEIZE_THE_HUMP.rms
+627,by hand,hills more or fewer,rms/aoc-rms-master/data/SYNC2017/SYNC_Twin_Puddles.rms
+628,by hand,stone at home,single_maps/GigaRandom_Standard/CIVIL_WAR.rms
+629,by line,woods more or less,single_maps/GigaRandom_Standard/NC_WHITE_ARABIA.rms
+630,by line,woods more or less,rms/misc/Morass.rms
+631,by line,berry bushes at home,rms/aoc-rms-master/data/ES/ES@Sherwood_Heroes_v2.rms
+632,by line,woods more or less,single_maps/GigaRandom_Standard/MFO_DOUBLERIVERS.rms
+633,by line,woods farther,rms/misc/Meadow.rms
+634,by line,deer nearer or farther,rms/aoc-rms-master/data/SYNC2017/SYNC_Oasis.rms
+635,by line,woods in larger or smaller pieces,single_maps/GigaRandom_Standard/NC_GOLDEN_ISLAND.rms
+636,by line,woods in larger or smaller pieces,rms/aoc-rms-master/data/CoT/Land of Lakes (LR).rms
+637,by line,woods more or less,rms/misc/Marketplace.rms
+638,by line,richer piles,single_maps/GigaRandom_Standard/POPPYFIELD.rms
+639,by hand,"berry bushes nearer or farther, scaling, boars nearer or farther",rms/aoc-rms-master/data/EGC/EGC_Chaos.rms
+640,by line,"hills higher or lower, woods farther",rms/misc/Acclivity.rms
+641,by line,"boars nearer or farther, players on the circle, berry bushes nearer or farther",rms/Zetnus/ZN@Meteor.rms
+642,by line,woods in larger or smaller pieces,single_maps/GigaRandom_Standard/PRECUT_MICHI.rms
+643,by line,player lands,single_maps/GigaRandom_Standard/SENNHEISER.rms
+644,by line,"berry bushes at home, woods farther",rms/Zetnus/ZN@DryGraveyards.rms
+645,by hand,stone at home,single_maps/GigaRandom_Standard/MINERAL_RING.rms
