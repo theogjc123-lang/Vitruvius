@@ -21,13 +21,31 @@ INSTALL = """%%capture
 GUARD = '''# A crash kills the whole notebook without a word. So the tools are tried in a separate process first, and a diary is kept.
 import faulthandler, shutil, subprocess, threading
 if not shutil.which("nvidia-smi") or subprocess.run(["nvidia-smi", "-L"], capture_output=True).returncode: raise SystemExit("No GPU. In the settings of the notebook choose Accelerator, GPU T4 x2. Then save and run all again.")
-TRIAL = "import unsloth, torch; from trl import SFTTrainer; x = torch.ones(99, 99, device='cuda'); print('The tools work: torch', torch.__version__, torch.cuda.get_device_name(0), int((x @ x).sum()))"
-def tools_work():
-    r = subprocess.run([sys.executable, "-X", "faulthandler", "-c", TRIAL], capture_output=True, text=True); print((r.stdout if r.returncode == 0 else f"The trial failed with {r.returncode}:\\n" + r.stderr)[-3000:]); return r.returncode == 0
+os.environ["UNSLOTH_BLOCK_COMPILE"] = "0"          # the newest speed trick of Unsloth; the kernel died right after it was switched on
+TRIAL = """
+from unsloth import FastLanguageModel
+import torch
+from datasets import Dataset
+from trl import SFTConfig, SFTTrainer
+print("torch", torch.__version__, torch.cuda.get_device_name(0), flush=True)
+model, tok = FastLanguageModel.from_pretrained("unsloth/Qwen2.5-Coder-0.5B-Instruct", max_seq_length=12288, dtype=None, load_in_4bit=True)
+model = FastLanguageModel.get_peft_model(model, r=16, lora_alpha=16, target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"], use_gradient_checkpointing="unsloth")
+FastLanguageModel.for_training(model)
+SFTTrainer(model=model, processing_class=tok, train_dataset=Dataset.from_list([{"text": "salve " * 11000}]), args=SFTConfig(dataset_text_field="text", packing=False, max_length=12288, per_device_train_batch_size=1, optim="adamw_8bit", max_steps=1, save_strategy="no", report_to="none", output_dir="/tmp/trial")).train()
+print("ONE STEP DONE", flush=True)
+"""
+def tools_work():          # one real step of training on his little sister, as long as his longest lesson
+    print("Trying the tools (a few minutes) ...", flush=True)
+    try: r = subprocess.run([sys.executable, "-X", "faulthandler", "-c", TRIAL], capture_output=True, text=True, timeout=1200)
+    except subprocess.TimeoutExpired: print("The trial did not end in twenty minutes."); return False
+    good = r.returncode == 0 and "ONE STEP DONE" in r.stdout
+    print("The tools work: one real step of training is done." if good else f"The trial failed with {r.returncode}:\\\\n" + r.stdout[-700:] + r.stderr[-3000:], flush=True); return good
 if not tools_work():
-    print("Taking out xformers, which has made trouble for others on Kaggle. He can work without it ...")
-    subprocess.run([sys.executable, "-m", "pip", "uninstall", "-y", "-q", "xformers", "mslk"])
-    if not tools_work(): raise SystemExit("The tools do not work on this computer. Nothing was trained. Send the lines above to Opus.")
+    print("Once more, without any compiling ..."); os.environ["UNSLOTH_COMPILE_DISABLE"] = "1"
+    if not tools_work():
+        print("Once more, without xformers as well. He can work without it ...")
+        subprocess.run([sys.executable, "-m", "pip", "uninstall", "-y", "-q", "xformers", "mslk"])
+        if not tools_work(): raise SystemExit("The tools do not work on this computer. Nothing was trained. Send the lines above to Opus.")
 DIARY = open("/kaggle/working/DIARY.txt", "a", buffering=1); faulthandler.enable(DIARY)
 def watch(every=20):          # if the kernel dies all the same, the last lines tell how full the memory was
     for n in range(10 ** 6):

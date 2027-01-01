@@ -1,5 +1,5 @@
 """Septimus on Kaggle: the boxes, and his sittings rehearsed with a pretended trainer: cut short, its input forgotten, gone on, examined, marked.    python3 tests/test_kaggle.py"""
-import contextlib, io, json, sys, tempfile, textwrap, time, types, unittest
+import contextlib, io, json, os, sys, tempfile, textwrap, time, types, unittest
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent; sys.path[:0] = [str(ROOT / 'colab'), str(ROOT / 'scripts')]
 import helpers, make_kaggle_notebook as kaggle, make_seventh_notebook as seventh, new_exams, whole_exam, workshop_exam
@@ -59,15 +59,15 @@ class Kaggle(unittest.TestCase):
         import re, subprocess
         from unittest import mock
         self.assertIn(kaggle.GUARD, BOX[2]); self.assertLess(BOX[2].index(kaggle.GUARD), BOX[2].index('import torch\n')); real = subprocess.run
-        for trial, good in (("print('The tools work')", True), ('import os; os.abort()', False)):
-            with tempfile.TemporaryDirectory() as d, mock.patch('shutil.which', return_value='x'), mock.patch('faulthandler.enable'), contextlib.redirect_stdout(io.StringIO()) as said:
+        for trial, good in (("print('ONE STEP DONE')", True), ('import os; os.abort()', False)):
+            with tempfile.TemporaryDirectory() as d, mock.patch.dict(os.environ), mock.patch('shutil.which', return_value='x'), mock.patch('faulthandler.enable'), contextlib.redirect_stdout(io.StringIO()) as said:
                 calls = []
                 def run(c, **k): calls.append(c); return real(c, **k) if '-c' in c else types.SimpleNamespace(returncode=0, stdout='900 MiB\n')
-                code = re.sub(r'(?m)^TRIAL = .*$', lambda m: f'TRIAL = {trial!r}', kaggle.GUARD).replace('/kaggle/working', d)
+                code = re.sub(r'(?s)TRIAL = """.*?"""', lambda m: f'TRIAL = {trial!r}', kaggle.GUARD).replace('/kaggle/working', d)
                 with mock.patch('subprocess.run', run):
                     if good:
-                        room = {'sys': sys, 'time': time}; exec(code, room); time.sleep(.5); self.assertRegex((Path(d) / 'DIARY.txt').read_text(), r'memory [\d.]+ of [\d.]+ GB, card 900 MiB\n'); room['DIARY'].flush()
-                    else: self.assertRaises(SystemExit, exec, code, {'sys': sys, 'time': time}); self.assertIn('uninstall', sum(calls, [])); self.assertIn('The trial failed', said.getvalue())
+                        room = {'sys': sys, 'time': time, 'os': os}; exec(code, room); time.sleep(.5); self.assertRegex((Path(d) / 'DIARY.txt').read_text(), r'memory [\d.]+ of [\d.]+ GB, card 900 MiB\n'); room['DIARY'].flush()
+                    else: self.assertRaises(SystemExit, exec, code, {'sys': sys, 'time': time, 'os': os}); self.assertIn('uninstall', sum(calls, [])); self.assertEqual(said.getvalue().count('The trial failed'), 3); compile(re.search(r'(?s)TRIAL = """(.*?)"""', kaggle.GUARD)[1], 'trial', 'exec')
 
     def test_magic_lines_stand_first(self):
         """Colab forgives a title above %%capture. Kaggle does not: the whole box would fail."""
