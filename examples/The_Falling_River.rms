@@ -1,0 +1,343 @@
+/* The Falling River
+   Wish: make a map with a river that seems to go from higher elevation to low elevation
+   Read by a program, not yet tried in the game. */
+
+/* Half the width of one piece, in tiles, for each size of map: so no gap opens on a large one */
+if TINY_MAP
+  #const RIVER 3
+elseif SMALL_MAP
+  #const RIVER 4
+elseif MEDIUM_MAP
+  #const RIVER 5
+elseif LARGE_MAP
+  #const RIVER 5
+elseif HUGE_MAP
+  #const RIVER 6
+elseif GIGANTIC_MAP
+  #const RIVER 6
+elseif LUDIKRIS_MAP
+  #const RIVER 12
+else
+  #const RIVER 12
+endif
+
+<PLAYER_SETUP>
+/* every player gets his own place below */
+direct_placement
+
+<LAND_GENERATION>
+/* grass everywhere */
+base_terrain GRASS
+
+/* the towns */
+create_land { terrain_type GRASS land_position 88 88 land_percent 3 base_size 9 assign_to_player 1 }
+create_land { terrain_type GRASS land_position 12 12 land_percent 3 base_size 9 assign_to_player 2 }
+create_land { terrain_type GRASS land_position 50 88 land_percent 3 base_size 9 assign_to_player 3 }
+create_land { terrain_type GRASS land_position 50 12 land_percent 3 base_size 9 assign_to_player 4 }
+create_land { terrain_type GRASS land_position 88 50 land_percent 3 base_size 9 assign_to_player 5 }
+create_land { terrain_type GRASS land_position 12 50 land_percent 3 base_size 9 assign_to_player 6 }
+create_land { terrain_type GRASS land_position 66 66 land_percent 3 base_size 9 assign_to_player 7 }
+create_land { terrain_type GRASS land_position 34 34 land_percent 3 base_size 9 assign_to_player 8 }
+
+/* line WATER width 5 through 99 0, 70 30, 50 50, 30 70, 0 99; where it says SHALLOW an army can cross */
+create_land { terrain_type WATER land_position 99 0 base_size RIVER number_of_tiles 0 }
+create_land { terrain_type WATER land_position 96 3 base_size RIVER number_of_tiles 0 }
+create_land { terrain_type WATER land_position 93 6 base_size RIVER number_of_tiles 0 }
+create_land { terrain_type WATER land_position 90 10 base_size RIVER number_of_tiles 0 }
+create_land { terrain_type WATER land_position 86 13 base_size RIVER number_of_tiles 0 }
+create_land { terrain_type WATER land_position 83 17 base_size RIVER number_of_tiles 0 }
+create_land { terrain_type WATER land_position 79 20 base_size RIVER number_of_tiles 0 }
+create_land { terrain_type WATER land_position 76 24 base_size RIVER number_of_tiles 0 }
+create_land { terrain_type WATER land_position 73 27 base_size RIVER number_of_tiles 0 }
+create_land { terrain_type WATER land_position 70 30 base_size RIVER number_of_tiles 0 }
+create_land { terrain_type WATER land_position 67 33 base_size RIVER number_of_tiles 0 }
+create_land { terrain_type WATER land_position 64 36 base_size RIVER number_of_tiles 0 }
+create_land { terrain_type WATER land_position 61 39 base_size RIVER number_of_tiles 0 }
+create_land { terrain_type WATER land_position 58 42 base_size RIVER number_of_tiles 0 }
+create_land { terrain_type WATER land_position 55 45 base_size RIVER number_of_tiles 0 }
+create_land { terrain_type SHALLOW land_position 52 48 base_size RIVER number_of_tiles 0 }
+create_land { terrain_type SHALLOW land_position 49 51 base_size RIVER number_of_tiles 0 }
+create_land { terrain_type WATER land_position 46 54 base_size RIVER number_of_tiles 0 }
+create_land { terrain_type WATER land_position 43 57 base_size RIVER number_of_tiles 0 }
+create_land { terrain_type WATER land_position 40 60 base_size RIVER number_of_tiles 0 }
+create_land { terrain_type WATER land_position 37 63 base_size RIVER number_of_tiles 0 }
+create_land { terrain_type WATER land_position 34 66 base_size RIVER number_of_tiles 0 }
+create_land { terrain_type WATER land_position 31 69 base_size RIVER number_of_tiles 0 }
+create_land { terrain_type SHALLOW land_position 28 72 base_size RIVER number_of_tiles 0 }
+create_land { terrain_type SHALLOW land_position 24 75 base_size RIVER number_of_tiles 0 }
+create_land { terrain_type WATER land_position 21 79 base_size RIVER number_of_tiles 0 }
+create_land { terrain_type WATER land_position 17 82 base_size RIVER number_of_tiles 0 }
+create_land { terrain_type WATER land_position 14 86 base_size RIVER number_of_tiles 0 }
+create_land { terrain_type WATER land_position 10 89 base_size RIVER number_of_tiles 0 }
+create_land { terrain_type WATER land_position 7 92 base_size RIVER number_of_tiles 0 }
+create_land { terrain_type WATER land_position 4 95 base_size RIVER number_of_tiles 0 }
+create_land { terrain_type WATER land_position 1 98 base_size RIVER number_of_tiles 0 }
+
+/* spot GRASS3 radius 6 height 6 at 74 10 */
+create_land {
+  terrain_type GRASS3
+  land_position 74 10
+  land_percent 1
+  base_size 4
+  clumping_factor 15
+  base_elevation 6
+}
+
+/* spot GRASS3 radius 6 height 6 at 90 26 */
+create_land {
+  terrain_type GRASS3
+  land_position 90 26
+  land_percent 1
+  base_size 4
+  clumping_factor 15
+  base_elevation 6
+}
+
+/* spot GRASS3 radius 6 height 4 at 57 27 */
+create_land {
+  terrain_type GRASS3
+  land_position 57 27
+  land_percent 1
+  base_size 4
+  clumping_factor 15
+  base_elevation 4
+}
+
+/* spot GRASS3 radius 6 height 4 at 73 43 */
+create_land {
+  terrain_type GRASS3
+  land_position 73 43
+  land_percent 1
+  base_size 4
+  clumping_factor 15
+  base_elevation 4
+}
+
+/* spot GRASS3 radius 5 height 2 at 38 48 */
+create_land {
+  terrain_type GRASS3
+  land_position 38 48
+  land_percent 1
+  base_size 4
+  clumping_factor 15
+  base_elevation 2
+}
+
+/* spot GRASS3 radius 5 height 2 at 52 62 */
+create_land {
+  terrain_type GRASS3
+  land_position 52 62
+  land_percent 1
+  base_size 4
+  clumping_factor 15
+  base_elevation 2
+}
+
+<ELEVATION_GENERATION>
+/* 4 hills of up to 2 steps on grass */
+create_elevation 2 {
+  base_terrain GRASS
+  number_of_tiles 520
+  number_of_clumps 4
+  set_scale_by_size
+  enable_balanced_elevation
+}
+
+<TERRAIN_GENERATION>
+/* pine forest of 7 percent in 12 clumps on grass */
+create_terrain PINE_FOREST {
+  base_terrain GRASS
+  land_percent 7
+  number_of_clumps 12
+  spacing_to_other_terrain_types 4
+  set_avoid_player_start_areas 12
+  set_scale_by_groups
+}
+
+/* grass 2 of 6 percent in 12 clumps on grass */
+create_terrain GRASS2 {
+  base_terrain GRASS
+  land_percent 6
+  number_of_clumps 12
+  spacing_to_other_terrain_types 1
+  set_scale_by_groups
+}
+
+/* dirt of 3 percent in 10 clumps on grass */
+create_terrain DIRT {
+  base_terrain GRASS
+  land_percent 3
+  number_of_clumps 10
+  spacing_to_other_terrain_types 1
+  set_scale_by_groups
+}
+
+<CONNECTION_GENERATION>
+/* a way between all players: it cuts through woods, and prefers the dry road or the ford to deep water */
+create_connect_all_players_land {
+  replace_terrain PINE_FOREST LEAVES
+  terrain_cost PINE_FOREST 7
+  terrain_size PINE_FOREST 2 1
+  replace_terrain WATER SHALLOW
+  terrain_cost WATER 15
+  terrain_size WATER 2 1
+}
+
+<OBJECTS_GENERATION>
+/* one Town Center */
+create_object TOWN_CENTER {
+  set_place_for_every_player
+  min_distance_to_players 0
+  max_distance_to_players 0
+}
+
+/* the usual villagers */
+create_object VILLAGER {
+  set_place_for_every_player
+  min_distance_to_players 6
+  max_distance_to_players 7
+}
+
+/* one scout */
+create_object SCOUT {
+  number_of_objects 1
+  set_place_for_every_player
+  min_distance_to_players 7
+  max_distance_to_players 9
+}
+
+/* 4 sheep */
+create_object SHEEP {
+  number_of_objects 4
+  set_loose_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 7
+  max_distance_to_players 9
+  set_circular_placement
+}
+
+/* loose trees for the first wood */
+create_object PINETREE {
+  number_of_objects 8
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 5
+  max_distance_to_players 11
+  set_circular_placement
+}
+
+/* 7 gold */
+create_object GOLD {
+  number_of_objects 7
+  set_tight_grouping
+  group_placement_radius 2
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 12
+  max_distance_to_players 15
+  set_circular_placement
+  max_distance_to_other_zones 3
+}
+
+/* 5 stone */
+create_object STONE {
+  number_of_objects 5
+  set_tight_grouping
+  group_placement_radius 2
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 14
+  max_distance_to_players 18
+  set_circular_placement
+  max_distance_to_other_zones 3
+}
+
+/* 6 berries */
+create_object FORAGE {
+  number_of_objects 6
+  set_tight_grouping
+  group_placement_radius 2
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 10
+  max_distance_to_players 13
+  set_circular_placement
+}
+
+/* 2 boars */
+create_object BOAR {
+  number_of_objects 2
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 16
+  max_distance_to_players 21
+  set_circular_placement
+}
+
+/* 4 deer */
+create_object DEER {
+  number_of_objects 4
+  set_loose_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 15
+  max_distance_to_players 23
+  set_circular_placement
+}
+
+/* 4 groups of 4 gold at least 26 tiles from the towns */
+create_object GOLD {
+  number_of_groups 4
+  number_of_objects 4
+  set_tight_grouping
+  set_gaia_object_only
+  min_distance_to_players 26
+  min_distance_group_placement 8
+  max_distance_to_other_zones 2
+}
+
+/* 3 groups of 3 stone at least 26 tiles from the towns */
+create_object STONE {
+  number_of_groups 3
+  number_of_objects 3
+  set_tight_grouping
+  set_gaia_object_only
+  min_distance_to_players 26
+  min_distance_group_placement 8
+  max_distance_to_other_zones 2
+}
+
+/* 5 relics */
+create_object RELIC {
+  number_of_objects 5
+  set_gaia_object_only
+  min_distance_to_players 24
+  min_distance_group_placement 10
+}
+
+/* 8 shore fish, more on larger maps */
+create_object SHORE_FISH {
+  number_of_objects 8
+  set_gaia_object_only
+  set_scaling_to_map_size
+  min_distance_group_placement 5
+}
+
+/* 6 wolves */
+create_object WOLF {
+  number_of_objects 6
+  set_gaia_object_only
+  min_distance_to_players 30
+  min_distance_group_placement 5
+}
+
+/* 5 hawks, more on larger maps */
+create_object HAWK {
+  number_of_objects 5
+  set_gaia_object_only
+  set_scaling_to_map_size
+  min_distance_group_placement 5
+}
+
+/* Vitruvio Factum */

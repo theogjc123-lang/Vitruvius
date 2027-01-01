@@ -1,6 +1,6 @@
 # The lessons of Vitruvius, for reading
 
-All 4,625 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
+All 4,740 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
 
 ## Facts: units, technologies, terrain, commands
 
@@ -214,6 +214,13 @@ All 4,625 lessons, as pages that fit a phone. Where a map or script is long, its
 - [Lessons 119 to 134](part_v3_09.md)
 - [Lessons 135 to 151](part_v3_10.md)
 - [Lessons 152 to 156](part_v3_11.md)
+
+## Whole maps of his own, complete and signed
+
+115 lessons.
+
+- [Lessons 1 to 110](whole_v1_01.md)
+- [Lessons 111 to 115](whole_v1_02.md)
 
 ## The map doctor: mended, explained, counted, and given a new look
 

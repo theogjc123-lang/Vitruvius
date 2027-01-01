@@ -714,6 +714,31 @@ def take_out(answer):
     return FENCE.sub(clean, answer), taken
 
 
+SEAL = 'Vitruvio Factum'          # the last line of a map of his own, and only of a whole one
+SIGNED = re.compile(r'/\*\s*Vitruvio Factum\s*\*/')
+NEEDED = (('LAND_GENERATION', r'\bbase_terrain\b|\bcreate_(?:player_lands|land)\b', 'the land'), ('TERRAIN_GENERATION', r'\bcreate_terrain\b', 'the woods and the ground'),
+          ('OBJECTS_GENERATION', r'\bcreate_object\s+TOWN_CENTER\b', 'the town centers'), ('OBJECTS_GENERATION', r'\bcreate_object\s+VILLAGER\b', 'the villagers'), ('OBJECTS_GENERATION', r'\bcreate_object\s+GOLD\b', 'the gold'),
+          ('OBJECTS_GENERATION', r'\bcreate_object\s+STONE\b', 'the stone'), ('OBJECTS_GENERATION', r'\bcreate_object\s+(?:FORAGE|DEER|BOAR|SHEEP)\b', 'the food'), ('OBJECTS_GENERATION', r'\bcreate_object\s+RELIC\b', 'the relics'))
+
+
+def unfinished(code):
+    """Why this script is not a whole map of our own: what is never closed, and what was never written. [] if it is whole."""
+    bare, out = re.sub(r'/\*.*?\*/', ' ', code, flags=re.S), []
+    if '/*' in bare: out.append('a remark is never closed')
+    if bare.count('{') != bare.count('}'): out.append('a block is never closed')
+    count = lambda w: len(re.findall(rf'(?<![\w#]){w}\b', bare))
+    if count('if') != count('endif'): out.append('an `if` is never closed')
+    if count('start_random') != count('end_random'): out.append('a `start_random` is never closed')
+    here = {}
+    for name, inside in re.findall(r'<(\w+)>([^<]*)', bare): here[name] = here.get(name, '') + inside
+    return out + [f'{what} {"is" if what in ("the land", "the gold", "the stone", "the food") else "are"} missing' for section, want, what in NEEDED if not re.search(want, here.get(section, ''))]
+
+
+def whole(code):
+    """A map may be handed over as his own only if nothing is missing and the signature is its last line: a cut between two blocks shows in nothing else."""
+    return not unfinished(code) and bool(re.search(SIGNED.pattern + r'\s*\Z', code))
+
+
 def once(answer):
     """If he begins to go round in circles, his answer ends where the circle begins."""
     seen, last, script = {}, 0, FENCE.sub(lambda m: '#' * len(m[0]), answer)

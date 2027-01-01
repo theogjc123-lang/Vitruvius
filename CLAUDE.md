@@ -15,7 +15,10 @@ The owner asks for this each time, so that nothing is invented. Do not rely on m
 - Hills see only the terrains laid in `<LAND_GENERATION>`. Lands with `base_elevation` need an `<ELEVATION_GENERATION>` section, even an empty one.
 - `rnd(4,7)` has no space inside. `start_random` cannot be nested.
 
+- Water cannot be raised in DE: a river falls only by its banks. The game works through the sections in its own order, whatever the order in the file.
+
 ## Always
+- An incomplete map is never an answer. His own whole maps end with `/* Vitruvio Factum */` (`library.whole` decides); other people's maps are never signed so.
 - Never put a question, an answer or a map of `exam/` into `training/`.
 - Other people's maps are used with credit, in the `_sources.csv` files.
 - No private data, no keys, in this public repository.

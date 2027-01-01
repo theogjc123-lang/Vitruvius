@@ -28,7 +28,7 @@ class ThirdRun(unittest.TestCase):
     def test_no_exam_question(self):
         flat = lambda s: re.sub(r'[^a-z0-9]+', ' ', s.lower()).strip()
         asked = {flat(q['question']) for q in helpers.questions('ABCDEF')}
-        for f in ('library_v1', 'mending_v1', 'fog_v1', 'sense_v1', 'sense_v2', 'mending_v2', 'plan_v1', 'part_v1', 'mending_v3', 'giant_v1', 'part_v2', 'mending_v4', 'giant_v2', 'part_v3', 'doctor_v1'):
+        for f in ('library_v1', 'mending_v1', 'fog_v1', 'sense_v1', 'sense_v2', 'mending_v2', 'plan_v1', 'part_v1', 'mending_v3', 'giant_v1', 'part_v2', 'mending_v4', 'giant_v2', 'part_v3', 'doctor_v1', 'whole_v1'):
             for t in talks(f): self.assertNotIn(flat(t[0]), asked)
 
     def test_the_book_agrees_with_the_game_data(self): self.assertEqual(fog_lessons.check(), [])
