@@ -15,7 +15,7 @@ AGES = {'dark-age': 0, 'feudal-age': 1, 'castle-age': 2, 'imperial-age': 3}
 
 
 def play(code, times, world=lambda t: {}):
-    """times: the game second of each pass. Returns (goals by name, [(pass, what was done)])"""
+    """times: the game second of each pass. Returns (goals by name, [(pass, what was done)]). A world with a method `act` lives: it is told every action at once (see ai_stage.py)."""
     root, broken = P.tree(code)
     if broken: raise ValueError(broken)
     names, rules, goals, timers, dead, done = {}, [], {}, {}, set(), []
@@ -23,6 +23,7 @@ def play(code, times, world=lambda t: {}):
         if isinstance(x, tuple): raise ValueError('no load-if on this stage')
         if x[0] == 'defconst': names[x[1]] = int(x[2])
         if x[0] == 'defrule': i = x.index('=>'); rules.append((x[1:i], x[i + 1:]))
+    act, fired = getattr(world, 'act', None), getattr(world, 'fired', set())
     num = lambda w: names.get(w, AGES.get(w)) if w in names or w in AGES else int(w)
 
     def side(op, w):
@@ -41,6 +42,7 @@ def play(code, times, world=lambda t: {}):
         if h == 'up-compare-goal': op, b = side(x[2], x[3]); return CMP[op](goals.get(num(x[1]), -1), b)
         if h == 'up-compare-const': op, b = side(x[2], x[3]); return CMP[op](num(x[1]), b)
         if h == 'game-time': op, b = side(x[1], x[2]); return CMP[op](t, b)
+        if act and not P.COMPARE.fullmatch(x[-2] if len(x) > 2 else ''): return bool(facts[' '.join(x)])
         key = ' '.join(x[:-2]) if len(x) > 2 else x[0]
         if key not in facts: raise KeyError(f'the world says nothing of `{key}`')
         if len(x) < 3: return bool(facts[key])
@@ -53,6 +55,7 @@ def play(code, times, world=lambda t: {}):
             if steps > 5000: raise RuntimeError('a loop without end')
             when, then = rules[i]; jump = 0
             if i not in dead and all(fact(x, t, facts) for x in when):
+                fired.add(i)
                 for x in then:
                     h = x[0]
                     if h == 'set-goal': goals[num(x[1])] = num(x[2])
@@ -62,6 +65,8 @@ def play(code, times, world=lambda t: {}):
                     elif h == 'disable-timer': timers.pop(num(x[1]), None)
                     elif h == 'disable-self': dead.add(i)
                     elif h == 'up-jump-rule': jump = num(x[1])
-                    elif h != 'do-nothing': done.append((n, ' '.join(x)))
+                    elif h != 'do-nothing':
+                        done.append((n, ' '.join(x)))
+                        if act: act(x, num, goals)
             i += 1 + jump
     return {k: goals.get(v, -1) for k, v in names.items()}, done
