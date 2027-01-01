@@ -250,8 +250,9 @@ def sketch(text, file, size='MEDIUM_MAP', players=4, seed=1):
     scale = area / 10000
     def patches(o, height=False):
         soil = (o.has.get('base_terrain') or ['GRASS'])[0]; pc = val(o, 'land_percent'); tiles = val(o, 'number_of_tiles', 120) if pc is None or height else pc * area / 100; clumps = max(1, int(val(o, 'number_of_clumps', 1)))
-        if 'set_scale_by_groups' in o.has: clumps = int(clumps * scale); tiles *= scale if pc is None and not height else 1
-        elif 'set_scale_by_size' in o.has and pc is None: tiles *= scale
+        last = next((k for k in reversed(list(o.has)) if k.startswith('set_scale_by')), '')          # where both stand, the last one counts
+        if last == 'set_scale_by_groups': clumps = int(clumps * scale); tiles *= scale if pc is None and not height else 1
+        elif last == 'set_scale_by_size' and (pc is None or height): tiles *= scale
         away = num((o.has.get('set_avoid_player_start_areas') or [13])[0], 13) if 'set_avoid_player_start_areas' in o.has else 9 if height else 0
         ok = lambda k, x, y: T[x][y] == soil and (not away or all(math.dist((x, y), t) > away for t in towns.values()))
         clumps = min(clumps, 600); spots = [(x, y) for x in range(N) for y in range(N) if ok(0, x, y)]
@@ -323,8 +324,9 @@ def gather(rows):
     return [(f"Line {n[0]}" if len(n) == 1 else f"Lines {', '.join(map(str, n[:4]))}" + (f' and {len(n) - 4} more' if len(n) > 4 else ''), *k) for k, n in out.items()]
 
 
-def consult(text, folder, name='map', size='MEDIUM_MAP', players=4, tidy=False):
-    """Writes NAME_mended.rms (if anything was mended), NAME_sketch.png and NAME_report.md into the folder. Returns (report, files)."""
+def consult(text, folder, name='map', size='MEDIUM_MAP', players=4, tidy=False, convert='', made_for=''):
+    """Writes NAME_mended.rms (if anything was mended), NAME_sketch.png and NAME_report.md into the folder. Returns (report, files).
+    With `convert` ('keep' or 'improve', see converter.py) the map is NAME_DE.rms, and a second sketch shows it as it was before."""
     from pathlib import Path
     folder = Path(folder); folder.mkdir(parents=True, exist_ok=True); got = doctor.mend(text, tidy); new = got['text']; files = []; out = [f'# The Map Doctor on {name}', '']
     if not re.search(r'<[A-Z_]+>|\bcreate_\w+', new): return 'This does not look like a random map script: I find no `<SECTION>` and no `create_` command in it.', []
@@ -332,13 +334,25 @@ def consult(text, folder, name='map', size='MEDIUM_MAP', players=4, tidy=False):
     sure, guess = [w for w in wounds if not w[2]], [w for w in wounds if w[2]]
     if not wounds and not left[doctor.BROKEN]: out += ['**I find nothing broken.**', '']
     if wounds:
-        file = folder / f'{name}_mended.rms'; file.write_text(new, encoding='utf-8'); files.append(file)
-        out += [f"**Mended: {len(wounds)} thing{'s' * (len(wounds) > 1)}.** The mended copy is `{file.name}`; your own file is untouched. Lines are counted in your file.", ''] + [f'- **{a}:** {w}' for a, w, _ in sure]
+        file = folder / f'{name}_mended.rms'
+        if not convert: file.write_text(new, encoding='utf-8'); files.append(file)
+        out += [f"**Mended: {len(wounds)} thing{'s' * (len(wounds) > 1)}.** {"All of it is in the converted copy" if convert else f"The mended copy is `{file.name}`"}; your own file is untouched. Lines are counted in your file.", ''] + [f'- **{a}:** {w}' for a, w, _ in sure]
         if guess: out += ['', 'Here I had to guess what you meant. Please look:', ''] + [f'- **{a}:** {w}' for a, w, _ in guess]
         out.append('')
     for kind, head in ((doctor.BROKEN, '## Still broken: only you can decide'), (doctor.LOOK, '## Worth a look'), (doctor.PASSED, '## Lines that do nothing (harmless)')):
         if left[kind]: out += [head, ''] + [f'- **{a}:** {w}' for a, w in left[kind][:15]] + ([f'- and {len(left[kind]) - 15} more'] if len(left[kind]) > 15 else []) + ['']
     if left[doctor.UNKNOWN]: n = len(left[doctor.UNKNOWN]); out += ['## Names I do not know', '', f"{n} name{'s' * (n > 1)} that stand{'s' * (n == 1)} in none of my tables. That is no proof of a mistake: " + ', '.join(w.split(',')[0] for _, w in left[doctor.UNKNOWN][:12]) + (' and more' if n > 12 else '') + '.', '']
+    before = None
+    if convert:
+        import converter
+        was = new; c = converter.convert(new, convert, made_for, got['lines']); new = c['text']; keep, better = (gather([(x.line, x.what) for x in c['done'] if x.level == k]) for k in (converter.KEEP, converter.IMPROVE))
+        out += ['## For the Definitive Edition', '', f"I take this for {'a map of the old game' if c['era'][0] == 'old' else 'a map that was already made for DE'}: {c['era'][1]}."]
+        if c['era'][0] == 'old' and not made_for: out.append('If it was written for DE after all, say so and press again, for then its hills must stay as they are.')
+        if c['done'] or wounds: file = folder / f'{name}_DE.rms'; file.write_text(new, encoding='utf-8'); files.append(file); out.append(f'The converted copy is `{file.name}`.')
+        out += ['', '**So that it plays as it was made:**', ''] + ([f'- **{a}:** {w}' for a, w in keep] or ['- Nothing had to change.']) + ['']
+        if convert == converter.IMPROVE: out += ['**What DE offers besides:**', ''] + ([f'- **{a}:** {w}' for a, w in better] or ['- It already has it.']) + ['']
+        if c['yours']: out += ['**Yours to decide:**', ''] + [f'- **{a}:** {w}' for a, w in gather([(x.line, x.what) for x in c['yours']])] + ['']
+        if new != was: before = folder / f'{name}_before_sketch.png'; sketch(was, before, size, players)
     rows, said = even(new, size, players)
     out += [f'## Is it fair? ({LOBBY[size]} map, {players} players)', '']
     if rows: out += ['| Each player gets | near home | the usual start |', '|---|---|---|'] + [f'| {a} | {b} | {c} |' for a, b, c in rows] + ['']
@@ -346,7 +360,8 @@ def consult(text, folder, name='map', size='MEDIUM_MAP', players=4, tidy=False):
     for verdict, words in sorted(said, key=lambda s: order.index(s[0]) if s[0] in ('missing', 'look') else {'uneven': -3, 'chance': -2, 'even': -1}.get(s[0], 9)): out.append(f'- *{MARK[verdict]}.* {words}')
     if not any(v in ('uneven', 'chance', 'missing') for v, _ in said): out.append('- I see nothing in the script that favours one player.')
     out += ['', '## For the players', ''] + [f'- **{a}:** {w}' for a, w in briefing(new, size, players)] + ['']
-    picture = folder / f'{name}_sketch.png'; skipped, _ = sketch(new, picture, size, players); files.append(picture)
+    picture = folder / f'{name}_sketch.png'; skipped, _ = sketch(new, picture, size, players); files += ([before] if before else []) + [picture]
+    if before: out += [f'Two sketches: `{before.name}` shows what DE would make of the map as it came, `{picture.name}` what it makes of it now.', '']
     out += ['I have read the script, not played it. The sketch shows one possible game: the shapes and places are my model of what the script asks for, and the game rolls its own each time.']
     report = '\n'.join(out) + '\n'; file = folder / f'{name}_report.md'; file.write_text(report, encoding='utf-8'); return report, files + [file]
 

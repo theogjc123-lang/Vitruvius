@@ -125,3 +125,7 @@ The results are in Google Drive, folder `Vitruvius/second_run`: `report.md` has 
 ## The Map Doctor
 
 `doctor.py` reads and mends, `survey.py` plays the script through once per lot and draws it. On a computer: `python3 colab/doctor.py map.rms MEDIUM_MAP 4`. He keeps three things apart: what is **broken**, what the game **passes over** without harm, and names that are merely **unknown** to our tables. That matters: our strict checker, made for Vitruvius's own work, finds something in 618 of 667 real maps, and most of those play well. The sketch is a model, not the game. What a map takes in with `#include_drs` he cannot see, and he says so.
+
+### Old maps for the Definitive Edition
+
+`converter.py` follows the chapter "Updating an Old Map for DE" of Zetnus's guide, on two levels. **keep** rewrites what DE reads otherwise than the old game: `set_scale_by_size` and `set_scale_by_groups` of the hills change places, a `create_terrain` without `base_terrain` gets `GRASS`, connections that build on each other get `accumulate_connections`, and objects of the 900s get their new numbers. **improve** adds even hills, round distances (not for walled towns), gold, stone and berries 2 tiles from trees and 3 from cliffs (what most DE maps in `rms/` use), and a King for Regicide if there was none. What needs a judgement is only told. A converted map says so in its first line, so that its hills are never turned over twice. `python3 colab/doctor.py map.rms MEDIUM_MAP 4 improve`. ([a visit to read](../examples/SYNC_Black_Forest_report.md))

@@ -1,6 +1,8 @@
 """The Map Doctor: reads any random map script, says what is broken, and mends what can be mended safely. No model is needed.
 
-    python3 colab/doctor.py map.rms [MEDIUM_MAP] [4]      # also writes map_mended.rms, map_sketch.png and map_report.md
+    python3 colab/doctor.py map.rms [MEDIUM_MAP] [4] [improve]      # also writes map_mended.rms, map_sketch.png and map_report.md
+
+With `improve` or `keep` at the end, an old map is made fit for the Definitive Edition (converter.py).
 
 Three things are kept apart, for 618 of 667 real maps hold something that a strict checker dislikes, and most of them play well:
   broken       the map, or a part of it, is not built as it was meant
@@ -287,4 +289,4 @@ def mend(text, tidy=False):
 if __name__ == '__main__':
     if len(sys.argv) < 2: sys.exit(__doc__)
     import survey          # it imports this file again, under its own name
-    file = Path(sys.argv[1]); print(survey.consult(survey.read_file(file.read_bytes()), file.parent, file.stem, *(sys.argv[2:3] or ['MEDIUM_MAP']), players=int((sys.argv[3:4] or [4])[0]))[0])
+    file = Path(sys.argv[1]); print(survey.consult(survey.read_file(file.read_bytes()), file.parent, file.stem, *(sys.argv[2:3] or ['MEDIUM_MAP']), players=int((sys.argv[3:4] or [4])[0]), convert=(sys.argv[4:5] or [''])[0])[0])
