@@ -28,3 +28,7 @@ Save his answers as `{"id": "A1", "answer": "..."}`, one on each line, then run 
 `names.jsonl`: 8 questions worth 18 marks on `#const`, `#define` and `resource_delta`, for the run after the sixth. Marked by `python3 scripts/names_lessons.py mark answers.jsonl`.
 
 `guide.jsonl`: 20 questions worth 50 marks from Zetnus's guide, for the same run. Marked by `python3 scripts/guide_lessons.py mark answers.jsonl`.
+
+`xs.jsonl`: 18 questions on the XS language. Marked by `python3 scripts/xs_guide_lessons.py mark answers.jsonl`.
+
+`ai.jsonl`: 22 questions worth 78 marks on AI scripts; one asks for a whole small AI. Marked by `python3 scripts/ai_guide_lessons.py mark answers.jsonl`.

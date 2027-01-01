@@ -1,6 +1,6 @@
 # The lessons of Vitruvius, for reading
 
-All 6,557 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
+All 8,000 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
 
 ## Facts: units, technologies, terrain, commands
 
@@ -76,6 +76,21 @@ All 6,557 lessons, as pages that fit a phone. Where a map or script is long, its
 24 lessons.
 
 - [Lessons 1 to 24](erudition_v1_01.md)
+
+## AI scripts: every command, the laws, mendings, and whole AIs
+
+1,443 lessons.
+
+- [Lessons 1 to 152](ai_guide_v1_01.md)
+- [Lessons 153 to 296](ai_guide_v1_02.md)
+- [Lessons 297 to 446](ai_guide_v1_03.md)
+- [Lessons 447 to 600](ai_guide_v1_04.md)
+- [Lessons 601 to 740](ai_guide_v1_05.md)
+- [Lessons 741 to 888](ai_guide_v1_06.md)
+- [Lessons 889 to 1033](ai_guide_v1_07.md)
+- [Lessons 1034 to 1183](ai_guide_v1_08.md)
+- [Lessons 1184 to 1323](ai_guide_v1_09.md)
+- [Lessons 1324 to 1443](ai_guide_v1_10.md)
 
 ## The language XS: its functions, its laws, and the false friends from C
 

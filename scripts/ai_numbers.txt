@@ -1,0 +1,458 @@
+@ sn-percent-civilian-explorers
+? My AI sends two of its three starting villagers to explore. How do I stop that?
+= Set `sn-cap-civilian-explorers` to 0. The engine takes the smallest of three limits: a share of the villagers, rounded up, the cap, and `sn-total-number-explorers`. Leave the share at 100, so that the cap alone decides.
+! sn-percent-civilian-explorers 100 sn-cap-civilian-explorers 0
+@ sn-cap-civilian-explorers
+? On Nomad my villagers should look for a place first. How many may explore, and how do I say it?
+= `sn-cap-civilian-explorers` is the number of villagers who may explore. Let it be above 0 only where there is no town center yet, and put it back to 0 afterwards.
+building-type-count-total town-center < 1 => set-strategic-number sn-cap-civilian-explorers 3
+building-type-count-total town-center >= 1 => set-strategic-number sn-cap-civilian-explorers 0
+@ sn-cap-civilian-builders
+? My AI never has more than two builders, even when it is rich. Why?
+= `sn-cap-civilian-builders` stands at 2 until you raise it. Set it to 200 at the start. How many work on one building you say with `up-assign-builders`.
+! sn-cap-civilian-builders 200
+@ sn-cap-civilian-gatherers
+? Should I limit the number of gatherers?
+= No. Leave `sn-cap-civilian-gatherers` at -1, which is no limit. A cap leaves villagers standing idle.
+! sn-cap-civilian-gatherers -1
+@ sn-total-number-explorers
+? Two scouts should ride out, but only one does. Which numbers must I set?
+= Both: `sn-number-explore-groups` is how many soldiers explore, one in each group, and `sn-total-number-explorers` is the limit for soldiers and villagers together. And when `sn-percent-half-exploration` percent of the map are known, the number is halved, so set that to 100.
+! sn-number-explore-groups 2 sn-total-number-explorers 10 sn-percent-half-exploration 100
+@ sn-number-explore-groups
+? How do I make the scout stop exploring after the Feudal Age?
+= Set `sn-number-explore-groups` to 0, and call in those who are still out with `up-reset-scouts`.
+current-age >= castle-age => set-strategic-number sn-number-explore-groups 0 & up-reset-scouts & disable-self
+@ sn-percent-half-exploration
+? Halfway through the game my AI suddenly scouts with fewer units. Why?
+= Once `sn-percent-half-exploration` percent of the map are explored, 30 at first, the explorers are halved. 100 puts an end to that.
+! sn-percent-half-exploration 100
+@ sn-number-boat-explore-groups
+? How do I let warships explore the sea?
+= `sn-number-boat-explore-groups` is the number of warships that explore. The limits for explorers on land do not touch it.
+warboat-count >= 2 => set-strategic-number sn-number-boat-explore-groups 1 & disable-self
+@ sn-initial-exploration-required
+? My AI waits a long time before it builds the first house. What is it waiting for?
+= For `sn-initial-exploration-required`: until 2 percent of the map are explored, it builds nothing. On a large map that takes long. Set it to 0 at the start.
+! sn-initial-exploration-required 0
+@ sn-home-exploration-time
+? How do I shorten the time my scout spends around my own town?
+= `sn-home-exploration-time` is the most seconds given to the home region, 300 at first.
+! sn-home-exploration-time 120
+@ sn-blot-exploration-map
+? My scouts never return to places they have already seen. How do I make them look again?
+= Keep `sn-blot-exploration-map` at 1: then known regions are explored again. `sn-blot-size` is how large an area is marked for it. 0 ends the second look.
+! sn-blot-exploration-map 1 sn-blot-size 15
+@ sn-consecutive-idle-unit-limit
+? My scout stands still for 15 seconds after I gave him an errand. Why?
+= The engine waits `sn-consecutive-idle-unit-limit` seconds before it counts an idle group as free, and that is 15 at first. Set it to 1.
+! sn-consecutive-idle-unit-limit 1
+@ sn-food-gatherer-percentage
+? How do I divide my villagers among food, wood, gold and stone?
+? My villagers all stand around and gather nothing. What did I forget?
+= All four gatherer percentages are 0 until you set them. Give numbers that make 100 together: here 60 of 100 on food and 40 on wood for the first minutes. Change them as the game goes on.
+true => set-strategic-number sn-food-gatherer-percentage 60 & set-strategic-number sn-wood-gatherer-percentage 40 & set-strategic-number sn-gold-gatherer-percentage 0 & set-strategic-number sn-stone-gatherer-percentage 0 & disable-self
+current-age >= feudal-age => set-strategic-number sn-food-gatherer-percentage 50 & set-strategic-number sn-wood-gatherer-percentage 35 & set-strategic-number sn-gold-gatherer-percentage 15 & disable-self
+@ sn-stone-gatherer-percentage
+? How do I send villagers to stone only until the castle is paid?
+= Raise `sn-stone-gatherer-percentage` while the stone is short and put it back to 0. Take the same share from another good, so that the sum stays 100.
+current-age >= castle-age & stone-amount < 650 & building-type-count-total castle < 1 => set-strategic-number sn-stone-gatherer-percentage 20 & set-strategic-number sn-wood-gatherer-percentage 20
+building-type-count-total castle >= 1 => set-strategic-number sn-stone-gatherer-percentage 0 & set-strategic-number sn-wood-gatherer-percentage 40 & disable-self
+@ sn-gold-gatherer-percentage
+? I need more gold for knights. Which lever?
+= `sn-gold-gatherer-percentage`. Lower another percentage by as much.
+current-age >= castle-age => set-strategic-number sn-food-gatherer-percentage 45 & set-strategic-number sn-wood-gatherer-percentage 20 & set-strategic-number sn-gold-gatherer-percentage 35 & set-strategic-number sn-stone-gatherer-percentage 0 & disable-self
+@ sn-wood-gatherer-percentage
+? When wood runs low, how do I shift some gatherers by rule?
+= Change the percentages in two rules, one for want and one for plenty, with a gap between the limits so that they do not swing back and forth.
+wood-amount < 100 => set-strategic-number sn-wood-gatherer-percentage 45 & set-strategic-number sn-food-gatherer-percentage 40
+wood-amount > 600 => set-strategic-number sn-wood-gatherer-percentage 25 & set-strategic-number sn-food-gatherer-percentage 60
+@ sn-food-modifier-percentage
+? What is the use of sn-food-modifier-percentage, when there is sn-food-gatherer-percentage?
+= The two are added. So one part of your script can hold the basic plan, and another can add 10 for a while and take it off again. In DE the modifier itself must not be below 0.
+food-amount < 100 => set-strategic-number sn-food-modifier-percentage 10
+food-amount > 400 => set-strategic-number sn-food-modifier-percentage 0
+@ sn-maximum-wood-drop-distance
+? My villagers cross the whole map for a few trees. How do I forbid that?
+? What should I set the drop distances to?
+= Each kind of food and good has a longest distance from the drop-off place, and all are -1 at first: no limit. Good values are 30 for fish and hunt and 20 for the others. -2 forbids that kind of gathering altogether.
+! sn-maximum-wood-drop-distance 20 sn-maximum-food-drop-distance 20 sn-maximum-gold-drop-distance 20 sn-maximum-stone-drop-distance 20 sn-maximum-hunt-drop-distance 30 sn-maximum-fish-boat-drop-distance 30
+@ sn-maximum-gold-drop-distance
+? How do I forbid mining gold for a while?
+= `sn-maximum-gold-drop-distance` -2 stops it, and the percentage for gold should be 0 as well.
+current-age == dark-age => set-strategic-number sn-maximum-gold-drop-distance -2 & set-strategic-number sn-gold-gatherer-percentage 0
+current-age >= feudal-age => set-strategic-number sn-maximum-gold-drop-distance 20 & disable-self
+@ sn-maximum-hunt-drop-distance
+? My hunters follow deer to the other end of the map.
+= Limit `sn-maximum-hunt-drop-distance`, to 30 for instance. -2 ends all hunting.
+! sn-maximum-hunt-drop-distance 30
+@ sn-maximum-fish-boat-drop-distance
+? My fishing ships sail into the enemy's bay. How do I keep them near the docks?
+= `sn-maximum-fish-boat-drop-distance` is how far from a dock the fish may lie. Beware of 0, which sends all fishing ships exploring.
+! sn-maximum-fish-boat-drop-distance 30
+@ sn-dropsite-separation-distance
+? My AI refuses to build a lumber camp close to the mill. Which number keeps them apart?
+= `sn-dropsite-separation-distance`, 10 tiles at first. 3 or 4 lets camps stand where the resources are.
+! sn-dropsite-separation-distance 3
+@ sn-allow-adjacent-dropsites
+? Camps always leave one tile free around them. Can I change that?
+= `sn-allow-adjacent-dropsites` 1 takes away that border for mills, lumber camps and mining camps.
+! sn-allow-adjacent-dropsites 1
+@ sn-camp-max-distance
+? How far from the town center may lumber camps and mining camps stand?
+= As far as `sn-camp-max-distance`, 25 at first. `sn-lumber-camp-max-distance` and `sn-mining-camp-max-distance` go before it, if they are not 0.
+! sn-camp-max-distance 30
+@ sn-lumber-camp-max-distance
+? I want lumber camps near the town and mining camps far out. How?
+= Give each its own limit: `sn-lumber-camp-max-distance` and `sn-mining-camp-max-distance`. At 0 both follow `sn-camp-max-distance`.
+! sn-lumber-camp-max-distance 24 sn-mining-camp-max-distance 40
+@ sn-mill-max-distance
+? My AI built its mill at the far end of the world. What limits it?
+= `sn-mill-max-distance`, which is 100 at first. Set it to 25 or so.
+! sn-mill-max-distance 25
+@ sn-preferred-mill-placement
+? How do I make my AI place the mill at the deer and not at the berries?
+= `sn-preferred-mill-placement`: 0 berries, 1 deer, 2 fish on the shore.
+true => set-strategic-number sn-preferred-mill-placement 0 & disable-self
+building-type-count-total mill >= 1 => set-strategic-number sn-preferred-mill-placement 1 & disable-self
+@ sn-enable-boar-hunting
+? How do I get my AI to hunt boars?
+? sn-enable-boar-hunting 1 is set, and still nobody lures a boar.
+= `sn-enable-boar-hunting` 1 allows deer and boar, 2 boar only, 0 deer only. Then somebody must be told to hunt: `sn-minimum-number-hunters`, and `sn-minimum-boar-hunt-group-size` must not be larger than what you can spare.
+true => set-strategic-number sn-enable-boar-hunting 1 & set-strategic-number sn-minimum-number-hunters 0 & set-strategic-number sn-minimum-boar-hunt-group-size 3 & set-strategic-number sn-minimum-boar-lure-group-size 1 & disable-self
+unit-type-count villager >= 7 & dropsite-min-distance live-boar > 0 & dropsite-min-distance live-boar < 30 => set-strategic-number sn-minimum-number-hunters 1
+@ sn-minimum-number-hunters
+? How do I end all hunting in my AI?
+= Set `sn-minimum-number-hunters` to 0 and `sn-maximum-hunt-drop-distance` to -2. Both together leave deer and boar in peace.
+! sn-minimum-number-hunters 0 sn-maximum-hunt-drop-distance -2
+@ sn-minimum-boar-lure-group-size
+? How many villagers go out to lure the boar?
+= As many as `sn-minimum-boar-lure-group-size` says. A very high number keeps the AI from luring a new one while the old is being eaten.
+up-remaining-boar-amount > 100 & up-remaining-boar-amount < 65535 => set-strategic-number sn-minimum-boar-lure-group-size 8
+up-remaining-boar-amount <= 100 => set-strategic-number sn-minimum-boar-lure-group-size 1
+@ sn-livestock-to-town-center
+? My sheep gather at the mill and not at the town center.
+= `sn-livestock-to-town-center` 1 sends all sheep to the town center.
+! sn-livestock-to-town-center 1
+@ sn-retask-gather-amount
+? My villagers stay at their trees too long after I change the percentages.
+= A villager must first have gathered `sn-retask-gather-amount`, 20 at first, before he may be moved. Set it to 0 for quick changes. `sn-max-retask-gather-amount` is the ceiling over it.
+! sn-retask-gather-amount 0 sn-max-retask-gather-amount 0
+@ sn-maximum-town-size
+? What does sn-maximum-town-size do besides building?
+? How large should the town be at the start?
+= It is the circle around the town center in which the AI builds, and also the one it defends. Small at the start, perhaps 16, and larger as the town fills. Raised to 255, it turns the whole army on enemies anywhere: that is the town-size attack.
+true => set-strategic-number sn-maximum-town-size 16 & disable-self
+current-age >= feudal-age => set-strategic-number sn-maximum-town-size 22 & disable-self
+current-age >= castle-age => set-strategic-number sn-maximum-town-size 28 & disable-self
+@ sn-minimum-town-size
+? My towers stand right beside the town center. How do I push them outward?
+? I raised sn-minimum-town-size, and the houses still stand close to the town center. Why?
+= `sn-minimum-town-size` counts for towers alone: it is the least distance at which `build` puts them from the first town center, 12 at the start. Houses and barracks are placed anywhere inside `sn-maximum-town-size`, except for the four tiles round a town center, which are kept for farms.
+! sn-minimum-town-size 16 sn-maximum-town-size 24
+@ sn-safe-town-size
+? With a large town size my army attacks every enemy's buildings. How do I limit it to one?
+= Set `sn-safe-town-size` small. Inside it, any enemy building is attacked; between it and `sn-maximum-town-size`, only those of the player in `sn-target-player-number`.
+military-population >= 30 & strategic-number sn-target-player-number >= 1 => set-strategic-number sn-safe-town-size 30 & set-strategic-number sn-maximum-town-size 255 & disable-self
+@ sn-enable-new-building-system
+? My AI builds one thing after the other. Can it build several at once?
+= Yes, with `sn-enable-new-building-system` 1. Set it once, at the very top, while nothing is being built yet.
+! sn-enable-new-building-system 1
+@ sn-percent-building-cancellation
+? My AI cancels buildings that are almost finished.
+= `sn-percent-building-cancellation` is the degree of completion up to which it may cancel, 100 at first. With 10 only hardly begun ones are given up.
+! sn-percent-building-cancellation 10
+@ sn-disable-builder-assistance
+? After finishing a house my builders run to the next foundation. Can I forbid it?
+= `sn-disable-builder-assistance` 1 sends them back to their work instead.
+! sn-disable-builder-assistance 1
+@ sn-random-placement-factor
+? My houses are scattered all over. What makes the place random?
+= `sn-random-placement-factor`, 50 at first. A lower one keeps closer to the place the engine has reckoned as best.
+! sn-random-placement-factor 10
+@ sn-unexplored-construction
+? May my AI build where it has not explored?
+= Only with `sn-unexplored-construction` 1. Keep it for games in which the map is revealed from the start; otherwise it is seeing through the fog.
+#load-if-not-defined REVEAL-NORMAL
+true => set-strategic-number sn-unexplored-construction 1 & disable-self
+#end-if
+@ sn-object-repair-level
+? How do I choose what my AI repairs?
+= `sn-object-repair-level` is a sum of flags: 1 castle and monastery, 2 town center, 4 barracks, 4096 towers, 8192 walls and gates, 16384 siege weapons, and others between. Here 1 + 2 + 4096 makes 4099.
+! sn-object-repair-level 4099
+@ sn-ignore-tower-elevation
+? My towers are always placed on hills and not where I need them.
+= `sn-ignore-tower-elevation` 1 ends the search for high ground.
+! sn-ignore-tower-elevation 1
+@ sn-town-center-placement
+? How do I get new town centers near wood or gold?
+= `sn-town-center-placement` lets the town center be placed as another building would be, such as `lumber-camp` or `mining-camp`. 0 is the usual way.
+current-age >= castle-age => set-strategic-number sn-town-center-placement mining-camp & disable-self
+@ sn-placement-zone-size
+? up-build place-control puts my castle a little away from the spot I named. Why?
+= It looks inside a zone around the spot, `sn-placement-zone-size` tiles at first, and widens it while nothing fits. Make it smaller for more exactness.
+! sn-placement-zone-size 4
+@ sn-placement-fail-delta
+? My forward tower finds no room. Can the distance change by itself?
+= Yes: `sn-placement-fail-delta` is added to the distance of `up-set-placement-data` at each failure. With -1 it comes nearer to home step by step.
+! sn-placement-fail-delta -1
+@ sn-placement-to-center
+? How do I build controlled buildings toward the middle of the map, and not toward the enemy?
+= `sn-placement-to-center` 1 makes the middle the second point of reference for `place-control`.
+! sn-placement-to-center 1
+@ sn-gate-type-for-wall
+? build-gate 1 makes stone gates, but my wall is of wood.
+= In DE `sn-gate-type-for-wall` chooses: 0 stone, 1 palisade. Set it before `can-build-gate` and `build-gate`.
+! sn-gate-type-for-wall 1
+@ sn-mule-cart-dropsite-placement
+? Where does my AI put its mule carts, and can I say so?
+= Set `sn-mule-cart-dropsite-placement` to `lumber-camp` for wood or `mining-camp` for gold and stone.
+! sn-mule-cart-dropsite-placement lumber-camp
+@ sn-minimum-water-body-size-for-dock
+? My AI builds a dock in a pond. How do I forbid it?
+= `sn-minimum-water-body-size-for-dock` is the least number of water tiles, 300 at first. A higher number leaves ponds alone.
+! sn-minimum-water-body-size-for-dock 800
+@ sn-dock-placement-mode
+? How do I get docks on the side away from the enemy?
+= `sn-dock-placement-mode`: -1 puts them toward the back, 1 toward the middle of the map, 0 as usual.
+! sn-dock-placement-mode -1
+@ sn-dock-training-filter
+? My AI trains galleys in a lake where there is no enemy.
+= `sn-dock-training-filter` 1 or 2 keeps docks from training ships that are useless in their water. 2 is the stricter one.
+! sn-dock-training-filter 2
+@ sn-dock-avoidance-factor
+? All my docks stand in the same lake. Can I spread them over several waters?
+= `sn-dock-avoidance-factor` above 0 avoids waters that already have a dock. `sn-dock-proximity-factor` above 0 keeps docks far from each other.
+! sn-dock-avoidance-factor 10000 sn-dock-proximity-factor 10000
+@ sn-fishing-boat-whaling-percentage
+? How do I send a third of my ships to the whales?
+= `sn-fishing-boat-whaling-percentage` 33. The rest fish for food.
+! sn-fishing-boat-whaling-percentage 33 sn-whaling-max-distance 40
+@ sn-enable-training-queue
+? My town center trains one villager at a time and idles between two. How do I queue more?
+= `sn-enable-training-queue` is how many units may wait behind the one in training, up to 15. It binds resources, so 1 or 2 is enough.
+! sn-enable-training-queue 1
+@ sn-enable-research-queue
+? How do I let my AI queue a technology while a unit is being trained?
+= `sn-enable-research-queue` 1, and `sn-enable-training-queue` above 0, for it works only together with that.
+! sn-enable-training-queue 2 sn-enable-research-queue 1
+@ sn-percent-attack-soldiers
+? attack-now leaves a quarter of my men at home. How do I send them all?
+= `sn-percent-attack-soldiers` is 75 at first. Set 100 for everyone. It counts at the next `attack-now`.
+(defconst t-all-out 1)
+true => enable-timer t-all-out 60 & disable-self
+timer-triggered t-all-out & military-population >= 60 => set-strategic-number sn-percent-attack-soldiers 100 & attack-now & enable-timer t-all-out 300
+@ sn-percent-attack-boats
+? How do I send half of my fleet with attack-now?
+= `sn-percent-attack-boats` 50. Soldiers and ships both go at the same `attack-now`.
+! sn-percent-attack-boats 50
+@ sn-number-attack-groups
+? How do I attack again and again without calling attack-now?
+= With attack groups: `sn-number-attack-groups` is how many there should be, and the next two are how large they are. As long as the number is above 0, new ones form.
+current-age >= castle-age => set-strategic-number sn-number-attack-groups 3 & set-strategic-number sn-minimum-attack-group-size 5 & set-strategic-number sn-maximum-attack-group-size 10 & set-strategic-number sn-scale-minimum-attack-group-size 0 & disable-self
+@ sn-minimum-attack-group-size
+? My attack groups grow larger as the game goes on, though I set the size once. Why?
+= Every `sn-scaling-frequency` minutes, 10 at first, the engine adds `sn-scale-minimum-attack-group-size` to the least size. Set that to 0.
+! sn-minimum-attack-group-size 6 sn-maximum-attack-group-size 12 sn-scale-minimum-attack-group-size 0 sn-scale-maximum-attack-group-size 0
+@ sn-maximum-attack-group-size
+? What happens if the maximum group size is smaller than the minimum?
+= Do not let that happen: `sn-maximum-attack-group-size` must be at least `sn-minimum-attack-group-size`. Set both in the same rule.
+! sn-minimum-attack-group-size 8 sn-maximum-attack-group-size 15
+@ sn-attack-group-size-randomness
+? Can the size of my attack groups vary a little?
+= `sn-attack-group-size-randomness` adds a chance number between 0 and its value to the least size, once for each group.
+! sn-attack-group-size-randomness 3
+@ sn-group-form-distance
+? Units from a far barracks never join the attack groups.
+= `sn-group-form-distance` is how far apart men may stand and still form a group, 20 at first and 30 at most.
+! sn-group-form-distance 30
+@ sn-group-commander-selection-method
+? How is the leader of an attack group chosen?
+= By `sn-group-commander-selection-method`: 0 the one with most hit points, 1 with the fewest, 2 with the longest range. He is chosen when the group forms, and again when he dies.
+! sn-group-commander-selection-method 0
+@ sn-initial-attack-delay
+? How do I keep my AI from attacking in the first ten minutes?
+= `sn-initial-attack-delay` 600 in seconds, with `sn-initial-attack-delay-type` 2, which says that only the clock counts. This is for attack groups; your own `attack-now` you hold back by `game-time`.
+! sn-initial-attack-delay 600 sn-initial-attack-delay-type 2
+@ sn-target-player-number
+? How do I tell my AI whom to attack?
+= `sn-target-player-number` holds the number of the player. At 0 the engine chooses. Never put in an ally or yourself.
+player-in-game 2 & players-stance 2 enemy => set-strategic-number sn-target-player-number 2 & disable-self
+@ sn-focus-player-number
+? up-find-remote finds the wrong player's units.
+= It looks at the player in `sn-focus-player-number`, which is 0, Gaia, at first. Set it before each search.
+strategic-number sn-target-player-number >= 1 & unit-type-count knight-line >= 3 => up-modify-sn sn-focus-player-number s:= sn-target-player-number & up-full-reset-search & up-find-remote c: villager-class c: 5
+@ sn-attack-winning-player
+? Why does my AI always attack the strongest enemy?
+= Because `sn-attack-winning-player` is 1 and no target is set. Turn it to 0, or name a target with `sn-target-player-number`.
+! sn-attack-winning-player 0
+@ sn-enable-patrol-attack
+? My attackers march past enemy soldiers and are cut down. What helps?
+= `sn-enable-patrol-attack` 1: men who march to a far target turn on enemies they see on the way.
+! sn-enable-patrol-attack 1
+@ sn-enable-offensive-priority
+? I gave villagers a high offense priority and nobody goes for them.
+= `up-set-offense-priority` counts only when `sn-enable-offensive-priority` is 1. It is 0 at first.
+true => set-strategic-number sn-enable-offensive-priority 1 & up-set-offense-priority c: villager-class c: 10 & disable-self
+@ sn-special-attack-type1
+? How do I send my army after relics?
+= `sn-special-attack-type1` 1 makes monasteries and monks with relics a target, and `sn-special-attack-influence1` above 0 says how much they draw.
+! sn-special-attack-type1 1 sn-special-attack-influence1 100
+@ sn-special-attack-type2
+? Can I name one kind of building as the army's favourite target?
+= Yes: `sn-special-attack-type2` takes the type, such as `market`, and no line, and `sn-special-attack-influence2` the weight. It works for attack groups and `attack-now`.
+! sn-special-attack-type2 market sn-special-attack-influence2 100
+@ sn-special-attack-type3
+? How do I make my AI go for an enemy wonder?
+= `sn-special-attack-type3` 1 with `sn-special-attack-influence3` above 0. The game does not know the name of the first by itself: write `(defconst sn-special-attack-type3 108)`.
+(defconst sn-special-attack-type3 108)
+players-building-type-count any-enemy wonder > 0 => set-strategic-number sn-special-attack-type3 1 & set-strategic-number sn-special-attack-influence3 200 & set-strategic-number sn-percent-attack-soldiers 100 & disable-self
+@ sn-wall-targeting-mode
+? My army stands before a palisade and does nothing.
+= `sn-wall-targeting-mode` 1 lets soldiers attack walls and gates near them. It suits attack groups better than `attack-now`.
+players-building-type-count target-player gate > 0 => set-strategic-number sn-wall-targeting-mode 1 & disable-self
+@ sn-disable-tower-priority
+? My raiders die under the enemy's town center, because they attack it first.
+= `sn-disable-tower-priority` 1 takes away the special draw of towers, town centers and castles for men who choose a target nearby.
+! sn-disable-tower-priority 1 sn-ignore-attack-group-under-attack 1
+@ sn-local-targeting-mode
+? How do I make my spearmen prefer horsemen in a fight?
+= `sn-local-targeting-mode` 1: men prefer the enemies against whom they have a bonus. 2 goes for those who shrug off arrows, such as rams.
+! sn-local-targeting-mode 1
+@ sn-garrison-rams
+? Should infantry ride in the rams of my AI?
+= `sn-garrison-rams` is 1 already: the engine tries to put infantry into rams before the group departs. 0 stops it.
+! sn-garrison-rams 0
+@ sn-free-siege-targeting
+? My trebuchets shoot at buildings only. Can they shoot at units?
+= `sn-free-siege-targeting` 1 frees the trebuchets, 2 the cannon galleons, 3 both.
+! sn-free-siege-targeting 1
+@ sn-percent-enemy-sighted-response
+? Only half of my soldiers help when one is attacked. Why?
+= `sn-percent-enemy-sighted-response` is 50 at first, for men within `sn-enemy-sighted-response-distance`. Set 100 to let all near ones come.
+! sn-percent-enemy-sighted-response 100 sn-enemy-sighted-response-distance 50
+@ sn-enemy-sighted-response-distance
+? I want men from 80 tiles away to help in a fight. 50 seems to be the most.
+= It is, until `sn-disable-sighted-response-cap` is 1. Set that one first.
+! sn-disable-sighted-response-cap 1 sn-enemy-sighted-response-distance 80
+@ sn-task-ungrouped-soldiers
+? My idle soldiers wander all over the town. How do I keep them together?
+= `sn-task-ungrouped-soldiers` 0. At 1, as it is at first, idle men keep their distance from each other and drift apart.
+! sn-task-ungrouped-soldiers 0
+@ sn-gather-defense-units
+? Where do my idle soldiers wait, and can I gather them at home?
+= `sn-gather-defense-units` 1 gathers them more or less at the town center.
+! sn-gather-defense-units 1 sn-task-ungrouped-soldiers 0
+@ sn-gather-idle-soldiers-at-center
+? How do I make my army hold the middle in King of the Hill?
+= `sn-gather-idle-soldiers-at-center` 1: all idle and retreating soldiers go to the middle of the map.
+military-population >= 10 => set-strategic-number sn-gather-idle-soldiers-at-center 1 & disable-self
+@ sn-gather-idle-soldiers-at-spawn-point
+? In my campaign the guards should walk back to their barracks when idle.
+= `sn-gather-idle-soldiers-at-spawn-point` 1, and `sn-gather-defense-units` 1 with it, for it needs that.
+! sn-gather-defense-units 1 sn-gather-idle-soldiers-at-spawn-point 1
+@ sn-zero-priority-distance
+? Far targets seem to be ignored by my AI.
+= `sn-zero-priority-distance` is the distance at which an order loses all weight, 50 at first. Set it to 255.
+! sn-zero-priority-distance 255
+@ sn-do-not-scale-for-difficulty-level
+? I set 80 percent attackers, and on Easy I read 40. Who changed my number?
+= The engine: on lower difficulties it shrinks the numbers for attack groups and attack percentages as you set them. `sn-do-not-scale-for-difficulty-level` 1 stops that, but it must be set before the others.
+! sn-do-not-scale-for-difficulty-level 1 sn-percent-attack-soldiers 80
+@ sn-allow-civilian-defense
+? Should my villagers fight soldiers in the town?
+= `sn-allow-civilian-defense` decides: 0 against animals only, 1 against weak men without bows, 2 against all weak ones that are not faster than they, 3 against all weak ones. 1 is the usual.
+! sn-allow-civilian-defense 1
+@ sn-allow-civilian-offense
+? How do I let villagers join a town-size attack?
+= `sn-allow-civilian-offense` 1, and `sn-number-civilian-militia` for how many at most. 2 lets them go out even if soldiers are at hand.
+town-under-attack & military-population < 3 & up-enemy-units-in-town < 5 => set-strategic-number sn-allow-civilian-offense 1 & set-strategic-number sn-number-civilian-militia 8
+(not (town-under-attack)) => set-strategic-number sn-allow-civilian-offense 0
+@ sn-maximum-gaia-attack-response
+? How many villagers help when a wolf attacks one?
+= `sn-maximum-gaia-attack-response`, 3 at first.
+! sn-maximum-gaia-attack-response 4
+@ sn-disable-villager-garrison
+? My villagers hide at every wolf. How do I stop it?
+= `sn-disable-villager-garrison` 1: they ignore animals and hide only from enemies. 2 is the same, but only if there is room in a town center, and 3 never hides at all.
+! sn-disable-villager-garrison 1
+@ sn-number-garrison-units
+? How do I garrison only ten units with up-garrison?
+= `sn-number-garrison-units` 10 is the most for each command; 0 means 40. `sn-maximum-garrison-fill` is the most for each building.
+town-under-attack & up-enemy-units-in-town > 5 => set-strategic-number sn-number-garrison-units 10 & set-strategic-number sn-maximum-garrison-fill 5 & up-garrison town-center c: villager-class
+@ sn-filter-under-attack
+? up-retreat-now calls back the whole army. I want only those who are under fire.
+= `sn-filter-under-attack` 1 does that. 2 takes in those within 6 tiles of them too, and costs more time. Rams stay in any case.
+! sn-filter-under-attack 1
+@ sn-disable-defend-groups
+? My direct orders are overridden by town defense. How do I switch it off?
+= `sn-disable-defend-groups` is made of flags: 1 switches off the targeting of enemies in town, 2, 4 and 8 the help in the inner, middle and outer ring. Put it back to 0 when your order is done.
+up-enemy-units-in-town < 1 & unit-type-count knight-line >= 6 => set-strategic-number sn-disable-defend-groups 1
+up-enemy-units-in-town > 3 => set-strategic-number sn-disable-defend-groups 0
+@ sn-coop-share-information
+? Do allied AIs tell each other what they have seen?
+= Yes, while `sn-coop-share-information` is 1, as it is at first.
+! sn-coop-share-information 1
+@ sn-coop-share-attacking
+? How do I make my AI help an allied AI in need?
+= `sn-coop-share-attacking` 1, which works only for attack groups, so `sn-number-attack-groups` must be above 0. `sn-coop-share-attacking-interval` is how many seconds pass between two calls for help.
+! sn-coop-share-attacking 1 sn-number-attack-groups 2 sn-coop-share-attacking-interval 60
+@ sn-preferred-trade-distance
+? My trade carts use the nearest market and earn nothing.
+= `sn-preferred-trade-distance` is the distance you like between the two markets, 100 at first.
+! sn-preferred-trade-distance 150
+@ sn-disable-trade-evasion
+? My trade carts turn round at every enemy and lose their gold.
+= `sn-disable-trade-evasion` 1 makes them keep to their road.
+! sn-disable-trade-evasion 1
+@ sn-number-tasked-units
+? up-target-objects spreads my men too thin. Can I ask for groups of five for each target?
+= `sn-number-tasked-units` 5. At 0 they are spread evenly over all targets.
+! sn-number-tasked-units 5
+@ sn-target-point-adjustment
+? How do I send a unit to a precise point with up-target-point?
+= `sn-target-point-adjustment` 6 reads the goals as precise coordinates, times 100. 5 is the middle of the tile. Put it back to 0 afterwards, since it holds for all such orders.
+(defconst gl-spot-x 101)
+(defconst gl-spot-y 102)
+unit-type-count scout-cavalry-line >= 1 & game-time > 60 => up-get-point position-center gl-spot-x & up-modify-goal gl-spot-x c:* 100 & up-modify-goal gl-spot-y c:* 100 & up-modify-goal gl-spot-x c:+ 50 & set-strategic-number sn-target-point-adjustment 6 & up-full-reset-search & up-find-local c: scout-cavalry-line c: 1 & up-target-point gl-spot-x action-move -1 -1 & set-strategic-number sn-target-point-adjustment 0 & disable-self
+@ sn-keystates
+? Can my AI give orders with the shift key held?
+= Yes: `sn-keystates` 1 is shift, 2 is control, 3 both. It counts at the moment of `up-target-point` or `up-target-objects`, so set it before and back to 0 after.
+(defconst gl-a-x 101)
+(defconst gl-a-y 102)
+(defconst gl-b-x 103)
+(defconst gl-b-y 104)
+unit-type-count scout-cavalry-line >= 1 & game-time > 60 => up-get-point position-center gl-a-x & up-get-point position-self gl-b-x & up-full-reset-search & up-find-local c: scout-cavalry-line c: 1 & up-target-point gl-a-x action-move -1 -1 & set-strategic-number sn-keystates 1 & up-target-point gl-b-x action-move -1 -1 & set-strategic-number sn-keystates 0 & disable-self
+@ sn-maximum-patrol-distance
+? My patrol chases enemies across the map. How do I hold it to its path?
+= `sn-maximum-patrol-distance` is how far it may leave the path before it returns. -1 is no limit.
+! sn-maximum-patrol-distance 12
+@ sn-villager-attack-reset
+? I order villagers to attack something far away and they give up. Why?
+= The engine calls attacking villagers back. `sn-villager-attack-reset` 0 switches that off.
+! sn-villager-attack-reset 0
+@ sn-allow-capturing-gaia-units
+? May my AI take over units that belong to Gaia?
+= `sn-allow-capturing-gaia-units` above 0 allows it in DE.
+! sn-allow-capturing-gaia-units 1
+@ sn-allow-serjeant-building
+? How do I let Serjeants build the Donjon, not villagers?
+= `sn-allow-serjeant-building` 1. If no Serjeant is free, a villager does it.
+! sn-allow-serjeant-building 1
+@ sn-add-starting-resource-gold
+? Can I give my scenario AI more gold at the start through a strategic number?
+= `sn-add-starting-resource-gold`, and the like for food, wood and stone. It is a cheat, so only for scenarios.
+! sn-add-starting-resource-gold 500 sn-add-starting-resource-food 500
+@ sn-allow-gathering-sea-fish-with-villagers
+? Can villagers gather deep sea fish with sn-allow-gathering-sea-fish-with-villagers?
+= The number exists for that, but scripters report that it does not work in DE. Train fishing ships instead.
+building-type-count dock >= 1 & can-train fishing-ship & unit-type-count-total fishing-ship < 6 => train fishing-ship
+@ sn-defer-dropsite-update
+? After I place a lumber camp my AI thinks at once that the wood is near. Can it wait until the camp stands?
+= `sn-defer-dropsite-update` 1 changes `dropsite-min-distance` only when the building is finished. Then hold back a second camp with `up-pending-objects`.
+true => set-strategic-number sn-defer-dropsite-update 1 & disable-self
+can-build lumber-camp & dropsite-min-distance wood > 3 & dropsite-min-distance wood < 255 & up-pending-objects c: lumber-camp < 1 => build lumber-camp
+@ sn-wild-animal-exploration
+? Can wild horses and camels be used as scouts by my AI?
+= `sn-wild-animal-exploration` 1 lets them explore in DE.
+! sn-wild-animal-exploration 1

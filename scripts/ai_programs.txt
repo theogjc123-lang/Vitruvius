@@ -1,0 +1,497 @@
+@ houses
+? Write me the house rules for an AI that never gets housed, from the first minute to the late game.
+= Three rules, each for its time: the larger the army, the earlier the next house is laid, and the more may be under way at once.
+can-build house & current-age == dark-age & housing-headroom < 4 & population-headroom > 0 & up-pending-objects c: house < 1 => build house
+can-build house & current-age == feudal-age & housing-headroom < 7 & population-headroom > 0 & up-pending-objects c: house < 2 => build house
+can-build house & current-age >= castle-age & housing-headroom < 14 & population-headroom > 0 & up-pending-objects c: house < 3 => build house
+@ gatherers by age
+? I want different gatherer percentages for each age. Write the rules.
+= One rule for each age, each firing once as the age begins. Every set makes 100.
+true => set-strategic-number sn-food-gatherer-percentage 70 & set-strategic-number sn-wood-gatherer-percentage 30 & set-strategic-number sn-gold-gatherer-percentage 0 & set-strategic-number sn-stone-gatherer-percentage 0 & disable-self
+current-age >= feudal-age => set-strategic-number sn-food-gatherer-percentage 50 & set-strategic-number sn-wood-gatherer-percentage 35 & set-strategic-number sn-gold-gatherer-percentage 15 & disable-self
+current-age >= castle-age => set-strategic-number sn-food-gatherer-percentage 45 & set-strategic-number sn-wood-gatherer-percentage 22 & set-strategic-number sn-gold-gatherer-percentage 28 & set-strategic-number sn-stone-gatherer-percentage 5 & disable-self
+current-age >= imperial-age => set-strategic-number sn-food-gatherer-percentage 45 & set-strategic-number sn-wood-gatherer-percentage 18 & set-strategic-number sn-gold-gatherer-percentage 32 & set-strategic-number sn-stone-gatherer-percentage 5 & disable-self
+@ balancing economy
+? Write an AI part that looks every half minute what is scarce and moves the gatherers there.
+= It starts from a basic plan kept in goals, changes it by what lies in store, and hands the result to the engine. What is added to one is taken from another, so the sum stays 100.
+(defconst t-balance 1)
+(defconst gl-food-share 101)
+(defconst gl-wood-share 102)
+(defconst gl-gold-share 103)
+true => enable-timer t-balance 30 & disable-self
+; the basic plan, laid out anew each pass
+true => set-goal gl-food-share 50 & set-goal gl-wood-share 30 & set-goal gl-gold-share 20
+current-age == dark-age => set-goal gl-food-share 65 & set-goal gl-wood-share 35 & set-goal gl-gold-share 0
+; much food and little wood: ten in the hundred change places
+food-amount > 800 & wood-amount < 200 => up-modify-goal gl-food-share c:- 10 & up-modify-goal gl-wood-share c:+ 10
+wood-amount > 800 & food-amount < 200 => up-modify-goal gl-wood-share c:- 10 & up-modify-goal gl-food-share c:+ 10
+current-age >= castle-age & gold-amount < 150 & wood-amount > 500 => up-modify-goal gl-wood-share c:- 10 & up-modify-goal gl-gold-share c:+ 10
+; now and then the plan becomes an order
+timer-triggered t-balance => up-modify-sn sn-food-gatherer-percentage g:= gl-food-share & up-modify-sn sn-wood-gatherer-percentage g:= gl-wood-share & up-modify-sn sn-gold-gatherer-percentage g:= gl-gold-share & enable-timer t-balance 30
+@ drop sites
+? Write the rules for lumber camps, mining camps and mills, so that my villagers never walk far.
+= Each camp is ordered when the nearest resource lies too far from a drop-off place, and only if none of its kind is already on the way. 255 means "out of reach".
+true => set-strategic-number sn-camp-max-distance 30 & set-strategic-number sn-mill-max-distance 25 & set-strategic-number sn-dropsite-separation-distance 3 & disable-self
+can-build lumber-camp & resource-found wood & dropsite-min-distance wood > 3 & dropsite-min-distance wood < 255 & up-pending-objects c: lumber-camp < 1 & building-type-count-total lumber-camp < 8 => build lumber-camp
+can-build mining-camp & resource-found gold & current-age >= feudal-age & dropsite-min-distance gold > 4 & dropsite-min-distance gold < 255 & up-pending-objects c: mining-camp < 1 & building-type-count-total mining-camp < 6 => build mining-camp
+can-build mining-camp & resource-found stone & strategic-number sn-stone-gatherer-percentage > 0 & dropsite-min-distance stone > 4 & dropsite-min-distance stone < 255 & up-pending-objects c: mining-camp < 1 & building-type-count-total mining-camp < 6 => build mining-camp
+can-build mill & resource-found food & building-type-count-total mill < 1 => build mill
+@ farms
+? How do I make an AI lay farms in good time without wasting wood?
+= It waits until sheep and berries are far, wants no idle farm, and raises the limit with each age.
+(defconst gl-most-farms 101)
+true => set-goal gl-most-farms 8 & disable-self
+current-age >= feudal-age => set-goal gl-most-farms 16 & disable-self
+current-age >= castle-age => set-goal gl-most-farms 32 & disable-self
+can-build farm & sheep-and-forage-too-far & idle-farm-count < 1 & building-type-count-total farm g:< gl-most-farms & up-pending-objects c: farm < 3 => build farm
+can-research ri-horse-collar & building-type-count-total farm >= 4 => research ri-horse-collar
+can-research ri-heavy-plow & building-type-count-total farm >= 8 => research ri-heavy-plow
+@ villager production
+? Write villager training with a limit that grows by age and looks at the population limit of the game.
+= The limit lives in a goal, and the last rule asks nothing else. On small population limits it is brought down.
+(defconst gl-most-hands 101)
+true => set-goal gl-most-hands 30 & disable-self
+current-age >= feudal-age => set-goal gl-most-hands 45 & disable-self
+current-age >= castle-age => set-goal gl-most-hands 90 & disable-self
+current-age >= imperial-age => set-goal gl-most-hands 110 & disable-self
+population-cap <= 100 => up-modify-goal gl-most-hands c:min 50
+can-train villager & unit-type-count-total villager g:< gl-most-hands => train villager
+can-research ri-loom & unit-type-count villager >= 20 => research ri-loom
+can-research ri-wheel-barrow & unit-type-count villager >= 30 => research ri-wheel-barrow
+can-research ri-hand-cart & unit-type-count villager >= 50 => research ri-hand-cart
+@ advancing with escrow
+? Write the rules by which an AI saves in escrow for the next age and then goes up.
+= When enough villagers work and the needed buildings stand, part of the income goes into escrow. The moment escrow and store together suffice, all is released, and the saving ends.
+(defconst gl-save 101)
+true => set-goal gl-save 0 & disable-self
+; to the Feudal Age without saving
+can-research feudal-age & unit-type-count villager >= 21 => research feudal-age
+; to the Castle Age
+current-age == feudal-age & unit-type-count villager >= 26 & building-type-count-total blacksmith >= 1 & goal gl-save 0 => set-escrow-percentage food 60 & set-escrow-percentage gold 60 & set-goal gl-save 1
+can-research-with-escrow castle-age => release-escrow food & release-escrow gold & research castle-age
+current-age == castle-age & goal gl-save 1 => set-escrow-percentage food 0 & set-escrow-percentage gold 0 & set-goal gl-save 2
+; to the Imperial Age
+current-age == castle-age & current-age-time > 240 & unit-type-count villager >= 60 & goal gl-save 2 => set-escrow-percentage food 50 & set-escrow-percentage gold 50 & set-goal gl-save 3
+can-research-with-escrow imperial-age => release-escrow food & release-escrow gold & research imperial-age
+current-age == imperial-age & goal gl-save 3 => set-escrow-percentage food 0 & set-escrow-percentage gold 0 & set-goal gl-save 4
+@ counter units
+? I want an AI that answers what the enemy trains: spears against horses, skirmishers against archers. Write it.
+= Every ten seconds it compares what it has seen of the three branches and keeps the answer in a goal. The training rules look only at that goal. Remember that it knows only what its men have seen.
+(defconst gl-answer 101)
+(defconst gl-horse 102)
+(defconst gl-bows 103)
+(defconst gl-foot 104)
+(defconst t-look 1)
+(defconst answer-spears 1)
+(defconst answer-skirmishers 2)
+(defconst answer-archers 3)
+true => set-goal gl-answer answer-archers & enable-timer t-look 10 & disable-self
+timer-triggered t-look & strategic-number sn-target-player-number >= 1 => up-get-target-fact unit-type-count knight-line gl-horse & up-get-target-fact unit-type-count archer-line gl-bows & up-get-target-fact unit-type-count militiaman-line gl-foot & enable-timer t-look 10
+up-compare-goal gl-foot >= 1 & up-compare-goal gl-foot g:>= gl-horse & up-compare-goal gl-foot g:>= gl-bows => set-goal gl-answer answer-archers
+up-compare-goal gl-bows >= 1 & up-compare-goal gl-bows g:> gl-foot & up-compare-goal gl-bows g:>= gl-horse => set-goal gl-answer answer-skirmishers
+up-compare-goal gl-horse >= 1 & up-compare-goal gl-horse g:> gl-foot & up-compare-goal gl-horse g:> gl-bows => set-goal gl-answer answer-spears
+goal gl-answer answer-spears & can-train spearman-line & unit-type-count-total spearman-line < 30 => train spearman-line
+goal gl-answer answer-skirmishers & can-train skirmisher-line & unit-type-count-total skirmisher-line < 30 => train skirmisher-line
+goal gl-answer answer-archers & can-train archer-line & unit-type-count-total archer-line < 30 => train archer-line
+@ timed waves
+? Write an AI that attacks in waves, each larger than the last.
+= A goal holds the size of the next wave. When the army has reached it, the men march, the size grows by eight up to a ceiling, and no wave leaves within three minutes of another.
+(defconst gl-wave-size 101)
+(defconst gl-waves 102)
+(defconst t-rest 1)
+true => set-goal gl-wave-size 10 & set-goal gl-waves 0 & set-strategic-number sn-percent-attack-soldiers 90 & enable-timer t-rest 480 & disable-self
+timer-triggered t-rest & military-population g:>= gl-wave-size & (not (town-under-attack)) => attack-now & up-modify-goal gl-waves c:+ 1 & up-modify-goal gl-wave-size c:+ 8 & up-modify-goal gl-wave-size c:min 70 & up-chat-data-to-all "Wave number %d marches." g: gl-waves & enable-timer t-rest 180
+@ town size attack
+? Write a town-size attack that can break off when it goes badly.
+= Three states in one goal: gathering, attacking, coming home. The attack ends when the men are too few or when time is up, and the town becomes small again at once.
+(defconst gl-war 101)
+(defconst gathering 1)
+(defconst attacking 2)
+(defconst home-town 28)
+(defconst t-war 1)
+true => set-goal gl-war gathering & set-strategic-number sn-safe-town-size 30 & disable-self
+goal gl-war gathering & military-population >= 35 & strategic-number sn-target-player-number >= 1 & (not (town-under-attack)) => set-goal gl-war attacking & set-strategic-number sn-maximum-town-size 255 & enable-timer t-war 300 & chat-to-allies "Alea iacta est. I attack."
+goal gl-war attacking & (or (military-population < 12) (timer-triggered t-war)) => set-goal gl-war gathering & up-modify-sn sn-maximum-town-size c:= home-town & up-update-targets & up-retreat-now & disable-timer t-war & chat-to-allies "I fall back and gather again."
+@ choosing target
+? Write the part that always keeps a living enemy as the target, the nearest first.
+= It looks when there is no target or when he is beaten, and it checks that one was found before it uses the number.
+(defconst gl-foe 101)
+true => set-goal gl-foe -1 & disable-self
+strategic-number sn-target-player-number >= 1 & (not (player-in-game target-player)) => set-strategic-number sn-target-player-number 0 & chat-to-all "Sic transit gloria. Who is next?"
+strategic-number sn-target-player-number < 1 => up-find-player enemy find-closest gl-foe
+strategic-number sn-target-player-number < 1 & up-compare-goal gl-foe >= 1 => up-modify-sn sn-target-player-number g:= gl-foe & up-modify-sn sn-focus-player-number g:= gl-foe
+@ monks
+? Write rules for a monastery, a few monks, and the news when my team holds every relic or has lost them all.
+= `hold-relics` and `enemy-captured-relics` look at whole teams. In the second case the army is sent at the monasteries, by the special attack for them.
+can-build monastery & current-age >= castle-age & building-type-count-total monastery < 1 => build monastery
+can-train monk & unit-type-count-total monk < 4 => train monk
+can-research ri-sanctity & unit-type-count monk >= 3 => research ri-sanctity
+hold-relics => chat-to-allies "Every relic is ours. Guard them." & disable-self
+enemy-captured-relics => set-strategic-number sn-special-attack-type1 1 & set-strategic-number sn-special-attack-influence1 100 & chat-to-allies "They hold all the relics. To their monasteries!" & disable-self
+@ walls
+? Write palisades with gates for a small town in the Dark and Feudal Age.
+= The ring must be enabled in the first pass. Walls begin when the economy can bear it, gates when the ring has some pieces, and the rules end by themselves at the limits.
+true => enable-wall-placement 1 & set-strategic-number sn-gate-type-for-wall 1 & disable-self
+can-build-wall 1 palisade-wall & unit-type-count villager >= 16 & current-age <= feudal-age & wood-amount > 150 => build-wall 1 palisade-wall
+can-build-gate 1 & gate-count 1 < 4 & wall-completed-percentage 1 > 20 => build-gate 1
+@ tower defence
+? Write rules for an AI that guards its gold and its wood with towers.
+= `up-build` with `place-control` sets each tower three tiles from a camp. The first goes up in the Feudal Age, more in the Castle Age.
+(defconst gl-most-towers 101)
+true => set-goal gl-most-towers 1 & set-strategic-number sn-ignore-tower-elevation 1 & disable-self
+current-age >= castle-age => set-goal gl-most-towers 4 & disable-self
+up-can-build 0 c: watch-tower & building-type-count mining-camp >= 1 & building-type-count-total tower-class g:< gl-most-towers & up-pending-objects c: watch-tower < 1 => up-set-placement-data my-player-number mining-camp c: 3 & up-build place-control 0 c: watch-tower
+can-research ri-guard-tower & building-type-count tower-class >= 3 => research ri-guard-tower
+@ king guard
+? For Regicide I need rules that keep the king safe.
+= The king sleeps in the castle whenever there is one, and the AI builds its castle early. Before that he takes cover in the town center when enemies come.
+#load-if-defined REGICIDE
+(defconst king 434)
+building-type-count castle >= 1 & unit-type-count king >= 1 => up-garrison castle c: king
+building-type-count castle < 1 & up-enemy-units-in-town > 3 => up-garrison town-center c: king
+can-build castle & building-type-count-total castle < 2 => build castle
+#end-if
+@ helping allies
+? Write rules that let my AI answer a human ally: taunt 3 asks for food, 4 for wood, 5 for gold, 31 for an attack.
+= Each taunt is acknowledged in the rule that hears it, whether or not there is something to give. A market must stand for gifts.
+building-type-count market >= 1 & food-amount >= 600 & taunt-detected any-human-ally 3 => acknowledge-taunt this-any-human-ally 3 & tribute-to-player this-any-human-ally food 200
+building-type-count market >= 1 & wood-amount >= 600 & taunt-detected any-human-ally 4 => acknowledge-taunt this-any-human-ally 4 & tribute-to-player this-any-human-ally wood 200
+building-type-count market >= 1 & gold-amount >= 600 & taunt-detected any-human-ally 5 => acknowledge-taunt this-any-human-ally 5 & tribute-to-player this-any-human-ally gold 200
+taunt-detected any-human-ally 3 => acknowledge-taunt this-any-human-ally 3 & chat-to-player this-any-human-ally "My granaries are empty."
+taunt-detected any-human-ally 4 => acknowledge-taunt this-any-human-ally 4 & chat-to-player this-any-human-ally "I have no wood to spare."
+taunt-detected any-human-ally 5 => acknowledge-taunt this-any-human-ally 5 & chat-to-player this-any-human-ally "My purse is light."
+taunt-detected any-human-ally 31 => acknowledge-taunt this-any-human-ally 31 & attack-now & chat-to-player this-any-human-ally "Ad arma! I march."
+@ two ais together
+? Two of my AIs should attack at the same moment. How do I write that?
+= Both load the same script and use the same goal. Each raises its own goal to 2 when its army is ready; when both stand at 2, both march. Timers keep it from repeating at once.
+(defconst gl-stage 101)
+(defconst growing 1)
+(defconst ready 2)
+(defconst t-after 1)
+true => set-goal gl-stage growing & set-strategic-number sn-percent-attack-soldiers 90 & disable-self
+goal gl-stage growing & military-population >= 25 & up-timer-status t-after != timer-running => set-goal gl-stage ready & chat-to-allies "My men stand ready."
+goal gl-stage ready & up-allied-goal any-computer-ally gl-stage == ready & up-timer-status t-after != timer-running => attack-now & enable-timer t-after 240
+goal gl-stage ready & up-timer-status t-after == timer-running & military-population < 15 => set-goal gl-stage growing
+@ market
+? Write market rules that use surplus to fill what is lacking, without ruining the prices.
+= Buying asks for plenty of gold and a fair price; selling asks for a real surplus. A timer lets only one trade through every five seconds.
+(defconst t-trade 1)
+true => enable-timer t-trade 5 & disable-self
+can-build market & current-age >= feudal-age & building-type-count-total market < 1 & unit-type-count villager >= 25 => build market
+timer-triggered t-trade & can-sell-commodity wood & wood-amount > 1500 & commodity-selling-price wood >= 35 => sell-commodity wood & enable-timer t-trade 5
+timer-triggered t-trade & can-sell-commodity stone & stone-amount > 1300 & commodity-selling-price stone >= 40 => sell-commodity stone & enable-timer t-trade 5
+timer-triggered t-trade & can-buy-commodity food & food-amount < 200 & gold-amount > 900 & commodity-buying-price food <= 140 => buy-commodity food & enable-timer t-trade 5
+@ raid villagers
+? Write direct unit control for six knights who hunt the enemy's villagers and ride home when hurt.
+= Two orders on one timer, every three seconds. The hurt are sent home first; then the healthy are set on the villagers in sight, and if there are none, they ride for the enemy's town.
+(defconst t-raid 1)
+(defconst gl-local 101)
+(defconst gl-local-last 102)
+(defconst gl-remote 103)
+(defconst gl-remote-last 104)
+(defconst gl-home-x 105)
+(defconst gl-home-y 106)
+(defconst gl-foe-x 107)
+(defconst gl-foe-y 108)
+(defconst gl-raid 109)
+true => enable-timer t-raid 3 & set-goal gl-raid 0 & set-strategic-number sn-task-ungrouped-soldiers 0 & disable-self
+true => set-goal gl-raid 0
+timer-triggered t-raid & unit-type-count knight-line >= 6 & strategic-number sn-target-player-number >= 1 => set-goal gl-raid 1 & enable-timer t-raid 3
+; the hurt ride home
+goal gl-raid 1 => up-get-point position-self gl-home-x & up-full-reset-search & up-find-local c: knight-line c: 40 & up-remove-objects search-local object-data-hitpoints >= 40 & up-target-point gl-home-x action-move -1 -1
+; the healthy look for villagers
+goal gl-raid 1 => up-full-reset-search & up-modify-sn sn-focus-player-number s:= sn-target-player-number & up-find-local c: knight-line c: 40 & up-remove-objects search-local object-data-hitpoints < 40 & up-find-remote c: villager-class c: 10 & up-get-search-state gl-local
+goal gl-raid 1 & up-compare-goal gl-local >= 1 & up-compare-goal gl-remote >= 1 => up-target-objects 0 action-default -1 -1
+goal gl-raid 1 & up-compare-goal gl-local >= 1 & up-compare-goal gl-remote < 1 => up-get-point position-target gl-foe-x & up-target-point gl-foe-x action-patrol -1 -1
+@ siege duc
+? My trebuchets should shoot at castles first, then at town centers. Write it.
+= Every five seconds the trebuchets are found, then a castle is looked for; only if none was seen, a town center. Both searches fill the same four goals.
+(defconst t-siege 1)
+(defconst gl-local 101)
+(defconst gl-local-last 102)
+(defconst gl-remote 103)
+(defconst gl-remote-last 104)
+(defconst gl-siege 105)
+true => enable-timer t-siege 5 & disable-self
+true => set-goal gl-siege 0
+timer-triggered t-siege & unit-type-count trebuchet >= 1 & strategic-number sn-target-player-number >= 1 => set-goal gl-siege 1 & enable-timer t-siege 5
+goal gl-siege 1 => up-full-reset-search & up-modify-sn sn-focus-player-number s:= sn-target-player-number & up-find-local c: trebuchet c: 10 & up-find-remote c: castle c: 1 & up-get-search-state gl-local
+goal gl-siege 1 & up-compare-goal gl-remote < 1 => up-find-remote c: town-center c: 1 & up-get-search-state gl-local
+goal gl-siege 1 & up-compare-goal gl-remote >= 1 => up-target-objects 0 action-default -1 -1
+@ scenario guard
+? For my campaign I need an AI that only holds its town: it trains guards, replaces the fallen, and never attacks.
+= No economy and no attack: the scenario gives it its store. Each kind of guard has its number, and small town size keeps them at home.
+true => set-strategic-number sn-maximum-town-size 24 & set-strategic-number sn-number-attack-groups 0 & set-strategic-number sn-number-explore-groups 0 & set-strategic-number sn-total-number-explorers 0 & set-strategic-number sn-cap-civilian-explorers 0 & set-strategic-number sn-percent-enemy-sighted-response 100 & set-strategic-number sn-task-ungrouped-soldiers 0 & disable-self
+can-train spearman-line & unit-type-count-total spearman-line < 8 => train spearman-line
+can-train archer-line & unit-type-count-total archer-line < 8 => train archer-line
+can-train knight-line & unit-type-count-total knight-line < 3 => train knight-line
+@ scenario signals
+? My scenario has a trigger that wakes the AI with AI Script Goal 1, and a second with goal 2 that makes it surrender to the player. Write the AI side.
+= The state lives in a goal. Each event is acknowledged in its rule; the surrender changes the stance and raises signal 9, for which your trigger can wait with AI Signal 9.
+(defconst gl-state 101)
+(defconst asleep 0)
+(defconst awake 1)
+(defconst yielded 2)
+true => set-goal gl-state asleep & set-strategic-number sn-number-attack-groups 0 & set-strategic-number sn-percent-attack-soldiers 80 & disable-self
+event-detected trigger 1 & goal gl-state asleep => acknowledge-event trigger 1 & set-goal gl-state awake & attack-now & chat-to-player 1 "You have woken us. Regret it."
+event-detected trigger 2 & (not (goal gl-state yielded)) => acknowledge-event trigger 2 & set-goal gl-state yielded & up-reset-attack-now & up-retreat-now & set-stance 1 ally & set-signal 9 & chat-to-player 1 "Enough. The town is yours."
+goal gl-state awake & can-train militiaman-line & unit-type-count-total militiaman-line < 15 => train militiaman-line
+@ naval
+? Write the sea part of an AI for island maps: docks, fishing, war galleys, fire ships.
+= All of it stands in `#load-if-defined ISLANDS-MAP`, so that it costs nothing on land. Fishing ends where there is no fish, and warships go in groups.
+#load-if-defined ISLANDS-MAP
+true => set-strategic-number sn-minimum-water-body-size-for-dock 600 & set-strategic-number sn-dock-training-filter 1 & set-strategic-number sn-maximum-fish-boat-drop-distance 35 & disable-self
+can-build dock & building-type-count-total dock < 1 => build dock
+can-build dock & current-age >= feudal-age & building-type-count-total dock < 3 & unit-type-count villager >= 24 => build dock
+can-train fishing-ship & unit-type-count-total fishing-ship < 6 & up-gaia-type-count c: ocean-fish-class > 0 => train fishing-ship
+can-train galley-line & current-age >= feudal-age & unit-type-count-total galley-line < 12 => train galley-line
+can-train fire-ship-line & current-age >= castle-age & unit-type-count-total fire-ship-line < 8 => train fire-ship-line
+can-research ri-war-galley & warboat-count >= 5 => research ri-war-galley
+warboat-count >= 10 & current-age >= castle-age => set-strategic-number sn-number-boat-attack-groups 2 & set-strategic-number sn-minimum-boat-attack-group-size 4 & set-strategic-number sn-maximum-boat-attack-group-size 8 & disable-self
+#end-if
+@ blacksmith
+? Write the research order of the blacksmith for an archer AI.
+= Each waits for enough archers to be worth it. Since the rules stand in order, the first ones get the food and gold first.
+can-build blacksmith & current-age >= feudal-age & building-type-count-total blacksmith < 1 & unit-type-count archer-line >= 4 => build blacksmith
+can-research ri-fletching & unit-type-count archer-line >= 5 => research ri-fletching
+can-research ri-padded-archer-armor & unit-type-count archer-line >= 8 => research ri-padded-archer-armor
+can-research ri-bodkin-arrow & unit-type-count archer-line >= 10 => research ri-bodkin-arrow
+can-research ri-leather-archer-armor & unit-type-count archer-line >= 14 => research ri-leather-archer-armor
+can-research ri-bracer & unit-type-count archer-line >= 18 => research ri-bracer
+can-research ri-ring-archer-armor & unit-type-count archer-line >= 20 => research ri-ring-archer-armor
+@ loss counter
+? I want the AI to change its plan after three lost attacks. How do I count them?
+= An attack is counted as lost when the men who marched are nearly all dead. At the third loss the plan changes from archers to knights.
+(defconst gl-plan 101)
+(defconst gl-losses 102)
+(defconst gl-out 103)
+(defconst t-next 1)
+true => set-goal gl-plan 1 & set-goal gl-losses 0 & set-goal gl-out 0 & set-strategic-number sn-percent-attack-soldiers 90 & enable-timer t-next 600 & disable-self
+timer-triggered t-next & goal gl-out 0 & military-population >= 20 => attack-now & set-goal gl-out 1 & disable-timer t-next
+goal gl-out 1 & attack-soldier-count >= 10 => set-goal gl-out 2
+goal gl-out 2 & attack-soldier-count < 3 => set-goal gl-out 0 & up-modify-goal gl-losses c:+ 1 & enable-timer t-next 180
+up-compare-goal gl-losses >= 3 & goal gl-plan 1 => set-goal gl-plan 2 & chat-to-allies "My bowmen have failed me. Now the knights."
+goal gl-plan 1 & can-train archer-line & unit-type-count-total archer-line < 30 => train archer-line
+goal gl-plan 2 & can-train knight-line & unit-type-count-total knight-line < 25 => train knight-line
+can-build archery-range & goal gl-plan 1 & building-type-count-total archery-range < 3 => build archery-range
+can-build stable & goal gl-plan 2 & building-type-count-total stable < 3 => build stable
+@ whole archer ai
+? Write a complete AI for DE that goes up with archers and wins with crossbowmen and siege. One file, ready to load.
+? I want a full archer AI in one .per file, every part of it.
+= Here is the whole of it, in the order in which it is read: names, settings, economy, ages, army, war. Save it as `Sagittarius.per` and lay an empty `Sagittarius.ai` beside it. It has passed my checker, but no game yet: watch its first match, and tell me where it stumbles.
+; SAGITTARIUS, an archer AI for the Definitive Edition
+; 1. names
+(defconst gl-most-hands 101)
+(defconst gl-most-farms 102)
+(defconst gl-wave-size 103)
+(defconst gl-foe 104)
+(defconst gl-saving 105)
+(defconst t-rest 1)
+(defconst t-trade 2)
+; 2. settings, once at the start
+true => set-strategic-number sn-do-not-scale-for-difficulty-level 1 & set-strategic-number sn-enable-new-building-system 1 & set-strategic-number sn-cap-civilian-builders 200 & set-strategic-number sn-percent-civilian-explorers 100 & set-strategic-number sn-cap-civilian-explorers 0 & set-strategic-number sn-total-number-explorers 10 & set-strategic-number sn-number-explore-groups 1 & set-strategic-number sn-initial-exploration-required 0 & set-strategic-number sn-consecutive-idle-unit-limit 1 & set-strategic-number sn-percent-half-exploration 100 & set-strategic-number sn-zero-priority-distance 255 & set-strategic-number sn-task-ungrouped-soldiers 0 & disable-self
+true => set-strategic-number sn-maximum-wood-drop-distance 20 & set-strategic-number sn-maximum-food-drop-distance 20 & set-strategic-number sn-maximum-gold-drop-distance 20 & set-strategic-number sn-maximum-stone-drop-distance 20 & set-strategic-number sn-maximum-hunt-drop-distance 30 & set-strategic-number sn-dropsite-separation-distance 3 & set-strategic-number sn-camp-max-distance 30 & set-strategic-number sn-mill-max-distance 25 & set-strategic-number sn-maximum-town-size 18 & set-strategic-number sn-enable-boar-hunting 1 & set-strategic-number sn-minimum-boar-hunt-group-size 3 & set-strategic-number sn-minimum-boar-lure-group-size 1 & disable-self
+true => set-strategic-number sn-enable-patrol-attack 1 & set-strategic-number sn-percent-attack-soldiers 90 & set-strategic-number sn-percent-enemy-sighted-response 100 & set-strategic-number sn-enemy-sighted-response-distance 40 & set-goal gl-most-hands 32 & set-goal gl-most-farms 8 & set-goal gl-wave-size 16 & set-goal gl-foe -1 & set-goal gl-saving 0 & enable-timer t-rest 720 & enable-timer t-trade 5 & up-assign-builders c: castle c: 6 & disable-self
+; 3. whom to fight
+strategic-number sn-target-player-number >= 1 & (not (player-in-game target-player)) => set-strategic-number sn-target-player-number 0
+strategic-number sn-target-player-number < 1 => up-find-player enemy find-closest gl-foe
+strategic-number sn-target-player-number < 1 & up-compare-goal gl-foe >= 1 => up-modify-sn sn-target-player-number g:= gl-foe
+; 4. what each age changes
+true => set-strategic-number sn-food-gatherer-percentage 68 & set-strategic-number sn-wood-gatherer-percentage 32 & set-strategic-number sn-gold-gatherer-percentage 0 & set-strategic-number sn-stone-gatherer-percentage 0 & disable-self
+current-age >= feudal-age => set-strategic-number sn-food-gatherer-percentage 42 & set-strategic-number sn-wood-gatherer-percentage 38 & set-strategic-number sn-gold-gatherer-percentage 20 & set-strategic-number sn-maximum-town-size 23 & set-goal gl-most-hands 48 & set-goal gl-most-farms 16 & disable-self
+current-age >= castle-age => set-strategic-number sn-food-gatherer-percentage 40 & set-strategic-number sn-wood-gatherer-percentage 27 & set-strategic-number sn-gold-gatherer-percentage 27 & set-strategic-number sn-stone-gatherer-percentage 6 & set-strategic-number sn-maximum-town-size 29 & set-goal gl-most-hands 95 & set-goal gl-most-farms 30 & disable-self
+population-cap <= 100 => up-modify-goal gl-most-hands c:min 50
+; 5. villagers and houses come before all else
+can-train villager & unit-type-count-total villager g:< gl-most-hands => train villager
+can-build house & housing-headroom < 5 & population-headroom > 0 & up-pending-objects c: house < 1 => build house
+can-build house & current-age >= feudal-age & housing-headroom < 11 & population-headroom > 0 & up-pending-objects c: house < 2 => build house
+can-research ri-loom & unit-type-count villager >= 21 => research ri-loom
+; 6. camps, mill and farms
+can-build lumber-camp & resource-found wood & dropsite-min-distance wood > 3 & dropsite-min-distance wood < 255 & up-pending-objects c: lumber-camp < 1 & building-type-count-total lumber-camp < 7 => build lumber-camp
+can-build mill & resource-found food & building-type-count-total mill < 1 & building-type-count-total lumber-camp >= 1 => build mill
+can-build mining-camp & resource-found gold & current-age >= feudal-age & dropsite-min-distance gold > 4 & dropsite-min-distance gold < 255 & up-pending-objects c: mining-camp < 1 & building-type-count-total mining-camp < 5 => build mining-camp
+can-build mining-camp & resource-found stone & current-age >= castle-age & dropsite-min-distance stone > 4 & dropsite-min-distance stone < 255 & up-pending-objects c: mining-camp < 1 & building-type-count-total mining-camp < 5 => build mining-camp
+can-build farm & sheep-and-forage-too-far & idle-farm-count < 1 & building-type-count-total farm g:< gl-most-farms & up-pending-objects c: farm < 3 => build farm
+unit-type-count villager >= 8 & dropsite-min-distance live-boar > 0 & dropsite-min-distance live-boar < 30 => set-strategic-number sn-minimum-number-hunters 1
+; 7. going up
+can-research feudal-age & unit-type-count villager >= 22 => research feudal-age
+current-age == feudal-age & unit-type-count villager >= 30 & unit-type-count archer-line >= 6 => set-goal gl-saving 1
+can-research castle-age & goal gl-saving 1 => research castle-age
+current-age == castle-age => set-goal gl-saving 0 & disable-self
+current-age == castle-age & current-age-time > 300 & unit-type-count villager >= 70 => set-goal gl-saving 1
+can-research imperial-age & goal gl-saving 1 => research imperial-age
+current-age == imperial-age => set-goal gl-saving 0
+; 8. work made lighter
+can-research ri-double-bit-axe => research ri-double-bit-axe
+can-research ri-horse-collar & building-type-count-total farm >= 4 => research ri-horse-collar
+can-research ri-gold-mining & building-type-count mining-camp >= 1 => research ri-gold-mining
+can-research ri-wheel-barrow & unit-type-count villager >= 36 => research ri-wheel-barrow
+can-research ri-bow-saw & goal gl-saving 0 => research ri-bow-saw
+can-research ri-heavy-plow & goal gl-saving 0 => research ri-heavy-plow
+can-research ri-hand-cart & unit-type-count villager >= 60 & goal gl-saving 0 => research ri-hand-cart
+; 9. the buildings of war
+can-build barracks & building-type-count-total barracks < 1 & unit-type-count villager >= 18 => build barracks
+can-build archery-range & building-type-count-total archery-range < 2 => build archery-range
+can-build blacksmith & building-type-count-total blacksmith < 1 & unit-type-count archer-line >= 3 => build blacksmith
+can-build archery-range & current-age >= castle-age & building-type-count-total archery-range < 4 & wood-amount > 400 => build archery-range
+can-build siege-workshop & building-type-count-total siege-workshop < 1 => build siege-workshop
+can-build town-center & current-age >= castle-age & stone-amount >= 100 & building-type-count-total town-center < 3 => build town-center
+can-build castle & building-type-count-total castle < 2 => build castle
+can-build university & building-type-count-total university < 1 & unit-type-count villager >= 60 => build university
+can-build market & building-type-count-total market < 1 & unit-type-count villager >= 34 => build market
+; 10. better bows
+can-research ri-fletching & unit-type-count archer-line >= 5 => research ri-fletching
+can-research ri-crossbow => research ri-crossbow
+can-research ri-bodkin-arrow => research ri-bodkin-arrow
+can-research ri-thumb-ring & unit-type-count archer-line >= 15 => research ri-thumb-ring
+can-research ri-ballistics & unit-type-count archer-line >= 15 => research ri-ballistics
+can-research ri-arbalest => research ri-arbalest
+can-research ri-bracer => research ri-bracer
+can-research ri-leather-archer-armor & unit-type-count archer-line >= 18 => research ri-leather-archer-armor
+; 11. the army
+can-train archer-line & goal gl-saving 0 & unit-type-count-total archer-line < 50 => train archer-line
+can-train spearman-line & players-unit-type-count any-enemy knight-line > 4 & unit-type-count-total spearman-line < 15 => train spearman-line
+can-train battering-ram-line & unit-type-count-total battering-ram-line < 3 & military-population >= 15 => train battering-ram-line
+can-train mangonel-line & unit-type-count-total mangonel-line < 3 & unit-type-count archer-line >= 20 => train mangonel-line
+can-train trebuchet & unit-type-count-total trebuchet < 4 => train trebuchet
+; 12. war, in growing waves
+timer-triggered t-rest & military-population g:>= gl-wave-size & strategic-number sn-target-player-number >= 1 & (not (town-under-attack)) => attack-now & up-modify-goal gl-wave-size c:+ 8 & up-modify-goal gl-wave-size c:min 60 & chat-to-allies "My bows march. Follow who will." & enable-timer t-rest 210
+; 13. the market closes the gaps
+timer-triggered t-trade & can-sell-commodity wood & wood-amount > 1500 & commodity-selling-price wood >= 30 => sell-commodity wood & enable-timer t-trade 5
+timer-triggered t-trade & can-buy-commodity food & food-amount < 150 & gold-amount > 1000 => buy-commodity food & enable-timer t-trade 5
+; 14. the end
+game-time > 1800 & military-population < 3 & civilian-population < 5 & building-type-count-total town-center < 1 => chat-to-all "Vae victis. You have earned it." & resign
+; Vitruvio Factum
+@ whole militia rush
+? Write a small complete AI that rushes with men-at-arms in the Feudal Age, for a 1v1 in DE.
+= A short one with a single thought: three militia in the Dark Age, men-at-arms at the Feudal Age, pressure while the villagers go on, and archers behind them. Save it as `Gladius.per` with an empty `Gladius.ai` beside it. Checked against the language, not yet played.
+; GLADIUS, an early rush
+(defconst gl-foe 101)
+(defconst gl-rush 102)
+(defconst waiting 0)
+(defconst marching 1)
+(defconst over 2)
+(defconst t-rush 1)
+true => set-strategic-number sn-do-not-scale-for-difficulty-level 1 & set-strategic-number sn-cap-civilian-builders 200 & set-strategic-number sn-cap-civilian-explorers 0 & set-strategic-number sn-total-number-explorers 10 & set-strategic-number sn-number-explore-groups 1 & set-strategic-number sn-initial-exploration-required 0 & set-strategic-number sn-zero-priority-distance 255 & set-strategic-number sn-task-ungrouped-soldiers 0 & set-strategic-number sn-maximum-town-size 18 & set-strategic-number sn-camp-max-distance 30 & set-strategic-number sn-mill-max-distance 25 & set-strategic-number sn-dropsite-separation-distance 3 & disable-self
+true => set-strategic-number sn-food-gatherer-percentage 66 & set-strategic-number sn-wood-gatherer-percentage 26 & set-strategic-number sn-gold-gatherer-percentage 8 & set-strategic-number sn-stone-gatherer-percentage 0 & set-strategic-number sn-percent-attack-soldiers 100 & set-strategic-number sn-enable-patrol-attack 1 & set-strategic-number sn-disable-tower-priority 1 & set-goal gl-foe -1 & set-goal gl-rush waiting & disable-self
+strategic-number sn-target-player-number < 1 => up-find-player enemy find-closest gl-foe
+strategic-number sn-target-player-number < 1 & up-compare-goal gl-foe >= 1 => up-modify-sn sn-target-player-number g:= gl-foe
+can-train villager & unit-type-count-total villager < 45 => train villager
+can-build house & housing-headroom < 5 & population-headroom > 0 & up-pending-objects c: house < 1 => build house
+can-build lumber-camp & resource-found wood & dropsite-min-distance wood > 3 & dropsite-min-distance wood < 255 & up-pending-objects c: lumber-camp < 1 => build lumber-camp
+can-build mill & resource-found food & building-type-count-total mill < 1 => build mill
+can-build mining-camp & resource-found gold & unit-type-count villager >= 14 & building-type-count-total mining-camp < 2 & up-pending-objects c: mining-camp < 1 => build mining-camp
+can-build farm & sheep-and-forage-too-far & idle-farm-count < 1 & building-type-count-total farm < 18 & up-pending-objects c: farm < 2 => build farm
+can-build barracks & building-type-count-total barracks < 1 & unit-type-count villager >= 14 => build barracks
+can-train militiaman-line & current-age == dark-age & unit-type-count-total militiaman-line < 3 => train militiaman-line
+can-research feudal-age & unit-type-count villager >= 20 => research feudal-age
+can-research ri-man-at-arms => research ri-man-at-arms
+can-train militiaman-line & current-age == feudal-age & unit-type-count-total militiaman-line < 8 => train militiaman-line
+goal gl-rush waiting & research-completed ri-man-at-arms & unit-type-count militiaman-line >= 3 & strategic-number sn-target-player-number >= 1 => set-goal gl-rush marching & attack-now & enable-timer t-rush 90 & chat-to-enemies "You should have built a wall."
+goal gl-rush marching & timer-triggered t-rush & unit-type-count militiaman-line >= 4 => attack-now & enable-timer t-rush 90
+goal gl-rush marching & current-age-time > 300 => set-goal gl-rush over & disable-timer t-rush
+can-build archery-range & current-age >= feudal-age & building-type-count-total archery-range < 2 & (not (goal gl-rush waiting)) => build archery-range
+can-train archer-line & unit-type-count-total archer-line < 25 => train archer-line
+can-build blacksmith & building-type-count-total blacksmith < 1 & unit-type-count archer-line >= 5 => build blacksmith
+can-research ri-fletching => research ri-fletching
+goal gl-rush over & military-population >= 18 & up-timer-status t-rush != timer-running => attack-now & enable-timer t-rush 240
+can-research castle-age & unit-type-count villager >= 34 => research castle-age
+; Vitruvio Factum
+@ whole campaign rival
+? Write a full scenario AI for a rival lord, player 2, in a campaign: he builds up, trades insults with player 1, raids every few minutes, and turns to all-out war when a trigger says so.
+= The economy is real, so that the player can starve him. Your scenario speaks to him with AI Script Goal 1 for open war, and he raises signal 1 when he is broken, for your victory trigger. Save it as `Rival.per` with an empty `Rival.ai`. Checked, not yet played.
+; THE RIVAL LORD, player 2
+(defconst gl-state 101)
+(defconst quarrel 1)
+(defconst open-war 2)
+(defconst broken 3)
+(defconst gl-raid-size 102)
+(defconst gl-most-hands 103)
+(defconst t-raid 1)
+(defconst t-words 2)
+true => set-goal gl-state quarrel & set-goal gl-raid-size 6 & set-goal gl-most-hands 35 & enable-timer t-raid 420 & enable-timer t-words 120 & set-strategic-number sn-target-player-number 1 & set-strategic-number sn-do-not-scale-for-difficulty-level 1 & set-strategic-number sn-cap-civilian-builders 200 & set-strategic-number sn-cap-civilian-explorers 0 & set-strategic-number sn-initial-exploration-required 0 & set-strategic-number sn-zero-priority-distance 255 & set-strategic-number sn-maximum-town-size 24 & set-strategic-number sn-task-ungrouped-soldiers 0 & set-strategic-number sn-percent-attack-soldiers 40 & disable-self
+true => set-strategic-number sn-food-gatherer-percentage 48 & set-strategic-number sn-wood-gatherer-percentage 28 & set-strategic-number sn-gold-gatherer-percentage 24 & set-strategic-number sn-stone-gatherer-percentage 0 & disable-self
+; gentle on the easy levels
+difficulty >= easy => set-goal gl-most-hands 24 & set-goal gl-raid-size 4 & disable-self
+; the estate
+can-train villager & unit-type-count-total villager g:< gl-most-hands => train villager
+can-build house & housing-headroom < 5 & population-headroom > 0 & up-pending-objects c: house < 1 => build house
+can-build farm & idle-farm-count < 1 & building-type-count-total farm < 12 & up-pending-objects c: farm < 2 => build farm
+can-build lumber-camp & dropsite-min-distance wood > 3 & dropsite-min-distance wood < 255 & up-pending-objects c: lumber-camp < 1 & building-type-count-total lumber-camp < 4 => build lumber-camp
+can-build mining-camp & dropsite-min-distance gold > 4 & dropsite-min-distance gold < 255 & up-pending-objects c: mining-camp < 1 & building-type-count-total mining-camp < 3 => build mining-camp
+can-build barracks & building-type-count-total barracks < 1 => build barracks
+can-build stable & building-type-count-total stable < 1 => build stable
+can-build archery-range & building-type-count-total archery-range < 1 => build archery-range
+; the household troops
+can-train spearman-line & unit-type-count-total spearman-line < 8 => train spearman-line
+can-train archer-line & unit-type-count-total archer-line < 10 => train archer-line
+can-train knight-line & unit-type-count-total knight-line < 6 => train knight-line
+goal gl-state open-war & can-train knight-line & unit-type-count-total knight-line < 15 => train knight-line
+goal gl-state open-war & can-train battering-ram-line & unit-type-count-total battering-ram-line < 3 => train battering-ram-line
+; words between neighbours
+goal gl-state quarrel & timer-triggered t-words => generate-random-number 3 & enable-timer t-words 240
+goal gl-state quarrel & random-number == 1 & game-time > 120 => chat-to-player 1 "Your sheep graze on my side of the river. I have counted them. They are mine." & disable-self
+goal gl-state quarrel & random-number == 2 & game-time > 120 => chat-to-player 1 "My grandfather beat yours with a wooden spoon." & disable-self
+goal gl-state quarrel & random-number == 3 & game-time > 120 => chat-to-player 1 "I hear your walls are held up by good wishes." & disable-self
+; raids, each a little larger
+goal gl-state quarrel & timer-triggered t-raid & military-population g:>= gl-raid-size => attack-now & up-modify-goal gl-raid-size c:+ 3 & up-modify-goal gl-raid-size c:min 18 & enable-timer t-raid 300
+; the scenario calls for war
+event-detected trigger 1 & goal gl-state quarrel => acknowledge-event trigger 1 & set-goal gl-state open-war & set-strategic-number sn-percent-attack-soldiers 90 & enable-timer t-raid 60 & chat-to-player 1 "No more words. I bring fire."
+goal gl-state open-war & timer-triggered t-raid & military-population >= 10 => attack-now & enable-timer t-raid 200
+; he is broken, and tells the scenario
+(not (goal gl-state broken)) & game-time > 300 & military-population < 3 & unit-type-count villager < 4 => set-goal gl-state broken & up-reset-attack-now & set-signal 1 & chat-to-player 1 "Take the land. I keep the grudge." & disable-timer t-raid
+; Vitruvio Factum
+@ whole defender
+? Write a complete defensive AI that walls, builds castles and towers, and wins by a wonder.
+= A patient one. It grows behind palisades and then stone, keeps mixed guards, and raises its wonder when two castles stand. Save it as `Murus.per` with an empty `Murus.ai`. Checked against the language, not yet played.
+; MURUS, the patient builder
+(defconst gl-most-hands 101)
+(defconst gl-saving 102)
+(defconst gl-guards 103)
+true => enable-wall-placement 1 & set-goal gl-most-hands 35 & set-goal gl-saving 0 & set-goal gl-guards 4 & set-strategic-number sn-do-not-scale-for-difficulty-level 1 & set-strategic-number sn-enable-new-building-system 1 & set-strategic-number sn-cap-civilian-builders 200 & set-strategic-number sn-cap-civilian-explorers 0 & set-strategic-number sn-total-number-explorers 10 & set-strategic-number sn-number-explore-groups 1 & set-strategic-number sn-initial-exploration-required 0 & set-strategic-number sn-task-ungrouped-soldiers 0 & set-strategic-number sn-gather-defense-units 1 & set-strategic-number sn-percent-enemy-sighted-response 100 & set-strategic-number sn-maximum-town-size 20 & set-strategic-number sn-gate-type-for-wall 1 & set-strategic-number sn-number-attack-groups 0 & up-assign-builders c: castle c: 6 & up-assign-builders c: wonder c: 20 & disable-self
+true => set-strategic-number sn-food-gatherer-percentage 65 & set-strategic-number sn-wood-gatherer-percentage 35 & set-strategic-number sn-gold-gatherer-percentage 0 & set-strategic-number sn-stone-gatherer-percentage 0 & disable-self
+current-age >= feudal-age => set-strategic-number sn-food-gatherer-percentage 48 & set-strategic-number sn-wood-gatherer-percentage 27 & set-strategic-number sn-gold-gatherer-percentage 12 & set-strategic-number sn-stone-gatherer-percentage 13 & set-goal gl-most-hands 50 & set-goal gl-guards 10 & disable-self
+current-age >= castle-age => set-strategic-number sn-food-gatherer-percentage 42 & set-strategic-number sn-wood-gatherer-percentage 22 & set-strategic-number sn-gold-gatherer-percentage 20 & set-strategic-number sn-stone-gatherer-percentage 16 & set-strategic-number sn-maximum-town-size 26 & set-strategic-number sn-gate-type-for-wall 0 & set-goal gl-most-hands 95 & set-goal gl-guards 18 & disable-self
+current-age >= imperial-age => set-goal gl-guards 25 & disable-self
+; people, roofs and bread
+can-train villager & unit-type-count-total villager g:< gl-most-hands => train villager
+can-build house & housing-headroom < 7 & population-headroom > 0 & up-pending-objects c: house < 2 => build house
+can-build lumber-camp & resource-found wood & dropsite-min-distance wood > 3 & dropsite-min-distance wood < 255 & up-pending-objects c: lumber-camp < 1 => build lumber-camp
+can-build mill & resource-found food & building-type-count-total mill < 1 => build mill
+can-build mining-camp & current-age >= feudal-age & resource-found gold & dropsite-min-distance gold > 4 & dropsite-min-distance gold < 255 & up-pending-objects c: mining-camp < 1 => build mining-camp
+can-build mining-camp & current-age >= feudal-age & resource-found stone & dropsite-min-distance stone > 4 & dropsite-min-distance stone < 255 & up-pending-objects c: mining-camp < 1 => build mining-camp
+can-build farm & sheep-and-forage-too-far & idle-farm-count < 1 & building-type-count-total farm < 30 & up-pending-objects c: farm < 3 => build farm
+; the ring
+can-build-wall 1 palisade-wall & current-age <= feudal-age & unit-type-count villager >= 18 => build-wall 1 palisade-wall
+can-build-gate 1 & gate-count 1 < 3 & game-time > 360 => build-gate 1
+can-build-wall 1 stone-wall & current-age >= castle-age & building-type-count castle >= 1 & stone-amount > 300 => build-wall 1 stone-wall
+; going up
+can-research feudal-age & unit-type-count villager >= 23 => research feudal-age
+current-age == feudal-age & unit-type-count villager >= 32 => set-goal gl-saving 1
+can-research castle-age => research castle-age
+current-age == castle-age => set-goal gl-saving 0 & disable-self
+current-age == castle-age & building-type-count castle >= 1 & unit-type-count villager >= 70 => set-goal gl-saving 1
+can-research imperial-age => research imperial-age
+current-age == imperial-age => set-goal gl-saving 0
+; stone for defence
+can-build barracks & building-type-count-total barracks < 1 & unit-type-count villager >= 19 => build barracks
+can-build archery-range & building-type-count-total archery-range < 1 => build archery-range
+can-build blacksmith & building-type-count-total blacksmith < 1 => build blacksmith
+can-build castle & building-type-count-total castle < 3 => build castle
+can-build watch-tower & building-type-count castle >= 1 & building-type-count-total tower-class < 5 & up-pending-objects c: watch-tower < 1 => build watch-tower
+can-build monastery & building-type-count-total monastery < 1 & building-type-count castle >= 1 => build monastery
+can-build university & building-type-count-total university < 1 & building-type-count castle >= 1 => build university
+can-build town-center & current-age >= castle-age & stone-amount >= 750 & building-type-count-total town-center < 2 => build town-center
+; the guard
+can-train spearman-line & goal gl-saving 0 & unit-type-count-total spearman-line g:< gl-guards => train spearman-line
+can-train archer-line & goal gl-saving 0 & unit-type-count-total archer-line g:< gl-guards => train archer-line
+can-train my-unique-unit & goal gl-saving 0 & unit-type-count-total my-unique-unit-line < 15 => train my-unique-unit
+can-research ri-fletching => research ri-fletching
+can-research ri-murder-holes => research ri-murder-holes
+can-research ri-masonry => research ri-masonry
+; when the enemy is inside
+up-enemy-units-in-town > 10 & military-population < 10 => up-garrison town-center c: villager-class
+up-enemy-units-in-town < 1 => up-ungarrison c: town-center
+; the crown of the work
+can-build wonder & building-type-count castle >= 2 & (not (town-under-attack)) & building-type-count-total wonder < 1 => build wonder & chat-to-all "Exegi monumentum. Come and try to pull it down."
+; Vitruvio Factum

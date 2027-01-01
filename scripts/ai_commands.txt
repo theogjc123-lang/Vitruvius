@@ -1,0 +1,1957 @@
+@ #load-if-defined
+? How do I make one part of my AI load only on islands?
+? My AI should build docks only on water maps. Which directive do I need?
+= `#load-if-defined SYMBOL` begins a part that is read only when the game has that symbol, and `#end-if` closes it. It is decided once, when the game loads, and stands outside of rules. The symbols are written in capitals, and a misspelled one gives no error: the part is silently left out.
+#load-if-defined ISLANDS-MAP
+can-build dock & building-type-count-total dock < 2 => build dock
+#end-if
+@ #load-if-not-defined
+? How do I keep a rule out of my AI on the hardest difficulty?
+? Which directive loads code when a symbol is absent?
+= `#load-if-not-defined SYMBOL` reads the part up to `#end-if` only if the game does not have the symbol. Take care with the spelling: an unknown symbol is never defined, so the part is then always read.
+#load-if-not-defined DIFFICULTY-HARDEST
+true => set-strategic-number sn-percent-attack-soldiers 50 & disable-self
+#end-if
+@ #else
+? Can a load-if block have an else branch?
+? One number for Regicide and another for all other games, decided at load time. How?
+= Yes: `#else` stands between `#load-if-defined` and `#end-if`. Here a constant gets one value in Regicide and another everywhere else, and the rules below use the name alone.
+#load-if-defined REGICIDE
+(defconst guard-size 12)
+#else
+(defconst guard-size 4)
+#end-if
+can-train spearman-line & unit-type-count-total spearman-line < guard-size => train spearman-line
+@ #end-if
+? What closes a #load-if-defined block? I wrote #endif.
+? My AI stops loading after I added #load-if-defined MAYAN-CIV. What may be missing?
+= `#end-if`, with a hyphen. `#endif` is not a word of this language. Each `#load-if-...` needs exactly one.
+#load-if-defined MAYAN-CIV
+can-train eagle-warrior-line & unit-type-count-total eagle-warrior-line < 10 => train eagle-warrior-line
+#end-if
+@ acknowledge-event
+? My AI answers the scenario's trigger over and over. How do I stop it?
+? How do I clear event-detected after I have used it?
+= With `acknowledge-event`. An AI Script Goal effect raises a flag that stays up, so `event-detected` is true in every pass until this action takes the flag down.
+event-detected trigger 5 => acknowledge-event trigger 5 & chat-to-all "The signal fire is lit."
+@ event-detected
+? How does an AI notice that a scenario trigger has fired?
+? I have an AI Script Goal effect with number 3 in my scenario. What is the condition on the AI side?
+= `(event-detected trigger 3)`. The first word is always `trigger`, and the number is the one you chose in the effect, 0 to 255. It stays true until you acknowledge it.
+event-detected trigger 3 => acknowledge-event trigger 3 & set-strategic-number sn-percent-attack-soldiers 100 & attack-now
+@ taunt-detected
+? How do I let an ally order my AI around with taunts?
+? When a human ally types 31 I want my AI to attack. What is the rule?
+= `taunt-detected` takes a player and a taunt number, 1 to 255. It stays true until the taunt is acknowledged, so both belong in the same rule. `this-any-ally` means the very ally who was found by the condition.
+taunt-detected any-ally 31 => acknowledge-taunt this-any-ally 31 & attack-now & chat-to-player this-any-ally "To arms!"
+@ acknowledge-taunt
+? My AI sends food again and again after one taunt 3. What did I leave out?
+? Does a taunt have to be cleared in an AI script?
+= `acknowledge-taunt`, with the same player and the same number. Without it the taunt counts as still heard in each pass, and the answer repeats.
+taunt-detected any-ally 3 & food-amount >= 300 => acknowledge-taunt this-any-ally 3 & tribute-to-player this-any-ally food 200
+@ taunt
+? How does my AI send taunt 30 to its allies?
+? Can an AI play a taunt sound?
+= `(taunt 30)`. Only allies get it, and another AI can hear it with `taunt-detected`. Let it happen once or on a timer.
+current-age >= castle-age => taunt 30 & disable-self
+@ taunt-using-range
+? How do I send a random taunt between 12 and 16?
+= `(taunt-using-range 12 5)`: the first number is where the range begins, the second how many taunts it holds. 12 with 5 covers 12 to 16. Only allies get it.
+town-under-attack => taunt-using-range 12 5 & disable-self
+@ and
+? When do I need (and) in an AI rule? Conditions are joined anyway.
+? How do I write "A, or B and C together" in a .per file?
+= Conditions in a row are already joined by "and". The word itself is needed only inside another logical word, as here within `or`. It takes exactly two facts.
+can-train skirmisher-line & (or (food-amount > 1500) (and (current-age >= castle-age) (town-under-attack))) => train skirmisher-line
+@ or
+? Three alternatives in one (or) give me an error. Why?
+? How do I say "either this, this or this" in an AI rule?
+= `or` takes exactly two facts. For three, put one `or` inside the other.
+can-build house & (or (current-age == dark-age) (or (housing-headroom < 5) (wood-amount > 1000))) => build house
+@ not
+? How do I write "unless the town is under attack" in an AI rule?
+? What is the AI word for ! or "not"?
+= `(not (fact))`, with exactly one fact inside. There is no exclamation mark for this.
+can-build mill & building-type-count-total mill < 1 & (not (town-under-attack)) => build mill
+@ nand
+? What does (nand a b) mean?
+= "Not both": it is true unless both facts are true. It is the opposite of `and`, and takes two facts.
+can-train villager & (nand (town-under-attack) (food-amount < 200)) => train villager
+@ nor
+? What is the shortest way to say "neither Aztecs nor Mayans" in an AI rule?
+? How does nor work in .per files?
+= `nor` is true when both of its facts are false. For more than two, nest an `or` inside it.
+can-train pikeman & (nor (players-civ target-player aztec) (players-civ target-player mayan)) => train pikeman
+@ xor
+? Is there an "exactly one of the two" in AI scripting?
+= Yes, `xor`: true when one of the two facts is true and the other false. When both are true, it is false.
+(xor (players-unit-type-count target-player knight-line > 5) (players-unit-type-count target-player archer-line > 5)) => set-goal 101 1
+@ xnor
+? What does xnor test in a .per file?
+= Whether both facts agree: both true or both false. It is the opposite of `xor`.
+can-research ri-loom & (xnor (town-under-attack) (current-age == dark-age)) => research ri-loom
+@ true
+? I want a rule that always runs. What do I put in the condition?
+? Can a rule have no condition at all?
+= Every rule needs at least one condition. `(true)` holds its place. Such a rule runs in each pass, about three times a second, unless `(disable-self)` ends it after the first.
+true => set-strategic-number sn-maximum-town-size 24 & disable-self
+@ false
+? How do I switch a rule off while I test, without deleting it?
+= Put `(false)` among its conditions: then it can never fire. Putting a `;` before each of its lines does the same.
+false & can-build castle => build castle
+@ defconst
+? How do I give a name to a number in my AI?
+? Can I write (defconst gl-wave gl-start + 1)?
+= `(defconst name value)`, outside of rules and above the place where the name is used. The value is one whole number from -32768 to 32767, or a text in quotes, and never a sum. It cannot change during the game: for that there are goals.
+(defconst most-farms 12)
+can-build farm & building-type-count-total farm < most-farms => build farm
+@ defrule
+? What does a complete AI rule look like?
+? What must every rule in a .per file have?
+= `(defrule`, one or more conditions, `=>`, one or more actions, and a closing bracket. Each condition and action stands in its own brackets. All conditions must be true. In DE a rule may hold 32 elements, and an AI 10,000 rules.
+can-build barracks & building-type-count-total barracks < 1 => build barracks
+@ disable-self
+? How do I make an AI rule run only once?
+? Can a rule that has disabled itself be woken again?
+= End it with `(disable-self)`. The other actions of the rule still happen this once. It can never be woken again, so if you will need the rule later, guard it with a goal instead.
+current-age >= feudal-age => chat-to-allies "I have reached the Feudal Age." & disable-self
+@ do-nothing
+? My rule has conditions but no action yet and the AI will not load. What can I write?
+= A rule needs at least one action, and `(do-nothing)` is the one for that. The rule is still looked at in each pass.
+current-age >= imperial-age => do-nothing
+@ generate-random-number
+? How do I roll a die in an AI script?
+? I want one of three openings at random. How?
+= `(generate-random-number 3)` rolls 1, 2 or 3, and `random-number` reads the last roll. Roll once, and give the other rules a goal to tell them when. Never pass a number below 1: that crashes the game. In the first seconds of the game the rolls are poor.
+(defconst gl-opening 101)
+game-time > 10 => generate-random-number 3 & up-get-fact random-number 0 gl-opening & disable-self
+@ random-number
+? What does (random-number == 2) compare with?
+= With the last number that `generate-random-number` made. Each new roll replaces it, so read it soon, or store it with `up-get-fact`.
+(defconst t-mood 1)
+true => enable-timer t-mood 300 & disable-self
+timer-triggered t-mood => generate-random-number 4 & enable-timer t-mood 300
+random-number == 4 & (not (town-under-attack)) => set-strategic-number sn-percent-attack-soldiers 90
+@ load
+? How do I split my AI over several files?
+? Should I write (load "MyAI/army.per")?
+= `(load "MyAI/army")`: folder and name, seen from the game's ai folder, without the ending `.per`. It stands between rules and never inside one, and it happens once, when the game starts. Files may load files up to 10 deep.
+(load "MyAI/names")
+(load "MyAI/economy")
+@ load-random
+? How do I let my AI pick one of three strategy files at random when the game starts?
+= `load-random` takes pairs of a chance in percent and a file name. A last name without a number is taken if none of the others was. The choice holds for the whole game.
+(load-random 30 "MyAI/rush" 30 "MyAI/boom" "MyAI/normal")
+@ resign
+? How do I make my AI give up when it is beaten?
+= With `(resign)`. Ask several things at once, so that it does not quit after one lost fight, and let it say goodbye in the same rule.
+game-time > 1200 & military-population < 3 & civilian-population < 5 & building-type-count-total town-center < 1 => chat-to-all "Vae victis. I yield." & resign
+@ set-author-name
+? How do I put my name into the AI I wrote?
+= `(set-author-name "...")` takes one text. It goes into the recorded game's data and changes nothing in play.
+true => set-author-name "A friend of Vitruvius" & disable-self
+@ set-author-email
+? What goes into set-author-email?
+= One text in quotes, the address you want to give. It is kept in recorded games, where others can read it, so leave it out if you would rather not be found.
+true => set-author-email "ai@example.com" & disable-self
+@ set-author-version
+? Can an AI carry a version number?
+= `(set-author-version "1.2")`, as a text. It is stored in the recorded game and has no effect on play.
+true => set-author-version "1.2" & disable-self
+@ up-change-name
+? Can my AI change its name during the game?
+? How do I give my AI a historical name of its civilization?
+= `(up-change-name "Brennus")` gives it a name of at most 24 characters. `(up-change-name -1)` takes one of the historical names of its civilization.
+true => up-change-name "Brennus" & disable-self
+@ up-compare-const
+? How do I test a defconst in a rule, for example a switch at the top of my file?
+= `(up-compare-const name == 1)`. So one constant at the top of the file can switch whole groups of rules on and off.
+(defconst talkative 1)
+up-compare-const talkative == 1 & town-under-attack => chat-to-allies "They are inside my town!" & disable-self
+@ include
+? How do I use an .xs file in my AI?
+= `(include "roads.xs")`, outside of rules, with the ending. All `load` lines must come before it, for a later `load` makes the include fail. The file belongs in the game's or the mod's xs folder.
+(include "roads.xs")
+true => xs-script-call "laySignposts" & disable-self
+@ xs-script-call
+? How does a rule call an XS function?
+? My (xs-script-call "helper") does nothing and shows no error. Why?
+= `(xs-script-call "name")` calls a function without parameters from an included `.xs` file. A wrong name gives no error and does nothing. As a condition it counts as false when the function gives back 0, false or nothing, so let it return true. Numbers come back to the AI through `xsSetGoal`.
+(include "counting.xs")
+(defconst t-count 1)
+true => enable-timer t-count 30 & disable-self
+timer-triggered t-count => xs-script-call "countWolves" & enable-timer t-count 30
+@ skybox-set-name-mode
+? What is skybox-set-name-mode?
+= A command from HD that lets the game give the AI a name of its civilization. It takes one number: 0 keeps the file's name, 1 takes a civilization name with the file's name in brackets. In DE it may be faulty, so `up-change-name` is the better tool.
+true => skybox-set-name-mode 1 & disable-self
+@ skybox-clear-signal
+? Is skybox-clear-signal the right way to reset an AI signal in DE?
+= It should clear the signal you name, but nobody has tested it in DE. The proven way is `up-set-signal` with the value 0.
+event-detected trigger 8 => acknowledge-event trigger 8 & up-set-signal c: 4 c: 0 & skybox-clear-signal 4
+@ set-signal
+? How can my AI fire a trigger in the scenario?
+? I want the map to react when the AI reaches the Castle Age. How?
+= `(set-signal 4)` raises signal 4, and the scenario waits for it with the condition AI Signal, value 4. Signals go from 0 to 255 and stay raised. This works in single player; for multiplayer there is `fe-set-signal`.
+current-age >= castle-age => set-signal 4 & disable-self
+@ up-set-signal
+? How do I take an AI signal back?
+= `(up-set-signal c: 4 c: 0)` lowers signal 4, and a 1 at the end raises it. It serves the AI Signal condition of single player scenarios.
+town-under-attack => up-set-signal c: 4 c: 1
+(not (town-under-attack)) => up-set-signal c: 4 c: 0
+@ fe-set-signal
+? set-signal does nothing in my multiplayer scenario. What do I use?
+= `fe-set-signal`, together with the condition Multiplayer AI Signal. It takes the signal and the value, each with its prefix. It works in single player as well, with that same condition.
+current-age >= castle-age => fe-set-signal c: 4 c: 1 & disable-self
+@ up-get-signal
+? Can the AI read a signal back?
+= `(up-get-signal c: 4 gl-lit)` writes the value of signal 4 into a goal: 1 if it is raised.
+(defconst gl-lit 101)
+true => up-get-signal c: 4 gl-lit
+goal gl-lit 1 => set-strategic-number sn-percent-attack-soldiers 100
+@ up-get-event
+? How do I copy the state of a trigger event into a goal?
+= `(up-get-event c: 7 gl-called)`. So you can compare it like any other goal instead of asking `event-detected`.
+(defconst gl-called 102)
+true => up-get-event c: 7 gl-called
+up-compare-goal gl-called >= 1 & can-train spearman-line => train spearman-line
+@ up-set-event
+? Can an AI raise a scenario event by itself, for its own rules?
+= `(up-set-event c: 7 c: 1)` sets event 7 as if the scenario had done it, and a 0 clears it.
+game-time > 900 => up-set-event c: 7 c: 1 & disable-self
+event-detected trigger 7 => acknowledge-event trigger 7 & chat-to-allies "I march."
+@ attack-now
+? How do I make my AI attack with what it has?
+? My game lags since I added (attack-now). Why?
+= `attack-now` sends a share of the soldiers, set by `sn-percent-attack-soldiers`, and they fight on from target to target until they die. Each call makes the whole army choose targets anew, which is heavy. Put it on a timer and never let it run in every pass.
+(defconst t-attack 1)
+true => set-strategic-number sn-percent-attack-soldiers 80 & enable-timer t-attack 900 & disable-self
+timer-triggered t-attack & military-population >= 20 => attack-now & enable-timer t-attack 300
+@ up-reset-attack-now
+? How do I call off an attack that attack-now started?
+= `(up-reset-attack-now)` ends the endless hunt for targets, and the men are defenders again. To bring them home as well, follow it with `up-retreat-now`.
+town-under-attack & attack-soldier-count > 0 => up-reset-attack-now & up-retreat-now
+@ up-retreat-now
+? How do I pull my AI's whole army back to the town center?
+= `(up-retreat-now)`. Men within 6 tiles of the town center stay as they are, and scouts are not called. After an `attack-now`, reset that first. Do not call it in every pass.
+(defconst t-rest 2)
+true => enable-timer t-rest 60 & disable-self
+timer-triggered t-rest & defend-soldier-count < 5 & town-under-attack => up-reset-attack-now & up-retreat-now & enable-timer t-rest 60
+@ up-retreat-to
+? How do I send all archers back to the castle?
+= `(up-retreat-to castle c: archer-line)`: first the place, then who goes. If there are several castles, the game picks one of them.
+building-type-count castle >= 1 & town-under-attack & unit-type-count archer-line >= 5 => up-retreat-to castle c: archer-line & disable-self
+@ attack-soldier-count
+? How do I ask how many of my soldiers are out attacking?
+= `(attack-soldier-count > 0)`. It counts land soldiers in attack groups or sent by `attack-now`, monks with them, and not those of a town-size attack.
+attack-soldier-count > 0 & attack-soldier-count < 4 => up-reset-attack-now & up-retreat-now
+@ defend-soldier-count
+? Which condition counts the soldiers who stayed at home?
+= `defend-soldier-count`: all land soldiers who are not attacking. Together with `attack-soldier-count` it gives `soldier-count`.
+defend-soldier-count < 5 & can-train spearman-line => train spearman-line
+@ attack-warboat-count
+? How many of my warships are attacking? What is the fact?
+= `attack-warboat-count`. It counts only ships that `attack-now` has sent, not those of `sn-number-boat-attack-groups`.
+attack-warboat-count < 1 & warboat-count >= 10 => set-strategic-number sn-percent-attack-boats 100
+@ defend-warboat-count
+? How do I count the warships that are not in an attack?
+= `defend-warboat-count`. It is `warboat-count` without the attackers.
+defend-warboat-count < 3 & can-train galley-line => train galley-line
+@ warboat-count
+? Do fishing ships count as warboats?
+= No. `warboat-count` counts only ships that can attack; fishing ships, transports and trade cogs are left out.
+warboat-count < 8 & can-train galley-line => train galley-line
+@ soldier-count
+? What counts as a soldier for soldier-count?
+= Every land unit of war, and that includes monks and siege weapons. Ships are counted by `warboat-count`.
+soldier-count >= 30 & current-age >= castle-age => set-strategic-number sn-percent-attack-soldiers 90
+@ up-set-offense-priority
+? How do I tell my attackers to go for town centers first?
+? I set up-set-offense-priority but nothing changes. What is missing?
+= `(up-set-offense-priority c: town-center c: 11)`, where 11 is the highest there is. It works only after `sn-enable-offensive-priority` has been set to 1, and only for `attack-now` and attack groups. Name the base unit or a class, not a line.
+true => set-strategic-number sn-enable-offensive-priority 1 & up-set-offense-priority c: town-center c: 11 & up-set-offense-priority c: wall-class c: -1 & disable-self
+@ up-set-defense-priority
+? Which command decides what a town-size attack goes for?
+= `up-set-defense-priority`, and it takes buildings only. The numbers are larger than for offence: a castle stands at 10000 and a wonder at 20000 from the start. No strategic number needs to be switched on.
+true => up-set-defense-priority c: monastery c: 15000 & disable-self
+@ up-reset-target-priorities
+? How do I put all target priorities back to normal?
+= `(up-reset-target-priorities priority-offense 0)` restores the usual ones. With 1 at the end it empties them, and that has a known crash: do it once, before you set any priority, and never in every pass.
+true => up-reset-target-priorities priority-offense 1 & set-strategic-number sn-enable-offensive-priority 1 & up-set-offense-priority c: villager-class c: 11 & disable-self
+@ up-update-targets
+? After I lower sn-maximum-town-size my men keep attacking for a while. How do I stop them at once?
+= The list of targets is cleaned only every 15 seconds. `(up-update-targets)` does it immediately, so set the smaller town size and call it in the same rule.
+town-under-attack & strategic-number sn-maximum-town-size > 100 => set-strategic-number sn-maximum-town-size 24 & up-update-targets
+@ fe-exclude-from-attack-group
+? How do I keep my monks at home when attack-now sends the army?
+= In DE `(fe-exclude-from-attack-group c: monk)` leaves that type out of `attack-now` and attack groups, until the list is reset.
+true => fe-exclude-from-attack-group c: monk & disable-self
+@ fe-reset-attack-group-exclusion-list
+? How do I undo fe-exclude-from-attack-group?
+= `(fe-reset-attack-group-exclusion-list)` empties the whole list, and then all types may attack again.
+current-age >= imperial-age => fe-reset-attack-group-exclusion-list & disable-self
+@ build
+? What do I need besides (build stable)?
+? My AI got stuck and never builds another market. Could (build market) be at fault?
+= Yes, if the rule does not ask `can-build` first: without it the building can block its own queue for the rest of the game. Limit the number too, with `building-type-count-total`, which also counts foundations. Walls, gates and fish traps have commands of their own.
+can-build stable & building-type-count-total stable < 2 => build stable
+@ build-forward
+? How does my AI build a siege workshop near the enemy?
+= `(build-forward siege-workshop)`. It goes near the player in `sn-target-player-number`, out of sight of his buildings. A villager has to walk there, so ask whether the town is quiet.
+can-build siege-workshop & building-type-count-total siege-workshop < 1 & military-population >= 15 & (not (town-under-attack)) => build-forward siege-workshop
+@ can-build
+? Which things does (can-build castle) check, and which not?
+= That the civilization has it, that the age and the buildings before it are there, and that the resources suffice without escrow. It does not look for a villager or for room. In DE it forgets the stone for a town center. Walls and gates have facts of their own.
+can-build castle & building-type-count-total castle < 1 => build castle
+@ can-build-with-escrow
+? My saved escrow stone is ignored by can-build. What do I use for the castle?
+= `can-build-with-escrow` counts the escrowed resources too. But `build` itself spends only free ones, so release them in the same rule first.
+can-build-with-escrow castle & building-type-count-total castle < 1 => release-escrow stone & build castle
+@ building-available
+? What is the difference between building-available and can-build?
+= `building-available` asks only whether civilization, age and earlier buildings allow it, and not whether you can pay. So it can tell you when to begin saving.
+building-available castle & building-type-count-total castle < 1 => set-escrow-percentage stone 100
+@ can-afford-building
+? Is can-afford-building enough before I build a monastery?
+= No. It looks only at the resources, not at age or civilization. `can-build` checks all of it.
+can-afford-building monastery & can-build monastery & building-type-count-total monastery < 1 => build monastery
+@ building-count
+? How do I count all my finished buildings?
+= `building-count`. Foundations are left out, and so are walls, gates and what stood there at the start, such as the first town center. Farms are counted.
+building-count > 60 => set-strategic-number sn-maximum-town-size 36 & disable-self
+@ building-count-total
+? building-count or building-count-total, when do I need which?
+= `building-count-total` adds the ones still under construction. Use it when you limit what is to be built, and the plain one when you need something finished.
+building-count-total < 15 & current-age >= castle-age & can-build house => build house
+@ building-type-count
+? How do I wait until the first barracks is really finished?
+= `(building-type-count barracks >= 1)` counts finished ones only. `building-type-count-total` would be true as soon as the foundation lies there.
+building-type-count barracks >= 1 & can-train militiaman-line & unit-type-count-total militiaman-line < 4 => train militiaman-line
+@ building-type-count-total
+? My AI places three mills when I want one. What is wrong with (building-type-count mill < 1)?
+= It counts only finished mills, so it stays true while the first is being built. Ask `building-type-count-total`, which includes foundations.
+can-build mill & building-type-count-total mill < 1 => build mill
+@ build-wall
+? How do I build a stone wall around the town with an AI?
+= First `(enable-wall-placement 1)` once at the start of the game, then `build-wall` with the perimeter and the kind of wall. Perimeter 1 lies about 10 to 20 tiles from the town center, perimeter 2 about 18 to 30.
+true => enable-wall-placement 1 & disable-self
+can-build-wall 1 stone-wall & current-age >= feudal-age & stone-amount > 300 => build-wall 1 stone-wall
+@ can-build-wall
+? How much stone does can-build-wall ask for?
+= Enough for at least five pieces, without escrow. `can-afford-complete-wall` asks for the whole ring.
+true => enable-wall-placement 2 & disable-self
+can-build-wall 2 palisade-wall & game-time > 300 => build-wall 2 palisade-wall
+@ can-build-wall-with-escrow
+? I save stone in escrow for my wall. Which condition counts it?
+= `can-build-wall-with-escrow`. Free the stone in the same rule, for `build-wall` spends only what is free.
+true => enable-wall-placement 1 & disable-self
+can-build-wall-with-escrow 1 stone-wall & building-type-count castle >= 1 => release-escrow stone & build-wall 1 stone-wall
+@ can-afford-complete-wall
+? How do I make sure the AI does not begin a wall it cannot finish?
+= `can-afford-complete-wall` asks for the stone of the whole ring. It does not look whether the ground is explored.
+true => enable-wall-placement 2 & disable-self
+can-afford-complete-wall 2 stone-wall & can-build-wall 2 stone-wall => build-wall 2 stone-wall
+@ enable-wall-placement
+? build-wall does nothing. What did I forget?
+? When must I enable walls in my AI?
+= `(enable-wall-placement 1)`, or 2 for the outer ring, once at the very start. Only then does the game plan a ring, and it keeps other buildings a tile away from it.
+true => enable-wall-placement 2 & disable-self
+@ wall-completed-percentage
+? How does my AI know that its wall is closed?
+= `(wall-completed-percentage 1 == 100)`. Trees and cliffs in the line count as wall. Ask only some passes after the ring was enabled. In DE the number has been seen to stop at 50, so do not let everything hang on 100.
+true => enable-wall-placement 1 & disable-self
+game-time > 60 & wall-completed-percentage 1 < 100 & can-build-wall 1 palisade-wall => build-wall 1 palisade-wall
+@ wall-invisible-percentage
+? What is wall-invisible-percentage good for?
+= It says how much of the planned ring lies unexplored. While it is above 0, nobody knows whether trees close the gap there, so let the scout look first.
+true => enable-wall-placement 1 & disable-self
+game-time > 60 & wall-invisible-percentage 1 == 0 & can-build-wall 1 palisade-wall => build-wall 1 palisade-wall
+@ build-gate
+? My AI walls itself in. How does it make a gate?
+= `(build-gate 1)` replaces four pieces of the ring with a gate, so the wall must stand first. Limit it with `gate-count`. In DE `sn-gate-type-for-wall` 1 means palisade gates, and 0 stone gates.
+true => enable-wall-placement 1 & set-strategic-number sn-gate-type-for-wall 1 & disable-self
+can-build-wall 1 palisade-wall => build-wall 1 palisade-wall
+can-build-gate 1 & gate-count 1 < 3 => build-gate 1
+@ can-build-gate
+? What does (can-build-gate 2) look at?
+= Whether the gate is allowed and paid for, and whether the existing wall of that ring has room, at least 3 tiles from other gates. In DE it asks about the kind of gate named by `sn-gate-type-for-wall`.
+can-build-gate 2 & gate-count 2 < 2 => build-gate 2
+@ can-build-gate-with-escrow
+? Can escrowed stone pay for a gate?
+= Yes, if you ask `can-build-gate-with-escrow` and release the stone before building.
+can-build-gate-with-escrow 1 & gate-count 1 < 1 => release-escrow stone & build-gate 1
+@ gate-count
+? building-type-count gate gives me nonsense. How do I count gates?
+= With `gate-count` and the perimeter: `(gate-count 1 < 2)`. It includes gates still being built.
+can-build-gate 1 & gate-count 1 < 2 => build-gate 1
+@ delete-building
+? How do I make my AI tear down one of its own houses?
+= `(delete-building house)` destroys exactly one. Let the rule stop, or all of them will go.
+population-headroom < 1 & building-type-count house > 30 => delete-building house & disable-self
+@ enemy-buildings-in-town
+? How does my AI notice an enemy tower in its town?
+= `(enemy-buildings-in-town)` takes nothing and is true if a sighted enemy building, even a wall, lies within `sn-maximum-town-size` of the town center. With a large town size it speaks of the enemy's own town.
+enemy-buildings-in-town & strategic-number sn-maximum-town-size < 40 & can-train militiaman-line => train militiaman-line
+@ players-building-count
+? How do I ask whether I have found any enemy building yet?
+= `(players-building-count any-enemy > 0)`. It counts only what the AI or its allies have seen, and includes foundations.
+players-building-count any-enemy > 0 => chat-to-allies "I have found them." & disable-self
+@ players-building-type-count
+? Which fact tells me that an enemy has a castle?
+= `(players-building-type-count any-enemy castle > 0)`. Only seen castles count. Classes such as `tower-class` do not work here for enemies.
+players-building-type-count any-enemy castle > 0 & can-build siege-workshop & building-type-count-total siege-workshop < 1 => build siege-workshop
+@ cc-players-building-count
+? What does the cc- in cc-players-building-count mean?
+= That it cheats: it sees through the fog. It works even if cheats are off and belongs in scenarios only. Otherwise use `players-building-count`.
+cc-players-building-count 1 < 5 => chat-to-player 1 "Your city is nearly gone." & disable-self
+@ cc-players-building-type-count
+? In my scenario the AI must know when player 1 places a wonder, seen or not.
+= `cc-players-building-type-count` counts through the fog. It is a cheat and fair only in scenarios.
+cc-players-building-type-count 1 wonder > 0 => set-strategic-number sn-percent-attack-soldiers 100 & attack-now & disable-self
+@ up-build
+? How do I choose where my AI puts a building?
+? What do the parts of (up-build place-control 0 c: castle) mean?
+= First the way of placing: `place-normal`, `place-forward`, `place-control` or `place-point`. Then a goal that says whether escrow may be used, or 0 for no. Then the building with its prefix. `place-control` needs `up-set-placement-data` first.
+up-can-build 0 c: castle & building-type-count-total castle < 1 => up-set-placement-data my-player-number town-center c: 12 & up-build place-control 0 c: castle
+@ up-can-build
+? What is the up- version of can-build, and why would I use it?
+= `(up-can-build 0 c: market)`. The building may come from a goal, with `g:`, and the first value says by a goal whether escrow counts; 0 means it does not.
+up-can-build 0 c: market & building-type-count-total market < 1 => up-build place-normal 0 c: market
+@ up-set-placement-data
+? How do I tell my AI to build its castle 15 tiles in front of its town center?
+= `(up-set-placement-data my-player-number town-center c: 15)` names the player, the building to measure from and the distance; a negative one lies behind it. Then `up-build place-control`. The data is stored with each order, so you may change it at once. In DE it does not take `target-player` or `focus-player`.
+up-can-build 0 c: watch-tower & building-type-count-total watch-tower < 2 => up-set-placement-data my-player-number mining-camp c: 3 & up-build place-control 0 c: watch-tower
+@ up-build-line
+? How do I place a building on one exact tile?
+? How can an AI build a row of palisades between two points?
+= `(up-build-line gl-from-x gl-to-x c: palisade-wall)` builds from one point to the other. For one tile give the same point twice. Gates and town centers need their foundation names, such as `town-center-foundation`.
+(defconst gl-from-x 101)
+(defconst gl-from-y 102)
+(defconst gl-to-x 103)
+(defconst gl-to-y 104)
+wood-amount > 200 & game-time > 120 => up-get-point position-self gl-from-x & up-copy-point gl-to-x gl-from-x & up-modify-goal gl-from-x c:+ 12 & up-modify-goal gl-to-x c:+ 12 & up-modify-goal gl-to-y c:+ 8 & up-bound-point gl-from-x gl-from-x & up-bound-point gl-to-x gl-to-x & up-build-line gl-from-x gl-to-x c: palisade-wall & disable-self
+@ up-can-build-line
+? How do I test whether one certain tile is free for a tower?
+= `(up-can-build-line 0 gl-spot-x c: watch-tower)`. Know a fault of DE: here the first value is read as it stands, and 0 lets escrowed resources count.
+(defconst gl-spot-x 105)
+(defconst gl-spot-y 106)
+true => up-get-point position-self gl-spot-x & up-modify-goal gl-spot-x c:+ 9 & up-bound-point gl-spot-x gl-spot-x & disable-self
+up-can-build-line 0 gl-spot-x c: watch-tower & building-type-count-total watch-tower < 1 => up-build-line gl-spot-x gl-spot-x c: watch-tower
+@ up-assign-builders
+? How do I put five villagers on a castle?
+= `(up-assign-builders c: castle c: 5)`. It holds for all later castles until you change it. To send no helpers at all write -1, not 0.
+true => up-assign-builders c: castle c: 5 & up-assign-builders c: town-center c: 4 & disable-self
+@ up-pending-objects
+? How do I stop my AI from ordering ten houses at once?
+= `(up-pending-objects c: house < 1)` is true only if no house is waiting or under construction. It works for units in training too.
+can-build house & housing-headroom < 5 & up-pending-objects c: house < 1 => build house
+@ up-pending-placement
+? How do I know that a building is still waiting for a place?
+= `(up-pending-placement c: castle)` is true while the order waits for a spot. If that lasts long, the town may be too small.
+(defconst t-stuck 3)
+up-pending-placement c: castle & strategic-number sn-maximum-town-size < 40 => up-modify-sn sn-maximum-town-size c:+ 1
+@ up-reset-placement
+? A building blocks its own queue. How do I clear it?
+= `(up-reset-placement c: market)` empties the waiting list for that type. Use it rarely, after a long wait and not in every pass.
+(defconst t-market 3)
+up-pending-placement c: market & (not (timer-triggered t-market)) & up-timer-status t-market == timer-disabled => enable-timer t-market 120
+timer-triggered t-market => up-reset-placement c: market & disable-timer t-market
+@ up-reset-building
+? How do I cancel everything that my barracks are training?
+= `(up-reset-building 0 c: barracks)`. With 1 as the first value, buildings that research something are left alone.
+building-type-count barracks > 0 & players-unit-type-count any-enemy knight-line > 10 => up-reset-building 1 c: barracks & disable-self
+@ up-building-type-in-town
+? How do I count enemy towers inside my town?
+= `(up-building-type-in-town c: watch-tower > 0)`. Town means the circle of `sn-maximum-town-size`.
+up-building-type-in-town c: watch-tower > 0 & can-train battering-ram-line & unit-type-count-total battering-ram-line < 2 => train battering-ram-line
+@ up-enemy-buildings-in-town
+? enemy-buildings-in-town only says yes or no. How do I get the number?
+= `(up-enemy-buildings-in-town > 2)` compares the number of enemy buildings in town that can be attacked.
+up-enemy-buildings-in-town > 2 & strategic-number sn-maximum-town-size < 40 => chat-to-allies "They are building in my town!" & disable-self
+@ up-delete-distant-farms
+? Farms far from any mill stay around. How do I remove them?
+= `(up-delete-distant-farms c: 6)` deletes each farm farther than 6 tiles from its drop-off place.
+idle-farm-count > 3 & current-age >= castle-age => up-delete-distant-farms c: 8 & disable-self
+@ up-garrison
+? How do I make my villagers take cover in the town center?
+= `(up-garrison town-center c: villager-class)`: first the shelter, then who goes in. The shelter must be one plain type and no line or class.
+town-under-attack & up-enemy-units-in-town > 8 => up-garrison town-center c: villager-class
+@ up-ungarrison
+? How do I let garrisoned men out again?
+= `(up-ungarrison c: town-center)` empties all town centers. Ask first that the danger is over.
+(not (town-under-attack)) & up-enemy-units-in-town < 1 => up-ungarrison c: town-center
+@ up-gather-inside
+? Can new soldiers wait inside the castle instead of stepping out?
+= `(up-gather-inside c: castle c: 1)` keeps trained and garrisoned units inside. -1 keeps only the garrisoned ones, and 0 lets all out as usual.
+military-population <= 30 & building-type-count castle >= 1 => up-gather-inside c: castle c: 1
+military-population > 30 => up-gather-inside c: castle c: 0
+@ up-object-type-count
+? Is there one fact that counts units and buildings alike?
+= `up-object-type-count`. It is handy when the type comes from a goal, `g:`, and may be either.
+(defconst gl-wanted 101)
+true => set-goal gl-wanted knight & disable-self
+up-object-type-count g: gl-wanted < 10 & up-can-train 0 g: gl-wanted => up-train 0 g: gl-wanted
+@ up-object-type-count-total
+? What does the -total in up-object-type-count-total add?
+= Units in training and foundations. In DE it counts waiting villagers twice, so for villagers use `unit-type-count-total`.
+up-object-type-count-total c: stable < 2 & up-can-build 0 c: stable => up-build place-normal 0 c: stable
+@ up-train-site-ready
+? How do I know that an archery range is free?
+= `(up-train-site-ready c: archer)` asks by a unit it trains. Name the plain unit; a line such as `archer-line` can crash the game here.
+up-train-site-ready c: archer & can-train archer-line & unit-type-count-total archer-line < 20 => train archer-line
+@ up-store-type-name
+? How do I print the name of a unit type in the chat?
+= `up-store-type-name` puts it into the game's text buffer, and a chat line with `%s` and the value 7031232 prints it. Do both in the same rule, for all AIs share the one buffer.
+current-age >= castle-age => up-store-type-name c: my-unique-unit & up-chat-data-to-all "I shall train the %s." c: 7031232 & disable-self
+@ up-store-object-name
+? My AI has selected an object with a search. Can it say what it is?
+= `(up-store-object-name)` stores the name of the target object, and `%s` with `c: 7031232` prints it.
+game-time > 60 => up-full-reset-search & up-find-local c: town-center c: 1 & up-set-target-object search-local c: 0 & up-store-object-name & up-chat-data-to-self "I am looking at my %s" c: 7031232 & disable-self
+@ buy-commodity
+? How does my AI buy food at the market?
+= `(buy-commodity food)` buys 100 food for gold. Ask `can-buy-commodity` first, and put a limit on the price, or the rule will spend all your gold.
+can-buy-commodity food & food-amount < 200 & gold-amount > 800 & commodity-buying-price food < 150 => buy-commodity food
+@ can-buy-commodity
+? What must be true for can-buy-commodity wood?
+= There must be a market, and enough free gold to pay the present price for 100 wood. Gold in escrow does not count.
+can-buy-commodity wood & wood-amount < 100 & gold-amount > 600 => buy-commodity wood
+@ sell-commodity
+? How do I turn spare stone into gold with an AI rule?
+= `(sell-commodity stone)` sells 100 of it. Keep a reserve and a lowest price in the conditions.
+can-sell-commodity stone & stone-amount > 1200 & commodity-selling-price stone > 40 => sell-commodity stone
+@ can-sell-commodity
+? Which goods can I sell at the market with an AI? Gold too?
+= Food, wood and stone, 100 at a time. Gold is what you are paid with. `can-sell-commodity` asks for a market and 100 free pieces.
+can-sell-commodity wood & wood-amount > 2000 & gold-amount < 300 => sell-commodity wood
+@ commodity-buying-price
+? How do I ask what 100 food cost right now?
+= `(commodity-buying-price food < 120)` compares the gold you would pay for 100.
+can-buy-commodity food & commodity-buying-price food < 120 & gold-amount > 1000 => buy-commodity food
+@ commodity-selling-price
+? I wrote (commodity-selling-price >= 30) and get an error.
+= The good is missing. The form is `(commodity-selling-price wood >= 30)`: how much gold 100 wood bring now.
+can-sell-commodity wood & commodity-selling-price wood >= 30 & wood-amount > 1500 => sell-commodity wood
+@ up-buy-commodity
+? How do I buy more than 100 at once?
+= `(up-buy-commodity c: food c: 500)`. You get as much as the gold allows.
+building-type-count market >= 1 & food-amount < 300 & gold-amount > 2500 => up-buy-commodity c: food c: 500
+@ up-sell-commodity
+? Can I sell an amount that is stored in a goal?
+= Yes, with `up-sell-commodity`: both the good and the amount have a prefix, so a goal is written `g: gl-spare`.
+(defconst gl-spare 101)
+building-type-count market >= 1 & wood-amount > 3000 => up-get-fact wood-amount 0 gl-spare & up-modify-goal gl-spare c:- 1500 & up-sell-commodity c: wood g: gl-spare
+@ food-amount
+? Does food-amount include what I put into escrow?
+= Yes, it is the whole store, free and escrowed together. That is why `(food-amount >= 800)` may be true while `can-research` still says no.
+food-amount > 1200 & can-train villager & unit-type-count-total villager < 100 => train villager
+@ wood-amount
+? How do I build more farms only when I have wood to spare?
+= Put `(wood-amount > 300)` among the conditions. Escrowed wood is included in the number.
+wood-amount > 300 & can-build farm & idle-farm-count < 1 => build farm
+@ stone-amount
+? What is the condition for "at least 650 stone"?
+= `(stone-amount >= 650)`. It counts escrowed stone as well.
+stone-amount >= 650 & can-build castle => build castle
+@ gold-amount
+? gold-amount 500, is that right?
+= The comparison is missing: `(gold-amount >= 500)`. The fact counts all your gold, escrow included.
+gold-amount >= 500 & can-train knight-line & unit-type-count-total knight-line < 15 => train knight-line
+@ set-escrow-percentage
+? How do I make my AI save up for the Castle Age?
+? I set the gold escrow to 50 but my stockpile is still free. Why?
+= `(set-escrow-percentage food 50)` sets aside half of what villagers bring from now on. What already lies in store stays free. Escrowed goods are shown in the same total, and `train` and `build` cannot touch them until they are released.
+current-age == feudal-age & building-type-count-total market >= 1 => set-escrow-percentage food 50 & set-escrow-percentage gold 50 & disable-self
+can-research-with-escrow castle-age => release-escrow food & release-escrow gold & research castle-age
+@ release-escrow
+? What does release-escrow gold do with the gold?
+= It moves all escrowed gold back into the free store. The percentage stays as it is, so saving goes on with the next load unless you set that to 0.
+can-research-with-escrow imperial-age => release-escrow food & release-escrow gold & set-escrow-percentage food 0 & set-escrow-percentage gold 0 & research imperial-age
+@ escrow-amount
+? How do I see how much stone is already in escrow?
+= `(escrow-amount stone >= 650)`.
+escrow-amount stone >= 650 & can-build-with-escrow castle => release-escrow stone & build castle
+@ up-modify-escrow
+? How can I put 200 gold aside at once, without waiting for new gold?
+= `(up-modify-escrow gold c:+ 200)` moves it into escrow now. `c:- 200` frees it again, and `c:= 0` frees all.
+gold-amount > 1000 & escrow-amount gold < 200 => up-modify-escrow gold c:= 200
+@ up-release-escrow
+? Is there one command that frees everything in escrow?
+= `(up-release-escrow)` sets all four to 0 at once.
+town-under-attack & military-population < 5 => up-release-escrow
+@ dropsite-min-distance
+? How do I know that my AI needs a new lumber camp?
+? dropsite-min-distance gives me -1 and sometimes 255. What does that mean?
+= `(dropsite-min-distance wood > 3)` compares how far the nearest tree is from the nearest drop-off place. -1 means that none was found yet and 255 that none can be reached, so set an upper limit too.
+can-build lumber-camp & dropsite-min-distance wood > 3 & dropsite-min-distance wood < 255 & up-pending-objects c: lumber-camp < 1 => build lumber-camp
+@ resource-found
+? How does my AI know that it has found gold?
+= `(resource-found gold)` turns true when a mine near enough has been seen, and stays true. For wood it wants a forest and not single trees, for food berries.
+resource-found gold & can-build mining-camp & building-type-count-total mining-camp < 1 => build mining-camp
+@ sheep-and-forage-too-far
+? How do I tell that there is no easy food left near my town center?
+= `(sheep-and-forage-too-far)` is true when neither sheep nor berries lie within 8 tiles of a drop-off place. Then it is time for farms.
+sheep-and-forage-too-far & can-build farm & building-type-count-total farm < 8 => build farm
+@ up-resource-amount
+? How do I check my kill count or other hidden numbers of a player?
+= `(up-resource-amount amount-kills > 50)` compares any of the game's inner resources by its name.
+up-resource-amount amount-kills > 50 => chat-to-all "Fifty have fallen to my sword." & disable-self
+@ up-resource-percent
+? What is the percent version of up-resource-amount for?
+= Some inner numbers are fractions. `up-resource-percent` multiplies by 100 before it compares, so that 0.3 becomes 30.
+up-resource-percent amount-kills >= 1000 => chat-to-allies "Ten are down." & disable-self
+@ up-allied-resource-amount
+? Can my AI see how much food its ally has?
+= Yes, for allies only: `(up-allied-resource-amount any-ally amount-food < 100)`.
+up-allied-resource-amount any-computer-ally amount-food < 100 & food-amount > 1500 & building-type-count market >= 1 => tribute-to-player this-any-computer-ally food 300
+@ up-allied-resource-percent
+? Is there an allied form of up-resource-percent?
+= `up-allied-resource-percent`. It reads an ally's inner number times 100 and works for no one else.
+up-allied-resource-percent any-computer-ally amount-gold < 10000 & gold-amount > 2000 & building-type-count market >= 1 => tribute-to-player this-any-computer-ally gold 200
+@ up-drop-resources
+? My villagers carry food that I need now. Can I make them bring it in?
+= `(up-drop-resources food c: 5)` sends home every gatherer who carries at least 5. Good just before you click the next age; do not spam it.
+current-age == dark-age & unit-type-count villager >= 21 & food-amount >= 440 & food-amount < 500 => up-drop-resources food c: 5 & disable-self
+@ up-retask-gatherers
+? How do I move some villagers off gold?
+= First change the gatherer percentages, then `(up-retask-gatherers gold c: 5)` takes five from gold to where they are wanted.
+gold-amount > 3000 & strategic-number sn-gold-gatherer-percentage > 20 => set-strategic-number sn-gold-gatherer-percentage 15 & set-strategic-number sn-food-gatherer-percentage 50 & set-strategic-number sn-wood-gatherer-percentage 35 & set-strategic-number sn-stone-gatherer-percentage 0 & up-retask-gatherers gold c: 5
+@ up-request-hunters
+? How do I send more villagers to a boar that is being lured?
+= `(up-request-hunters c: 4)`. It works only if the boar was lured by strategic numbers and not by direct unit control.
+true => set-strategic-number sn-enable-boar-hunting 1 & set-strategic-number sn-minimum-number-hunters 1 & disable-self
+dropsite-min-distance live-boar < 4 & dropsite-min-distance live-boar > 0 => up-request-hunters c: 4
+@ up-remaining-boar-amount
+? When should my AI fetch the second boar?
+= When `(up-remaining-boar-amount < 120)`: it tells the food left on the present boar. 65535 means that there is no further boar to fetch.
+up-remaining-boar-amount < 120 & unit-type-count villager >= 10 => set-strategic-number sn-minimum-boar-lure-group-size 1
+@ can-research
+? My AI researches nothing though the rule says (research ri-loom). What is missing?
+? What does can-research check?
+= The condition `(can-research ri-loom)`. It asks for the civilization, the age, the free resources and a building with nothing in its queue. Technologies begin with `ri-`, but the ages do not.
+can-research ri-loom & unit-type-count villager >= 15 => research ri-loom
+@ research
+? How do I write "go to the Castle Age" in an AI?
+? (research castle) does not work.
+= `castle` is the building. The age is `castle-age`: `(research castle-age)`, with `can-research` before it.
+can-research castle-age & unit-type-count villager >= 30 => research castle-age
+@ can-research-with-escrow
+? I saved food in escrow for the next age, but can-research feudal-age stays false.
+= It looks at free resources only. Ask `can-research-with-escrow` and release the food in the same rule.
+can-research-with-escrow feudal-age => release-escrow food & research feudal-age
+@ can-afford-research
+? Is can-afford-research the same as can-research?
+= No. It does not look whether the building stands. It is good for planning, and `can-research` belongs in the rule that acts.
+can-afford-research ri-fletching & can-build blacksmith & building-type-count-total blacksmith < 1 => build blacksmith
+@ research-available
+? How do I know whether my civilization can ever get a technology?
+= Not at the start of the game: `research-available` is true only once the age and the earlier technologies are there. From then on it tells you, whether you can pay or not.
+research-available ri-bloodlines & building-type-count-total stable < 1 & can-build stable => build stable
+@ research-completed
+? How do I wait for a finished technology in an AI rule?
+= `(research-completed ri-wheel-barrow)`.
+research-completed ri-wheel-barrow & can-research ri-hand-cart => research ri-hand-cart
+@ up-can-research
+? I use (up-can-research 0 c: imperial-age) and it spends my escrow. Is that my fault?
+= No, it is a known fault of DE: here 0 lets the escrow be used. Give it a goal that holds `without-escrow` instead.
+(defconst gl-free-only 101)
+true => set-goal gl-free-only without-escrow & disable-self
+up-can-research gl-free-only c: imperial-age => up-research gl-free-only c: imperial-age
+@ up-research
+? How do I research with escrowed resources, without releasing them first?
+= Put `with-escrow` into a goal and hand that goal to `up-can-research` and `up-research`. The word itself is not allowed in their first place.
+(defconst gl-use-escrow 101)
+true => set-goal gl-use-escrow with-escrow & disable-self
+up-can-research gl-use-escrow c: castle-age => up-research gl-use-escrow c: castle-age
+@ up-research-status
+? How do I find out that a technology is being researched at this moment?
+= `(up-research-status c: castle-age == research-pending)`. The other states are research-unavailable, -available, -complete, -queued and -disabled.
+up-research-status c: castle-age == research-pending & can-build stable & building-type-count-total stable < 1 => build stable
+@ up-store-tech-name
+? How can my AI announce which technology it is going to research?
+= `up-store-tech-name` puts the name into the text buffer, and `%s` with 7031232 prints it in the same rule.
+can-research my-unique-research => up-store-tech-name c: my-unique-research & up-chat-data-to-self "Next comes %s" c: 7031232 & research my-unique-research
+@ spy
+? Does (spy) research Spies?
+= No. It works in Regicide only and researches Treason, which shows the enemy kings for a moment.
+regicide-game & can-spy & gold-amount > 2000 => spy & disable-self
+@ can-spy
+? What does can-spy tell me?
+= Whether Treason can be researched without escrow, in a Regicide game. It has nothing to do with the technology Spies.
+can-spy & military-population > 40 => spy & disable-self
+@ can-spy-with-escrow
+? Treason with escrowed gold?
+= `(can-spy-with-escrow)` counts it. Release the gold before `(spy)`.
+can-spy-with-escrow & military-population > 40 => release-escrow gold & spy & disable-self
+@ train
+? How do I make my AI train knights, and not without end?
+? Should I write (train knight) or (train knight-line)?
+= `(train knight-line)` with `can-train` and a limit by `unit-type-count-total`. The line also holds the cavalier and the paladin, so your count stays right after an upgrade.
+can-train knight-line & unit-type-count-total knight-line < 20 => train knight-line
+@ can-train
+? What makes (can-train archer-line) false?
+= No archery range or a busy one, too little food, wood or gold outside of escrow, no room in the houses, the wrong age, or a civilization without the unit.
+can-train archer-line & unit-type-count-total archer-line < 30 => train archer-line
+@ can-train-with-escrow
+? Can escrowed gold pay for a trebuchet?
+= Yes, if you ask `can-train-with-escrow` and release the gold in the same rule, because `train` spends only what is free.
+can-train-with-escrow trebuchet & unit-type-count-total trebuchet < 3 => release-escrow gold & release-escrow wood & train trebuchet
+@ can-afford-unit
+? What is can-afford-unit for, when can-train exists?
+= It looks at the free resources and nothing else. So it can tell you that you are rich enough for another stable.
+can-afford-unit knight & building-type-count stable >= 1 & building-type-count-total stable < 4 & can-build stable => build stable
+@ unit-available
+? How do I check whether my civilization has camels?
+= `(unit-available camel-line)` is true when civilization and age allow it, whether or not you can pay. Before the needed age it is false for everyone.
+current-age >= castle-age & unit-available camel-line & can-train camel-line & unit-type-count-total camel-line < 10 => train camel-line
+@ unit-count
+? Which fact counts everything I have trained?
+= `unit-count`, villagers and soldiers alike. Units still in the queue are left out.
+unit-count > 100 => set-strategic-number sn-maximum-town-size 34 & disable-self
+@ unit-count-total
+? unit-count and unit-count-total, what is the difference?
+= The second adds the units waiting in the queues.
+unit-count-total >= 150 => set-strategic-number sn-percent-attack-soldiers 90 & disable-self
+@ unit-type-count
+? How do I ask for at least six finished knights?
+= `(unit-type-count knight-line >= 6)`. Those in training are not counted; for these there is `unit-type-count-total`.
+unit-type-count knight-line >= 6 => set-goal 101 1
+@ unit-type-count-total
+? My AI trains 24 villagers though I wrote a limit of 20 with unit-type-count. Why?
+= The ones in the queue were not counted. Limits belong to `unit-type-count-total`.
+can-train villager & unit-type-count-total villager < 20 => train villager
+@ delete-unit
+? How do I let my AI remove one old villager late in the game?
+= `(delete-unit villager)` deletes exactly one. In a rule that repeats it deletes one in each pass, so keep a strict condition.
+current-age >= imperial-age & unit-type-count villager > 130 & population-headroom < 1 & housing-headroom < 1 => delete-unit villager
+@ up-train
+? How do I train a unit whose type is stored in a goal?
+= `(up-train 0 g: gl-unit)`. The 0 means no escrow, and `g:` says that the type stands in the goal.
+(defconst gl-unit 101)
+true => set-goal gl-unit spearman & disable-self
+players-unit-type-count any-enemy archer-line > 10 => set-goal gl-unit skirmisher & disable-self
+up-can-train 0 g: gl-unit & military-population < 30 => up-train 0 g: gl-unit
+@ up-can-train
+? (up-can-train knight-line) is an error. What is missing?
+= Two things: the escrow goal, or 0, and the prefix. `(up-can-train 0 c: knight-line)`.
+up-can-train 0 c: knight-line & unit-type-count-total knight-line < 12 => up-train 0 c: knight-line
+@ up-delete-idle-units
+? How do I get rid of fishing ships that have nothing to do?
+= `(up-delete-idle-units idle-type-fishing-ship)`. The other kinds are villager, trade-cart and trade-cog. It deletes all idle ones of that kind.
+current-age >= castle-age & up-idle-unit-count idle-type-fishing-ship > 5 & up-gaia-type-count c: ocean-fish-class < 1 => up-delete-idle-units idle-type-fishing-ship & disable-self
+@ up-delete-objects
+? How do I delete my nearly dead castle so the enemy gains nothing?
+= `(up-delete-objects c: castle c: 200)` deletes every castle with less than 200 hit points.
+town-under-attack & building-type-count castle >= 1 => up-delete-objects c: castle c: 200
+@ up-reset-unit
+? How do I halt all my archers?
+= `(up-reset-unit c: archer-line)`, the same as pressing "stop" for all of them.
+up-enemy-units-in-town < 1 & game-time > 600 => up-reset-unit c: archer-line & disable-self
+@ up-reset-scouts
+? My scout runs about for the whole game. How do I call it off?
+= `(up-reset-scouts)` ends all land scouting by soldiers. To keep it so, set `sn-number-explore-groups` to 0 as well.
+game-time > 900 => set-strategic-number sn-number-explore-groups 0 & up-reset-scouts & disable-self
+@ up-send-scout
+? How do I send the scout to the middle of the map?
+= `(up-send-scout group-type-land-explore scout-center)`. Other goals are opposite, corner, enemy, border and flank; `group-type-water-explore` sends a ship.
+true => set-strategic-number sn-number-explore-groups 1 & set-strategic-number sn-total-number-explorers 1 & disable-self
+game-time > 180 => up-send-scout group-type-land-explore scout-center & disable-self
+@ up-disband-group-type
+? How do I dissolve the attack groups of my AI?
+= `(up-disband-group-type group-type-land-attack)`, after you set `sn-number-attack-groups` to 0, or they form again.
+town-under-attack & attack-soldier-count > 10 => set-strategic-number sn-number-attack-groups 0 & up-disband-group-type group-type-land-attack
+@ up-guard-unit
+? Can I use up-guard-unit to protect my king?
+= It sets one unit to guard another: `(up-guard-unit king c: knight)`. But in DE it is known to crash the game, above all in rules that repeat or name a line. Better leave it out, or use it once with a plain unit.
+(defconst king 434)
+regicide-game & unit-type-count knight >= 1 => up-guard-unit king c: knight & disable-self
+@ up-set-attack-stance
+? How do I put my trebuchets on stand ground?
+= `(up-set-attack-stance trebuchet c: stance-stand-ground)`. The others are stance-aggressive, stance-defensive and stance-no-attack.
+unit-type-count trebuchet >= 1 => up-set-attack-stance trebuchet c: stance-stand-ground & disable-self
+@ cc-add-resource
+? How do I give a scenario AI endless gold?
+= `(cc-add-resource gold 500)` on a timer. It is a cheat that works even with cheats off, so keep it for scenarios. A negative number takes away.
+(defconst t-pay 1)
+true => enable-timer t-pay 120 & disable-self
+timer-triggered t-pay => cc-add-resource gold 500 & enable-timer t-pay 120
+@ up-cc-add-resource
+? Can the cheating amount depend on the age?
+= Yes: `up-cc-add-resource` takes the amount from a goal, `g: gl-gift`.
+(defconst gl-gift 101)
+(defconst t-gift 1)
+true => set-goal gl-gift 100 & enable-timer t-gift 60 & disable-self
+current-age >= castle-age => set-goal gl-gift 300 & disable-self
+timer-triggered t-gift => up-cc-add-resource c: amount-food g: gl-gift & enable-timer t-gift 60
+@ cc-players-unit-count
+? How many units has player 1, through the fog?
+= `(cc-players-unit-count 1 > 50)`. It cheats; in a normal game take `players-unit-count`.
+cc-players-unit-count 1 < 5 => chat-to-player 1 "Your host is broken. Yield." & disable-self
+@ cc-players-unit-type-count
+? How does my AI find out at the start whether the map has fish?
+= `(cc-players-unit-type-count 0 ocean-fish-class > 0)`. Player 0 is Gaia, and counting Gaia's things this way is accepted as fair.
+cc-players-unit-type-count 0 ocean-fish-class > 0 => set-goal 101 1 & disable-self
+goal 101 1 & can-build dock & building-type-count-total dock < 1 => build dock
+@ cheats-enabled
+? What does (cheats-enabled) ask?
+= Whether players may type cheat codes in this game. The `cc-` commands of an AI work in any case.
+cheats-enabled => chat-to-all "I see that the laws are asleep today." & disable-self
+@ up-cc-send-cheat
+? Can an AI type a cheat code?
+= `(up-cc-send-cheat "rock on")`, if cheats are enabled in the game.
+cheats-enabled & stone-amount < 100 => up-cc-send-cheat "rock on" & disable-self
+@ fe-cc-effect-amount
+? How can a scenario AI give its own knights 50 more hit points?
+= `(fe-cc-effect-amount effect-add-attribute knight 0 50)`: the effect, the unit, the attribute by its number (0 is hit points) and the amount. It counts as a cheat and changes only this AI's own units. Each step of the line needs its own line of code.
+true => fe-cc-effect-amount effect-add-attribute knight 0 50 & fe-cc-effect-amount effect-add-attribute cavalier 0 50 & disable-self
+@ fe-cc-effect-percent
+? How do I write a factor of 1.5 in an AI effect, when there are only whole numbers?
+= With `fe-cc-effect-percent`, which divides by 100: 150 means 1.5. Here the spearman's hit points are multiplied by it.
+true => fe-cc-effect-percent effect-mul-attribute spearman 0 150 & disable-self
+@ population
+? How do I ask for my own population, all together?
+= `(population >= 100)`. For another player there is `players-population`.
+population >= 100 & current-age >= castle-age => set-strategic-number sn-percent-attack-soldiers 90 & disable-self
+@ population-cap
+? Can my AI see the population limit of the game?
+= Yes, `(population-cap >= 200)`. So one script can plan for 75 and for 200.
+(defconst gl-most-villagers 101)
+true => set-goal gl-most-villagers 50 & disable-self
+population-cap >= 200 => set-goal gl-most-villagers 110 & disable-self
+can-train villager & unit-type-count-total villager g:< gl-most-villagers => train villager
+@ population-headroom
+? What is the difference between population-headroom and housing-headroom?
+= `population-headroom` is the population limit minus the room your houses offer: how much more housing makes sense. `housing-headroom` is the room still free in them. In DE the first can fall below 0 when you have too many houses.
+can-build house & housing-headroom < 6 & population-headroom > 0 => build house
+@ housing-headroom
+? When should an AI build the next house?
+= When `(housing-headroom < 5)` or so: that is the free room under your roofs. Ask also whether another house is useful at all, with `population-headroom`.
+can-build house & housing-headroom < 5 & population-headroom > 0 & up-pending-objects c: house < 2 => build house
+@ civilian-population
+? Who is counted by civilian-population?
+= Villagers, trade units and fishing ships. All others fall under `military-population`.
+civilian-population >= 30 & can-build archery-range & building-type-count-total archery-range < 2 => build archery-range
+@ military-population
+? How do I attack once I have 40 soldiers?
+= `(military-population >= 40)`, with the attack on a timer, so that it is not ordered anew in every pass. It also counts ships of war and transports, but no king.
+(defconst t-march 1)
+true => enable-timer t-march 60 & disable-self
+timer-triggered t-march & military-population >= 40 => attack-now & enable-timer t-march 240
+@ idle-farm-count
+? How do I build a new farm only if all farms are in use?
+= `(idle-farm-count < 1)`: that is the number of farms without a farmer. On maps with rice farms the number can go below 0, so always set a limit to the farms as well.
+can-build farm & idle-farm-count < 1 & building-type-count-total farm < 24 => build farm
+@ fe-idle-pasture-count
+? Is there an idle-farm-count for pastures?
+= Yes, in DE: `(fe-idle-pasture-count < 1)` counts pastures without a herder.
+fe-idle-pasture-count > 2 => set-strategic-number sn-food-gatherer-percentage 60 & set-strategic-number sn-wood-gatherer-percentage 25 & set-strategic-number sn-gold-gatherer-percentage 15 & set-strategic-number sn-stone-gatherer-percentage 0
+@ up-idle-unit-count
+? How do I know how many villagers stand idle?
+= `(up-idle-unit-count idle-type-villager > 3)`. It works for trade carts, trade cogs and fishing ships too.
+up-idle-unit-count idle-type-villager > 5 & can-build farm & building-type-count-total farm < 30 => build farm
+@ up-gaia-type-count
+? Is there still food from berries in sight of my AI?
+= `(up-gaia-type-count c: food > 0)` counts what it has seen and what is still there. It is rather slow. It does not find relics.
+up-gaia-type-count c: gold < 1 & game-time > 1800 & can-build market & building-type-count-total market < 1 => build market
+@ up-gaia-type-count-total
+? up-gaia-type-count or the -total form?
+= The `-total` form counts all that was ever sighted, and is fast for food, wood, stone and gold. The plain one leaves out what is used up.
+up-gaia-type-count-total c: stone > 0 & can-build mining-camp & dropsite-min-distance stone > 4 & dropsite-min-distance stone < 255 & up-pending-objects c: mining-camp < 1 => build mining-camp
+@ up-defender-count
+? How do I see whether my town-size attack is really fighting?
+= `(up-defender-count > 5)` counts the units that are engaged in the defence system. If it stays near 0 while enemies are in reach of the town size, the target cannot be reached.
+up-enemy-buildings-in-town > 0 & up-defender-count < 2 & strategic-number sn-maximum-town-size > 100 => set-strategic-number sn-maximum-town-size 26
+@ up-enemy-units-in-town
+? How many enemy soldiers are in my town?
+= `(up-enemy-units-in-town > 5)`, inside the circle of `sn-maximum-town-size`.
+up-enemy-units-in-town > 5 & can-train spearman-line => train spearman-line
+@ up-enemy-villagers-in-town
+? Enemy villagers come near my base, perhaps for a tower rush. How do I notice?
+= `(up-enemy-villagers-in-town > 0)`. Early in the game that is a sure sign.
+up-enemy-villagers-in-town > 1 & current-age <= feudal-age & can-train militiaman-line & unit-type-count-total militiaman-line < 5 => train militiaman-line
+@ up-unit-type-in-town
+? How do I answer rams in my town?
+= `(up-unit-type-in-town c: battering-ram-line > 0)` counts one kind of enemy in your town. Answer with swordsmen, for arrows do rams no harm.
+up-unit-type-in-town c: battering-ram-line > 0 & can-train militiaman-line & unit-type-count-total militiaman-line < 12 => train militiaman-line
+@ up-villager-type-in-town
+? Can I tell apart enemy builders from lumberjacks in my town?
+= `(up-villager-type-in-town c: villager-builder > 0)` counts one profession. `villager-builder` is one of the villager sets.
+up-villager-type-in-town c: villager-builder > 0 & current-age <= feudal-age => set-strategic-number sn-number-civilian-militia 6 & set-strategic-number sn-allow-civilian-offense 1
+@ players-unit-count
+? How do I count the enemy's units that I have seen?
+= `(players-unit-count any-enemy >= 50)`. Dead enemies stay on the list for some minutes, so the number can be too high.
+players-unit-count any-enemy >= 50 & can-build castle => build castle
+@ players-unit-type-count
+? How do I react when an enemy has many knights?
+? Why is (players-unit-type-count any-enemy cavalry-class > 5) never true?
+= For enemies this fact knows units and lines but no classes. Write `(players-unit-type-count any-enemy knight-line > 5)`. It counts only what was seen.
+players-unit-type-count any-enemy knight-line > 5 & can-train spearman-line & unit-type-count-total spearman-line < 25 => train spearman-line
+@ players-population
+? How large is player 2?
+= `(players-population 2 >= 100)`. It counts unseen units too, so some call it unfair against enemies.
+players-population target-player < 20 & military-population > 20 => set-strategic-number sn-percent-attack-soldiers 100
+@ players-military-population
+? How do I attack when my army is larger than the enemy's?
+= Store his number in a goal and compare with `g:`. `players-military-population` counts all his soldiers, seen or not; kings are left out.
+(defconst gl-his-army 101)
+(defconst t-look 1)
+true => enable-timer t-look 30 & disable-self
+timer-triggered t-look => up-get-target-fact military-population 0 gl-his-army & up-modify-goal gl-his-army c:+ 10 & enable-timer t-look 30
+military-population g:> gl-his-army & players-military-population target-player > 0 => set-strategic-number sn-percent-attack-soldiers 90
+@ players-civilian-population
+? How do I find out that an enemy has hardly any villagers left?
+= `(players-civilian-population target-player < 10)`. Villagers, trade and fishing ships are counted, seen or unseen.
+players-civilian-population target-player < 10 & game-time > 1200 => chat-to-allies "He bleeds. Press on." & disable-self
+@ civ-selected
+? My AI should build more castles when it plays the Franks. How do I ask?
+= `(civ-selected frankish)`. The older civilizations use the adjective and not the plural. Where whole blocks depend on it, `#load-if-defined FRANKISH-CIV` is lighter.
+civ-selected frankish & can-build castle & building-type-count-total castle < 3 => build castle
+@ players-civ
+? Which fact asks for an enemy's civilization?
+= `(players-civ any-enemy gothic)`, with the same names as `civ-selected`.
+players-civ any-enemy gothic & can-train archer-line & unit-type-count-total archer-line < 40 => train archer-line
+@ current-age
+? How do I say "from the Feudal Age on"?
+? Is (current-age feudal-age) right?
+= The comparison is missing: `(current-age >= feudal-age)`. The ages are dark-age, feudal-age, castle-age and imperial-age. `==` means this age only.
+current-age >= feudal-age & can-build archery-range & building-type-count-total archery-range < 1 => build archery-range
+@ current-age-time
+? How do I do something three minutes after reaching the Castle Age?
+= `(current-age-time >= 180)` counts the seconds since this age began.
+current-age == castle-age & current-age-time >= 180 & can-build town-center & building-type-count-total town-center < 3 => build town-center
+@ current-score
+? Can my AI read its own score?
+= `(current-score > 2000)`. For others there is `players-score`.
+current-score > 2000 => chat-to-allies "Our name grows." & disable-self
+@ starting-age
+? How does my AI know that the game began in the Castle Age?
+= `(starting-age >= castle-age)`. Here `post-imperial-age` is a value of its own, which `current-age` never has.
+starting-age >= castle-age => set-strategic-number sn-maximum-town-size 30 & disable-self
+@ starting-resources
+? How do I ask whether the game started with high resources?
+= `(starting-resources >= high-resources)`. The steps are low, medium, high and, in DE, ultra-high, infinite and random, each with `-resources` behind it.
+starting-resources >= high-resources & can-build barracks & building-type-count-total barracks < 2 => build barracks
+@ game-time
+? How do I let something happen after ten minutes?
+? Is game-time in real seconds?
+= `(game-time >= 600)`: game seconds since the start. At speed 2.0 that is five minutes on your own clock. The fact stays true afterwards, so end the rule with `(disable-self)` if it should act once.
+game-time >= 600 => set-strategic-number sn-maximum-town-size 30 & disable-self
+@ game-type
+? How do I test for King of the Hill with game-type?
+= `(game-type == king-of-the-hill)`, but the game does not know these words: define the number yourself first. King of the Hill is 5.
+(defconst king-of-the-hill 5)
+game-type == king-of-the-hill => set-strategic-number sn-gather-idle-soldiers-at-center 1 & disable-self
+@ fe-sub-game-type
+? In DE, Regicide can be ticked as an extra mode. How does my AI see it?
+= `(fe-sub-game-type == sub-game-type-regicide)`. There are also empire-wars, sudden-death and king-of-the-hill, and several can be on at once.
+fe-sub-game-type == sub-game-type-sudden-death => up-assign-builders c: castle c: 8 & disable-self
+@ death-match-game
+? How do I recognize a death match in DE?
+= `(death-match-game)`. In DE it is also true for random map games with ultra-high or infinite resources.
+death-match-game & can-build barracks & building-type-count-total barracks < 6 => build barracks
+@ regicide-game
+? What is the fact for a Regicide game?
+= `(regicide-game)`. It takes nothing. Where whole blocks depend on it, use `#load-if-defined REGICIDE`.
+(defconst king 434)
+regicide-game & town-under-attack & building-type-count castle >= 1 => up-garrison castle c: king
+@ map-size
+? How does my AI find out that the map is tiny?
+= `(map-size tiny)`. There is no comparison in it, so "tiny or small" needs an `or`.
+(or (map-size tiny) (map-size small)) => set-strategic-number sn-total-number-explorers 1 & disable-self
+@ map-type
+? How do I test for Black Forest in a rule?
+? What is map-type on my own random map?
+= `(map-type black-forest)`. Your own map counts as `custom_map`, with an underscore, unless its script says another type with `ai_info_map_type`.
+map-type black-forest & can-build siege-workshop & building-type-count-total siege-workshop < 3 => build siege-workshop
+@ up-store-map-name
+? Can an AI say the name of the map?
+= `(up-store-map-name 0)` stores it without the file ending, 1 with it. Then print it with `%s`.
+game-time > 5 => up-store-map-name 0 & up-chat-data-to-all "So this is %s. A fine place to conquer." c: 7031232 & disable-self
+@ victory-condition
+? How do I ask whether the game is conquest only?
+= `(victory-condition conquest)`. The others are standard, time-limit, score and custom.
+(not (victory-condition conquest)) & can-build wonder & military-population > 80 & building-type-count-total wonder < 1 => build wonder
+@ difficulty
+? Why does (difficulty >= hard) also fire on Easy?
+? How do I write "Hard and above" in an AI rule?
+= The numbers run backwards: easiest is 4, easy 3, moderate 2, hard 1, hardest 0 and extreme -1. So hard and above is `(difficulty <= hard)`. The screen calls easy "Standard".
+difficulty <= hard => set-strategic-number sn-percent-attack-soldiers 100 & disable-self
+@ set-difficulty-parameter
+? How do I make my AI's archers dodge missiles?
+= `(set-difficulty-parameter ability-to-dodge-missiles 0)`. The scale is turned round: 0 is full skill and 100 is none. The other one is ability-to-maintain-distance, for archers who step back.
+difficulty <= hard => set-difficulty-parameter ability-to-dodge-missiles 0 & set-difficulty-parameter ability-to-maintain-distance 0 & disable-self
+@ hold-relics
+? How do I notice that my team holds all relics?
+= `(hold-relics)`. It takes nothing. Then the monasteries want guarding.
+hold-relics & can-build castle => build castle
+@ enemy-captured-relics
+? The enemy took every relic. How does the AI find out?
+= `(enemy-captured-relics)` is true when his team holds all of them. To go for the monasteries set `sn-special-attack-type1` to 1 and its influence above 0.
+enemy-captured-relics => set-strategic-number sn-special-attack-type1 1 & set-strategic-number sn-special-attack-influence1 100 & set-strategic-number sn-percent-attack-soldiers 100 & disable-self
+@ hold-koh-ruin
+? Which fact tells me that we hold the monument in King of the Hill?
+= `(hold-koh-ruin)`, for you or your team.
+(not (hold-koh-ruin)) & game-time > 900 => set-strategic-number sn-gather-idle-soldiers-at-center 1 & disable-self
+@ up-get-victory-data
+? How do I find out who is about to win, and how soon?
+= `up-get-victory-data` fills three goals: the player, the kind of victory and the time left.
+(defconst gl-winner 101)
+(defconst gl-win-kind 102)
+(defconst gl-win-time 103)
+true => up-get-victory-data gl-winner gl-win-kind gl-win-time
+up-compare-goal gl-winner >= 1 & up-compare-goal gl-winner <= 8 & players-stance target-player enemy => up-modify-sn sn-target-player-number g:= gl-winner
+@ up-get-victory-limit
+? How do I read the score or time limit of the game?
+= `(up-get-victory-limit gl-limit)` writes it into a goal.
+(defconst gl-limit 101)
+victory-condition score => up-get-victory-limit gl-limit & disable-self
+current-score g:> gl-limit & victory-condition score => chat-to-all "The count is done." & disable-self
+@ up-get-treaty-data
+? How does my AI know how long the treaty lasts?
+= In DE `(up-get-treaty-data gl-treaty)` stores the seconds that remain.
+(defconst gl-treaty 101)
+true => up-get-treaty-data gl-treaty
+up-compare-goal gl-treaty <= 60 & military-population > 20 => set-strategic-number sn-percent-attack-soldiers 90
+@ up-get-guard-state
+? My random map uses guard_state. How can the AI see that?
+= `(up-get-guard-state gl-guard-type)` fills four goals in a row: the unit to guard, the resource, its change, and the flags. The first goal must be 41 or higher, and the next three must be free.
+(defconst gl-guard-type 101)
+(defconst gl-guard-resource 102)
+(defconst gl-guard-delta 103)
+(defconst gl-guard-flags 104)
+true => up-get-guard-state gl-guard-type & disable-self
+up-compare-flag gl-guard-flags == guard-flag-victory => set-strategic-number sn-maximum-town-size 20 & disable-self
+@ up-get-precise-time
+? How do I measure how long my rules take?
+= Get a stamp with `(up-get-precise-time 0 gl-begin)` at the top, and at the end `(up-get-precise-time gl-begin gl-spent)`: that is the time since the stamp. A pass of more than 20 milliseconds begins to lag.
+(defconst gl-begin 101)
+(defconst gl-spent 102)
+true => up-get-precise-time 0 gl-begin
+true => up-get-precise-time gl-begin gl-spent
+up-compare-goal gl-spent > 20 => up-chat-data-to-self "Slow pass: %d ms" g: gl-spent & disable-self
+@ player-number
+? How do I find out which player number my AI has?
+= `(player-number 3)` is true for the AI in slot 3. It is the slot and not the color. Inside other commands write `my-player-number`.
+player-number 2 => set-strategic-number sn-target-player-number 1 & disable-self
+@ player-in-game
+? How does my AI notice that player 3 is beaten?
+= `(not (player-in-game 3))`. That covers defeat and resignation; `player-resigned` covers only the second.
+(not (player-in-game 3)) & player-valid 3 => chat-to-all "One fewer." & disable-self
+@ player-valid
+? What is the difference between player-valid and player-in-game?
+= `player-valid` asks whether the slot was used in this game at all. It stays true after that player has lost.
+player-valid 4 => set-strategic-number sn-total-number-explorers 2 & disable-self
+@ player-resigned
+? Can I ask with player-resigned whether somebody lost?
+= Only whether he resigned. Who lost in another way does not count, so use `(not (player-in-game 2))` for that.
+player-resigned 2 => chat-to-all "A wise man, player 2." & disable-self
+@ player-human
+? How do I let my AI greet human players only?
+= `(player-human any-enemy)` finds one, and `this-any-enemy` in the action is that very player.
+player-human any-enemy => chat-to-player this-any-enemy "Salve, mortal." & disable-self
+@ player-computer
+? How do I know that my ally is another AI?
+= `(player-computer any-ally)`. Only other AIs can read shared goals or your allied goals.
+player-computer any-ally => set-strategic-number sn-coop-share-attacking 1 & disable-self
+@ players-current-age
+? How does my AI see that an enemy has reached the Castle Age?
+= `(players-current-age any-enemy >= castle-age)`.
+players-current-age any-enemy >= castle-age & can-train spearman-line & unit-type-count-total spearman-line < 10 => train spearman-line
+@ players-current-age-time
+? How long has the enemy been in his age?
+= `(players-current-age-time target-player > 120)` in seconds.
+players-current-age target-player == imperial-age & players-current-age-time target-player > 300 & can-build castle => build castle
+@ players-score
+? How do I ask whether player 2 has more than 5000 points?
+= `(players-score 2 > 5000)`.
+players-score any-enemy > 5000 => chat-to-allies "One of them grows too great." & disable-self
+@ players-stance
+? players-stance or stance-toward, which one is how he sees me?
+= `(players-stance 2 ally)` is how player 2 stands toward you. `(stance-toward 2 ally)` is how you stand toward him.
+players-stance 2 enemy & stance-toward 2 ally => set-stance 2 enemy
+@ stance-toward
+? How do I check my own stance to another player?
+= `(stance-toward 3 neutral)`. The stances are ally, neutral and enemy.
+stance-toward 3 neutral & players-stance 3 ally => set-stance 3 ally
+@ set-stance
+? How does my AI break its alliance with player 1?
+= `(set-stance 1 enemy)`. It changes your side only; his stance toward you is his own affair.
+event-detected trigger 12 => acknowledge-event trigger 12 & set-stance 1 enemy & chat-to-player 1 "Our treaty is ashes."
+@ tribute-to-player
+? How do I send 200 gold to an ally?
+= `(tribute-to-player any-ally gold 200)`, with a market. The fee is taken from the sum. If you have less, what there is gets sent.
+building-type-count market >= 1 & gold-amount > 2000 & taunt-detected any-ally 5 => acknowledge-taunt this-any-ally 5 & tribute-to-player this-any-ally gold 200
+@ up-tribute-to-player
+? How do I send an amount that I have reckoned?
+= `(up-tribute-to-player this-any-ally amount-food g: gl-gift)`. Here the good is an inner resource such as `amount-food`, and the amount may be a goal.
+(defconst gl-gift 101)
+building-type-count market >= 1 & food-amount > 1000 & taunt-detected any-ally 3 => up-get-fact food-amount 0 gl-gift & up-modify-goal gl-gift c:/ 4 & acknowledge-taunt this-any-ally 3 & up-tribute-to-player this-any-ally amount-food g: gl-gift
+@ players-tribute
+? How do I find out how much gold player 1 has sent in the whole game?
+= `(players-tribute 1 gold >= 500)`: all his tribute of that kind since the start.
+players-tribute 1 gold >= 500 => set-stance 1 ally & chat-to-player 1 "You have bought my friendship." & disable-self
+@ players-tribute-memory
+? I want my AI to help again for each new 200 gold. players-tribute stays true for good.
+= Use the memory: `(players-tribute-memory 1 gold >= 200)` counts only since it was last cleared, and `clear-tribute-memory` starts it anew.
+players-tribute-memory 1 gold >= 200 => clear-tribute-memory 1 gold & set-strategic-number sn-percent-attack-soldiers 80 & attack-now & chat-to-player 1 "Paid, and marching."
+@ clear-tribute-memory
+? What does clear-tribute-memory change?
+= Only the count that `players-tribute-memory` reads, for one player and one good. The total in `players-tribute` stays.
+players-tribute-memory any-ally food >= 100 => clear-tribute-memory this-any-ally food & chat-to-player this-any-ally "Your grain arrived. Gratias."
+@ up-players-in-game
+? How do I count my enemies that are still alive?
+= `(up-players-in-game enemy == 1)`. For allies, know that you count yourself.
+up-players-in-game enemy == 1 => set-strategic-number sn-percent-attack-soldiers 100 & chat-to-all "One left." & disable-self
+@ up-player-distance
+? How far is the nearest enemy building from me?
+= `(up-player-distance any-enemy < 40)`, in tiles to the nearest building of that player.
+up-player-distance any-enemy < 40 & can-build watch-tower & building-type-count-total watch-tower < 2 => build watch-tower
+@ up-find-player
+? How do I make the nearest enemy my target?
+= `(up-find-player enemy find-closest gl-enemy)` writes his number into a goal, and then `sn-target-player-number` takes it with `g:=`. In DE trust only `find-closest`: `find-ordered` gives -1, and `find-random` is no better than its name.
+(defconst gl-enemy 101)
+true => up-find-player enemy find-closest gl-enemy & disable-self
+up-compare-goal gl-enemy >= 1 => up-modify-sn sn-target-player-number g:= gl-enemy & disable-self
+@ up-find-next-player
+? How do I go on from the nearest enemy to the next one?
+= `(up-find-next-player enemy find-closest gl-enemy)` starts from the player that stands in the goal. After the farthest it gives -1 in DE and does not begin again, so test for that.
+(defconst gl-enemy 101)
+true => up-find-player enemy find-closest gl-enemy & disable-self
+up-compare-goal gl-enemy >= 1 & (not (player-in-game target-player)) => up-find-next-player enemy find-closest gl-enemy & up-modify-sn sn-target-player-number g:= gl-enemy
+@ up-get-fact
+? How do I store my own number of villagers in a goal?
+= `(up-get-fact unit-type-count villager gl-hands)`: which fact, its parameter, or 0 if it has none, and the goal.
+(defconst gl-hands 101)
+true => up-get-fact unit-type-count villager gl-hands
+up-compare-goal gl-hands >= 30 => set-strategic-number sn-maximum-town-size 28 & disable-self
+@ up-get-player-fact
+? How do I store the population of player 2 in a goal?
+= `(up-get-player-fact 2 population 0 gl-his)`. It wants one certain player and no `any-`. Ask `player-in-game` first: in DE a slot that is not in the game can crash it.
+(defconst gl-his 101)
+player-in-game 2 => up-get-player-fact 2 population 0 gl-his
+@ up-get-target-fact
+? How do I read a fact about the player I am attacking?
+= `(up-get-target-fact military-population 0 gl-his)` asks for the player in `sn-target-player-number`.
+(defconst gl-his 101)
+strategic-number sn-target-player-number >= 1 => up-get-target-fact military-population 0 gl-his
+@ up-get-focus-fact
+? What is the difference between focus-player and target-player?
+= They are two strategic numbers of your choice: `sn-focus-player-number` for looking, `sn-target-player-number` for attacking. `up-get-focus-fact` reads a fact about the first.
+(defconst gl-score 101)
+player-in-game 1 => set-strategic-number sn-focus-player-number 1 & up-get-focus-fact current-score 0 gl-score
+@ up-get-fact-max
+? How do I find the strongest enemy?
+= `(up-get-fact-max any-enemy military-population 0 gl-most)` stores the highest number, and `this-any-enemy` is the one who has it, for the rest of the rule.
+(defconst gl-most 101)
+(defconst t-look 1)
+true => enable-timer t-look 60 & disable-self
+timer-triggered t-look & players-population any-enemy > 0 => up-get-fact-max any-enemy military-population 0 gl-most & up-chat-data-to-self "The largest enemy army: %d" g: gl-most & enable-timer t-look 60
+@ up-get-fact-min
+? How do I find the weakest enemy army?
+= `(up-get-fact-min any-enemy military-population 0 gl-least)`. It takes only `any-` players.
+(defconst gl-least 101)
+true => up-get-fact-min any-enemy military-population 0 gl-least
+up-compare-goal gl-least < 5 & military-population > 20 => set-strategic-number sn-percent-attack-soldiers 90
+@ up-get-fact-sum
+? How many soldiers do all my enemies have together?
+= `(up-get-fact-sum any-enemy military-population 0 gl-all)` adds them up.
+(defconst gl-all 101)
+true => up-get-fact-sum any-enemy military-population 0 gl-all
+up-compare-goal gl-all > 100 & can-build castle => build castle
+@ up-get-player-color
+? How do I let the AI speak of a player by his color?
+= `(up-get-player-color 2 gl-color)` gives 1 to 8 and stores the color's name for `%s`. It wants one certain player.
+(defconst gl-color 101)
+player-in-game 2 & game-time > 30 => up-get-player-color 2 gl-color & up-chat-data-to-all "I see you, %s." c: 7031232 & disable-self
+@ up-store-player-name
+? How does my AI call a player by name?
+= `up-store-player-name` and then `%s` with 7031232, in the same rule. The player must be one certain one, or the `this-any-` of the rule.
+player-human any-enemy => up-store-player-name this-any-enemy & up-chat-data-to-all "Salve, %s. Dig your grave well." c: 7031232 & disable-self
+@ up-store-player-chat
+? Can an AI read what a player writes?
+= Only the last word of his message: `up-store-player-chat` stores it, and `up-compare-text` looks for a text in it.
+(defconst word-peace "peace")
+game-time > 30 => up-store-player-chat 1
+up-compare-text c: word-peace >= 0 => chat-to-player 1 "Peace? Ask your grandchildren." & disable-self
+@ up-compare-text
+? How do I look for a word in stored text?
+= `(up-compare-text c: word-help >= 0)`. The word must be a text made with `defconst`. The result is where it was found, and -1 means not at all.
+(defconst word-help "help")
+game-time > 30 => up-store-player-chat 1
+up-compare-text c: word-help >= 0 => set-strategic-number sn-coop-share-attacking 1 & chat-to-player 1 "I come." & disable-self
+@ up-store-text
+? How do I use one of the game's own sentences in my chat line?
+= `(up-store-text c: 22322)` stores that sentence of the language files, and `%s` prints it in the player's language.
+game-time > 3000 & military-population < 3 => up-store-text c: 22322 & up-chat-data-to-all "As they say: %s" c: 7031232 & disable-self
+@ up-find-flare
+? How does my AI react to an ally's flare?
+= `(up-find-flare gl-flare-x)` writes the place into two goals, and -1 into both if there is none.
+(defconst gl-flare-x 101)
+(defconst gl-flare-y 102)
+true => up-find-flare gl-flare-x
+up-compare-goal gl-flare-x >= 0 & military-population > 5 => up-full-reset-search & up-filter-include cmdid-military -1 -1 -1 & up-find-local c: all-units-class c: 40 & up-target-point gl-flare-x action-patrol -1 -1
+@ up-find-player-flare
+? Can I ask for the flare of one certain player?
+= `(up-find-player-flare 1 gl-flare-x)`. With `any-ally` it does the same as `up-find-flare`.
+(defconst gl-flare-x 101)
+(defconst gl-flare-y 102)
+player-in-game 1 => up-find-player-flare 1 gl-flare-x
+up-compare-goal gl-flare-x >= 0 => chat-to-player 1 "I saw your flare." & disable-self
+@ up-send-flare
+? How does my AI flare its own town when it is attacked?
+= Get the place into two goals, then `(up-send-flare gl-home-x)`. Allies see it. Put it on a timer or let it happen once.
+(defconst gl-home-x 101)
+(defconst gl-home-y 102)
+town-under-attack & up-enemy-units-in-town > 5 => up-get-point position-self gl-home-x & up-send-flare gl-home-x & disable-self
+@ town-under-attack
+? Why is town-under-attack true when my army fights far away?
+= It reports an attack on anything of yours inside `sn-maximum-town-size`. If that number is large, because you attack by town size, the enemy's town lies inside it too. It also rings for a wolf that bites a villager, so ask for enemy soldiers as well.
+town-under-attack & up-enemy-units-in-town > 3 => set-strategic-number sn-percent-enemy-sighted-response 100
+@ up-attacker-class
+? How do I know what attacked my town last?
+= `(up-attacker-class == archery-class)` compares the class of the last attacker that raised the alarm.
+town-under-attack & up-attacker-class == archery-class & can-train skirmisher-line => train skirmisher-line
+@ up-get-attacker-class
+? Can I store the class of the attacker?
+= `(up-get-attacker-class gl-foe)` writes the class number into a goal.
+(defconst gl-foe 101)
+town-under-attack => up-get-attacker-class gl-foe
+up-compare-goal gl-foe == cavalry-class & can-train spearman-line & unit-type-count-total spearman-line < 20 => train spearman-line
+@ up-get-threat-data
+? How do I find out who attacked me and what was hit?
+= `up-get-threat-data` fills four goals: milliseconds since the attack, the player, the class of the attacker and the class of the victim.
+(defconst gl-threat-time 101)
+(defconst gl-threat-player 102)
+(defconst gl-threat-source 103)
+(defconst gl-threat-target 104)
+true => up-get-threat-data gl-threat-time gl-threat-player gl-threat-source gl-threat-target
+up-compare-goal gl-threat-time < 5000 & up-compare-goal gl-threat-player >= 1 & up-compare-goal gl-threat-target == villager-class => up-modify-sn sn-target-player-number g:= gl-threat-player
+@ up-projectile-detected
+? How does my AI notice that a castle is shooting at it?
+= `(up-projectile-detected projectile-castle < 2000)`: the milliseconds since such a missile was fired at you. Other kinds are town-center, watch-tower, bombard-tower, ship, siege, fortification and any.
+up-projectile-detected projectile-castle < 2000 & unit-type-count battering-ram-line < 1 => up-reset-attack-now & up-retreat-now
+@ up-projectile-target
+? Which of my things is the enemy's siege shooting at?
+= `(up-projectile-target projectile-siege == archery-class)` compares the class of the thing aimed at.
+up-projectile-detected projectile-siege < 1000 & up-projectile-target projectile-siege == archery-class & can-train knight-line => train knight-line
+@ up-get-projectile-player
+? Who owns the tower that is shooting at me?
+= `(up-get-projectile-player projectile-watch-tower gl-who)` stores the player who last shot with that kind of missile.
+(defconst gl-who 101)
+up-projectile-detected projectile-watch-tower < 2000 => up-get-projectile-player projectile-watch-tower gl-who
+up-compare-goal gl-who >= 1 & (not (player-in-game target-player)) => up-modify-sn sn-target-player-number g:= gl-who
+@ enable-timer
+? How do I start a timer of two minutes?
+? My timer fires only once. How do I make it repeat?
+= `(enable-timer t-wave 120)`, in game seconds. When it has run out, `timer-triggered` stays true. Start it again in the rule that answers, and it repeats.
+(defconst t-wave 1)
+true => enable-timer t-wave 120 & disable-self
+timer-triggered t-wave => chat-to-allies "Two more minutes have passed." & enable-timer t-wave 120
+@ disable-timer
+? A timer has gone off and my rule fires in every pass since. What now?
+= Switch it off in the same rule with `(disable-timer t-once)`, or start it again with `enable-timer`. A triggered timer stays triggered until one of them happens.
+(defconst t-once 1)
+true => enable-timer t-once 300 & disable-self
+timer-triggered t-once => disable-timer t-once & attack-now
+@ timer-triggered
+? My rule with (timer-triggered 5) never fires.
+= Probably nothing starts the timer. All timers sleep at first, and some other rule must call `enable-timer` with the same number.
+(defconst t-first 5)
+true => enable-timer t-first 600 & disable-self
+timer-triggered t-first => disable-timer t-first & set-strategic-number sn-number-attack-groups 2
+@ up-set-timer
+? How do I start a timer with a time that stands in a goal?
+= `(up-set-timer c: t-wave g: gl-pause)`. A value of -1 switches the timer off.
+(defconst t-wave 1)
+(defconst gl-pause 101)
+true => set-goal gl-pause 300 & up-set-timer c: t-wave g: gl-pause & disable-self
+timer-triggered t-wave => up-modify-goal gl-pause c:- 30 & up-modify-goal gl-pause c:max 60 & up-set-timer c: t-wave g: gl-pause & attack-now
+@ up-get-timer
+? How much time is left on my timer?
+= `(up-get-timer c: t-wave gl-ring)` stores the moment at which it rings, in milliseconds.
+(defconst t-wave 1)
+(defconst gl-ring 101)
+true => enable-timer t-wave 240 & up-get-timer c: t-wave gl-ring & disable-self
+@ up-timer-status
+? How do I ask whether a timer is running right now?
+= `(up-timer-status t-wave == timer-running)`. The other two states are timer-disabled and timer-triggered. So you can start a timer only if it sleeps.
+(defconst t-wave 1)
+military-population >= 20 & up-timer-status t-wave == timer-disabled => enable-timer t-wave 60
+timer-triggered t-wave => attack-now & disable-timer t-wave
+@ goal
+? What is a goal in AI scripting? It sounds like something to achieve.
+? How do I check whether goal 101 holds 3?
+= It is a box for a whole number, your variable. There are 16,000 in DE, and each holds -1 at the start. `(goal gl-stage 3)` asks whether it is exactly 3; for "more than" use `up-compare-goal`.
+(defconst gl-stage 101)
+true => set-goal gl-stage 1 & disable-self
+goal gl-stage 1 & current-age >= feudal-age => set-goal gl-stage 2
+goal gl-stage 2 & can-build archery-range & building-type-count-total archery-range < 2 => build archery-range
+@ set-goal
+? How do I set a variable in a .per file?
+? Is (set-goal gl-wave + 1) right for counting up?
+= `(set-goal gl-wave 3)` stores one plain number. It cannot reckon; to count up write `(up-modify-goal gl-wave c:+ 1)`.
+(defconst gl-wave 101)
+true => set-goal gl-wave 0 & disable-self
+@ up-modify-goal
+? How do I add 5 to a goal?
+? How do I copy one goal into another?
+= `(up-modify-goal gl-sum c:+ 5)` adds, and `(up-modify-goal gl-sum g:= gl-other)` copies. The letter before the sign tells what follows: `c:` a number, `g:` a goal, `s:` a strategic number.
+(defconst gl-sum 101)
+(defconst gl-other 102)
+true => set-goal gl-other 20 & up-modify-goal gl-sum g:= gl-other & up-modify-goal gl-sum c:+ 5 & disable-self
+@ up-compare-goal
+? How do I test whether a goal is larger than another goal?
+= `(up-compare-goal gl-mine g:> gl-his)`. With a plain number the prefix may be left out: `(up-compare-goal gl-mine > 20)`.
+(defconst gl-mine 101)
+(defconst gl-his 102)
+true => up-get-fact military-population 0 gl-mine & up-get-target-fact military-population 0 gl-his
+up-compare-goal gl-mine g:> gl-his & up-compare-goal gl-mine > 20 => set-strategic-number sn-percent-attack-soldiers 90
+@ up-modify-flag
+? How do I keep several yes-or-no facts in one goal?
+= With flags, the powers of two: 1, 2, 4, 8 and so on. `(up-modify-flag gl-seen c:+ 2)` raises one, and `c:- 2` takes it down. Nothing but + and - is allowed.
+(defconst gl-seen 101)
+(defconst saw-castle 1)
+(defconst saw-market 2)
+true => set-goal gl-seen 0 & disable-self
+players-building-type-count any-enemy castle > 0 => up-modify-flag gl-seen c:+ saw-castle & disable-self
+players-building-type-count any-enemy market > 0 => up-modify-flag gl-seen c:+ saw-market & disable-self
+@ up-compare-flag
+? How do I read a flag in a goal?
+= `(up-compare-flag gl-seen == 2)` is true if the flag 2 is up, whatever other flags are up too. `!=` asks whether it is down.
+(defconst gl-seen 101)
+(defconst saw-castle 1)
+true => set-goal gl-seen 0 & disable-self
+players-building-type-count any-enemy castle > 0 => up-modify-flag gl-seen c:+ saw-castle & disable-self
+up-compare-flag gl-seen == saw-castle & can-train trebuchet & unit-type-count-total trebuchet < 3 => train trebuchet
+@ up-get-indirect-goal
+? Can goals be used like an array?
+= Yes: keep a row of goals and a counter that holds the number of one of them. `(up-get-indirect-goal g: gl-index gl-value)` reads the goal whose number stands in `gl-index`.
+(defconst gl-index 101)
+(defconst gl-value 102)
+(defconst row-start 201)
+true => set-goal gl-index row-start & up-get-indirect-goal g: gl-index gl-value & up-modify-goal gl-index c:+ 1 & disable-self
+@ up-set-indirect-goal
+? How do I write into the goal whose number stands in another goal?
+= `(up-set-indirect-goal g: gl-index c: 7)` puts 7 into it.
+(defconst gl-index 101)
+(defconst row-start 201)
+true => set-goal gl-index row-start & up-set-indirect-goal g: gl-index c: 7 & up-modify-goal gl-index c:+ 1 & up-set-indirect-goal g: gl-index c: 9 & disable-self
+@ set-shared-goal
+? How do two AIs of a team share a number?
+= `(set-shared-goal 1 5)` writes into one of 256 boxes that all AIs in the game can read and change, the enemy's too. Among allies `up-allied-goal` is safer.
+current-age >= castle-age => set-shared-goal 1 1 & disable-self
+@ shared-goal
+? How do I read a shared goal?
+= `(shared-goal 1 5)` asks whether shared goal 1 holds exactly 5.
+shared-goal 1 1 & current-age >= castle-age => set-strategic-number sn-percent-attack-soldiers 80 & disable-self
+@ up-get-shared-goal
+? How do I copy a shared goal into one of my own?
+= `(up-get-shared-goal c: 1 gl-copy)`. Then it can be compared with `>` and `<`.
+(defconst gl-copy 101)
+true => up-get-shared-goal c: 1 gl-copy
+up-compare-goal gl-copy > 3 => attack-now & disable-self
+@ up-set-shared-goal
+? Can a shared goal take its value from my own goal?
+= Yes: `(up-set-shared-goal c: 2 g: gl-mine)`.
+(defconst gl-mine 101)
+true => up-get-fact military-population 0 gl-mine & up-set-shared-goal c: 2 g: gl-mine
+@ up-allied-goal
+? How do I look into a goal of my AI ally?
+= `(up-allied-goal any-computer-ally gl-stage == 2)` reads his goal of the same number. So both scripts must mean the same by that number. It works for no human and no enemy.
+(defconst gl-stage 101)
+true => set-goal gl-stage 1 & disable-self
+military-population > 25 => set-goal gl-stage 2 & disable-self
+goal gl-stage 2 & up-allied-goal any-computer-ally gl-stage == 2 => attack-now & disable-self
+@ up-allied-sn
+? Can my AI see whom its AI ally is attacking?
+= `(up-allied-sn any-computer-ally sn-target-player-number == 2)` compares one of his strategic numbers.
+up-allied-sn any-computer-ally sn-target-player-number == 2 & player-in-game 2 => set-strategic-number sn-target-player-number 2
+@ set-doctrine
+? What is the doctrine in AI scripts?
+= One more box for a number, outside of the goals. `set-doctrine` fills it and `doctrine` asks for an exact value. Goals do the same and more.
+current-age >= castle-age => set-doctrine 2 & disable-self
+@ doctrine
+? How do I ask for the doctrine?
+= `(doctrine 2)` is true if it is exactly 2. It is -1 at the start.
+doctrine 2 & can-train knight-line & unit-type-count-total knight-line < 10 => train knight-line
+@ strategic-number
+? How do I check the value of a strategic number in a rule?
+= `(strategic-number sn-maximum-town-size < 30)`.
+strategic-number sn-maximum-town-size < 30 & current-age >= castle-age => set-strategic-number sn-maximum-town-size 30
+@ set-strategic-number
+? What are strategic numbers, and how do I change one?
+= They are the levers of the AI's built-in habits: how many gather food, how large the town may be, how many attack. `(set-strategic-number sn-maximum-town-size 24)` sets one. It stays until you change it, so a rule with `(disable-self)` is enough.
+true => set-strategic-number sn-maximum-town-size 24 & set-strategic-number sn-cap-civilian-builders 200 & disable-self
+@ up-modify-sn
+? How do I let the town grow by 2 tiles every few minutes?
+= `(up-modify-sn sn-maximum-town-size c:+ 2)` reckons with a strategic number as `up-modify-goal` does with a goal. Put a limit with `c:min`.
+(defconst t-grow 1)
+true => set-strategic-number sn-maximum-town-size 16 & enable-timer t-grow 180 & disable-self
+timer-triggered t-grow => up-modify-sn sn-maximum-town-size c:+ 2 & up-modify-sn sn-maximum-town-size c:min 40 & enable-timer t-grow 180
+@ up-compare-sn
+? How do I compare a strategic number with a goal?
+= `(up-compare-sn sn-target-player-number g:== gl-enemy)`.
+(defconst gl-enemy 101)
+true => up-find-player enemy find-closest gl-enemy & disable-self
+up-compare-goal gl-enemy >= 1 & up-compare-sn sn-target-player-number g:!= gl-enemy => up-modify-sn sn-target-player-number g:= gl-enemy
+@ chat-to-all
+? How does my AI talk to everyone?
+? My AI says "2 towers fell" but the 2 is missing. Why?
+= `(chat-to-all "...")`. A number at the very beginning of the message is taken as a taunt and cut off. Begin with a word.
+current-age >= imperial-age => chat-to-all "The empire stands." & disable-self
+@ chat-to-allies
+? How do I send a message that only allies can read?
+= `(chat-to-allies "...")`.
+town-under-attack & up-enemy-units-in-town > 10 => chat-to-allies "I am overrun. Send help!" & disable-self
+@ chat-to-enemies
+? I want my AI to taunt its enemies, and only them.
+= `(chat-to-enemies "...")`.
+military-population > 50 => chat-to-enemies "Fifty blades, and each has your name on it." & disable-self
+@ chat-to-player
+? How do I send a message to player 1 alone?
+= `(chat-to-player 1 "...")`. It also takes `any-ally`, `this-any-enemy` and the like.
+player-human 1 & game-time > 20 => chat-to-player 1 "This is between you and me." & disable-self
+@ chat-local
+? chat-local or chat-to-all?
+= `chat-to-all`. `chat-local` reaches everyone too, but in white instead of the AI's color.
+game-time > 60 => chat-local "The game has begun." & disable-self
+@ chat-local-to-self
+? How do I print messages for testing that my opponents do not see?
+= `(chat-local-to-self "...")`. You see it only when you sit in the AI's own place, so it is made for testing.
+can-build barracks & building-type-count-total barracks < 1 => chat-local-to-self "barracks ordered" & build barracks
+@ chat-trace
+? How do I see that a rule has fired, quickly?
+= `(chat-trace 17)` writes "Trace 17" to everyone. Give each rule its own number while you test.
+current-age >= feudal-age => chat-trace 17 & disable-self
+@ log
+? Can my AI write to a log file?
+= In DE `(log "...")` does, if the game was started with the options LOGSYSTEMS=AIScript and VERBOSELOGGING.
+true => log "my AI begins" & disable-self
+@ up-log-data
+? How do I log a number from a goal?
+= `(up-log-data 0 "hands: %d" g: gl-hands)`. In DE the game must be started with LOGSYSTEMS=AIScript and VERBOSELOGGING.
+(defconst gl-hands 101)
+(defconst t-log 1)
+true => enable-timer t-log 60 & disable-self
+timer-triggered t-log => up-get-fact unit-type-count villager gl-hands & up-log-data 0 "hands: %d" g: gl-hands & enable-timer t-log 60
+@ up-chat-data-to-all
+? How do I show the value of a goal in the chat?
+= `(up-chat-data-to-all "My army counts %d" g: gl-army)`: `%d` is the place for the number, then comes the prefix and the goal.
+(defconst gl-army 101)
+military-population >= 30 => up-get-fact military-population 0 gl-army & up-chat-data-to-all "My army counts %d" g: gl-army & disable-self
+@ up-chat-data-to-player
+? How do I send a number to one player?
+= `(up-chat-data-to-player 1 "You owe me %d gold" g: gl-debt)`.
+(defconst gl-debt 101)
+game-time > 300 => set-goal gl-debt 200 & up-chat-data-to-player 1 "You owe me %d gold" g: gl-debt & disable-self
+@ up-chat-data-to-self
+? How do I print a goal for testing only?
+= `(up-chat-data-to-self "state %d" g: gl-state)`. Let it happen only when something changes, or the chat floods.
+(defconst gl-state 101)
+true => set-goal gl-state 1 & up-chat-data-to-self "state %d" g: gl-state & disable-self
+@ fe-break-point
+? Is there a debugger for AI scripts?
+= In DE, if the game was started with the option AIDEBUGGING. `(fe-break-point 1 == 1 -1)` opens it when the rule fires. Be warned: after "Continue" that script does not go on.
+town-under-attack & game-time < 300 => fe-break-point 1 == 1 -1 & disable-self
+@ up-get-rule-id
+? How do I remember where a loop begins?
+= `(up-get-rule-id gl-top)` stores the number of the rule it stands in, and `(up-jump-direct g: gl-top)` goes there.
+(defconst gl-top 101)
+(defconst gl-turn 102)
+true => set-goal gl-turn 0
+true => up-get-rule-id gl-top & up-modify-goal gl-turn c:+ 1
+up-compare-goal gl-turn < 5 => up-jump-direct g: gl-top
+@ up-jump-direct
+? How do I jump to a certain rule?
+= `(up-jump-direct g: gl-top)`, with the rule's number from `up-get-rule-id`. Jumping back makes a loop inside one pass, so be sure that it ends.
+(defconst gl-top 101)
+(defconst gl-turn 102)
+true => set-goal gl-turn 0
+true => up-get-rule-id gl-top & up-modify-goal gl-turn c:+ 1
+up-compare-goal gl-turn < 3 => up-jump-direct g: gl-top
+@ up-jump-rule
+? How do I skip the next two rules when they are not needed?
+? What does (up-jump-rule -1) do?
+= `(up-jump-rule 2)` passes over the two rules that follow. Count from the rule after this one: so -1 comes back to this very rule, which makes a loop as long as its conditions hold, and -2 goes to the one before. Rules that disabled themselves still count, and `#load-if` blocks make the count unsafe.
+current-age < castle-age => up-jump-rule 2
+can-train knight-line & unit-type-count-total knight-line < 10 => train knight-line
+can-build castle & building-type-count-total castle < 1 => build castle
+@ up-jump-dynamic
+? Can the length of a jump come from a goal?
+= Yes: `(up-jump-dynamic g: gl-skip)` passes over as many rules as the goal says.
+(defconst gl-skip 101)
+true => set-goal gl-skip 0
+current-age < castle-age => set-goal gl-skip 1
+true => up-jump-dynamic g: gl-skip
+can-build castle & building-type-count-total castle < 1 => build castle
+@ chat-local-using-id
+? What is chat-local-using-id?
+= `chat-local` with the number of a sentence from the game's language files in place of your own text. `chat-to-all-using-id` is the better one, for it uses the AI's color.
+current-age >= imperial-age => chat-local-using-id 22322 & disable-self
+@ chat-local-using-range
+? What do the two numbers in chat-local-using-range mean?
+= The first sentence of a row in the language files, and how many there are: one is chosen by chance. It speaks to everyone, in white.
+military-population > 60 => chat-local-using-range 22322 1 & disable-self
+@ chat-to-all-using-id
+? How can my AI speak the player's own language?
+= Use a sentence of the game by its number: `(chat-to-all-using-id 22322)`. Every player reads it in the language of their own game. 22322 is the famous "No wonder thou wert victorious!".
+game-time > 1200 & military-population < 3 & civilian-population < 5 => chat-to-all-using-id 22322 & resign
+@ chat-to-all-using-range
+? How do I let the AI say one of several lines at random?
+= `(chat-to-all-using-range 22322 1)`: first number, then how many sentences from there. They must lie in a row in the language files. For lines of your own, roll with `generate-random-number` and give each its rule.
+current-age >= castle-age => chat-to-all-using-range 22322 1 & disable-self
+@ chat-to-allies-using-id
+? How do I send a sentence of the language files to allies only?
+= `(chat-to-allies-using-id 22322)`, with the number of the sentence.
+military-population < 3 & current-age >= castle-age => chat-to-allies-using-id 22322 & disable-self
+@ chat-to-allies-using-range
+? Is there a random message for allies only?
+= `chat-to-allies-using-range` takes the first sentence's number and how many lie in the row, and picks one of them.
+town-under-attack => chat-to-allies-using-range 22322 1 & disable-self
+@ chat-to-enemies-using-id
+? Can enemies get a message from the language files?
+= Yes: `(chat-to-enemies-using-id 22322)`. Enemies with another language read it in theirs.
+military-population < 3 & current-age >= castle-age => chat-to-enemies-using-id 22322 & disable-self
+@ chat-to-enemies-using-range
+? How do I insult my enemies with a random line of the game?
+= `chat-to-enemies-using-range`, with the number of the first line and the count of lines.
+military-population > 40 => chat-to-enemies-using-range 22322 1 & disable-self
+@ chat-to-player-using-id
+? What does chat-to-player-using-id need?
+= The player, and then the sentence's number: `(chat-to-player-using-id 1 22322)`.
+player-in-game 1 & current-age >= imperial-age => chat-to-player-using-id 1 22322 & disable-self
+@ chat-to-player-using-range
+? How do I send one player a random sentence from the language files?
+= `(chat-to-player-using-range 1 22322 1)`: the player, the first sentence, and how many.
+player-in-game 1 & current-age >= imperial-age => chat-to-player-using-range 1 22322 1 & disable-self
+@ disable-rule
+? Can one rule switch off another with disable-rule?
+= No. `disable-rule` stands in the lists, but it was never finished: do not use it. Put a goal among the conditions of the other rule instead.
+(defconst gl-rams-allowed 101)
+true => set-goal gl-rams-allowed 1 & disable-self
+players-unit-type-count any-enemy militiaman-line > 10 => set-goal gl-rams-allowed 0
+goal gl-rams-allowed 1 & can-train battering-ram-line & unit-type-count-total battering-ram-line < 4 => train battering-ram-line
+@ enable-rule
+? How do I wake a rule that ended with (disable-self)?
+= You cannot. `enable-rule` was never finished and must not be used. Let the rule depend on a goal, and set that goal when it shall work again.
+(defconst gl-call 101)
+true => set-goal gl-call 1 & disable-self
+goal gl-call 1 & town-under-attack => chat-to-allies "Help!" & set-goal gl-call 0
+goal gl-call 0 & (not (town-under-attack)) => set-goal gl-call 1
+@ trace-fact
+? What does trace-fact do?
+= Nothing. It is a leftover from the makers of the game. To watch a rule, use `chat-trace` or `up-chat-data-to-self`.
+current-age >= feudal-age => chat-trace 4 & disable-self
+@ log-trace
+? My (log-trace 5) shows nothing anywhere.
+= It is a command without effect. `chat-trace` shows a number in the chat, and `log` writes to a file if DE was started with logging on.
+current-age >= castle-age => chat-trace 5 & disable-self
+@ up-can-search
+? Should I ask up-can-search before a search?
+= No: it crashes DE. Simply search, and read the number of results with `up-get-search-state`.
+(defconst gl-local-total 101)
+(defconst gl-local-last 102)
+(defconst gl-remote-total 103)
+(defconst gl-remote-last 104)
+game-time > 60 => up-full-reset-search & up-find-local c: villager-class c: 20 & up-get-search-state gl-local-total
+up-compare-goal gl-local-total >= 10 => chat-to-allies "I have ten hands at work." & disable-self
+@ up-setup-cost-data
+? How do I let my AI reckon what ten knights cost?
+= `(up-setup-cost-data 1 gl-cost-food)` lays out four goals in a row for food, wood, stone and gold, and the 1 empties them. Then add things with `up-add-object-cost`. The first goal must be 41 or higher.
+(defconst gl-cost-food 101)
+(defconst gl-cost-wood 102)
+(defconst gl-cost-stone 103)
+(defconst gl-cost-gold 104)
+true => up-setup-cost-data 1 gl-cost-food & up-add-object-cost c: knight c: 10
+food-amount g:>= gl-cost-food & gold-amount g:>= gl-cost-gold & can-train knight-line => train knight-line
+@ up-add-object-cost
+? What does (up-add-object-cost c: castle c: 1) do?
+= It adds the price of one castle to the four cost goals that `up-setup-cost-data` has laid out. Name the base unit and no line. For a town center take `town-center-foundation`.
+(defconst gl-cost-food 101)
+(defconst gl-cost-wood 102)
+(defconst gl-cost-stone 103)
+(defconst gl-cost-gold 104)
+true => up-setup-cost-data 1 gl-cost-food & up-add-object-cost c: castle c: 1
+stone-amount g:>= gl-cost-stone & can-build castle => build castle
+@ up-add-research-cost
+? How do I add the price of a technology to my savings plan?
+= `(up-add-research-cost c: ri-chain-mail c: 1)` adds it to the cost goals. A negative count takes it off again.
+(defconst gl-cost-food 101)
+(defconst gl-cost-wood 102)
+(defconst gl-cost-stone 103)
+(defconst gl-cost-gold 104)
+true => up-setup-cost-data 1 gl-cost-food & up-add-research-cost c: ri-chain-mail c: 1
+food-amount g:>= gl-cost-food & gold-amount g:>= gl-cost-gold & can-research ri-chain-mail => research ri-chain-mail
+@ up-add-cost-data
+? How do I add one list of costs to another?
+= Every list is four goals. `(up-add-cost-data gl-army-food c: 2)` adds the list that begins at `gl-army-food` twice to the one laid out last.
+(defconst gl-cost-food 101)
+(defconst gl-army-food 111)
+true => up-setup-cost-data 1 gl-army-food & up-add-object-cost c: archer c: 10 & up-setup-cost-data 1 gl-cost-food & up-add-cost-data gl-army-food c: 2 & disable-self
+@ up-get-cost-delta
+? How do I find out how much gold is still missing for my plan?
+= `(up-get-cost-delta gl-left-food)` fills four goals with your store minus the plan, in the order food, wood, stone, gold. A negative number is what you lack.
+(defconst gl-cost-food 101)
+(defconst gl-left-food 111)
+(defconst gl-left-wood 112)
+(defconst gl-left-stone 113)
+(defconst gl-left-gold 114)
+true => up-setup-cost-data 1 gl-cost-food & up-add-object-cost c: knight c: 5 & up-get-cost-delta gl-left-food
+up-compare-goal gl-left-gold < 0 => set-strategic-number sn-gold-gatherer-percentage 40 & set-strategic-number sn-food-gatherer-percentage 40 & set-strategic-number sn-wood-gatherer-percentage 20 & set-strategic-number sn-stone-gatherer-percentage 0
+@ up-reset-cost-data
+? How do I empty the cost goals again?
+= `(up-reset-cost-data gl-cost-food)` sets that goal and the next three to 0.
+(defconst gl-cost-food 101)
+true => up-setup-cost-data 1 gl-cost-food & up-add-object-cost c: castle c: 1 & disable-self
+building-type-count castle >= 1 => up-reset-cost-data gl-cost-food & disable-self
+@ up-get-point
+? How do I get the position of my town into goals?
+= `(up-get-point position-self gl-home-x)` writes x into that goal and y into the next one. Name the y goal too and keep it free. Both must lie at 41 or higher. Other places are position-center, -enemy, -target, -object and so on. If there is none, both are -1.
+(defconst gl-home-x 101)
+(defconst gl-home-y 102)
+game-time > 5 => up-get-point position-self gl-home-x & up-chat-data-to-self "home x is %d" g: gl-home-x & disable-self
+@ up-copy-point
+? How do I copy a position?
+= `(up-copy-point gl-spot-x gl-home-x)` copies the pair: the second into the first.
+(defconst gl-home-x 101)
+(defconst gl-home-y 102)
+(defconst gl-spot-x 103)
+(defconst gl-spot-y 104)
+true => up-get-point position-self gl-home-x & up-copy-point gl-spot-x gl-home-x & up-modify-goal gl-spot-x c:+ 8 & disable-self
+@ up-add-point
+? How do I add two positions, or find the way from one to the other?
+= `(up-add-point gl-a-x gl-b-x c: 1)` adds point B to point A and keeps the sum in A. With `c: -1` it takes B away, which gives the distance in x and y.
+(defconst gl-a-x 101)
+(defconst gl-a-y 102)
+(defconst gl-b-x 103)
+(defconst gl-b-y 104)
+true => up-get-point position-center gl-a-x & up-get-point position-self gl-b-x & up-add-point gl-a-x gl-b-x c: -1 & disable-self
+@ up-bound-point
+? My reckoned position may lie outside of the map. How do I mend that?
+= `(up-bound-point gl-spot-x gl-spot-x)` moves it back onto the map. Do it after every sum with positions, for a point outside can do harm.
+(defconst gl-spot-x 101)
+(defconst gl-spot-y 102)
+true => up-get-point position-self gl-spot-x & up-modify-goal gl-spot-x c:+ 60 & up-bound-point gl-spot-x gl-spot-x & disable-self
+@ up-bound-precise-point
+? How do I keep a point at least 5 tiles from the edge of the map?
+= `(up-bound-precise-point gl-spot-x 0 c: 5)`. With 1 in the middle the point is a precise one, times 100, and the border then is 500.
+(defconst gl-spot-x 101)
+(defconst gl-spot-y 102)
+true => up-get-point position-enemy gl-spot-x & up-bound-precise-point gl-spot-x 0 c: 5 & disable-self
+@ up-cross-tiles
+? How do I get a point to the side of my town, as seen from the enemy?
+= `(up-cross-tiles gl-spot-x gl-foe-x c: 15)` moves the first point 15 tiles sideways, square to the line toward the second. A negative number goes to the other side.
+(defconst gl-spot-x 101)
+(defconst gl-spot-y 102)
+(defconst gl-foe-x 103)
+(defconst gl-foe-y 104)
+true => up-get-point position-self gl-spot-x & up-get-point position-center gl-foe-x & up-cross-tiles gl-spot-x gl-foe-x c: 15 & up-bound-point gl-spot-x gl-spot-x & disable-self
+@ up-lerp-tiles
+? How do I find the point 12 tiles from my town toward the middle of the map?
+= Put your town into the first point and the middle into the second: `(up-lerp-tiles gl-spot-x gl-mid-x c: 12)` moves the first 12 tiles toward the second. A negative number moves it away.
+(defconst gl-spot-x 101)
+(defconst gl-spot-y 102)
+(defconst gl-mid-x 103)
+(defconst gl-mid-y 104)
+true => up-get-point position-self gl-spot-x & up-get-point position-center gl-mid-x & up-lerp-tiles gl-spot-x gl-mid-x c: 12 & up-bound-point gl-spot-x gl-spot-x & disable-self
+@ up-lerp-percent
+? How do I find the point halfway between me and the enemy?
+= `(up-lerp-percent gl-spot-x gl-foe-x c: 50)` moves the first point half of the way to the second.
+(defconst gl-spot-x 101)
+(defconst gl-spot-y 102)
+(defconst gl-foe-x 103)
+(defconst gl-foe-y 104)
+strategic-number sn-target-player-number >= 1 => up-get-point position-self gl-spot-x & up-get-point position-target gl-foe-x & up-lerp-percent gl-spot-x gl-foe-x c: 50 & disable-self
+@ up-point-distance
+? How do I ask whether two positions are more than 50 tiles apart?
+= `(up-point-distance gl-a-x gl-b-x > 50)`, by the straight line.
+(defconst gl-a-x 101)
+(defconst gl-a-y 102)
+(defconst gl-b-x 103)
+(defconst gl-b-y 104)
+true => up-get-point position-self gl-a-x & up-get-point position-center gl-b-x & disable-self
+game-time > 2 & up-point-distance gl-a-x gl-b-x > 50 => set-strategic-number sn-total-number-explorers 2 & disable-self
+@ up-get-point-distance
+? How do I store the distance between two points?
+= `(up-get-point-distance gl-a-x gl-b-x gl-far)`. It is the straight line; for the way on foot there is `up-get-path-distance`.
+(defconst gl-a-x 101)
+(defconst gl-a-y 102)
+(defconst gl-b-x 103)
+(defconst gl-b-y 104)
+(defconst gl-far 105)
+true => up-get-point position-self gl-a-x & up-get-point position-center gl-b-x & up-get-point-distance gl-a-x gl-b-x gl-far & disable-self
+@ up-point-elevation
+? How does my AI know whether a tile lies on a hill?
+= `(up-point-elevation gl-spot-x >= 2)` compares the height of the tile.
+(defconst gl-spot-x 101)
+(defconst gl-spot-y 102)
+true => up-get-point position-center gl-spot-x & disable-self
+game-time > 2 & up-point-elevation gl-spot-x >= 2 => chat-to-allies "The middle lies high. Let us take it." & disable-self
+@ up-get-point-elevation
+? How do I store the height of a tile in a goal?
+= `(up-get-point-elevation gl-spot-x gl-height)`.
+(defconst gl-spot-x 101)
+(defconst gl-spot-y 102)
+(defconst gl-height 103)
+true => up-get-point position-self gl-spot-x & up-get-point-elevation gl-spot-x gl-height & disable-self
+@ up-point-terrain
+? How do I test whether the middle of the map is water?
+= `(up-point-terrain gl-mid-x == water-medium)` compares the terrain with its number or its AI name. There are several kinds of water, so test for those you mean.
+(defconst gl-mid-x 101)
+(defconst gl-mid-y 102)
+true => up-get-point position-center gl-mid-x & disable-self
+game-time > 2 & up-point-terrain gl-mid-x == 1 => chat-to-allies "There is water in the middle." & disable-self
+@ up-get-point-terrain
+? How do I read the terrain of a tile into a goal?
+= `(up-get-point-terrain gl-spot-x gl-ground)` stores the terrain's number.
+(defconst gl-spot-x 101)
+(defconst gl-spot-y 102)
+(defconst gl-ground 103)
+true => up-get-point position-center gl-spot-x & up-get-point-terrain gl-spot-x gl-ground & disable-self
+@ up-point-zone
+? How do I know whether the enemy sits on another island?
+= Each connected piece of ground has a zone. Store your own and compare it with his: `(up-point-zone gl-foe-x g:!= gl-my-zone)`. Without villagers the zones may differ.
+(defconst gl-my-x 101)
+(defconst gl-my-y 102)
+(defconst gl-foe-x 103)
+(defconst gl-foe-y 104)
+(defconst gl-my-zone 105)
+strategic-number sn-target-player-number >= 1 => up-get-point position-self gl-my-x & up-get-point position-target gl-foe-x & up-get-point-zone gl-my-x gl-my-zone & disable-self
+up-compare-goal gl-my-zone >= 0 & up-compare-goal gl-foe-x >= 0 & up-point-zone gl-foe-x g:!= gl-my-zone => chat-to-allies "He is over the water. I need ships." & disable-self
+@ up-get-point-zone
+? What does up-get-point-zone store?
+= The number of the connected area in which the tile lies. Two points with the same zone can be reached from each other.
+(defconst gl-my-x 101)
+(defconst gl-my-y 102)
+(defconst gl-my-zone 105)
+true => up-get-point position-self gl-my-x & up-get-point-zone gl-my-x gl-my-zone & disable-self
+@ up-point-explored
+? How do I check whether a place has been explored?
+= `(up-point-explored gl-spot-x != explored-no)`. The states are explored-no, explored-yes and explored-active, for what is in sight now. In DE give them a `defconst` first.
+(defconst gl-spot-x 101)
+(defconst gl-spot-y 102)
+true => up-get-point position-center gl-spot-x & disable-self
+game-time > 300 & up-point-explored gl-spot-x == explored-no => set-strategic-number sn-number-explore-groups 1 & up-send-scout group-type-land-explore scout-center & disable-self
+@ up-point-contains
+? How do I test whether a tile is free before I build on it?
+= `(up-point-contains gl-spot-x c: building-class)` is true if such a thing stands there; with `all-units-class` even birds count. It sees unexplored tiles too, so ask `up-point-explored` first, or you cheat.
+(defconst gold-mine 66)
+(defconst gl-spot-x 101)
+(defconst gl-spot-y 102)
+true => up-get-point position-center gl-spot-x & disable-self
+game-time > 2 & up-point-explored gl-spot-x != explored-no & up-point-contains gl-spot-x c: gold-mine => chat-to-allies "There is gold in the middle." & disable-self
+@ up-get-point-contains
+? How do I get hold of the object that stands on a tile?
+= `(up-get-point-contains gl-spot-x gl-thing c: gold-mine)` stores its id, which `up-set-target-by-id` can use.
+(defconst gl-spot-x 101)
+(defconst gl-spot-y 102)
+(defconst gl-thing 103)
+(defconst gold-mine 66)
+true => up-get-point position-center gl-spot-x & up-get-point-contains gl-spot-x gl-thing c: gold-mine & disable-self
+@ up-set-target-point
+? What is the target point?
+= One remembered position that other commands share. `(up-set-target-point gl-spot-x)` sets it, safely inside the map. Distance filters measure from it, and position commands take it when you write 0.
+(defconst gl-spot-x 101)
+(defconst gl-spot-y 102)
+military-population > 10 => up-get-point position-center gl-spot-x & up-set-target-point gl-spot-x & up-full-reset-search & up-filter-include cmdid-military -1 -1 -1 & up-filter-distance c: -1 c: 20 & up-find-local c: all-units-class c: 40 & disable-self
+@ up-set-precise-target-point
+? How do I aim at a point between two tiles?
+= With a precise point: both goals times 100, and then `(up-set-precise-target-point gl-spot-x)`. It is not checked against the edge of the map, so bound it yourself.
+(defconst gl-spot-x 101)
+(defconst gl-spot-y 102)
+true => up-get-point position-center gl-spot-x & up-modify-goal gl-spot-x c:* 100 & up-modify-goal gl-spot-y c:* 100 & up-modify-goal gl-spot-x c:+ 50 & up-bound-precise-point gl-spot-x 1 c: 100 & up-set-precise-target-point gl-spot-x & disable-self
+@ up-full-reset-search
+? Why does my unit search still return the men of the last one?
+= Searches remember their results and filters. Begin each new piece of unit control with `(up-full-reset-search)`, which empties both lists and takes off all filters.
+game-time > 60 => up-full-reset-search & up-find-local c: villager-class c: 5 & disable-self
+@ up-reset-search
+? How do I empty only the list of enemies and keep my own units selected?
+= `(up-reset-search 0 0 1 1)`. The four places are: memory of the local search, local list, memory of the remote search, remote list; 1 clears and 0 keeps.
+(defconst gl-foe 101)
+military-population > 10 & players-building-type-count target-player castle > 0 => up-full-reset-search & up-modify-sn sn-focus-player-number s:= sn-target-player-number & up-filter-include cmdid-military -1 -1 -1 & up-find-local c: all-units-class c: 40 & up-reset-filters & up-reset-search 0 0 1 1 & up-find-remote c: castle c: 1 & up-target-objects 0 action-default -1 -1 & disable-self
+@ up-reset-filters
+? How do I take all search filters off, without losing the lists?
+= `(up-reset-filters)`. Filters stay on until you do this, and they work on both sides, so take them off between the search for your men and the search for the enemy's.
+military-population > 5 => up-full-reset-search & up-filter-include cmdid-military -1 -1 -1 & up-find-local c: all-units-class c: 20 & up-reset-filters & disable-self
+@ up-find-local
+? How do I select my own archers with direct unit control?
+= `(up-find-local c: archer-line c: 20)` puts up to 20 of them on the local list, and the next order goes to them. The list holds 240 at most. It finds only finished, living units.
+(defconst gl-home-x 101)
+(defconst gl-home-y 102)
+town-under-attack & unit-type-count archer-line >= 5 => up-get-point position-self gl-home-x & up-full-reset-search & up-find-local c: archer-line c: 20 & up-target-point gl-home-x action-patrol -1 -1 & disable-self
+@ up-find-remote
+? How do I find enemy objects with direct unit control?
+= Set `sn-focus-player-number` to the player first, then `(up-find-remote c: villager-class c: 10)`. The list holds 40. An enemy's men are found only if they were in sight within the last 5 seconds; his buildings once they have been seen.
+unit-type-count knight-line >= 4 & strategic-number sn-target-player-number >= 1 => up-full-reset-search & up-modify-sn sn-focus-player-number s:= sn-target-player-number & up-find-local c: knight-line c: 10 & up-find-remote c: villager-class c: 10 & up-target-objects 0 action-default -1 -1
+@ up-find-resource
+? up-find-resource c: gold finds nothing. Why?
+= Mines have another status than living things. Put `(up-filter-status c: status-resource c: list-active)` before the search. Standing trees and animals want `status-ready`. The finds go to the remote list.
+unit-type-count villager >= 10 => up-full-reset-search & up-filter-status c: status-resource c: list-active & up-find-resource c: gold c: 5 & up-set-target-object search-remote c: 0 & disable-self
+@ up-find-status-local
+? How do I find my own unfinished buildings?
+= `up-find-local` sees only finished things. Set `(up-filter-status c: status-pending c: list-active)` and search with `up-find-status-local`.
+can-afford-building castle & building-type-count-total castle > 0 => up-full-reset-search & up-filter-status c: status-pending c: list-active & up-find-status-local c: castle c: 1 & up-set-target-object search-local c: 0 & disable-self
+@ up-find-status-remote
+? How do I find the foundation of an enemy tower?
+= Filter for `status-pending` and use `up-find-status-remote`, after setting the focus player.
+up-enemy-villagers-in-town > 0 & strategic-number sn-target-player-number >= 1 => up-full-reset-search & up-modify-sn sn-focus-player-number s:= sn-target-player-number & up-find-local c: militiaman-line c: 5 & up-filter-status c: status-pending c: list-active & up-find-status-remote c: watch-tower c: 1 & up-target-objects 0 action-default -1 -1
+@ up-filter-status
+? What does up-filter-status change, and for which searches?
+= Which state of things is found: status-pending for foundations, status-ready for living things, status-resource for mines and the fallen. It counts only for `up-find-status-local`, `up-find-status-remote` and `up-find-resource`.
+unit-type-count villager >= 10 => up-full-reset-search & up-filter-status c: status-ready c: list-active & up-find-resource c: wood c: 5 & disable-self
+@ up-filter-include
+? How do I select all my soldiers at once, whatever they are?
+= `(up-filter-include cmdid-military -1 -1 -1)` and then a search for `all-units-class`. The four places are the kind, the action, the order and the mainland; -1 leaves one open.
+(defconst gl-mid-x 101)
+(defconst gl-mid-y 102)
+military-population >= 20 => up-get-point position-center gl-mid-x & up-full-reset-search & up-filter-include cmdid-military -1 -1 -1 & up-find-local c: all-units-class c: 40 & up-target-point gl-mid-x action-patrol -1 -1 & disable-self
+@ up-filter-exclude
+? How do I leave siege engines out of a unit search?
+= `(up-filter-exclude -1 -1 -1 siege-weapon-class)`: the fourth place is a class. The first three leave out a kind, an action or an order.
+(defconst gl-mid-x 101)
+(defconst gl-mid-y 102)
+military-population >= 20 => up-get-point position-center gl-mid-x & up-full-reset-search & up-filter-include cmdid-military -1 -1 -1 & up-filter-exclude -1 -1 -1 siege-weapon-class & up-find-local c: all-units-class c: 40 & up-target-point gl-mid-x action-patrol -1 -1 & disable-self
+@ up-filter-distance
+? How do I select only the villagers near a certain place?
+= Set the target point, then `(up-filter-distance c: -1 c: 10)`: no least distance, 10 tiles at most.
+(defconst gl-home-x 101)
+(defconst gl-home-y 102)
+town-under-attack => up-get-point position-self gl-home-x & up-set-target-point gl-home-x & up-full-reset-search & up-filter-distance c: -1 c: 10 & up-find-local c: villager-class c: 15 & disable-self
+@ up-filter-garrison
+? How do I find rams that have men inside?
+= `(up-filter-garrison c: 1 c: -1)` finds only what holds at least one unit.
+unit-type-count battering-ram-line >= 1 => up-full-reset-search & up-filter-garrison c: 1 c: -1 & up-find-local c: battering-ram-line c: 5 & disable-self
+@ up-filter-range
+? Is there one command for both the garrison and the distance filter?
+= `(up-filter-range -1 -1 0 15)`: least and greatest garrison, then least and greatest distance from the target point; -1 leaves one open.
+(defconst gl-home-x 101)
+(defconst gl-home-y 102)
+town-under-attack => up-get-point position-self gl-home-x & up-set-target-point gl-home-x & up-full-reset-search & up-filter-range -1 -1 0 15 & up-find-local c: villager-class c: 15 & disable-self
+@ fe-filter-garrisoned
+? Does a unit search find men inside a castle?
+= Not at first. In DE `(fe-filter-garrisoned c: 1)` lets both be found, and 2 only those inside. Resetting the filters brings back 0.
+building-type-count castle >= 1 => up-full-reset-search & fe-filter-garrisoned c: 2 & up-find-local c: archer-line c: 20 & disable-self
+@ up-get-search-state
+? How many units did my search find?
+= `(up-get-search-state gl-local-total)` fills four goals: all on the local list, the last local search, all on the remote list, the last remote search. Name all four and begin at 41 or higher.
+(defconst gl-local-total 101)
+(defconst gl-local-last 102)
+(defconst gl-remote-total 103)
+(defconst gl-remote-last 104)
+true => up-full-reset-search & up-find-local c: knight-line c: 40 & up-get-search-state gl-local-total
+up-compare-goal gl-local-total >= 10 => chat-to-allies "Ten knights stand ready." & disable-self
+@ up-target-objects
+? How do I order the units of my search to attack those I found?
+= `(up-target-objects 0 action-default -1 -1)`: 0 spreads your men over all the targets found, 1 sends them at the target object alone. `action-default` is a right click. The last two are formation and stance, -1 for no change.
+unit-type-count trebuchet >= 2 & players-building-type-count target-player castle > 0 => up-full-reset-search & up-modify-sn sn-focus-player-number s:= sn-target-player-number & up-find-local c: trebuchet c: 10 & up-find-remote c: castle c: 1 & up-target-objects 0 action-default -1 -1 & disable-self
+@ up-target-point
+? How do I send selected units to a place?
+= `(up-target-point gl-spot-x action-patrol -1 -1)`: the point, the action, the formation, the stance. `action-move` walks without fighting, and `action-attack-move` and `action-patrol` fight on the way.
+(defconst gl-spot-x 101)
+(defconst gl-spot-y 102)
+unit-type-count knight-line >= 6 => up-get-point position-center gl-spot-x & up-full-reset-search & up-find-local c: knight-line c: 20 & up-target-point gl-spot-x action-patrol -1 -1 & disable-self
+@ up-set-target-object
+? How do I look at one of the units my search has found?
+= `(up-set-target-object search-local c: 0)` makes the first on the list the target object. Then `up-object-data` asks about it. If the list is empty, the old target object stays, so check the count.
+game-time > 30 => up-full-reset-search & up-find-local c: villager-class c: 1 & up-set-target-object search-local c: 0
+up-object-data object-data-hitpoints < 20 & game-time > 31 => chat-to-allies "My first villager bleeds." & disable-self
+@ up-set-target-by-id
+? How do I return to the same unit in a later pass?
+= Store its `object-data-id` in a goal once, and then `(up-set-target-by-id g: gl-who)`. If it is dead, the old target object stays, so compare the id afterwards.
+(defconst gl-who 101)
+game-time > 30 => up-full-reset-search & up-find-local c: scout-cavalry-line c: 1 & up-set-target-object search-local c: 0 & up-get-object-data object-data-id gl-who & disable-self
+up-compare-goal gl-who >= 0 & up-set-target-by-id g: gl-who & up-object-data object-data-hitpoints < 15 => up-full-reset-search & up-add-object-by-id search-local g: gl-who & up-garrison town-center c: scout-cavalry-line & disable-self
+@ up-object-data
+? How do I ask for the hit points of the chosen unit?
+= `(up-object-data object-data-hitpoints < 20)`, about the target object. In DE the `object-data-` names want a `defconst` of yours.
+game-time > 60 => up-full-reset-search & up-find-local c: scout-cavalry-line c: 1 & up-set-target-object search-local c: 0
+game-time > 60 & up-object-data object-data-under-attack == 1 => chat-to-allies "My scout is being hunted." & disable-self
+@ up-get-object-data
+? How do I store the position of an enemy unit?
+= Make it the target object, then read `object-data-point-x` and `object-data-point-y` with `up-get-object-data`, each into its goal.
+(defconst gl-it-x 101)
+(defconst gl-it-y 102)
+strategic-number sn-target-player-number >= 1 & players-building-type-count target-player town-center > 0 => up-full-reset-search & up-modify-sn sn-focus-player-number s:= sn-target-player-number & up-find-remote c: town-center c: 1 & up-set-target-object search-remote c: 0 & up-get-object-data object-data-point-x gl-it-x & up-get-object-data object-data-point-y gl-it-y & disable-self
+@ up-object-target-data
+? How do I ask what the chosen unit is attacking?
+= `(up-object-target-data object-data-class == villager-class)` asks about the target of the target object.
+up-enemy-units-in-town > 0 & strategic-number sn-target-player-number >= 1 => up-full-reset-search & up-modify-sn sn-focus-player-number s:= sn-target-player-number & up-find-remote c: scout-cavalry-line c: 1 & up-set-target-object search-remote c: 0
+up-enemy-units-in-town > 0 & up-object-target-data object-data-class == villager-class => chat-to-allies "He hunts my villagers." & disable-self
+@ up-get-object-target-data
+? How do I store the id of the enemy my knight is fighting?
+= With the knight as the target object: `(up-get-object-target-data object-data-id gl-prey)`.
+(defconst gl-prey 101)
+attack-soldier-count > 0 & unit-type-count knight-line >= 1 => up-full-reset-search & up-find-local c: knight-line c: 1 & up-set-target-object search-local c: 0 & up-get-object-target-data object-data-id gl-prey
+@ up-get-object-type-data
+? How do I find out the range of a unit type, upgrades included?
+= `(up-get-object-type-data c: archer object-data-range gl-reach)` reads a value of the type and not of one unit. It is heavy, so ask once in a while.
+(defconst gl-reach 101)
+current-age >= castle-age => up-get-object-type-data c: crossbowman object-data-range gl-reach & disable-self
+@ up-clean-search
+? How do I sort my search results, the weakest first?
+= `(up-clean-search search-remote object-data-hitpoints search-order-asc)` sorts by any object data. With -1 in the middle it removes doubles instead; do that first, and never together with `search-order-none`. Long lists take time.
+military-population > 5 & strategic-number sn-target-player-number >= 1 => up-full-reset-search & up-modify-sn sn-focus-player-number s:= sn-target-player-number & up-find-local c: archer-line c: 20 & up-find-remote c: infantry-class c: 20 & up-clean-search search-remote object-data-hitpoints search-order-asc & up-set-target-object search-remote c: 0 & up-target-objects 1 action-default -1 -1
+@ up-remove-objects
+? How do I take the healthy units out of my selection, so that only the wounded go home?
+= `(up-remove-objects search-local object-data-hitpoints > 20)` removes all to whom the comparison applies. With -1 for the data it removes by place in the list.
+(defconst gl-home-x 101)
+(defconst gl-home-y 102)
+unit-type-count archer-line >= 5 => up-get-point position-self gl-home-x & up-full-reset-search & up-find-local c: archer-line c: 40 & up-remove-objects search-local object-data-hitpoints > 20 & up-target-point gl-home-x action-move -1 -1
+@ up-add-object-by-id
+? I have a unit's id in a goal. How do I give it an order?
+= Put it on the list with `(up-add-object-by-id search-local g: gl-who)` and order as usual.
+(defconst gl-who 101)
+(defconst gl-mid-x 102)
+(defconst gl-mid-y 103)
+game-time > 30 => up-full-reset-search & up-find-local c: scout-cavalry-line c: 1 & up-set-target-object search-local c: 0 & up-get-object-data object-data-id gl-who & disable-self
+game-time > 300 & up-compare-goal gl-who >= 0 => up-get-point position-center gl-mid-x & up-full-reset-search & up-add-object-by-id search-local g: gl-who & up-target-point gl-mid-x action-move -1 -1 & disable-self
+@ up-create-group
+? How do I keep a band of men together for later orders?
+= After a search, `(up-create-group 0 0 c: 1)` puts up to 40 of the local list into group 1. In DE keep both first values at 0. There are the groups 0 to 19.
+unit-type-count knight-line >= 10 & up-group-size c: 1 < 1 => up-full-reset-search & up-find-local c: knight-line c: 10 & up-create-group 0 0 c: 1
+@ up-set-group
+? How do I call a stored group back for an order?
+= `(up-set-group search-local c: 1)` puts its members on the local list. Empty the lists before it.
+(defconst gl-mid-x 101)
+(defconst gl-mid-y 102)
+unit-type-count knight-line >= 10 & up-group-size c: 1 < 1 => up-full-reset-search & up-find-local c: knight-line c: 10 & up-create-group 0 0 c: 1
+up-group-size c: 1 >= 8 => up-get-point position-center gl-mid-x & up-full-reset-search & up-set-group search-local c: 1 & up-target-point gl-mid-x action-patrol -1 -1 & disable-self
+@ up-group-size
+? How do I know how many men of my group still live?
+= `(up-group-size c: 1 >= 5)`.
+unit-type-count knight-line >= 6 => up-full-reset-search & up-find-local c: knight-line c: 6 & up-create-group 0 0 c: 1 & disable-self
+up-group-size c: 1 >= 1 & up-group-size c: 1 < 3 => up-reset-group c: 1 & chat-to-allies "My riders are broken."
+@ up-get-group-size
+? How do I store the size of a group in a goal?
+= `(up-get-group-size c: 1 gl-riders)`.
+(defconst gl-riders 101)
+true => up-get-group-size c: 1 gl-riders
+up-compare-goal gl-riders >= 5 => set-strategic-number sn-percent-attack-soldiers 75 & disable-self
+@ up-reset-group
+? How do I dissolve a group?
+= `(up-reset-group c: 1)` empties it. If you gave its men a flag with `up-modify-group-flag`, take that off first.
+town-under-attack & up-group-size c: 1 >= 1 => up-modify-group-flag 0 c: 1 & up-reset-group c: 1
+@ up-modify-group-flag
+? How do I mark the men of a group, so that another search leaves them alone?
+= `(up-modify-group-flag 1 c: 2)` writes the group's number into their `object-data-group-flag`, and 0 takes it off. Then a search can drop them with `up-remove-objects`. See that no converted unit is in the group: to mark another player's men is counted as cheating.
+unit-type-count knight-line >= 5 & up-group-size c: 2 < 1 => up-full-reset-search & up-find-local c: knight-line c: 5 & up-create-group 0 0 c: 2 & up-modify-group-flag 1 c: 2
+military-population > 20 => up-full-reset-search & up-find-local c: knight-line c: 40 & up-remove-objects search-local object-data-group-flag == 2 & disable-self
+@ up-path-distance
+? How do I check whether a unit can walk to a place?
+= Make it the target object; `(up-path-distance gl-spot-x 0 < 65535)` is true if there is a way. 65535 means that it cannot be reached. Long ways cost much time to reckon, so ask seldom.
+(defconst gl-spot-x 101)
+(defconst gl-spot-y 102)
+game-time > 30 => up-get-point position-center gl-spot-x & up-full-reset-search & up-find-local c: villager-class c: 1 & up-set-target-object search-local c: 0 & disable-self
+game-time > 31 & up-path-distance gl-spot-x 0 >= 65535 => chat-to-allies "I cannot walk to the middle." & disable-self
+@ up-get-path-distance
+? How long is the way on foot from my villager to the gold?
+= Make him the target object and read `(up-get-path-distance gl-spot-x 0 gl-way)`. The 0 is content with a free tile close to the goal, and 1 wants the very tile.
+(defconst gl-spot-x 101)
+(defconst gl-spot-y 102)
+(defconst gl-way 103)
+game-time > 30 => up-get-point position-center gl-spot-x & up-full-reset-search & up-find-local c: villager-class c: 1 & up-set-target-object search-local c: 0 & up-get-path-distance gl-spot-x 0 gl-way & disable-self
+@ up-get-upgrade-id
+? How do I find out to what my spearmen have been upgraded?
+= `(up-get-upgrade-id my-player-number 0 gl-type gl-now)` takes the base type from one goal and writes the present type into the other. It wants one certain player.
+(defconst gl-type 101)
+(defconst gl-now 102)
+current-age >= imperial-age => set-goal gl-type spearman-line & up-get-upgrade-id my-player-number 0 gl-type gl-now & up-store-type-name g: gl-now & up-chat-data-to-all "My line now holds the %s." c: 7031232 & disable-self

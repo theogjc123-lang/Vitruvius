@@ -1,0 +1,380 @@
+@ how a script runs
+? In what order are the rules of an AI script read?
+? Does an AI rule wait until its condition becomes true?
+= From top to bottom, again and again. One walk through all rules is a pass, and in DE there are about three in a second. Nothing waits: a rule whose conditions do not hold in this pass is skipped, and looked at again in the next. So order matters inside a pass: a goal set above is already seen by the rules below.
+@ one big if
+? I come from Python. How do I write if, elif and else in a .per file?
+= There is none of them. Each case is a rule of its own, and a goal remembers which case was met. Put the general case first and let the special ones overwrite it, or ask for the opposite with `not`.
+(defconst gl-plan 101)
+true => set-goal gl-plan 1
+food-amount > 800 => set-goal gl-plan 2
+town-under-attack => set-goal gl-plan 3
+@ loops
+? How do I write a for loop in an AI script?
+= Most of the time you need none, since the whole script is a loop. Inside one pass you make one with a counter and `(up-jump-rule -1)`, which returns to the same rule as long as its conditions hold.
+(defconst gl-turn 101)
+(defconst gl-sum 102)
+true => set-goal gl-turn 0 & set-goal gl-sum 0
+up-compare-goal gl-turn < 5 => up-modify-goal gl-turn c:+ 1 & up-modify-goal gl-sum g:+ gl-turn & up-jump-rule -1
+@ passes and time
+? How long does one pass of my AI last, and how slow may my script be?
+= Passes come about three times in a second. Under 20 milliseconds for a pass nobody feels it; above, the game begins to lag for everyone. Heavy are chat messages, long path distances, sorting long lists, and `attack-now` in every pass.
+@ one pass, one answer
+? My rule orders (train knight-line) and asks for the count in the same pass. Is the new one counted?
+= `unit-type-count-total` counts it once the order has been taken into the queue; do not build a plan on a change inside the same pass. Write rules that are right whenever they are read: "fewer than 10, so train one".
+can-train knight-line & unit-type-count-total knight-line < 10 => train knight-line
+@ files of an ai
+? Which files does a custom AI need in DE?
+? My .per file is in the folder but the AI does not appear in the list. Why?
+= Two with the same name: `Name.per` with the rules and an empty `Name.ai` beside it. The game lists the `.ai` files. Both lie in the ai folder, `resources/_common/ai` in a mod.
+@ comments
+? How do I write a comment in a .per file?
+= With `;`. Everything behind it on that line is ignored. There are no comments over several lines.
+; this rule keeps the houses coming
+can-build house & housing-headroom < 5 & population-headroom > 0 => build house
+@ line length
+? Is there a limit to the length of a line in an AI script?
+= 255 characters. Break longer ones; the game does not mind where a rule is broken.
+@ limits of a script
+? How many rules, goals and timers does a DE script have?
+? How many conditions and actions fit in one AI rule?
+= In DE: 10,000 rules, 32 elements in a rule, counted together, 16,000 goals, 100 timers, 256 shared goals, 511 strategic numbers, 20 search groups. Older versions have less: UserPatch 16 elements, 512 goals and 50 timers, the first Conquerors only 40 goals.
+@ counting elements
+? What counts toward the 32 elements of a rule?
+= Each condition, each action, and each logical word. `(or (a) (b))` is three. `defrule` and `=>` are not counted.
+@ too many elements
+? My rule has more than 32 elements. How do I split it?
+= Let the first rule do a part and raise a goal, and let a second rule go on when that goal is up. Set the goal back at the top of each pass.
+(defconst gl-go 101)
+true => set-goal gl-go 0
+current-age >= castle-age & military-population >= 20 & (not (town-under-attack)) => set-goal gl-go 1
+goal gl-go 1 & building-type-count siege-workshop >= 1 & can-train battering-ram-line & unit-type-count-total battering-ram-line < 4 => train battering-ram-line
+@ goal numbers
+? Which numbers may I give to my goals?
+= 1 to 16,000 in DE. For positions, cost lists and search results start at 41 or higher, because those need the extended ones. Simplest: begin all at 101. Give each goal a name with `defconst`, and never the same number twice.
+(defconst gl-plan 101)
+(defconst gl-home-x 102)
+(defconst gl-home-y 103)
+@ goals start at minus one
+? What does a goal hold before I set it?
+= -1, and not 0. So set your counters to 0 in a first rule with `(disable-self)`, or your count will be one short.
+(defconst gl-raids 101)
+true => set-goal gl-raids 0 & disable-self
+@ goals in rows
+? Why does my second goal change when I read a position into the first?
+= Because a position fills two goals in a row: x in the one you name, y in the next. Costs and search results fill four. Keep the following numbers free and give them names.
+(defconst gl-spot-x 110)
+(defconst gl-spot-y 111)
+(defconst gl-plan 112)
+true => up-get-point position-center gl-spot-x & disable-self
+@ constant or goal
+? When do I use defconst and when a goal?
+= `defconst` for what never changes: names of goals and timers, limits, switches for a test. A goal for what changes during the game. `(set-goal gl-wave 3)` changes the goal; the number behind the name `gl-wave` stays as it is.
+(defconst gl-wave 101)
+(defconst first-wave 12)
+military-population >= first-wave => set-goal gl-wave 1 & disable-self
+@ large numbers
+? Can a goal hold 100000? defconst refuses it.
+= A goal can, it has 32 bits; a `defconst` or a plain number in the script only from -32768 to 32767. So reckon it: set 1000 and multiply by 100.
+(defconst gl-large 101)
+true => set-goal gl-large 1000 & up-modify-goal gl-large c:* 100 & disable-self
+@ no decimals
+? Can I write 0.5 in an AI script?
+= No, there are whole numbers only. Reckon in percent: `c:%* 50` takes half.
+(defconst gl-half 101)
+true => up-get-fact food-amount 0 gl-half & up-modify-goal gl-half c:%* 50
+@ prefixes
+? What do c:, g: and s: mean in AI commands?
+? I wrote (up-modify-goal gl-sum + 5) and get an error.
+= They say what the next word is: `c:` a plain number or a name for one, `g:` a goal whose value is meant, `s:` a strategic number. Arithmetic always needs one: `c:+ 5`. In a comparison `c:` may be left out.
+(defconst gl-sum 101)
+(defconst gl-more 102)
+true => set-goal gl-sum 10 & set-goal gl-more 7 & up-modify-goal gl-sum c:+ 5 & up-modify-goal gl-sum g:+ gl-more & disable-self
+@ equal signs
+? Is it = or == in an AI script?
+= `==` asks whether two things are equal. `c:=` and `g:=` store a value, in `up-modify-goal` and `up-modify-sn`. A plain `=` is never right.
+(defconst gl-x 101)
+true => up-modify-goal gl-x c:= 4 & disable-self
+up-compare-goal gl-x == 4 => chat-to-allies "Four it is." & disable-self
+@ dividing
+? What is 7 divided by 2 in an AI script?
+= `c:/ 2` makes 4, for it rounds to the nearest. `c:z/ 2` cuts off and makes 3. For the rest there is `c:mod 2`, which is 1.
+(defconst gl-a 101)
+(defconst gl-b 102)
+true => set-goal gl-a 7 & set-goal gl-b 7 & up-modify-goal gl-a c:/ 2 & up-modify-goal gl-b c:z/ 2 & disable-self
+@ percent signs
+? What is the difference between c:%* and c:%/?
+= `c:%* 30` takes 30 percent of the goal. `c:%/ 50` says how many percent of 50 the goal is: 20 becomes 40. Both cut off what stands behind the point.
+(defconst gl-part 101)
+(defconst gl-share 102)
+true => set-goal gl-part 200 & up-modify-goal gl-part c:%* 30 & set-goal gl-share 20 & up-modify-goal gl-share c:%/ 50 & disable-self
+@ min and max
+? How do I keep a goal between 10 and 60?
+= `c:max 10` keeps the larger of the two and so makes a floor; `c:min 60` makes a ceiling.
+(defconst gl-wish 101)
+true => up-get-fact military-population 0 gl-wish & up-modify-goal gl-wish c:max 10 & up-modify-goal gl-wish c:min 60
+@ negative division
+? I divide a negative goal and the result is off by one. Is that me?
+= No, that is a fault of DE when a negative number is divided by a positive one. Reckon the difference the other way round, so that it is positive, or test the sign first.
+@ logic counts two
+? Why must or have exactly two facts?
+= The language knows no longer form. `and`, `or`, `nand`, `nor`, `xor`, `xnor` take two and `not` takes one. More are nested: `(or (a) (or (b) (c)))`.
+can-train villager & (or (current-age == dark-age) (or (food-amount > 600) (unit-type-count-total villager < 40))) => train villager
+@ logic in actions
+? Can I use or after the arrow?
+= No. Logical words join conditions only. If an action has its own condition, give it its own rule.
+@ any and every
+? What is the difference between any-enemy and every-enemy?
+= `any-enemy` is true if at least one enemy fits, `every-enemy` only if all do. And after `any-enemy` the actions may say `this-any-enemy`, the one who was found.
+players-current-age every-enemy >= castle-age & can-build castle => build castle
+@ this-any
+? Where may this-any-enemy stand?
+= Only after `=>`, and only if the same rule has `any-enemy` among its conditions. In another rule it means nothing.
+players-current-age any-enemy >= castle-age => chat-to-player this-any-enemy "A castle of your own? I shall visit it." & disable-self
+@ wildcards not everywhere
+? Why does (up-get-player-fact any-enemy ...) not work?
+= It wants one certain player. So do `up-get-player-color`, `up-get-upgrade-id`, `up-set-placement-data`, `up-store-player-name` and `up-store-player-chat`; only a `this-any-` is as good as a number there. For all enemies together there are `up-get-fact-max`, `-min` and `-sum`, which take `any-`.
+(defconst gl-most 101)
+true => up-get-fact-max any-enemy military-population 0 gl-most
+@ target and focus
+? What are target-player and focus-player?
+= Words for the players whose numbers stand in `sn-target-player-number` and `sn-focus-player-number`. You may write them wherever a player stands. By custom the target is attacked and the focus is looked at.
+player-in-game 2 & players-stance 2 enemy => set-strategic-number sn-target-player-number 2 & disable-self
+players-military-population target-player < 10 & military-population > 25 => set-strategic-number sn-percent-attack-soldiers 90
+@ player number and color
+? Is player 2 in an AI script the red one?
+= Not always. The number is the slot in the lobby, and the color can be chosen freely.
+@ what the ai sees
+? Does my AI know how many knights the enemy has, or only what it has seen?
+= `players-unit-type-count`, `players-building-type-count` and the like count only what was seen, and things long unseen are forgotten or kept too long. `players-population`, `players-military-population`, `players-civilian-population` and `players-score` are exact. The `cc-` commands see everything and are cheats.
+@ classes for enemies
+? players-unit-type-count with cavalry-class always gives 0 for my enemy. Why?
+= For other players this fact takes units and lines, no classes. Ask for the lines and join them with `or`, or add them up in a goal.
+(defconst gl-horse 101)
+(defconst gl-more-horse 102)
+strategic-number sn-target-player-number >= 1 => up-get-target-fact unit-type-count knight-line gl-horse & up-get-target-fact unit-type-count scout-cavalry-line gl-more-horse & up-modify-goal gl-horse g:+ gl-more-horse
+@ count or total
+? When -total and when not?
+= `-total` includes what is being trained or built. Use it for limits, or you get too many. Use the plain count when something must already stand there.
+can-build barracks & building-type-count-total barracks < 1 => build barracks
+building-type-count barracks >= 1 & can-build archery-range & building-type-count-total archery-range < 1 => build archery-range
+@ lines and units
+? knight, knight-line, cavalry-class: which do I write where?
+= `knight-line` for training and counting, since it holds all upgrades. `knight` counts knights only, no cavaliers. Classes such as `cavalry-class` serve for searches and your own counts, and never for `train`.
+can-train knight-line & unit-type-count-total knight-line < 15 => train knight-line
+@ tower line
+? building-type-count watch-tower-line gives me too few towers. Why?
+= That line has a fault: it does not count guard towers and keeps. Ask with `tower-class` instead, which holds all of your towers.
+can-build watch-tower & building-type-count-total tower-class < 4 => build watch-tower
+@ can before do
+? Do I really need can-train before train?
+= Yes. Before `build`, `research`, `train`, `buy-commodity` and the walls stands the `can-` of the same name. Without it the order may be lost, or a building may block its queue for good.
+can-train villager & unit-type-count-total villager < 80 => train villager
+@ no limit
+? My AI builds nothing but houses. What is wrong with (can-build house) => (build house)?
+= It has no limit: whenever there is wood, it builds. Add a need, such as little room, and that none is already under way.
+can-build house & housing-headroom < 5 & population-headroom > 0 & up-pending-objects c: house < 2 => build house
+@ order is priority
+? Two rules want the same wood. Which one gets it?
+= The one that stands higher, if both can pay. So put the more important first: villagers, then houses, then the rest. To save for something large, use escrow or a goal that holds the others back.
+can-train villager & unit-type-count-total villager < 60 => train villager
+can-build house & housing-headroom < 5 & population-headroom > 0 => build house
+can-train militiaman-line & unit-type-count-total militiaman-line < 6 => train militiaman-line
+@ saving without escrow
+? How do I save for the Castle Age without escrow?
+= Keep a goal that says "I am saving", and let the rules for soldiers ask for its absence.
+(defconst gl-saving 101)
+true => set-goal gl-saving 0
+current-age == feudal-age & unit-type-count villager >= 28 => set-goal gl-saving 1
+can-research castle-age & goal gl-saving 1 => research castle-age
+can-train archer-line & goal gl-saving 0 & unit-type-count-total archer-line < 20 => train archer-line
+@ escrow goal
+? What is the EscrowGoalId in up-can-train and its kin?
+= The number of a goal that holds `with-escrow` or `without-escrow`, or 0 for "without". You cannot write the two words there. In DE take care with technologies: for `up-can-research` and `up-research` 0 does spend the escrow.
+(defconst gl-all-of-it 101)
+true => set-goal gl-all-of-it with-escrow & disable-self
+up-can-train gl-all-of-it c: trebuchet & unit-type-count-total trebuchet < 2 => up-train gl-all-of-it c: trebuchet
+@ timers again
+? What states does a timer have?
+= Three: disabled at first, running after `enable-timer`, and triggered when its time is over. Triggered lasts until you start it again or disable it. So the rule that answers must do one of the two.
+(defconst t-wave 1)
+true => enable-timer t-wave 90 & disable-self
+timer-triggered t-wave => chat-to-allies "Ninety seconds more." & enable-timer t-wave 90
+@ timer started each pass
+? My timer never goes off. The rule is (true) => (enable-timer 1 60).
+= That rule starts it anew in every pass, so it never comes to its end. Add `(disable-self)`, or ask that the timer is not running.
+(defconst t-wave 1)
+true => enable-timer t-wave 60 & disable-self
+timer-triggered t-wave => attack-now & enable-timer t-wave 240
+@ game seconds
+? Are timers in real seconds or game seconds?
+= Game seconds, like `game-time`. At speed 1.7 one hundred of them last about 59 seconds on your clock.
+@ disable-self kills
+? I used (disable-self) in my training rule and now only one knight comes.
+= It ends the rule for the whole game after one firing. Keep it for things that happen once: settings, greetings, the first attack. Rules that work on need a limit instead.
+can-train knight-line & unit-type-count-total knight-line < 20 => train knight-line
+@ difficulty
+? How do I make my AI weaker on easy levels?
+= Ask for the difficulty and change the limits. Mind the order: a larger number is easier. easiest 4, easy 3, moderate 2, hard 1, hardest 0, extreme -1.
+(defconst gl-most-hands 101)
+true => set-goal gl-most-hands 110 & disable-self
+difficulty >= easy => set-goal gl-most-hands 45 & disable-self
+difficulty == moderate => set-goal gl-most-hands 75 & disable-self
+can-train villager & unit-type-count-total villager g:< gl-most-hands => train villager
+@ town size attack
+? What is a TSA?
+= A town-size attack: you raise `sn-maximum-town-size` until the enemy's buildings lie inside your "town", and your army goes to defend it, there. Lower it again and the men come home. It costs little time and can be stopped, unlike `attack-now`. While it lasts, `town-under-attack` and the building rules think the town is that large, so build with a small one.
+(defconst t-assault 1)
+military-population >= 30 & up-timer-status t-assault == timer-disabled => set-strategic-number sn-maximum-town-size 255 & enable-timer t-assault 240
+timer-triggered t-assault => set-strategic-number sn-maximum-town-size 28 & up-update-targets & disable-timer t-assault
+@ ways to attack
+? Which ways are there to make an AI attack?
+= Four. `attack-now` sends a share of the army once. Attack groups, by `sn-number-attack-groups`, go out again and again. The town-size attack enlarges the "town" to the enemy. And direct unit control gives each order itself: strongest, and the most work. Begin with the first.
+@ duc steps
+? What are the steps of direct unit control?
+= Reset, find your own, set the focus player, find the enemy's, look how many were found, give the order. Every two seconds is often enough; a new order in each pass makes units stutter.
+(defconst gl-local 101)
+(defconst gl-local-last 102)
+(defconst gl-remote 103)
+(defconst gl-remote-last 104)
+(defconst t-order 1)
+true => enable-timer t-order 2 & disable-self
+timer-triggered t-order & unit-type-count archer-line >= 8 & strategic-number sn-target-player-number >= 1 => up-full-reset-search & up-modify-sn sn-focus-player-number s:= sn-target-player-number & up-find-local c: archer-line c: 20 & up-find-remote c: villager-class c: 10 & up-get-search-state gl-local & enable-timer t-order 2
+up-compare-goal gl-local >= 8 & up-compare-goal gl-remote >= 1 => up-target-objects 0 action-default -1 -1 & set-goal gl-local 0
+@ undefined words
+? The game says that object-data-hitpoints is not defined. It stands in every list!
+= In DE several groups of words were left out of the game's own list: object data, object status, search order, explored states and the game types. Define those you use at the top of your file, with their numbers.
+(defconst object-data-hitpoints 10)
+unit-type-count knight-line >= 1 & game-time > 60 => up-full-reset-search & up-find-local c: knight-line c: 1 & up-set-target-object search-local c: 0
+unit-type-count knight-line >= 1 & game-time > 61 & up-object-data object-data-hitpoints < 30 => chat-to-allies "One of my knights is nearly done." & disable-self
+@ berries class
+? forage-class is unknown to the game. What do I do?
+= Some classes must be defined by you: `(defconst forage-class 907)`. The same goes for `king-class`, 959, and others.
+@ talking numbers
+? How do I print a goal and a text in the same message?
+= `up-chat-data-to-all` with `%d` for the number. One message takes one value. For a name use `%s` with `c: 7031232`, after an `up-store-...` command.
+(defconst gl-hands 101)
+game-time > 600 => up-get-fact unit-type-count villager gl-hands & up-chat-data-to-all "After ten minutes I have %d villagers." g: gl-hands & disable-self
+@ finding mistakes
+? My AI loads but does nothing. How do I look for the fault?
+= First a rule that speaks: if the message comes, the file is read. Then put a message into the rule you doubt, and take its conditions away one by one. Most often it is a condition that can never be true, a timer nobody starts, or an `#load-if` with a wrong symbol.
+game-time > 3 => chat-to-all "I am awake." & disable-self
+@ error at start
+? The game shows an error with a line number when my AI loads. What are the usual causes?
+= A bracket too few or too many, a missing `=>`, a word that is not defined, a wrong count of values, text without its closing quote. Look at the line named and the rule just above it: the game notices a missing bracket only when the next rule begins.
+@ version symbols
+? How do I write one script for both DE and the old UserPatch?
+= With `#load-if-defined DE-AVAILABLE` around what only DE knows, and `#else` for the rest. Whatever stands in the part not chosen is never read.
+#load-if-defined DE-AVAILABLE
+true => set-strategic-number sn-enable-research-queue 1 & set-strategic-number sn-enable-training-queue 2 & disable-self
+#else
+true => set-strategic-number sn-enable-training-queue 1 & disable-self
+#end-if
+@ load if or rule
+? Should I use #load-if-defined or a condition for my civilization?
+= `#load-if-defined` for whole blocks: what does not apply costs nothing for the rest of the game. A condition when it is one rule, or when it can change, like the age.
+#load-if-defined BRITON-CIV
+can-train longbowman-line & unit-type-count-total longbowman-line < 20 => train longbowman-line
+#end-if
+@ jumping over load if
+? May I jump over rules that stand in a #load-if block?
+= Better not. The jump counts only rules that were read, so the distance changes with the map and the civilization. Keep a jump and all it passes over inside the same block.
+@ starting numbers
+? Which strategic numbers should every new AI set at the start?
+= Those whose first values hinder more than they help: builders, exploration, drop distances, the scaling by difficulty. This rule is a sound beginning. The scaling comes first, for it changes numbers set after it.
+true => set-strategic-number sn-do-not-scale-for-difficulty-level 1 & set-strategic-number sn-cap-civilian-builders 200 & set-strategic-number sn-cap-civilian-explorers 0 & set-strategic-number sn-initial-exploration-required 0 & set-strategic-number sn-consecutive-idle-unit-limit 1 & set-strategic-number sn-enable-boar-hunting 1 & set-strategic-number sn-enable-offensive-priority 1 & set-strategic-number sn-enable-patrol-attack 1 & set-strategic-number sn-task-ungrouped-soldiers 0 & set-strategic-number sn-zero-priority-distance 255 & set-strategic-number sn-scale-minimum-attack-group-size 0 & set-strategic-number sn-dropsite-separation-distance 3 & disable-self
+true => set-strategic-number sn-maximum-wood-drop-distance 20 & set-strategic-number sn-maximum-food-drop-distance 20 & set-strategic-number sn-maximum-gold-drop-distance 20 & set-strategic-number sn-maximum-stone-drop-distance 20 & set-strategic-number sn-maximum-hunt-drop-distance 30 & set-strategic-number sn-maximum-fish-boat-drop-distance 30 & disable-self
+@ smallest working ai
+? What is the smallest AI that does something sensible?
+= Four things: gatherers, villagers, houses, and something to do with them. This one grows in the Dark Age and then goes up.
+true => set-strategic-number sn-food-gatherer-percentage 65 & set-strategic-number sn-wood-gatherer-percentage 35 & set-strategic-number sn-cap-civilian-explorers 0 & set-strategic-number sn-cap-civilian-builders 200 & set-strategic-number sn-initial-exploration-required 0 & set-strategic-number sn-maximum-town-size 18 & disable-self
+can-train villager & unit-type-count-total villager < 40 => train villager
+can-build house & housing-headroom < 5 & population-headroom > 0 => build house
+can-build lumber-camp & building-type-count-total lumber-camp < 1 & resource-found wood => build lumber-camp
+can-build mill & building-type-count-total mill < 1 & resource-found food => build mill
+can-research feudal-age & unit-type-count villager >= 22 => research feudal-age
+@ two town centers
+? can-build town-center is true but nothing is built. What is missing?
+= Stone, most likely: in DE that fact does not look at it. Ask for the stone yourself.
+can-build town-center & stone-amount >= 100 & building-type-count-total town-center < 3 & current-age >= castle-age => build town-center
+@ nomad
+? On Nomad can-build says no to everything at the start. Is that normal?
+= Yes, in DE before the first town center stands: only `(can-build town-center)` is true then. Let your first rules place the town center, and hold the others until `(building-type-count town-center >= 1)`.
+can-build town-center & building-type-count-total town-center < 1 => build town-center
+building-type-count town-center >= 1 & can-build house & housing-headroom < 5 & population-headroom > 0 => build house
+@ friends of enemies
+? How do I find a target in a game with several enemies?
+= Ask for the nearest once, keep him in `sn-target-player-number`, and look for another only when he is out of the game.
+(defconst gl-foe 101)
+strategic-number sn-target-player-number < 1 => up-find-player enemy find-closest gl-foe & up-modify-sn sn-target-player-number g:= gl-foe
+strategic-number sn-target-player-number >= 1 & (not (player-in-game target-player)) => set-strategic-number sn-target-player-number 0
+@ flags numbers
+? Why are flags 1, 2, 4, 8 and not 1, 2, 3, 4?
+= Each flag is one switch in the number, and only powers of two are a single switch. 3 would be the switches 1 and 2 together. As `defconst` the largest is 16384.
+(defconst gl-seen 101)
+(defconst saw-horse 1)
+(defconst saw-bows 2)
+(defconst saw-rams 4)
+true => set-goal gl-seen 0 & disable-self
+players-unit-type-count any-enemy battering-ram-line > 0 => up-modify-flag gl-seen c:+ saw-rams & disable-self
+@ flags start
+? My flags are all up at the start, though I raised none.
+= The goal holds -1 until you set it, and -1 has every flag up. Set it to 0 in the first rule.
+(defconst gl-seen 101)
+true => set-goal gl-seen 0 & disable-self
+@ random once
+? Each pass my AI changes its strategy at random. How do I fix the choice?
+= Roll once and store the result in a goal; the rules then look at the goal and never at the die.
+(defconst gl-way 101)
+game-time > 10 => generate-random-number 2 & up-get-fact random-number 0 gl-way & disable-self
+goal gl-way 1 & can-train archer-line & unit-type-count-total archer-line < 20 => train archer-line
+goal gl-way 2 & can-train scout-cavalry-line & unit-type-count-total scout-cavalry-line < 15 => train scout-cavalry-line
+@ trigger to ai
+? How do a scenario and an AI talk to each other?
+= From the scenario to the AI: the effect AI Script Goal with a number, and the AI asks `(event-detected trigger 3)` and acknowledges it. From the AI to the scenario: `(set-signal 4)`, and the trigger waits with the condition AI Signal, 4. In multiplayer use `fe-set-signal` with Multiplayer AI Signal.
+event-detected trigger 3 => acknowledge-event trigger 3 & set-signal 4
+@ xs and ai
+? How does an XS script give a number to an AI, and how does the AI start it?
+= The AI starts it with `xs-script-call`, and the XS function writes with `xsSetGoal(101, value)` into the AI's goal 101. The function must have no parameters, and the `include` must come after every `load`.
+(include "census.xs")
+(defconst gl-census 101)
+(defconst t-census 1)
+true => enable-timer t-census 30 & disable-self
+timer-triggered t-census => xs-script-call "takeCensus" & enable-timer t-census 30
+up-compare-goal gl-census > 20 => chat-to-allies "The census is done." & disable-self
+@ underscores
+? gl_wave or gl-wave?
+= Hyphens are the custom of this language, `gl-wave`, and all of the game's own words have them: `food-amount`, `knight-line`. The one well-known exception is the map type `custom_map`. By custom goals begin with `gl-`, timers with `t-`, strategic numbers always with `sn-`.
+(defconst gl-wave 101)
+(defconst t-wave 1)
+@ capitals
+? Does upper and lower case matter in a .per file?
+= Write everything in small letters, as the game's words are; only the symbols after `#load-if-defined` are in capitals, such as `DEATH-MATCH`.
+@ gatherers reckoned
+? How many villagers really go to wood at 35 percent?
+= (percent + modifier) times all gatherers, times 0.01, plus a half, and then cut off. With 23 gatherers and 35 percent that is 8.55, so 8.
+@ military share
+? I want 40 percent of my people to be soldiers. How do I write that?
+= There is no fact for shares. Store the population, take the percentage, and compare.
+(defconst gl-wanted 101)
+true => up-get-fact population 0 gl-wanted & up-modify-goal gl-wanted c:%* 40
+military-population g:< gl-wanted & can-train spearman-line => train spearman-line
+@ crash list
+? Which AI commands can crash DE?
+= Keep away from `up-can-search` and from very long jumps such as `(up-jump-rule 10000)`. Use with care: `up-guard-unit`, `generate-random-number` below 1, `up-get-player-fact` for a slot that is not in the game, and `up-train-site-ready` with a line in place of a unit.
+@ constants in unread parts
+? A defconst that I use only inside an #load-if block gives an error on other maps. Why?
+= Every name must be defined for every game, even if the part that uses it is not read this time. Put the `defconst` outside of the `#load-if`, at the top of the file.
+(defconst most-eagles 20)
+#load-if-defined AZTEC-CIV
+can-train eagle-warrior-line & unit-type-count-total eagle-warrior-line < most-eagles => train eagle-warrior-line
+#end-if
+@ where build builds
+? Where does (build house) put the house? Can I choose the spot?
+= Somewhere by chance within `sn-maximum-town-size` of the main town center. Mills go to food, lumber camps to trees, mining camps to gold or stone, farms round town centers and mills, docks to water, towers to hills. For a place of your own there are `up-build` with `place-control` and `up-build-line`.
+can-build house & housing-headroom < 5 & population-headroom > 0 => build house
+@ two houses at once
+? Why does my AI build only one house at a time?
+= Without `sn-enable-new-building-system` the engine takes no second building of a type while one is waiting or under construction. Set it to 1 at the top, and then limit the number yourself with `up-pending-objects`.
+true => set-strategic-number sn-enable-new-building-system 1 & disable-self
+can-build house & housing-headroom < 8 & population-headroom > 0 & up-pending-objects c: house < 2 => build house

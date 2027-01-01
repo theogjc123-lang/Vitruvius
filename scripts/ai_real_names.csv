@@ -1,0 +1,475 @@
+kind,name,ai_name,id,building,age,line,class
+tech,Crossbowman,ri-crossbow ri-crossbowman,100,Archery Range,3,,
+tech,Elite Skirmisher,ri-elite-skirmisher,98,Archery Range,3,,
+tech,Arbalest,ri-arbalest ri-arbalester,237,Archery Range,4,,
+tech,Heavy Cavalry Archer,ri-heavy-cavalry-archer,218,Archery Range,4,,
+tech,Imperial Skirmisher,ri-imperial-skirmisher,655,Archery Range,4,,
+tech,Elite Elephant Archer,ri-elite-elephant-archer,481,Archery Range,4,,
+tech,Elite Genitour,ri-elite-genitour,599,Archery Range,4,,
+tech,Thumb Ring,ri-thumb-ring,437,Archery Range,3,,
+tech,Parthian Tactics,ri-parthian-tactics,436,Archery Range,4,,
+tech,Man-at-Arms,ri-man-at-arms,222,Barracks,2,,
+tech,Long Swordsman,ri-long-swordsman,207,Barracks,3,,
+tech,Pikeman,ri-pikeman,197,Barracks,3,,
+tech,Eagle Warrior,ri-eagle-warrior,384,Barracks,3,,
+tech,Two-Handed Swordsman,ri-two-handed-swordsman,217,Barracks,4,,
+tech,Champion,ri-champion,264,Barracks,4,,
+tech,Legionary,ri-legionary,885,Barracks,4,,
+tech,Halberdier,ri-halberdier,429,Barracks,4,,
+tech,Elite Eagle Warrior,ri-elite-eagle-warrior,434,Barracks,4,,
+tech,Gambesons,ri-gambesons,875,Barracks,3,,
+tech,Squires,ri-squires,215,Barracks,3,,
+tech,Arson,ri-arson,602,Barracks,3,,
+tech,Forging,ri-forging,67,Blacksmith,2,,
+tech,Fletching,ri-fletching,199,Blacksmith,2,,
+tech,Scale Mail Armor,ri-scale-mail,74,Blacksmith,2,,
+tech,Padded Archer Armor,ri-padded-archer-armor,211,Blacksmith,2,,
+tech,Scale Barding Armor,ri-scale-barding,81,Blacksmith,2,,
+tech,Iron Casting,ri-iron-casting,68,Blacksmith,3,,
+tech,Bodkin Arrow,ri-bodkin-arrow,200,Blacksmith,3,,
+tech,Chain Mail Armor,ri-chain-mail,76,Blacksmith,3,,
+tech,Leather Archer Armor,ri-leather-archer-armor,212,Blacksmith,3,,
+tech,Chain Barding Armor,ri-chain-barding,82,Blacksmith,3,,
+tech,Blast Furnace,ri-blast-furnace,75,Blacksmith,4,,
+tech,Bracer,ri-bracer,201,Blacksmith,4,,
+tech,Plate Mail Armor,ri-plate-mail,77,Blacksmith,4,,
+tech,Ring Archer Armor,ri-ring-archer-armor,219,Blacksmith,4,,
+tech,Plate Barding Armor,ri-plate-barding,80,Blacksmith,4,,
+tech,Conscription,ri-conscription,315,Castle,4,,
+tech,Hoardings,ri-hoardings,379,Castle,4,,
+tech,Sappers,ri-sappers,321,Castle,4,,
+tech,Elite Composite Bowman,ri-elite-composite-bowman,918,Castle,4,,
+tech,Cilician Fleet,ri-cilician-fleet,922,Castle,3,,
+tech,Fereters,ri-fereters,921,Castle,4,,
+tech,Elite Jaguar Warrior,ri-elite-jaguar-man ri-elite-jaguar-warrior,432,Castle,4,,
+tech,Atlatl,ri-atlatl,460,Castle,3,,
+tech,Elite Ratha,ri-elite-ratha,828,Castle,4,,
+tech,Paiks,ri-paiks,833,Castle,3,,
+tech,Mahayana,ri-mahayana,834,Castle,4,,
+tech,Elite Camel Archer,ri-elite-camel-archer,565,Castle,4,,
+tech,Kasbah,ri-kasbah,578,Castle,3,,
+tech,Maghrebi Camels,ri-maghrebi-camels,579,Castle,4,,
+tech,Elite Hussite Wagon,ri-elite-hussite-wagon,781,Castle,4,,
+tech,Wagenburg Tactics,ri-wagenburg-tactics,784,Castle,3,,
+tech,Hussite Reforms,ri-hussite-reforms,785,Castle,4,,
+tech,Elite Longbowman,ri-elite-longbowman,360,Castle,4,,
+tech,Warwolf,ri-warwolf,461,Castle,4,,
+tech,Elite Konnik,ri-elite-konnik,678,Castle,4,,
+tech,Stirrups,ri-stirrups,685,Castle,3,,
+tech,Bagains,ri-bagains,686,Castle,4,,
+tech,Elite Coustillier,ri-elite-coustillier,751,Castle,4,,
+tech,Burgundian Vineyards,ri-burgundian-vineyards,754,Castle,3,,
+tech,Flemish Revolution,ri-flemish-revolution,755,Castle,4,,
+tech,Elite Arambai,ri-elite-arambai,619,Castle,4,,
+tech,Manipur Cavalry,ri-manipur-cavalry,627,Castle,3,,
+tech,Howdah,ri-howdah,626,Castle,4,,
+tech,Elite Cataphract,ri-elite-cataphract,361,Castle,4,,
+tech,Greek Fire,ri-greek-fire,464,Castle,3,,
+tech,Elite Woad Raider,ri-elite-woad-raider,370,Castle,4,,
+tech,Stronghold,ri-stronghold,482,Castle,3,,
+tech,Elite Chu Ko Nu,ri-elite-chu-ko-nu,362,Castle,4,,
+tech,Great Wall,ri-great-wall,462,Castle,3,,
+tech,Elite Kipchak,ri-elite-kipchak,682,Castle,4,,
+tech,Steppe Husbandry,ri-steppe-husbandry,689,Castle,3,,
+tech,Cuman Mercenaries,ri-cuman-mercenaries,690,Castle,4,,
+tech,Elite Urumi Swordsman,ri-elite-urumi-swordsman,826,Castle,4,,
+tech,Medical Corps,ri-medical-corps,831,Castle,3,,
+tech,Wootz Steel,ri-wootz-steel,832,Castle,4,,
+tech,Elite Shotel Warrior,ri-elite-shotel,569,Castle,4,,
+tech,Royal Heirs,ri-royal-heirs,574,Castle,3,,
+tech,Torsion Engines,ri-torsion ri-torsion-engines,575,Castle,4,,
+tech,Elite Throwing Axeman,ri-elite-throwing-axeman,363,Castle,4,,
+tech,Chivalry,ri-chivalry,493,Castle,4,,
+tech,Elite Monaspa,ri-elite-monaspa,920,Castle,4,,
+tech,Svan Towers,ri-svan-towers,923,Castle,3,,
+tech,Aznauri Cavalry,ri-aznauri-cavalry,924,Castle,4,,
+tech,Elite Huskarl,ri-elite-huskarl,365,Castle,4,,
+tech,Elite Chakram Thrower,ri-elite-chakram-thrower,830,Castle,4,,
+tech,Kshatriyas,ri-kshatriyas,835,Castle,3,,
+tech,Frontier Guards,ri-frontier-guards,836,Castle,4,,
+tech,Elite Ghulam,ri-elite-ghulam,840,Castle,4,,
+tech,Grand Trunk Road,ri-grand-trunk-road,506,Castle,3,,
+tech,Shatagni,ri-shatagni,507,Castle,4,,
+tech,Elite Tarkan,ri-elite-tarkan,2,Castle,4,,
+tech,Marauders,ri-marauders,483,Castle,3,,
+tech,Elite Kamayuk,ri-elite-kamayuk,509,Castle,4,,
+tech,Andean Sling,ri-andean-sling,516,Castle,3,,
+tech,Fabric Shields/Couriers,ri-fabric-shields,517,Castle,4,,
+tech,Elite Genoese Crossbowman,ri-elite-genoese-crossbowman,468,Castle,4,,
+tech,Silk Road,ri-silk-road,499,Castle,3,,
+tech,Elite Samurai,ri-elite-samurai,366,Castle,4,,
+tech,Yasama,ri-yasama,484,Castle,3,,
+tech,Elite Ballista Elephant,ri-elite-ballista-elephant,615,Castle,4,,
+tech,Tusk Swords,ri-tusk-swords,622,Castle,3,,
+tech,Double Crossbow,ri-double-crossbow,623,Castle,4,,
+tech,Elite War Wagon,ri-elite-war-wagon,450,Castle,4,,
+tech,Eupseong/Panokseon,ri-eupseong,486,Castle,3,,
+tech,Elite Leitis,ri-elite-leitis,684,Castle,4,,
+tech,Hill Forts,ri-hill-forts,691,Castle,3,,
+tech,Tower Shields,ri-tower-shields,692,Castle,4,,
+tech,Elite Magyar Huszar,ri-elite-magyar-huszar,472,Castle,4,,
+tech,Corvinian Army/Mercenaries,ri-corvinian-army,514,Castle,3,,
+tech,Recurve Bow,ri-recurve-bow,515,Castle,4,,
+tech,Elite Karambit Warrior,ri-elite-karambit-warrior,617,Castle,4,,
+tech,Thalassocracy,ri-thalassocracy,624,Castle,3,,
+tech,Forced Levy,ri-forced-levy,625,Castle,4,,
+tech,Elite Gbeto,ri-elite-gbeto,567,Castle,4,,
+tech,Tigui,ri-tigui,576,Castle,3,,
+tech,Farimba,ri-farimba,577,Castle,4,,
+tech,Elite Plumed Archer,ri-elite-plumed-archer,27,Castle,4,,
+tech,Elite Mangudai,ri-elite-mangudai,371,Castle,4,,
+tech,Nomads,ri-nomads,487,Castle,3,,
+tech,Elite War Elephant,ri-elite-war-elephant,367,Castle,4,,
+tech,Kamandaran,ri-kamandaran,488,Castle,3,,
+tech,Elite Obuch,ri-elite-obuch,779,Castle,4,,
+tech,Szlachta Privileges,ri-szlachta-privileges,782,Castle,3,,
+tech,Lechitic Legacy,ri-lechitic-legacy,783,Castle,4,,
+tech,Elite Organ Gun,ri-elite-organ-gun,563,Castle,4,,
+tech,Arquebus,ri-arquebus,573,Castle,4,,
+tech,Elite Centurion,ri-elite-centurion,882,Castle,4,,
+tech,Ballistas,ri-ballistas,883,Castle,3,,
+tech,Comitatenses,ri-comitatenses,884,Castle,4,,
+tech,Elite Mameluke,ri-elite-mameluke,368,Castle,4,,
+tech,Counterweights,ri-counterweights,454,Castle,4,,
+tech,Elite Serjeant,ri-elite-serjeant,753,Castle,4,,
+tech,First Crusade,ri-first-crusade,756,Castle,3,,
+tech,Hauberk,ri-hauberk,757,Castle,4,,
+tech,Elite Boyar,ri-elite-boyar,504,Castle,4,,
+tech,Detinets,ri-detinets,455,Castle,3,,
+tech,Druzhina,ri-druzhina,513,Castle,4,,
+tech,Elite Conquistador,ri-elite-conquistador,60,Castle,4,,
+tech,Inquisition,ri-inquisition,492,Castle,3,,
+tech,Elite Keshik,ri-elite-keshik,680,Castle,4,,
+tech,Silk Armor,ri-silk-armor,687,Castle,3,,
+tech,Timurid Siegecraft,ri-timurid-siegecraft,688,Castle,4,,
+tech,Elite Teutonic Knight,ri-elite-teutonic-knight,364,Castle,4,,
+tech,Ironclad,ri-ironclad,489,Castle,3,,
+tech,Elite Janissary,ri-elite-janissary,369,Castle,4,,
+tech,Sipahi,ri-sipahi,491,Castle,3,,
+tech,Elite Rattan Archer,ri-elite-rattan-archer,621,Castle,4,,
+tech,Chatras,ri-chatras,628,Castle,3,,
+tech,Paper Money,ri-paper-money,629,Castle,4,,
+tech,Elite Berserk,ri-elite-berserk,398,Castle,4,,
+tech,Chieftains,ri-chieftains,463,Castle,3,,
+tech,Medium Warships,ri-war-galley,34,Dock,3,,
+tech,Heavy Warships,ri-galleon,35,Dock,4,,
+tech,Heavy Demolition Ship,ri-heavy-demolition-ship,244,Dock,4,,
+tech,Elite Cannon Galleon,ri-deck-guns ri-elite-cannon-galleon,376,Dock,4,,
+tech,Elite Caravel,ri-elite-caravel,597,Dock,4,,
+tech,Elite Longboat,ri-elite-longboat,372,Dock,4,,
+tech,Elite Turtle Ship,ri-elite-turtle-ship,448,Dock,4,,
+tech,Gillnets,ri-gillnets,65,Dock,3,,
+tech,Double-Bit Axe,ri-double-bit-axe,202,Lumber Camp,2,,
+tech,Bow Saw,ri-bow-saw,203,Lumber Camp,3,,
+tech,Two-Man Saw,ri-two-man-saw,221,Lumber Camp,4,,
+tech,Coinage,ri-coinage,23,Market,2,,
+tech,Caravan,ri-caravan,48,Market,3,,
+tech,Banking,ri-banking,17,Market,3,,
+tech,Guilds,ri-guilds,15,Market,4,,
+tech,Horse Collar,ri-horse-collar,14,Mill,2,,
+tech,Heavy Plow,ri-heavy-plow,13,Mill,3,,
+tech,Crop Rotation,ri-crop-rotation,12,Mill,4,,
+tech,Gold Mining,ri-gold-mining,55,Mining Camp,2,,
+tech,Stone Mining,ri-stone-mining,278,Mining Camp,2,,
+tech,Gold Shaft Mining,ri-gold-shaft-mining,182,Mining Camp,3,,
+tech,Stone Shaft Mining,ri-stone-shaft-mining,279,Mining Camp,3,,
+tech,Atonement,ri-atonement,319,Monastery,3,,
+tech,Fervor,ri-fervor,252,Monastery,3,,
+tech,Heresy,ri-heresy,439,Monastery,3,,
+tech,Redemption,ri-redemption,316,Monastery,3,,
+tech,Sanctity,ri-sanctity,231,Monastery,3,,
+tech,Devotion,ri-devotion,46,Monastery,3,,
+tech,Block Printing,ri-block-printing,230,Monastery,4,,
+tech,Faith,ri-faith,45,Monastery,4,,
+tech,Illumination,ri-illumination,233,Monastery,4,,
+tech,Theocracy,ri-theocracy,438,Monastery,4,,
+tech,Capped Ram,ri-capped-ram,96,Siege Workshop,4,,
+tech,Siege Ram,ri-siege-ram,255,Siege Workshop,4,,
+tech,Siege Elephant,ri-siege-elephant,838,Siege Workshop,4,,
+tech,Onager,ri-onager,257,Siege Workshop,4,,
+tech,Siege Onager,ri-siege-onager,320,Siege Workshop,4,,
+tech,Heavy Scorpion,ri-heavy-scorpion,239,Siege Workshop,4,,
+tech,Houfnice,ri-houfnice,787,Siege Workshop,4,,
+tech,Light Cavalry,ri-light-cavalry,254,Stable,3,,
+tech,Hussar,ri-hussar,428,Stable,4,,
+tech,Winged Hussar,ri-winged-hussar,786,Stable,4,,
+tech,Cavalier,ri-cavalier,209,Stable,4,,
+tech,Paladin,ri-paladin,265,Stable,4,,
+tech,Savar,ri-savar,526,Stable,4,,
+tech,Heavy Camel [Rider],ri-heavy-camel ri-heavy-camel-rider,236,Stable,4,,
+tech,Imperial Camel [Rider],ri-imperial-camel-rider,521,Stable,4,,
+tech,Elite Battle Elephant,ri-elite-battle-elephant,631,Stable,4,,
+tech,Elite Steppe Lancer,ri-elite-steppe-lancer,715,Stable,4,,
+tech,Elite Shrivamsha Rider,ri-elite-shrivamsha-rider,843,Stable,4,,
+tech,Bloodlines,ri-bloodlines,435,Stable,2,,
+tech,Husbandry,ri-husbandry,39,Stable,3,,
+tech,Loom,ri-loom,22,Town Center,1,,
+tech,Feudal Age,feudal-age,101,Town Center,1,,
+tech,Castle Age,castle-age,102,Town Center,2,,
+tech,Town Watch,ri-town-watch,8,Town Center,2,,
+tech,Wheelbarrow,ri-wheel-barrow,213,Town Center,2,,
+tech,Imperial Age,imperial-age,103,Town Center,3,,
+tech,Town Patrol,ri-town-patrol,280,Town Center,3,,
+tech,Hand Cart,ri-hand-cart,249,Town Center,3,,
+tech,Fortified Wall,ri-fortified-wall,194,University,3,,
+tech,Guard Tower,ri-guard-tower,140,University,3,,
+tech,Keep,ri-keep,63,University,4,,
+tech,Bombard Tower,ri-bombard-tower,64,University,4,,
+tech,Ballistics,ri-ballistics,93,University,3,,
+tech,Heated Shot,ri-heated-shot,380,University,3,,
+tech,Masonry,ri-masonry,50,University,3,,
+tech,Murder Holes,ri-murder-holes,322,University,3,,
+tech,Treadmill Crane,ri-stonecutting ri-treadmill-crane,54,University,3,,
+tech,Architecture,ri-architecture,51,University,4,,
+tech,Arrowslits,ri-arrowslits,608,University,4,,
+tech,Chemistry,ri-chemistry,47,University,4,,
+tech,Siege Engineers,ri-siege-engineers,377,University,4,,
+tech,Careening,ri-careening,374,University,3,,
+tech,Dry Dock,ri-dry-dock,375,University,4,,
+tech,Shipwright,ri-shipwright,373,University,4,,
+object,Archer,archer,4,Archery Range,2,archer-line,archery-class
+object,Crossbowman,crossbowman,24,Archery Range,3,archer-line,archery-class
+object,Arbalest,arbalest arbalester,492,Archery Range,4,archer-line,archery-class
+object,Skirmisher,skirmisher,7,Archery Range,2,skirmisher-line,archery-class
+object,Elite Skirmisher,elite-skirmisher,6,Archery Range,3,skirmisher-line,archery-class
+object,Imperial Skirmisher,imperial-skirmisher,1155,Archery Range,4,skirmisher-line,archery-class
+object,Cavalry Archer,cavalry-archer,39,Archery Range,3,cavalry-archer-line,cavalry-archer-class
+object,Heavy Cavalry Archer,heavy-cavalry-archer,474,Archery Range,4,cavalry-archer-line,cavalry-archer-class
+object,Elephant Archer,elephant-archer,873,Archery Range,3,elephant-archer-line,cavalry-archer-class
+object,Elite Elephant Archer,elite-elephant-archer,875,Archery Range,4,elephant-archer-line,cavalry-archer-class
+object,Genitour,genitour,1010,Archery Range,3,genitour-line,cavalry-archer-class
+object,Elite Genitour,elite-genitour,1012,Archery Range,4,genitour-line,cavalry-archer-class
+object,Slinger,slinger,185,Archery Range,3,,archery-class
+object,Hand Cannoneer,hand-cannoneer,5,Archery Range,4,,archery-cannon-class
+object,Militia,militiaman militia,74,Barracks,1,militiaman-line,infantry-class
+object,Man-at-Arms,man-at-arms,75,Barracks,2,militiaman-line,infantry-class
+object,Long Swordsman,long-swordsman,77,Barracks,3,militiaman-line,infantry-class
+object,Two-Handed Swordsman,two-handed-swordsman,473,Barracks,4,militiaman-line,infantry-class
+object,Champion,champion,567,Barracks,4,militiaman-line,infantry-class
+object,Legionary,legionary,1793,Barracks,4,militiaman-line,infantry-class
+object,Spearman,spearman,93,Barracks,2,spearman-line,infantry-class
+object,Pikeman,pikeman,358,Barracks,3,spearman-line,infantry-class
+object,Halberdier,halberdier,359,Barracks,4,spearman-line,infantry-class
+object,Eagle Scout (non-TC)/ Eagle Warrior (TC),eagle-warrior,751,Barracks,2/3,eagle-warrior-line,infantry-class
+object,Eagle Warrior,heavy-eagle-warrior,753,Barracks,3,eagle-warrior-line,infantry-class
+object,Elite Eagle Warrior,elite-eagle-warrior,752,Barracks,4,eagle-warrior-line,infantry-class
+object,Flemish Militia (Train),town-center-flemish-pikeman,1699,Barracks,2,,infantry-class
+object,Condottiero,condottiero,882,Barracks,4,,infantry-class
+object,Trebuchet (Packed),trebuchet,331,Castle,4,,packed-trebuchet-class
+object,Petard,petard,440,Castle,3,,petard-class
+object,Composite Bowman,composite-bowman,1800,Castle,3,composite-bowman-line,archery-class
+object,Elite Composite Bowman,elite-composite-bowman,1802,Castle,4,composite-bowman-line,archery-class
+object,Jaguar Warrior,jaguar-man jaguar-warrior,725,Castle,3,jaguar-man-line,infantry-class
+object,Elite Jaguar Warrior,elite-jaguar-man elite-jaguar-warrior,726,Castle,4,jaguar-man-line,infantry-class
+object,Ratha (Ranged),ratha-ranged,1759,Castle,3,ratha-ranged-line,cavalry-archer-class
+object,Ratha (Melee),ratha-melee,1738,Castle,3,ratha-melee-line,cavalry-class
+object,Elite Ratha (Ranged),elite-ratha-ranged,1761,Castle,4,ratha-ranged-line,cavalry-archer-class
+object,Elite Ratha (Melee),elite-ratha-melee,1740,Castle,4,ratha-melee-line,cavalry-class
+object,Camel Archer,camel-archer,1007,Castle,3,camel-archer-line,cavalry-archer-class
+object,Elite Camel Archer,elite-camel-archer,1009,Castle,4,camel-archer-line,cavalry-archer-class
+object,Longbowman,longbowman,8,Castle,3,longbowman-line,archery-class
+object,Elite Longbowman,elite-longbowman,530,Castle,4,longbowman-line,archery-class
+object,Hussite Wagon,hussite-wagon,1704,Castle,3,hussite-wagon-line,scorpion-class
+object,Elite Hussite Wagon,elite-hussite-wagon,1706,Castle,4,hussite-wagon-line,scorpion-class
+object,Konnik,konnik,1225,Castle,3,konnik-line,cavalry-class
+object,Elite Konnik,elite-konnik,1227,Castle,4,konnik-line,cavalry-class
+object,Konnik (Dismounted),foot-konnik,1252,Castle,3,foot-konnik-line,infantry-class
+object,Elite Konnik (Dismounted),elite-foot-konnik,1253,Castle,4,foot-konnik-line,infantry-class
+object,Coustillier,coustillier,1655,Castle,3,coustillier-line,cavalry-class
+object,Elite Coustillier,elite-coustillier,1657,Castle,4,coustillier-line,cavalry-class
+object,Arambai,arambai,1126,Castle,3,arambai-line,cavalry-cannon-class
+object,Elite Arambai,elite-arambai,1128,Castle,4,arambai-line,cavalry-cannon-class
+object,Cataphract,cataphract,40,Castle,3,cataphract-line,cavalry-class
+object,Elite Cataphract,elite-cataphract,553,Castle,4,cataphract-line,cavalry-class
+object,Woad Raider,woad-raider,232,Castle,3,woad-raider-line,infantry-class
+object,Elite Woad Raider,elite-woad-raider,534,Castle,4,woad-raider-line,infantry-class
+object,Chu Ko Nu,chu-ko-nu,73,Castle,3,chu-ko-nu-line,archery-class
+object,Elite Chu Ko Nu,elite-chu-ko-nu,559,Castle,4,chu-ko-nu-line,archery-class
+object,Kipchak,kipchak,1231,Castle,3,kipchak-line,cavalry-archer-class
+object,Elite Kipchak,elite-kipchak,1233,Castle,4,kipchak-line,cavalry-archer-class
+object,Elite Kipchak (Mercenary),mercenary-kipchak,1260,Castle,4,,cavalry-archer-class
+object,Urumi Swordsman,urumi-swordsman,1735,Castle,3,urumi-swordsman-line,infantry-class
+object,Elite Urumi Swordsman,elite-urumi-swordsman,1737,Castle,4,urumi-swordsman-line,infantry-class
+object,Shotel Warrior,shotel shotel-warrior,1016,Castle,3,shotel-warrior-line,infantry-class
+object,Elite Shotel Warrior,elite-shotel elite-shotel-warrior,1018,Castle,4,shotel-warrior-line,infantry-class
+object,Throwing Axeman,throwing-axeman,281,Castle,3,throwing-axeman-line,infantry-class
+object,Elite Throwing Axeman,elite-throwing-axeman,531,Castle,4,throwing-axeman-line,infantry-class
+object,Monaspa,monaspa,1803,Castle,3,monaspa-line,cavalry-class
+object,Elite Monaspa,elite-monaspa,1805,Castle,4,monaspa-line,cavalry-class
+object,Huskarl,huskarl,41,Castle,3,huskarl-line,infantry-class
+object,Elite Huskarl,elite-huskarl,555,Castle,4,huskarl-line,infantry-class
+object,Chakram Thrower,chakram-thrower,1741,Castle,3,chakram-thrower-line,infantry-class
+object,Elite Chakram Thrower,elite-chakram-thrower,1743,Castle,4,chakram-thrower-line,infantry-class
+object,Ghulam,ghulam,1747,Castle,3,ghulam-line,infantry-class
+object,Elite Ghulam,elite-ghulam,1749,Castle,4,ghulam-line,infantry-class
+object,Tarkan,tarkan,755,Castle,3,tarkan-line,cavalry-class
+object,Elite Tarkan,elite-tarkan,757,Castle,4,tarkan-line,cavalry-class
+object,Kamayuk,kamayuk,879,Castle,3,kamayuk-line,infantry-class
+object,Elite Kamayuk,elite-kamayuk,881,Castle,4,kamayuk-line,infantry-class
+object,Genoese Crossbowman,genoese-crossbowman,866,Castle,3,genoese-crossbowman-line,archery-class
+object,Elite Genoese Crossbowman,elite-genoese-crossbowman,868,Castle,4,genoese-crossbowman-line,archery-class
+object,Samurai,samurai,291,Castle,3,samurai-line,infantry-class
+object,Elite Samurai,elite-samurai,560,Castle,4,samurai-line,infantry-class
+object,Iron Pagoda,iron-pagoda,1908,Castle,3,iron-pagoda-line,cavalry-class
+object,Elite Iron Pagoda,elite-iron-pagoda,1910,Castle,4,iron-pagoda-line,cavalry-class
+object,Liao Dao,liao-dao,1920,Castle,3,liao-dao-line,infantry-class
+object,Elite Liao Dao,elite-liao-dao,1922,Castle,4,liao-dao-line,infantry-class
+object,Ballista Elephant,ballista-elephant,1120,Castle,3,ballista-elephant-line,cavalry-class
+object,Elite Ballista Elephant,elite-ballista-elephant,1122,Castle,4,ballista-elephant-line,cavalry-class
+object,War Wagon,war-wagon,827,Castle,3,war-wagon-line,cavalry-archer-class
+object,Elite War Wagon,elite-war-wagon,829,Castle,4,war-wagon-line,cavalry-archer-class
+object,Leitis,leitis,1234,Castle,3,leitis-line,cavalry-class
+object,Elite Leitis,elite-leitis,1236,Castle,4,leitis-line,cavalry-class
+object,Magyar Huszar,magyar-huszar,869,Castle,3,magyar-huszar-line,cavalry-class
+object,Elite Magyar Huszar,elite-magyar-huszar,871,Castle,4,magyar-huszar-line,cavalry-class
+object,Karambit Warrior,karambit-warrior,1123,Castle,3,karambit-warrior-line,infantry-class
+object,Elite Karambit Warrior,elite-karambit-warrior,1125,Castle,4,karambit-warrior-line,infantry-class
+object,Gbeto,gbeto,1013,Castle,3,gbeto-line,infantry-class
+object,Elite Gbeto,elite-gbeto,1015,Castle,4,gbeto-line,infantry-class
+object,Plumed Archer,plumed-archer,763,Castle,3,plumed-archer-line,archery-class
+object,Elite Plumed Archer,elite-plumed-archer,765,Castle,4,plumed-archer-line,archery-class
+object,Mangudai,mangudai,11,Castle,3,mangudai-line,cavalry-archer-class
+object,Elite Mangudai,elite-mangudai,561,Castle,4,mangudai-line,cavalry-archer-class
+object,War Elephant,war-elephant,239,Castle,3,war-elephant-line,cavalry-class
+object,Elite War Elephant,elite-war-elephant,558,Castle,4,war-elephant-line,cavalry-class
+object,Obuch,obuch,1701,Castle,3,obuch-line,infantry-class
+object,Elite Obuch,elite-obuch,1703,Castle,4,obuch-line,infantry-class
+object,Organ Gun,organ-gun,1001,Castle,3,organ-gun-line,siege-weapon-class
+object,Elite Organ Gun,elite-organ-gun,1003,Castle,4,organ-gun-line,siege-weapon-class
+object,Centurion,centurion,1790,Castle,3,centurion-line,cavalry-class
+object,Elite Centurion,elite-centurion,1792,Castle,4,centurion-line,cavalry-class
+object,Mameluke,mameluke,282,Castle,3,mameluke-line,cavalry-class
+object,Elite Mameluke,elite-mameluke,556,Castle,4,mameluke-line,cavalry-class
+object,Serjeant,serjeant,1658,Castle,2,serjeant-line,infantry-class
+object,Elite Serjeant,elite-serjeant,1659,Castle,4,serjeant-line,infantry-class
+object,Boyar,boyar,876,Castle,3,boyar-line,cavalry-class
+object,Elite Boyar,elite-boyar,878,Castle,4,boyar-line,cavalry-class
+object,Conquistador,conquistador,771,Castle,3,conquistador-line,cavalry-cannon-class
+object,Elite Conquistador,elite-conquistador,773,Castle,4,conquistador-line,cavalry-cannon-class
+object,Keshik,keshik,1228,Castle,3,keshik-line,cavalry-class
+object,Elite Keshik,elite-keshik,1230,Castle,4,keshik-line,cavalry-class
+object,Flaming Camel,flaming-camel,1263,Castle,4,,petard-class
+object,Teutonic Knight,teutonic-knight,25,Castle,3,teutonic-knight-line,infantry-class
+object,Elite Teutonic Knight,elite-teutonic-knight,554,Castle,4,teutonic-knight-line,infantry-class
+object,Janissary,janissary,46,Castle,3,janissary-line,archery-cannon-class
+object,Elite Janissary,elite-janissary,557,Castle,4,janissary-line,archery-cannon-class
+object,Rattan Archer,rattan-archer,1129,Castle,3,rattan-archer-line,archery-class
+object,Elite Rattan Archer,elite-rattan-archer,1131,Castle,4,rattan-archer-line,archery-class
+object,Berserk,berserk,692,Castle,3,berserk-line,infantry-class
+object,Elite Berserk,elite-berserk,694,Castle,4,berserk-line,infantry-class
+object,Tiger Cavalry,tiger-cavalry,1949,Castle,3,tiger-cavalry-line,cavalry-class
+object,Elite Tiger Cavalry,elite-tiger-cavalry,1951,Castle,4,tiger-cavalry-line,cavalry-class
+object,Fire Archer,fire-archer,1968,Castle,3,fire-archer-line,archery-class
+object,Elite Fire Archer,elite-fire-archer,1970,Castle,4,fire-archer-line,archery-class
+object,Fishing Ship,fishing-ship,13,Dock,1,,fishing-ship-class
+object,Trade Cog,trade-cog,17,Dock,2,,trade-cog-class
+object,Transport Ship,transport-ship,545,Dock,2,,transport-ship-class
+object,Galley,galley,539,Dock,2,galley-line,warship-class
+object,War Galley,war-galley,21,Dock,3,galley-line,warship-class
+object,Galleon,galleon,442,Dock,4,galley-line,warship-class
+object,Fire Galley,fire-galley,1103,Dock,2,fire-ship-line,warship-class
+object,Fire Ship (non-WK),fire-ship,529,Dock,3,fire-ship-line,warship-class
+object,Fast Fire Ship,fast-fire-ship,532,Dock,4,fire-ship-line,warship-class
+object,Demolition Raft,demo-raft,1104,Dock,2,demolition-ship-line,warship-class
+object,Demolition Ship (non-WK),demolition-ship,527,Dock,3,demolition-ship-line,warship-class
+object,Heavy Demolition Ship,heavy-demolition-ship,528,Dock,4,demolition-ship-line,warship-class
+object,Cannon Galleon,cannon-galleon,420,Dock,4,cannon-galleon-line,warship-class
+object,Elite Cannon Galleon,elite-cannon-galleon,691,Dock,4,cannon-galleon-line,warship-class
+object,Dromon,dromon,1795,Dock,4,,warship-class
+object,Thirisadai,thirisadai,1750,Dock,4,,warship-class
+object,Turtle Ship,turtle-ship,831,Dock,3,turtle-ship-line,warship-class
+object,Elite Turtle Ship,elite-turtle-ship,832,Dock,4,turtle-ship-line,warship-class
+object,Caravel,caravel,1004,Dock,3,caravel-line,warship-class
+object,Elite Caravel,elite-caravel,1006,Dock,4,caravel-line,warship-class
+object,Longboat,longboat,250,Dock,3,longboat-line,warship-class
+object,Elite Longboat,elite-longboat,533,Dock,4,longboat-line,warship-class
+object,Serjeant (Donjon),donjon-serjeant,1660,Donjon,2,donjon-serjeant-line,infantry-class
+object,Elite Serjeant (Donjon),elite-donjon-serjeant,1661,Donjon,4,donjon-serjeant-line,infantry-class
+object,Konnik (Krepost),krepost-konnik,1254,Krepost,3,krepost-konnik-line,cavalry-class
+object,Elite Konnik (Krepost),elite-krepost-konnik,1255,Krepost,4,krepost-konnik-line,cavalry-class
+object,Trade Cart (Empty),trade-cart,128,Market,2,,trade-cart-class
+object,Monk,monk,125,Monastery,3,,monastery-class
+object,Monk with Relic,monk-with-relic,286,Monastery,3,,monk-with-relic-class
+object,Missionary,missionary,775,Monastery,3,,monastery-class
+object,Warrior Priest,warrior-priest,1811,Monastery,3,,infantry-class
+object,Battering Ram (Feudal),feudal-battering-ram,1258,Siege Workshop,2,battering-ram-line,siege-weapon-class
+object,Battering Ram,battering-ram,35,Siege Workshop,3,battering-ram-line,siege-weapon-class
+object,Capped Ram,capped-ram,422,Siege Workshop,4,battering-ram-line,siege-weapon-class
+object,Siege Ram,siege-ram,548,Siege Workshop,4,battering-ram-line,siege-weapon-class
+object,Armored Elephant,armored-elephant,1744,Siege Workshop,3,armored-elephant-line,cavalry-class
+object,Siege Elephant,siege-elephant,1746,Siege Workshop,4,armored-elephant-line,cavalry-class
+object,Mangonel,mangonel,280,Siege Workshop,3,mangonel-line,siege-weapon-class
+object,Onager (non-WK),onager,550,Siege Workshop,4,mangonel-line,siege-weapon-class
+object,Siege Onager,siege-onager,588,Siege Workshop,4,mangonel-line,siege-weapon-class
+object,Scorpion,scorpion,279,Siege Workshop,3,scorpion-line,scorpion-class
+object,Heavy Scorpion,heavy-scorpion,542,Siege Workshop,4,scorpion-line,scorpion-class
+object,Bombard Cannon,bombard-cannon,36,Siege Workshop,4,bombard-cannon-line,siege-weapon-class
+object,Houfnice,houfnice,1709,Siege Workshop,4,bombard-cannon-line,siege-weapon-class
+object,Scout Cavalry,scout-cavalry,448,Stable,2,scout-cavalry-line,scout-cavalry-class
+object,Light Cavalry,light-cavalry,546,Stable,3,scout-cavalry-line,scout-cavalry-class
+object,Hussar,hussar,441,Stable,4,scout-cavalry-line,scout-cavalry-class
+object,Winged Hussar,winged-hussar,1707,Stable,4,scout-cavalry-line,scout-cavalry-class
+object,Knight,knight,38,Stable,3,knight-line,cavalry-class
+object,Cavalier,cavalier,283,Stable,4,knight-line,cavalry-class
+object,Paladin,paladin,569,Stable,4,knight-line,cavalry-class
+object,Savar,savar,1813,Stable,4,knight-line,cavalry-class
+object,Camel Scout,camel-scout,1755,Stable,2,camel-line,cavalry-class
+object,Camel [Rider],camel camel-rider,329,Stable,3,camel-line,cavalry-class
+object,Heavy Camel [Rider],heavy-camel heavy-camel-rider,330,Stable,3,camel-line,cavalry-class
+object,Imperial Camel [Rider],imperial-camel imperial-camel-rider,207,Stable,4,camel-line,cavalry-class
+object,Battle Elephant,battle-elephant,1132,Stable,3,battle-elephant-line,cavalry-class
+object,Elite Battle Elephant,elite-battle-elephant,1134,Stable,4,battle-elephant-line,cavalry-class
+object,Steppe Lancer,steppe-lancer,1370,Stable,3,steppe-lancer-line,cavalry-class
+object,Elite Steppe Lancer,elite-steppe-lancer,1372,Stable,4,steppe-lancer-line,cavalry-class
+object,Hei Guang Cavalry,hei-guang-cavalry,1944,Stable,3,hei-guang-cavalry-line,cavalry-class
+object,Heavy Hei Guang Cavalry,heavy-hei-guang-cavalry,1946,Stable,4,hei-guang-cavalry-line,cavalry-class
+object,Shrivamsha Rider,shrivamsha-rider,1751,Stable,3,shrivamsha-rider-line,cavalry-class
+object,Elite Shrivamsha Rider,elite-shrivamsha-rider,1753,Stable,4,shrivamsha-rider-line,cavalry-class
+object,Tarkan (Stable),stable-tarkan,886,Stable,3,,cavalry-class
+object,Elite Tarkan (Stable),stable-elite-tarkan,887,Stable,4,,cavalry-class
+object,Villager (Male),villager,83,Town Center,1,,villager-class
+object,Flemish Militia (Male),flemish-pikeman,1663,,4,,infantry-class
+object,Flemish Militia (Female),flemish-pikeman-female,1697,,4,,infantry-class
+object,Town Center (Dark Age),town-center,109,Buildings,1,,building-class
+object,Town Center (Foundation),town-center-foundation,621,Buildings,1,,building-class
+object,House (Dark Age),house,70,Buildings,1,,building-class
+object,Mill (Dark Age),mill,68,Buildings,1,,building-class
+object,Mining Camp (Dark Age),mining-camp,584,Buildings,1,,building-class
+object,Lumber Camp (Dark Age),lumber-camp,562,Buildings,1,,building-class
+object,Mule Cart,mule-cart,1808,Buildings,1,,building-class
+object,Dock (Dark Age),dock,45,Buildings,1,,building-class
+object,Fish Trap,fish-trap,199,Buildings,2,,farm-class
+object,Farm,farm,50,Buildings,1,,farm-class
+object,Blacksmith (Feudal Age),blacksmith,103,Buildings,2,,building-class
+object,Market (Feudal Age),market,84,Buildings,2,,building-class
+object,"Monastery (Castle Age, Base)",monastery,104,Buildings,3,,building-class
+object,University (Castle Age),university,209,Buildings,3,,building-class
+object,Wonder,wonder,276,Buildings,4,,building-class
+object,Caravanserai,caravanserai,1754,Buildings,4,,building-class
+object,Feitoria,feitoria,1021,Buildings,4,,building-class
+object,Barracks (Dark Age),barracks,12,Buildings,1,,building-class
+object,Archery Range (Feudal Age),archery-range,87,Buildings,2,,building-class
+object,Stable (Feudal Age),stable,101,Buildings,2,,building-class
+object,Siege Workshop,siege-workshop,49,Buildings,3,,building-class
+object,Outpost,outpost,598,Buildings,1,outpost-line,building-class
+object,Palisade Wall,palisade-wall,72,Buildings,1,,wall-class
+object,Stone Wall,stone-wall,117,Buildings,2,stone-wall-line,wall-class
+object,Fortified Wall,fortified-wall,155,Buildings,3,stone-wall-line,wall-class
+object,Watch Tower,watch-tower,79,Buildings,2,watch-tower-line,tower-class
+object,Guard Tower,guard-tower,234,Buildings,3,watch-tower-line,tower-class
+object,Keep,keep,235,Buildings,4,watch-tower-line,tower-class
+object,Bombard Tower,bombard-tower,236,Buildings,4,,tower-class
+object,Castle,castle,82,Buildings,3,,building-class
+object,Krepost,krepost,1251,Buildings,3,,building-class
+object,Donjon,donjon,1665,Buildings,2,,tower-class
+object,Gate (Ascending Closed),gate-ascending-closed,64,Buildings,2,,gate-class
+object,Gate (Ascending Open),gate-ascending-open,78,Buildings,2,,gate-class
+object,Gate (Ascending Foundation),"gate,<br>gate-ascending",487,Buildings,2,,gate-class
+object,Gate (Descending Closed),gate-descending-closed,88,Buildings,2,,gate-class
+object,Gate (Descending Foundation),gate-descending,490,Buildings,2,,gate-class
+object,Gate (Horizontal Closed),gate-horizontal-closed,659,Buildings,2,,gate-class
+object,Gate (Horizontal Open),gate-horizontal-open,661,Buildings,2,,gate-class
+object,Gate (Horizontal Foundation),gate-horizontal,665,Buildings,2,,gate-class
+object,Gate (Vertical Closed),gate-vertical-closed,667,Buildings,2,,gate-class
+object,Gate (Vertical Open),gate-vertical-open,669,Buildings,2,,gate-class
+object,Gate (Vertical Foundation),gate-vertical,673,Buildings,2,,gate-class

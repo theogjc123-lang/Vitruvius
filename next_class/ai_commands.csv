@@ -1,0 +1,389 @@
+command,use,version,takes
+#else,other,AoC,
+#end-if,other,AoC,
+#load-if-defined,other,AoC,LoadIfSymbol
+#load-if-not-defined,other,AoC,LoadIfSymbol
+acknowledge-event,action,AoC,EventType EventId
+acknowledge-taunt,action,AoC,PlayerNumber:player TauntId
+and,other,AoC,
+attack-now,action,AoC,
+attack-soldier-count,fact,AoC,compareOp Value:op
+attack-warboat-count,fact,AoC,compareOp Value:op
+build,action,AoC,BuildingId
+build-forward,action,AoC,BuildingId
+build-gate,action,AoC,Perimeter
+build-wall,action,AoC,Perimeter WallId
+building-available,fact,AoC,BuildingId
+building-count,fact,AoC,compareOp Value:op
+building-count-total,fact,AoC,compareOp Value:op
+building-type-count,fact,AoC,BuildingId compareOp Value:op
+building-type-count-total,fact,AoC,BuildingId compareOp Value:op
+buy-commodity,action,AoC,Commodity
+can-afford-building,fact,AoC,BuildingId
+can-afford-complete-wall,fact,AoC,Perimeter WallId
+can-afford-research,fact,AoC,TechId
+can-afford-unit,fact,AoC,UnitId
+can-build,fact,AoC,BuildingId
+can-build-with-escrow,fact,AoC,BuildingId
+can-build-gate,fact,AoC,Perimeter
+can-build-gate-with-escrow,fact,AoC,Perimeter
+can-build-wall,fact,AoC,Perimeter WallId
+can-build-wall-with-escrow,fact,AoC,Perimeter WallId
+can-buy-commodity,fact,AoC,Commodity
+can-research,fact,AoC,TechId
+can-research-with-escrow,fact,AoC,TechId
+can-sell-commodity,fact,AoC,Commodity
+can-spy,fact,AoC,
+can-spy-with-escrow,fact,AoC,
+can-train,fact,AoC,UnitId
+can-train-with-escrow,fact,AoC,UnitId
+cc-add-resource,action,AoC,Resource Value
+cc-players-building-count,fact,AoC,PlayerNumber:player compareOp Value:op
+cc-players-building-type-count,fact,AoC,PlayerNumber:player BuildingId compareOp Value:op
+cc-players-unit-count,fact,AoC,PlayerNumber:player compareOp Value:op
+cc-players-unit-type-count,fact,AoC,PlayerNumber:player UnitId compareOp Value:op
+chat-local,action,AoC,String:text
+chat-local-to-self,action,AoC,String:text
+chat-local-using-id,action,AoC,LanguageId
+chat-local-using-range,action,AoC,LanguageId Value
+chat-to-all,action,AoC,String:text
+chat-to-all-using-id,action,AoC,LanguageId
+chat-to-all-using-range,action,AoC,LanguageId Value
+chat-to-allies,action,AoC,String:text
+chat-to-allies-using-id,action,AoC,LanguageId
+chat-to-allies-using-range,action,AoC,LanguageId Value
+chat-to-enemies,action,AoC,String:text
+chat-to-enemies-using-id,action,AoC,LanguageId
+chat-to-enemies-using-range,action,AoC,LanguageId Value
+chat-to-player,action,AoC,PlayerNumber:player String:text
+chat-to-player-using-id,action,AoC,PlayerNumber:player LanguageId
+chat-to-player-using-range,action,AoC,PlayerNumber:player LanguageId Value
+chat-trace,action,AoC,Value
+cheats-enabled,fact,AoC,
+civilian-population,fact,AoC,compareOp Value:op
+civ-selected,fact,AoC,Civ
+clear-tribute-memory,action,AoC,PlayerNumber:player Resource
+commodity-buying-price,fact,AoC,Commodity compareOp Value:op
+commodity-selling-price,fact,AoC,Commodity compareOp Value:op
+current-age,fact,AoC,compareOp Age:op
+current-age-time,fact,AoC,compareOp Value:op
+current-score,fact,AoC,compareOp Value:op
+death-match-game,fact,AoC,
+defconst,other,AoC,Defconst Value
+defend-soldier-count,fact,AoC,compareOp Value:op
+defend-warboat-count,fact,AoC,compareOp Value:op
+defrule,other,AoC,
+delete-building,action,AoC,BuildingId
+delete-unit,action,AoC,UnitId
+difficulty,fact,AoC,compareOp Difficulty:op
+disable-rule,action,AoC,Value
+disable-self,action,AoC,
+disable-timer,action,AoC,TimerId
+doctrine,fact,AoC,Value
+do-nothing,action,AoC,
+dropsite-min-distance,fact,AoC,Resource compareOp Value:op
+enable-rule,action,AoC,Value
+enable-timer,action,AoC,TimerId Value
+enable-wall-placement,action,AoC,Perimeter
+enemy-buildings-in-town,fact,AoC,
+enemy-captured-relics,fact,AoC,
+escrow-amount,fact,AoC,Resource compareOp Value:op
+event-detected,fact,AoC,EventType EventId
+false,fact,AoC,
+food-amount,fact,AoC,compareOp Value:op
+game-time,fact,AoC,compareOp Value:op
+game-type,fact,AoC,compareOp GameType:op
+gate-count,fact,AoC,Perimeter compareOp Value:op
+generate-random-number,action,AoC,Value
+goal,fact,AoC,GoalId Value
+gold-amount,fact,AoC,compareOp Value:op
+hold-koh-ruin,fact,AoC,
+hold-relics,fact,AoC,
+housing-headroom,fact,AoC,compareOp Value:op
+idle-farm-count,fact,AoC,compareOp Value:op
+load,other,AoC,String:text
+load-random,other,AoC,Value String:text
+log,action,AoC,String:text
+log-trace,action,AoC,Value
+map-size,fact,AoC,MapSize
+map-type,fact,AoC,MapType
+military-population,fact,AoC,compareOp Value:op
+nand,other,AoC,
+nor,other,AoC,
+not,other,AoC,
+or,other,AoC,
+player-computer,fact,AoC,PlayerNumber:player
+player-human,fact,AoC,PlayerNumber:player
+player-in-game,fact,AoC,PlayerNumber:player
+player-number,fact,AoC,PlayerNumber:player
+player-resigned,fact,AoC,PlayerNumber:player
+player-valid,fact,AoC,PlayerNumber:player
+players-building-count,fact,AoC,PlayerNumber:player compareOp Value:op
+players-building-type-count,fact,AoC,PlayerNumber:player BuildingId compareOp Value:op
+players-civ,fact,AoC,PlayerNumber:player Civ
+players-civilian-population,fact,AoC,PlayerNumber:player compareOp Value:op
+players-current-age,fact,AoC,PlayerNumber:player compareOp Age:op
+players-current-age-time,fact,AoC,PlayerNumber:player compareOp Value:op
+players-military-population,fact,AoC,PlayerNumber:player compareOp Value:op
+players-population,fact,AoC,PlayerNumber:player compareOp Value:op
+players-score,fact,AoC,PlayerNumber:player compareOp Value:op
+players-stance,fact,AoC,PlayerNumber:player PlayerStance
+players-tribute,fact,AoC,PlayerNumber:player Resource compareOp Value:op
+players-tribute-memory,fact,AoC,PlayerNumber:player Resource compareOp Value:op
+players-unit-count,fact,AoC,PlayerNumber:player compareOp Value:op
+players-unit-type-count,fact,AoC,PlayerNumber:player UnitId compareOp Value:op
+population,fact,AoC,compareOp Value:op
+population-cap,fact,AoC,compareOp Value:op
+population-headroom,fact,AoC,compareOp Value:op
+random-number,fact,AoC,compareOp Value:op
+regicide-game,fact,AoC,
+release-escrow,action,AoC,Resource
+research,action,AoC,TechId
+research-available,fact,AoC,TechId
+research-completed,fact,AoC,TechId
+resign,action,AoC,
+resource-found,fact,AoC,Resource
+sell-commodity,action,AoC,Commodity
+set-author-email,action,AoC,String:text
+set-author-name,action,AoC,String:text
+set-author-version,action,AoC,String:text
+set-difficulty-parameter,action,AoC,DiffParameterId Value
+set-doctrine,action,AoC,Value
+set-escrow-percentage,action,AoC,Resource Value
+set-goal,action,AoC,GoalId Value
+set-shared-goal,action,AoC,SharedGoalId Value
+set-signal,action,AoC,SignalId
+set-stance,action,AoC,PlayerNumber:player PlayerStance
+set-strategic-number,action,AoC,SnId Value
+shared-goal,fact,AoC,SharedGoalId Value
+sheep-and-forage-too-far,fact,AoC,
+soldier-count,fact,AoC,compareOp Value:op
+spy,action,AoC,
+stance-toward,fact,AoC,PlayerNumber:player PlayerStance
+starting-age,fact,AoC,compareOp Age:op
+starting-resources,fact,AoC,compareOp StartingResources:op
+stone-amount,fact,AoC,compareOp Value:op
+strategic-number,fact,AoC,SnId compareOp Value:op
+taunt,action,AoC,TauntId
+taunt-detected,fact,AoC,PlayerNumber:player TauntId
+taunt-using-range,action,AoC,TauntId Value
+timer-triggered,fact,AoC,TimerId
+town-under-attack,fact,AoC,
+trace-fact,action,AoC,
+train,action,AoC,UnitId
+tribute-to-player,action,AoC,PlayerNumber:player Resource Value
+true,fact,AoC,
+unit-available,fact,AoC,UnitId
+unit-count,fact,AoC,compareOp Value:op
+unit-count-total,fact,AoC,compareOp Value:op
+unit-type-count,fact,AoC,UnitId compareOp Value:op
+unit-type-count-total,fact,AoC,UnitId compareOp Value:op
+victory-condition,fact,AoC,VictoryCondition
+wall-completed-percentage,fact,AoC,Perimeter compareOp Value:op
+wall-invisible-percentage,fact,AoC,Perimeter compareOp Value:op
+warboat-count,fact,AoC,compareOp Value:op
+wood-amount,fact,AoC,compareOp Value:op
+xnor,other,AoC,
+xor,other,AoC,
+up-add-cost-data,action,UP,GoalId:goal typeOp Value:op
+up-add-object-by-id,both,UP,SearchSource typeOp Id:op
+up-add-object-cost,action,UP,typeOp ObjectId:op typeOp Value:op
+up-add-point,action,UP,Point:goal> Point:goal typeOp Value:op
+up-add-research-cost,action,UP,typeOp TechId:op typeOp Value:op
+up-allied-goal,fact,UP,PlayerNumber:player GoalId:goal compareOp Value:op
+up-allied-resource-amount,fact,UP,PlayerNumber:player ResourceType compareOp Value:op
+up-allied-resource-percent,fact,UP,PlayerNumber:player ResourceType compareOp Value:op
+up-allied-sn,fact,UP,PlayerNumber:player SnId:sn compareOp Value:op
+up-assign-builders,action,UP,typeOp BuildingId:op typeOp Value:op
+up-attacker-class,fact,UP,compareOp ClassId:op
+up-bound-point,action,UP,Point:goal> Point:goal
+up-bound-precise-point,action,UP,Point:goal> Option typeOp Value:op
+up-build,action,UP,PlacementType EscrowGoalId:goal typeOp BuildingId:op
+up-build-line,action,UP,Point:goal Point:goal typeOp BuildingId:op
+up-building-type-in-town,fact,UP,typeOp BuildingId:op compareOp Value:op
+up-buy-commodity,action,UP,typeOp ResourceType:op typeOp Value:op
+up-can-build,fact,UP,EscrowGoalId:goal typeOp BuildingId:op
+up-can-build-line,fact,UP,EscrowGoalId:goal Point:goal typeOp BuildingId:op
+up-can-research,fact,UP,EscrowGoalId:goal typeOp TechId:op
+up-can-search,fact,UP,SearchSource
+up-can-train,fact,UP,EscrowGoalId:goal typeOp UnitId:op
+up-cc-add-resource,action,UP,typeOp ResourceType:op typeOp Value:op
+up-cc-send-cheat,action,UP,String:text
+up-change-name,action,UP,String:text
+up-chat-data-to-all,action,UP,String:text typeOp Value:op
+up-chat-data-to-player,action,UP,PlayerNumber:player String:text typeOp Value:op
+up-chat-data-to-self,action,UP,String:text typeOp Value:op
+up-clean-search,action,UP,SearchSource ObjectData SearchOrder
+up-compare-const,fact,UP,Defconst compareOp Value:op
+up-compare-flag,fact,UP,GoalId:goal compareOp Flag:op
+up-compare-goal,fact,UP,GoalId:goal compareOp Value:op
+up-compare-sn,fact,UP,GoalId:sn compareOp Value:op
+up-compare-text,fact,UP,typeOp Defconst:op compareOp Value:op
+up-copy-point,action,UP,Point:goal> Point:goal
+up-create-group,action,UP,GoalId:goal GoalId:goal typeOp GroupId:op
+up-cross-tiles,action,UP,Point:goal> Point:goal typeOp Value:op
+up-defender-count,fact,UP,compareOp Value:op
+up-delete-distant-farms,action,UP,typeOp Value:op
+up-delete-idle-units,action,UP,IdleType
+up-delete-objects,action,UP,typeOp UnitId:op typeOp Value:op
+up-disband-group-type,action,UP,GroupType
+up-drop-resources,action,UP,Resource typeOp Value:op
+up-enemy-buildings-in-town,fact,UP,compareOp Value:op
+up-enemy-units-in-town,fact,UP,compareOp Value:op
+up-enemy-villagers-in-town,fact,UP,compareOp Value:op
+up-filter-distance,action,UP,typeOp MinDistance:op typeOp MaxDistance:op
+up-filter-exclude,action,UP,CmdId ActionId OrderId ClassId
+up-filter-garrison,action,UP,typeOp MinGarrison:op typeOp MaxGarrison:op
+up-filter-include,action,UP,CmdId ActionId OrderId OnMainland
+up-filter-range,action,UP,MinGarrison MaxGarrison MinDistance MaxDistance
+up-filter-status,action,UP,typeOp ObjectStatus:op typeOp ObjectList:op
+up-find-flare,action,UP,Point:goal>
+up-find-local,both,UP,typeOp UnitId:op typeOp Value:op
+up-find-next-player,action,UP,PlayerStance FindPlayerMethod OutputGoalId:goal>
+up-find-player,action,UP,PlayerStance FindPlayerMethod OutputGoalId:goal>
+up-find-player-flare,action,UP,PlayerNumber:player Point:goal>
+up-find-remote,both,UP,typeOp UnitId:op typeOp Value:op
+up-find-resource,both,UP,typeOp Resource:op typeOp Value:op
+up-find-status-local,both,UP,typeOp UnitId:op typeOp Value:op
+up-find-status-remote,both,UP,typeOp UnitId:op typeOp Value:op
+up-full-reset-search,action,UP,
+up-gaia-type-count,fact,UP,typeOp Resource:op compareOp Value:op
+up-gaia-type-count-total,fact,UP,typeOp Resource:op compareOp Value:op
+up-garrison,action,UP,ObjectId typeOp UnitId:op
+up-gather-inside,action,UP,typeOp BuildingId:op typeOp Option:op
+up-get-attacker-class,action,UP,ThreatSource:goal>
+up-get-cost-delta,action,UP,OutputGoalId:goal>
+up-get-event,action,UP,typeOp EventId:op Value:goal>
+up-get-fact,both,UP,FactId FactParameter OutputGoalId:goal>
+up-get-fact-max,both,UP,PlayerNumber:player FactId FactParameter OutputGoalId:goal>
+up-get-fact-min,both,UP,PlayerNumber:player FactId FactParameter OutputGoalId:goal>
+up-get-fact-sum,both,UP,PlayerNumber:player FactId FactParameter OutputGoalId:goal>
+up-get-focus-fact,both,UP,FactId FactParameter OutputGoalId:goal>
+up-get-group-size,action,UP,typeOp GroupId:op OutputGoalId:goal>
+up-get-guard-state,action,UP,OutputGoalId:goal>
+up-get-indirect-goal,action,UP,typeOp GoalId:op OutputGoalId:goal>
+up-get-object-data,both,UP,ObjectData OutputGoalId:goal>
+up-get-object-target-data,both,UP,ObjectData OutputGoalId:goal>
+up-get-object-type-data,action,UP,typeOp TypeId:op ObjectData OutputGoalId:goal>
+up-get-path-distance,action,UP,Point:goal Option OutputGoalId:goal>
+up-get-player-color,action,UP,PlayerNumber:player ColorId:goal>
+up-get-player-fact,both,UP,PlayerNumber:player FactId FactParameter OutputGoalId:goal>
+up-get-point,action,UP,PositionType Point:goal>
+up-get-point-contains,both,UP,Point:goal OutputGoalId:goal> typeOp ObjectId:op
+up-get-point-distance,action,UP,Point:goal Point:goal OutputGoalId:goal>
+up-get-point-elevation,action,UP,Point:goal OutputGoalId:goal>
+up-get-point-terrain,action,UP,Point:goal Terrain:goal>
+up-get-point-zone,action,UP,Point:goal OutputGoalId:goal>
+up-get-precise-time,action,UP,OptionGoalId:goal OutputGoalId:goal>
+up-get-projectile-player,action,UP,ProjectileType OutputGoalId:goal>
+up-get-rule-id,action,UP,GoalId:goal>
+up-get-search-state,action,UP,OutputGoalId:goal>
+up-get-shared-goal,action,UP,typeOp SharedGoalId:op OutputGoalId:goal>
+up-get-signal,action,UP,typeOp SignalId:op Value:goal>
+up-get-target-fact,both,UP,FactId FactParameter OutputGoalId:goal>
+up-get-threat-data,action,UP,ThreatTime:goal> ThreatPlayer:goal> ThreatSource:goal> ThreatTarget:goal>
+up-get-timer,action,UP,typeOp TimerId:op OutputGoalId:goal>
+up-get-treaty-data,action,DE,OutputGoalId:goal>
+up-get-upgrade-id,action,UP,PlayerNumber:player Option GoalId:goal OutputGoalId:goal>
+up-get-victory-data,action,UP,VictoryPlayer:goal> VictoryType:goal> VictoryTime:goal>
+up-get-victory-limit,action,UP,OutputGoalId:goal>
+up-group-size,fact,UP,typeOp GroupId:op compareOp Value:op
+up-guard-unit,action,UP,ObjectId typeOp UnitId:op
+up-idle-unit-count,fact,UP,IdleType compareOp Value:op
+up-jump-direct,action,UP,typeOp RuleId:op
+up-jump-dynamic,action,UP,typeOp RuleDelta:op
+up-jump-rule,action,UP,RuleDelta
+up-lerp-percent,action,UP,Point:goal> Point:goal typeOp Percent:op
+up-lerp-tiles,action,UP,Point:goal> Point:goal typeOp Value:op
+up-log-data,action,UP,Option String:text typeOp Value:op
+up-modify-escrow,action,UP,Resource mathOp Value:op
+up-modify-flag,action,UP,GoalId:goal> mathOp Flag:op
+up-modify-goal,both,UP,GoalId:goal> mathOp Value:op
+up-modify-group-flag,action,UP,Option typeOp GroupId:op
+up-modify-sn,both,UP,SnId:sn> mathOp Value:op
+up-object-data,fact,UP,ObjectData compareOp Value:op
+up-object-target-data,fact,UP,ObjectData compareOp Value:op
+up-object-type-count,fact,UP,typeOp ObjectId:op compareOp Value:op
+up-object-type-count-total,fact,UP,typeOp ObjectId:op compareOp Value:op
+up-path-distance,fact,UP,Point:goal Option compareOp Value:op
+up-pending-objects,fact,UP,typeOp ObjectId:op compareOp Value:op
+up-pending-placement,fact,UP,typeOp BuildingId:op
+up-player-distance,fact,UP,PlayerNumber:player compareOp Value:op
+up-players-in-game,fact,UP,PlayerStance compareOp Value:op
+up-point-contains,fact,UP,Point:goal typeOp ObjectId:op
+up-point-distance,fact,UP,Point:goal Point:goal compareOp Value:op
+up-point-elevation,fact,UP,Point:goal compareOp Value:op
+up-point-explored,fact,UP,Point:goal compareOp ExploredState:op
+up-point-terrain,fact,UP,Point:goal compareOp Terrain:op
+up-point-zone,fact,UP,Point:goal compareOp Value:op
+up-projectile-detected,fact,UP,ProjectileType compareOp Value:op
+up-projectile-target,fact,UP,ProjectileType compareOp ClassId:op
+up-release-escrow,action,UP,
+up-remaining-boar-amount,fact,UP,compareOp Value:op
+up-remove-objects,action,UP,SearchSource ObjectData compareOp Value:op
+up-request-hunters,action,UP,typeOp Value:op
+up-research,action,UP,EscrowGoalId:goal typeOp TechId:op
+up-research-status,fact,UP,typeOp TechId:op compareOp ResearchState:op
+up-reset-attack-now,action,UP,
+up-reset-building,action,UP,Option typeOp BuildingId:op
+up-reset-cost-data,action,UP,GoalId:goal>
+up-reset-filters,action,UP,
+up-reset-group,action,UP,typeOp GroupId:op
+up-reset-placement,action,UP,typeOp BuildingId:op
+up-reset-scouts,action,UP,
+up-reset-search,action,UP,LocalIndex LocalList RemoteIndex RemoteList
+up-reset-target-priorities,action,UP,PriorityType Option
+up-reset-unit,action,UP,typeOp UnitId:op
+up-resource-amount,fact,UP,ResourceType compareOp Value:op
+up-resource-percent,fact,UP,ResourceType compareOp Value:op
+up-retask-gatherers,action,UP,Resource typeOp Value:op
+up-retreat-now,action,UP,
+up-retreat-to,action,UP,ObjectId typeOp UnitId:op
+up-sell-commodity,action,UP,typeOp ResourceType:op typeOp Value:op
+up-send-flare,action,UP,Point:goal
+up-send-scout,action,UP,GroupType ScoutMethod
+up-set-attack-stance,action,UP,UnitId typeOp AttackStance:op
+up-set-defense-priority,action,UP,typeOp BuildingId:op typeOp Value:op
+up-set-event,action,UP,typeOp EventId:op typeOp Value:op
+up-set-group,action,UP,SearchSource typeOp GroupId:op
+up-set-indirect-goal,action,UP,typeOp GoalId:op typeOp Value:op
+up-set-offense-priority,action,UP,typeOp ObjectId:op typeOp Value:op
+up-set-placement-data,action,UP,PlayerNumber:player ObjectId typeOp Value:op
+up-set-precise-target-point,action,UP,Point:goal
+up-set-shared-goal,action,UP,typeOp SharedGoalId:op typeOp Value:op
+up-set-signal,action,UP,typeOp SignalId:op typeOp Value:op
+up-set-target-by-id,both,UP,typeOp Id:op
+up-set-target-object,both,UP,SearchSource typeOp Index:op
+up-set-target-point,action,UP,Point:goal
+up-set-timer,action,UP,typeOp TimerId:op typeOp Value:op
+up-setup-cost-data,action,UP,Option GoalId:goal>
+up-store-map-name,action,UP,Option
+up-store-object-name,action,UP,
+up-store-player-chat,action,UP,PlayerNumber:player
+up-store-player-name,action,UP,PlayerNumber:player
+up-store-tech-name,action,UP,typeOp TechId:op
+up-store-text,action,UP,typeOp LanguageId:op
+up-store-type-name,action,UP,typeOp TypeId:op
+up-target-objects,action,UP,Option DUCAction Formation AttackStance
+up-target-point,action,UP,Point:goal DUCAction Formation AttackStance
+up-timer-status,fact,UP,TimerId compareOp TimerState:op
+up-train,action,UP,EscrowGoalId:goal typeOp UnitId:op
+up-train-site-ready,fact,UP,typeOp UnitId:op
+up-tribute-to-player,action,UP,PlayerNumber:player ResourceType typeOp Value:op
+up-ungarrison,action,UP,typeOp ObjectId:op
+up-unit-type-in-town,fact,UP,typeOp UnitId:op compareOp Value:op
+up-update-targets,action,UP,
+up-villager-type-in-town,fact,UP,typeOp UnitId:op compareOp Value:op
+fe-break-point,action,DE,Value compareOp Value:op OptionGoalId:goal
+fe-cc-effect-amount,action,DE,EffectId ItemId AttrId Value
+fe-cc-effect-percent,action,DE,EffectId ItemId AttrId Percent
+fe-exclude-from-attack-group,action,DE,typeOp UnitId:op
+fe-filter-garrisoned,action,DE,typeOp Option:op
+fe-idle-pasture-count,fact,DE,compareOp Value:op
+fe-reset-attack-group-exclusion-list,action,DE,
+fe-set-signal,action,DE,typeOp SignalId:op typeOp Value:op
+fe-sub-game-type,fact,DE,compareOp SubGameType:op
+include,other,UP,String:text
+xs-script-call,both,DE,String:text
+skybox-clear-signal,action,DE,SignalId
+skybox-set-name-mode,action,DE,Option:op

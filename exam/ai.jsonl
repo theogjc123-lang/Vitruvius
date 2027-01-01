@@ -1,0 +1,22 @@
+{"id": "P1", "question": "Write an AI rule that trains hussars' ancestors, the scout cavalry line, up to 14 of them, counting those in the queue."}
+{"id": "P2", "question": "Mend this AI rule:\n\n```per\n(defrule\n    (can-build blacksmith)\n    (building-type-count-total blacksmith < 1)\n    (wood-amount = 300)\n=>\n    (build blacksmith)\n```"}
+{"id": "P3", "question": "Is (difficulty >= hard) true on Extreme?"}
+{"id": "P4", "question": "Write AI rules that say something to allies every 90 seconds, as long as the game lasts."}
+{"id": "P5", "question": "A goal holds 23. What is in it after (up-modify-goal gl-x c:/ 4), and what after c:z/ 4 instead?"}
+{"id": "P6", "question": "What value has a goal that nobody has ever set?"}
+{"id": "P7", "question": "Write a rule for DE that goes up to the Imperial Age when it can, releasing escrowed food and gold first."}
+{"id": "P8", "question": "Does #endif close a #load-if-defined block in an AI script?"}
+{"id": "P9", "question": "Write an AI rule with three alternatives: attack if I have more than 60 soldiers, or the game is older than 40 minutes, or I am in the Imperial Age. Let it ask only every two minutes."}
+{"id": "P10", "question": "Which two files does a custom AI named Aquila need, and what stands in each?"}
+{"id": "P11", "question": "I set sn-max-farms to 20, but my DE AI keeps laying farms. What now?"}
+{"id": "P12", "question": "Store the position of my town center and send a flare there once, in the Feudal Age."}
+{"id": "P13", "question": "Write direct unit control: every 4 seconds up to 15 skirmishers attack the nearest visible archers of the target player."}
+{"id": "P14", "question": "Write the AI side of a scenario: when AI Script Goal 6 fires, the AI becomes the ally of player 1 and raises AI signal 12."}
+{"id": "P15", "question": "Is there a command (retreat-army) for AI scripts?"}
+{"id": "P16", "question": "What does (this-any-ally) need before I can use it in an action?"}
+{"id": "P17", "question": "How many elements may one rule hold in DE, and how many goals are there?"}
+{"id": "P18", "question": "Write gatherer percentages for the Castle Age: 45 food, 25 wood, 25 gold, 5 stone. Set them once."}
+{"id": "P19", "question": "What does this print in one pass?\n\n```per\n(defconst gl-n 101)\n(defrule\n    (true)\n=>\n    (set-goal gl-n 2)\n)\n(defrule\n    (up-compare-goal gl-n < 50)\n=>\n    (up-modify-goal gl-n c:* 2)\n    (up-jump-rule -1)\n)\n(defrule\n    (true)\n=>\n    (up-chat-data-to-all \"n is %d\" g: gl-n)\n)\n```"}
+{"id": "P20", "question": "My Goths AI has the rule (train huskarl) with (can-train huskarl), and the game runs, but it never builds the place for them. Write the castle rule: one castle, as soon as the age allows it."}
+{"id": "P21", "question": "Write a complete small AI for DE: villagers, houses, a lumber camp, farms, barracks, the ages up to Castle, militia or spearmen, and an attack on a timer. It must be one finished file."}
+{"id": "P22", "question": "May I write (and (food-amount > 50) (wood-amount > 50) (gold-amount > 50)) in a rule?"}

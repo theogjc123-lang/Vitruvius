@@ -5,6 +5,8 @@ Lessons for the run after the sixth. They do not stand in `training/`, because a
 - `names_v1.jsonl`: 57 lessons on `#const`, `#define` and food on wolves ([to read](../reading/names_v1_01.md))
 - `guide_v1.jsonl`: 790 lessons from Zetnus's *Definitive Random Map Scripting Guide* ([to read](../reading/guide_v1_01.md)): 329 on its laws (255 facts, many asked in two ways), 194 sums, 66 broken scripts with their cure, 201 wishes in plain words
 - `xs_guide_v1.jsonl`: 970 lessons on the XS language from the [UGC Guide](https://ugc.aoe2.rocks/general/xs/) of Alian713 and Kramb ([to read](../reading/xs_guide_v1_01.md)): 135 on its laws and known bugs, 578 on all 289 functions, 68 wishes for whole scripts, 109 broken or half-C scripts with their cure, 80 on what a script prints. Every script passed `xs-check`, and every script shown as broken fails it, except one that is lawful and only reckons wrongly.
+- `ai_guide_v1.jsonl`: 1,443 lessons on AI scripts (`.per`) for the Definitive Edition, from [AI Reference](https://airef.github.io) by Leif Ericson and the AI scripters, told in our own words ([to read](../reading/ai_guide_v1_01.md)): all 388 commands, 107 strategic numbers and 30 dead ones, the laws of the language, the true names of technologies and units, 83 sums, 113 broken scripts with their cure, and 29 larger wishes, four of them whole AIs. Every script passed `scripts/check_per.py` and every script shown as broken fails it. None has been played in the game.
+- `ai_commands.csv`, `ai_names.csv`: the tables that checker reads (the form of every command; every word with its number)
 - `xs_functions.csv`, `xs_constants.csv`: the newest tables of XS (289 functions, 1,172 constants; the old ones in `knowledge/xs/` have 174 and 826)
 
 When the sixth run is done: move them to `training/`, and mend the three lessons named in [the double check](../docs/audit/double_check.md).
@@ -14,4 +16,5 @@ Also to do then, found while reading the guide:
 - `scripts/check_rms.py` does not know the names that `create_object_group` makes, and scolds correct scripts for them (`#const` names it does know). The sixth run is examined with it, so it waits. The Map Doctor already knows them.
 - 47 lessons, mostly whole real maps, have `ai_info_map_type CUSTOM`. That name was taken out of the game in September 2026. Real maps stay as their makers wrote them; what Vitruvius writes himself should name a type that exists.
 - Put the two new XS tables in the place of those in `knowledge/xs/`. Until then the library believes that 115 real functions, such as `xsSetUnitOwner`, do not exist, and would scold the new XS lessons.
-- The exams `exam/names.jsonl`, `exam/guide.jsonl` and `exam/xs.jsonl` belong in the next notebook.
+- The exams `exam/names.jsonl`, `exam/guide.jsonl`, `exam/xs.jsonl` and `exam/ai.jsonl` belong in the next notebook.
+- Put the two AI tables into `knowledge/ai/` and change their paths in `scripts/check_per.py`. Then correct `knowledge/ai/commands.csv`: each `set-author-` command takes one text, and `skybox-clear-signal` and `skybox-set-name-mode` are missing.
