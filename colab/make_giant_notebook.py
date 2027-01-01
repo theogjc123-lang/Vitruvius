@@ -50,7 +50,7 @@ for i, (name, _) in enumerate(names, 1):
     picture = folder / f"layout_{i:02}.png"
     if picture.exists(): print(f"\\nLayout {i}: {name}"); display(Image(filename=str(picture), width=360))
 print("\\n" + (folder / "report.md").read_text(encoding="utf-8").split("## Layout 1:")[0])
-print("The map:", folder / "map.rms")"""),
+print("The map:", folder / "map.rms" if not made["missing"] else "not finished, for these are missing: " + "; ".join(made["missing"]) + ". Run this box again with a new wish.")"""),
 ]
 
 

@@ -14,7 +14,8 @@ sys.path.insert(0, str(ROOT / 'colab'))
 import library, workshop as W
 
 
-def tasks(): return [json.loads(l) for l in (ROOT / 'exam/workshop.jsonl').read_text(encoding='utf-8').splitlines()]
+PAPERS = ['workshop']          # the sixth run adds 'workshop_2', and so makes the paper longer
+def tasks(): return [json.loads(l) for p in PAPERS for l in (ROOT / f'exam/{p}.jsonl').read_text(encoding='utf-8').splitlines()]
 
 
 def prompt(task):

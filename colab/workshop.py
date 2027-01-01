@@ -279,6 +279,19 @@ def part_question(n, job, wish, plan, before, other=''):
     return text + f'\nGive one ```rms block that begins with `<{section}>`, with a short remark above each command that says what it is for, such as `/* {REMARK[key]} */`. No words outside the block.'
 
 
+NEXT = {'GRASS': 'GRASS2', 'DIRT': 'DIRT3', 'DESERT': 'DIRT', 'SNOW': 'GRASS_SNOW', 'GRASS_SNOW': 'DIRT_SNOW'}
+def plain_part(key, before, plan):
+    """A plain part in place of one that he could not write, on the ground that is there, so that no planned part is ever missing."""
+    have = [s for s in soils(before) if not re.search('WATER|SHALLOW|BEACH|ICE|ROAD', s) and not FORESTS.search('create_terrain ' + s)] or ['GRASS']; ground = have[0]
+    if key == 'heights': return f'<ELEVATION_GENERATION>\n/* a few low hills */\ncreate_elevation 2 {{\n  base_terrain {ground}\n  number_of_tiles 500\n  number_of_clumps 4\n  set_scale_by_size\n  enable_balanced_elevation\n}}'
+    if key == 'ground': return f"<TERRAIN_GENERATION>\n/* patches of other ground */\ncreate_terrain {NEXT.get(ground, 'GRASS2' if ground != 'GRASS2' else 'GRASS3')} {{\n  base_terrain {ground}\n  land_percent 6\n  number_of_clumps 12\n  set_scale_by_groups\n}}"
+    if key == 'wild': return '<OBJECTS_GENERATION>\n/* hawks, only for the eye */\ncreate_object HAWK {\n  number_of_objects 5\n  set_gaia_object_only\n}'
+    if key == 'roads':
+        turns = [f'  replace_terrain {s} LEAVES' for s in soils(before) if FORESTS.search('create_terrain ' + s)] + [f'  replace_terrain {s} SHALLOW' for s in soils(before) if re.search('WATER', s) and not re.search('SHALLOW', s)]
+        return '<CONNECTION_GENERATION>\n/* a way between all players */\ncreate_connect_all_players_land {\n' + '\n'.join(turns or [f'  replace_terrain {ground} {ground}']) + '\n}'
+    return ''
+
+
 def one_part(ask, n, job, wish, plan, before, other='', tries=2):
     if job[0] == 'heights' and plan['Heights'].lower().startswith('no hills'): return {'code': '', 'mended': 0, 'gone': [], 'faults': [], 'spare': False, 'unwanted': True}      # flat ground is a wish too
     start = [{'role': 'system', 'content': library.SYSTEM}, {'role': 'user', 'content': part_question(n, job, wish, plan, before, other)}]
@@ -300,7 +313,10 @@ def one_part(ask, n, job, wish, plan, before, other='', tries=2):
             code += ''.join('\n' + b[1] for b in BLOCK.finditer(SPARE[job[0]]) if any(re.search(m, b[1]) for m in missing))
         else: code = SPARE[job[0]].replace('base_terrain GRASS', 'base_terrain WATER', 1) if job[0] == 'lands' and SEA.search(plan['Theme'] + ' ' + plan['Lands']) else 'grouped_by_team'.join(SPARE['players'].split('random_placement')) if job[0] == 'players' and 'team' in plan['Players'] else SPARE[job[0]]
         spare, left = True, part_faults(job, code, before)
-    if left and not spare: code, left = ('', []) if any('must have' in f or 'there is no script' in f for f in left) else (code, left)
+    if left and not spare and any('must have' in f or 'there is no script' in f for f in left):
+        sea = job[0] == 'roads' and SEA.search(plan['Theme'] + ' ' + plan['Lands'] + ' ' + plan['Roads and fords'])
+        if sea: return {'code': '', 'mended': rounds, 'gone': gone, 'faults': [], 'spare': False, 'unwanted': True}      # between islands the ships are the road
+        code = plain_part(job[0], before, plan); spare, left = bool(code), []
     return {'code': code, 'mended': rounds, 'gone': gone, 'faults': left, 'spare': spare}
 
 
@@ -324,6 +340,12 @@ def join(wish, plan, parts, by='Vitruvius'):
             text = f'/* ===== {line}, in one of two ways ===== */\nstart_random\npercent_chance 50\n{body(one)}\npercent_chance 50\n{body(two)}\nend_random'
         out.append(text)
     return '\n\n'.join(out) + '\n'
+
+
+def missing(code, parts, plan):
+    """Why this is not the whole map that was planned; [] if it is."""
+    lost = [f'the part about {j[2].lower()}' for j in JOBS if not parts.get(j[0], {}).get('code') and not parts.get(j[0], {}).get('unwanted')]
+    return lost + library.unfinished(code)
 
 
 def whole_faults(code):
@@ -351,7 +373,8 @@ def build(ask, wish, plan, folder, versions=1, say=print):
             say(f"Part {n} of {len(JOBS)}: {job[2]}{', second version' if second else ''} ...")
             parts[name] = one_part(ask, n, job, wish, plan, before, parts[job[0]]['code'] if second else '')
             store.write_text(json.dumps({'mark': mark, 'parts': parts}, ensure_ascii=False), encoding='utf-8')
-    code = join(wish, plan, parts); left = whole_faults(code); held = count(code)
+    code = join(wish, plan, parts); left = whole_faults(code); held = count(code); lost = missing(code, parts, plan)
+    if not lost: code += f'\n/* {library.SEAL} */\n'          # the signature: nothing is missing
     label = {j[0] + e: j[2] + (', second version' if e else '') for j in JOBS for e in ('', '_2')}
     notes = []
     for name, p in parts.items():
@@ -362,8 +385,9 @@ def build(ask, wish, plan, folder, versions=1, say=print):
     report = ['# ' + plan['Theme'], '', f'**The wish:** {wish}', '', '## The plan', ''] + [f'- **{k}:** {plan[k]}' for k in PLAN[1:]] + ['', '## What the script holds', ''] + [f'- {k}: {v}' for k, v in held.items()]
     report += ['', '## What happened on the way', ''] + ([f'- {x}' for x in notes] or ['- He wrote every part himself.'])
     report += ['', '## What the checker still finds', ''] + ([f'- {x}' for x in left] or ['- Nothing. It reads names, places and a little sense; only the game shows whether the map works and whether it is fun.'])
-    (folder / 'map.rms').write_text(code, encoding='utf-8'); (folder / 'report.md').write_text('\n'.join(report) + '\n', encoding='utf-8')
-    return {'code': code, 'faults': left, 'notes': notes, 'count': held, 'parts': parts}
+    if lost: report[1:1] = ['', f"**This map is not finished, so there is no `map.rms`.** Missing: {', '.join(lost)}. What there is lies in `draft.txt`."]; (folder / 'map.rms').unlink(missing_ok=True)
+    (folder / ('draft.txt' if lost else 'map.rms')).write_text(code, encoding='utf-8'); (folder / 'report.md').write_text('\n'.join(report) + '\n', encoding='utf-8')
+    return {'code': code, 'faults': left, 'notes': notes, 'count': held, 'parts': parts, 'missing': lost}
 
 
 def room_for(place, wish, plan):

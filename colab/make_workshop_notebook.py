@@ -4,11 +4,11 @@ from pathlib import Path
 import make_notebook, make_library_notebook as talk
 
 def for_building(cells):
-    """Quintus was not crowned, for he talks worse than Tertius, but he builds far better: 66 of 76 in the workshop. So here he comes first."""
+    """The best builder comes first, even if another talks better."""
     (kind, code), old = cells[1], 'TRAINED = DRIVE / RUN / "vitruvius_lora"\n'
     assert code.count(old) == 1 and code.count('if RUN == "the best":\n') == 1
-    code = code.replace('if RUN == "the best":\n', 'if RUN == "the best" and (DRIVE / "fifth_run/full_strength/adapter_model.safetensors").exists(): RUN = "fifth_run"     # the best builder, though not the best talker\nif RUN == "the best":\n')
-    code = code.replace(old, old + 'if RUN == "fifth_run" and (DRIVE / RUN / "full_strength/adapter_model.safetensors").exists(): TRAINED = DRIVE / RUN / "full_strength"\n')
+    code = code.replace('if RUN == "the best":\n', 'BUILDERS = {"sixth_run": "builder", "fifth_run": "full_strength"}      # the best builder, though perhaps not the best talker\nif RUN == "the best": RUN = next((r for r, f in BUILDERS.items() if (DRIVE / r / f / "adapter_model.safetensors").exists()), RUN)\nif RUN == "the best":\n')
+    code = code.replace(old, old + 'if RUN in BUILDERS and (DRIVE / RUN / BUILDERS[RUN] / "adapter_model.safetensors").exists(): TRAINED = DRIVE / RUN / BUILDERS[RUN]\n')
     return [cells[0], (kind, code), cells[2]]
 
 
@@ -43,7 +43,7 @@ folder = workshop.room_for(ROOM, wish, plan)
 try: made = workshop.build(lambda m: ask(m, aloud=True), wish, plan, folder, versions=2 if two_versions else 1, say=lambda s: print("\\n=====", s))
 except KeyboardInterrupt: raise SystemExit("\\nStopped. The finished parts are kept: run this box again to go on.")
 print("\\n\\n" + (folder / "report.md").read_text(encoding="utf-8"))
-print("The map:", folder / "map.rms")"""),
+print("The map:", folder / "map.rms" if not made["missing"] else "not finished, for these are missing: " + ", ".join(made["missing"]) + ". Run this box again with a new wish or plan.")"""),
 ]
 
 

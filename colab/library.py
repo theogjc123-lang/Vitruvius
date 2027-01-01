@@ -750,22 +750,64 @@ def once(answer):
     return answer
 
 
+PART_ONLY = re.compile(r'(?i)\b(?:parts? of|(?:land|object|terrain|player|setup)s? (?:part|section)|sections?|start of|snippet|one line|rules?|functions?|triggers?|scenario|how (?:do|does|can|would)|what (?:is|does|are)|example)\b')
+def wants_map(question, answer=''):
+    """Is a whole map asked for, and not a part of one, a mending or advice? What he wrote helps to tell: a land and its objects together are meant to be a map."""
+    words = FENCE.sub(' ', question)
+    if '```' in question: return bool('<LAND_GENERATION>' in question and '<OBJECTS_GENERATION>' in question and re.search(r'(?i)\bwhole thing|\bfinish|\bcomplete|\bmissing|\ball of it', words))
+    if PART_ONLY.search(words): return False
+    if '<LAND_GENERATION>' in answer and '<OBJECTS_GENERATION>' in answer: return True
+    asks = re.search(r'(?i)\b(?:make|write|build|create|generate|design|want|need|love|like|request|please)\b', words) or '?' not in words
+    return bool(re.search(r'(?i)\bmaps?\b', words) and asks and '`' not in words and not re.search(r'(?i)\bhow\b', words))
+
+
+def half_done(answer, question):
+    """What shows that his answer is not finished: it broke off, or the map that was asked for is not whole."""
+    if answer.count('```') % 2: return ['your answer broke off before its end. Write the whole script again, to the last line']
+    maps = [c for k, c in FENCE.findall(answer) if guess(k, c) == 'rms'] if wants_map(question, answer) else []
+    lost = unfinished(max(maps, key=len)) if maps else []
+    return [f"the map is not finished: {', '.join(lost)}. Write all of it again, from the first section to the last line `/* {SEAL} */`"] if lost else []
+
+
+def sign(answer, question):
+    """The signature, set by the program under a whole map of his own if he forgot it, and taken away from one that is not whole."""
+    def one(m):
+        if guess(m[1], m[2]) != 'rms': return m[0]
+        ok = not unfinished(m[2])
+        if SIGNED.search(m[2]): return m[0] if ok else m[0].replace(m[2], SIGNED.sub('', m[2]).rstrip() + '\n')
+        return m[0].replace(m[2], m[2].rstrip() + f'\n\n/* {SEAL} */\n') if ok and wants_map(question, answer) else m[0]
+    return FENCE.sub(one, answer)
+
+
+def keep_map(answer, folder):
+    """Saves a whole, signed map as a file of its own and returns its path; None if there is none."""
+    code = next((c for k, c in FENCE.findall(answer) if guess(k, c) == 'rms' and whole(c)), None)
+    if not code: return None
+    name = '_'.join(re.findall(r'[A-Za-z0-9]+', (re.match(r'\s*/\*([^\n]*)', code) or [0, ''])[1])[:5]) or 'map'; folder = Path(folder); folder.mkdir(parents=True, exist_ok=True); n = 1
+    while (folder / (name + (f'_{n}' if n > 1 else '') + '.rms')).exists(): n += 1
+    file = folder / (name + (f'_{n}' if n > 1 else '') + '.rms'); file.write_text(code, encoding='utf-8'); return file
+
+
 def reply(ask, talk, question, tries=2):
     """talk is the conversation so far, without notes. He answers, the checkers read it, and he may mend it `tries` times."""
     notes = look_up(question)
     start = [{'role': 'system', 'content': SYSTEM}] + list(talk) + [{'role': 'user', 'content': with_notes(question, notes)}]
-    answer = once(ask(start)); found = faults(answer, question)
-    best, rounds = (len(found), answer, found), 0
+    answer = once(ask(start)); found = half_done(answer, question) + faults(answer, question)
+    weigh = lambda a, f: len(f) + 100 * bool(half_done(a, question))          # an unfinished one is worse than any fault
+    best, rounds = (weigh(answer, found), answer, found), 0
     while found and rounds < tries:
         rounds += 1
         answer = once(ask(start + [{'role': 'assistant', 'content': answer}, {'role': 'user', 'content': sent_back(found)}]))
-        found = faults(answer, question)
-        if len(found) < best[0] and answer.strip(): best = (len(found), answer, found)
+        found = half_done(answer, question) + faults(answer, question)
+        if weigh(answer, found) < best[0] and answer.strip(): best = (weigh(answer, found), answer, found)
     answer, taken = take_out(best[1]) if best[2] else (best[1], [])
-    left = faults(answer, question) if taken else best[2]
-    if taken and len(left) < best[0]: best = (len(left), answer, left)
+    left = half_done(answer, question) + faults(answer, question) if taken else best[2]
+    if taken and weigh(answer, left) < best[0]: best = (weigh(answer, left), answer, left)
     else: taken = []
-    return {'answer': best[1], 'faults': best[2], 'notes': notes, 'mended': rounds, 'taken_out': taken}
+    lost = half_done(best[1], question)
+    if lost:          # half a map is never handed over
+        return {'answer': f"I did not finish this, and I will not hand you half of it: {lost[0].split('. ')[0]}. Ask me for it again in fewer words, or ask in the workshop, where I build a map part by part.", 'faults': [], 'notes': notes, 'mended': rounds, 'taken_out': [], 'withheld': best[1]}
+    return {'answer': sign(best[1], question), 'faults': best[2], 'notes': notes, 'mended': rounds, 'taken_out': taken}
 
 
 if __name__ == '__main__':

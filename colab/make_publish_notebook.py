@@ -23,13 +23,13 @@ from pathlib import Path
 from google.colab import drive
 drive.mount("/content/drive")
 DRIVE = Path("/content/drive/MyDrive/Vitruvius")
-RUN = next((r for r in ("fifth_run", "third_run", "fourth_run", "second_run") if (DRIVE / r / "vitruvius_lora/adapter_model.safetensors").exists()), None)
+RUN = next((r for r in ("sixth_run", "fifth_run", "third_run", "fourth_run", "second_run") if (DRIVE / r / "vitruvius_lora/adapter_model.safetensors").exists()), None)
 if not RUN: raise SystemExit(f"I find no trained Vitruvius in {DRIVE}. Is this the Google account you trained him with?")
 HIM = DRIVE / RUN / "vitruvius_lora"
 print("Found him:", RUN + ",", round((HIM / "adapter_model.safetensors").stat().st_size / 1e6), "MB")"""),
 ("code", """#@title 2. Send him to Hugging Face
 NAME = "" #@param {type:"string"}
-NAME = NAME.strip() or {"fifth_run": "Vitruvius-Quintus", "fourth_run": "Vitruvius-Quartus", "third_run": "Vitruvius-Tertius"}.get(RUN, "Vitruvius-Secundus")      # each one has his own page
+NAME = NAME.strip() or {"sixth_run": "Vitruvius-Sextus", "fifth_run": "Vitruvius-Quintus", "fourth_run": "Vitruvius-Quartus", "third_run": "Vitruvius-Tertius"}.get(RUN, "Vitruvius-Secundus")      # each one has his own page
 from getpass import getpass
 from huggingface_hub import HfApi
 api = HfApi(token=getpass("Paste your key here, then press Enter: ").strip())

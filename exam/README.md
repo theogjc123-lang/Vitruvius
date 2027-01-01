@@ -22,3 +22,5 @@ Save his answers as `{"id": "A1", "answer": "..."}`, one on each line, then run 
 ## The second paper: the workshop
 
 `workshop.jsonl` holds 38 tasks: 6 wishes that must become plans, and 32 parts of maps to write from a plan. The parts come from real maps that no workshop lesson uses. `python scripts/workshop_exam.py mark answers.jsonl` marks the first answers, without any mending: one mark if the work is sound, one more if it keeps to its plan (or, for a plan, if it is not copied from the sample). The real maps' own answers earn full marks. **Never teach these tasks either.**
+
+`workshop_2.jsonl` holds 33 more tasks for the workshop (6 wishes, 27 parts), from real maps that no lesson of any kind uses; `scripts/longer_exam.py` made it. The third paper, twelve wishes that each need a whole map, is in `scripts/whole_exam.py`: a program looks whether the map is finished, signed, without faults, and holds the three things that were asked for. None of these may ever be taught.

@@ -57,6 +57,26 @@ def choose(laid, at_most):
     return out, aside
 
 
+REAL = ("maps_v1", "maps_long_v1", "doctor_v1")     # the maps of others: never signed
+
+
+def only_whole_maps(lessons, least=4000, count=None):
+    """(lessons, lessons set aside). A whole map of his own must be complete, rich and signed. One that only lacks the signature receives it; a skeleton does not teach."""
+    out, aside = [], []
+    for x in lessons:
+        answer = x["conversations"][-1]["content"]; good = True
+        for kind, code in library.FENCE.findall(answer):
+            if x["file"] in REAL or not all(w in code for w in ("<LAND_GENERATION>", "<OBJECTS_GENERATION>", "TOWN_CENTER")) or library.whole(code): continue
+            if library.unfinished(code) or len(code) < least: good = False; break
+            answer = answer.replace(code, code.rstrip() + f"\n\n/* {library.SEAL} */\n")
+        if good and answer != x["conversations"][-1]["content"]:
+            x = {**x, "conversations": x["conversations"][:-1] + [{**x["conversations"][-1], "content": answer}]}
+            if count: x["tokens"] = count(x["conversations"])
+        if good: out.append(x)
+        else: aside.append(x)
+    return out, aside
+
+
 def only_the_last(labels):
     """Labels of one lesson, with everything before the last answer hidden (-100)."""
     end = max((i for i, x in enumerate(labels) if x != -100), default=-1)

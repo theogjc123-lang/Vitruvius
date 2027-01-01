@@ -3,6 +3,7 @@
 A phone is enough. There are eight notebooks:
 
 - **[The giant workshop](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/giant.ipynb)**: one wish becomes a map with up to 30 layouts, drawn point by point, with a picture of each. Nothing is trained.
+- **[The sixth training run](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/sixth_run.ipynb)**: Sextus, the builder. This is the one to run now. He learns from whole, signed maps and from both workshops, and sits three longer exams.
 - **[The fifth training run](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/fifth_run.ipynb)**: the workshop. He has run: 66 of 76 in the workshop (untrained 38), but 56 of 93 in the old exam (to beat: 67), so he was not crowned. His files were lost, because Google Drive had not opened and the notebook went on without it. Now every training notebook stops at box 2 if Drive does not open. Full strength, by part: plans 10 of 12, lands 6, heights 8, forests 8, ground 6, roads 8, town 8, far resources 8, wild things 4, each of 8.
 - **[The fourth training run](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/fourth_run.ipynb)**: good sense. He came out worse than the third (54 of 93), so the other notebooks pass him over.
 - [The third training run](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/third_run.ipynb): done on 30 December 2026. 64 of 93.
@@ -57,6 +58,15 @@ The trained Vitruvius then sat the same exam with his library: facts 17 of 23, r
 ## How a giant map is built
 
 `giant.py` asks for a list of layouts, and builds each as a map of its own with the workshop's parts. `drawing.py` turns a few lines, such as `line WATER width 4 through 0 30, 50 50, 99 70`, into hundreds of small lands. It lays them so that no gap opens on any size of map in our model, finds eight places for the towns, gives each of two teams its own side, and refuses a drawing in which water parts the players and no ford joins them. The layouts then stand in one file, each inside its own `if`, as in the real map packs. **Not yet tried in the game.**
+
+## What the sixth run changes
+
+- **No half maps.** `library.reply` looks at every map that was asked for whole. If something is missing he writes it again; if it is still not whole, he says so and hands nothing over. The workshops put a plain part where he could not write one, and write `draft.txt` instead of `map.rms` if anything that was planned is missing.
+- **The signature.** `/* Vitruvio Factum */` is the last line of a whole map of his own. The program sets it if he forgot, and takes it away from a map that is not whole. Whole maps are saved in `maps` in his folder.
+- **Only whole maps teach.** Skeletons under 4,000 characters and unfinished maps of his own are set aside (`class_notes.only_whole_maps`). The maps of others stay as they are, unsigned.
+- **Three exams:** the workshop with 71 tasks (`exam/workshop.jsonl` and `exam/workshop_2.jsonl`), 12 whole maps (`scripts/whole_exam.py`), and the old one.
+- **Two crowns.** The better builder is saved in `sixth_run/builder`, for the workshops. Only if he also beats 67 of 93 in the old exam is he saved in `vitruvius_lora`, for the other notebooks.
+- **Box 2 writes to Google Drive and reads it back** before anything is trained.
 
 ## What the fifth run changes
 

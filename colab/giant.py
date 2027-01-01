@@ -167,7 +167,9 @@ def build(ask, wish, names, folder, versions=1, say=print):
         try: D.picture(l['drawing']['text'], ground, D.towns(l['drawing']['text'], ground, name) if l['drawing']['text'] else [], folder / f'layout_{i:02}.png', name)
         except ImportError: pass
     done = [kept['layouts'][str(i)] for i in range(1, len(names) + 1)]
-    code = join(wish, done); left = whole_faults(wish, done); held = dict(W.count(code), characters=len(code), **{'points drawn': len(re.findall(r'base_size PIECE_', code))})
+    code = join(wish, done); lost = [f"{l['name']}: {x}" for l in done for x in W.missing(script_of(wish, l), l['parts'], l['plan'])]
+    if not lost: code += f'\n/* {library.SEAL} */\n'
+    left = whole_faults(wish, done); held = dict(W.count(code), characters=len(code), **{'points drawn': len(re.findall(r'base_size PIECE_', code))})
     notes = []
     for i, l in enumerate(done, 1):
         d, tag = l['drawing'], f"Layout {i}, {l['name']}"
@@ -185,5 +187,6 @@ def build(ask, wish, names, folder, versions=1, say=print):
     report += ['', '## What the script holds', ''] + [f'- {k}: {v:,}' for k, v in held.items()] + ['', '## What happened on the way', ''] + ([f'- {x}' for x in notes] or ['- He wrote every part himself.'])
     report += ['', '## What the checker still finds', ''] + ([f'- {x}' for x in left] or ['- Nothing. It reads names, places and a little sense; only the game shows whether the map works and whether it is fun.'])
     for i, l in enumerate(done, 1): report += ['', f"## Layout {i}: {l['name']}", ''] + [f'- **{k}:** {v}' for k, v in l['plan'].items()] + (['', '```draw', l['drawing']['text'], '```'] if l['drawing']['text'] else [])
-    (folder / 'map.rms').write_text(code, encoding='utf-8'); (folder / 'report.md').write_text('\n'.join(report) + '\n', encoding='utf-8')
-    return {'code': code, 'faults': left, 'notes': notes, 'count': held, 'layouts': done}
+    if lost: report[1:1] = ['', f"**This map is not finished, so there is no `map.rms`.** Missing: {'; '.join(lost)}. What there is lies in `draft.txt`."]; (folder / 'map.rms').unlink(missing_ok=True)
+    (folder / ('draft.txt' if lost else 'map.rms')).write_text(code, encoding='utf-8'); (folder / 'report.md').write_text('\n'.join(report) + '\n', encoding='utf-8')
+    return {'code': code, 'faults': left, 'notes': notes, 'count': held, 'layouts': done, 'missing': lost}

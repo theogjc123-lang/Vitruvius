@@ -57,7 +57,7 @@ class Library(unittest.TestCase):
 
     def test_a_stubborn_line_is_taken_out(self):
         bad = 'Here.\n```rms\n<TERRAIN_GENERATION>\ncreate_terrain FOREST {\n  number_of_objects 4\n  land_percent 9\n}\n```\nThe end.'
-        got = library.reply(lambda m: bad, [], 'Make me a forest map.')
+        got = library.reply(lambda m: bad, [], 'Write the terrain section of a forest map.')
         self.assertEqual(got['taken_out'], ['number_of_objects 4']); self.assertEqual(got['faults'], [])
         self.assertEqual(got['answer'], bad.replace('  number_of_objects 4\n', ''))
 

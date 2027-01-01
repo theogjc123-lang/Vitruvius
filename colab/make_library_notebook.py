@@ -36,7 +36,7 @@ from google.colab import drive
 drive.mount("/content/drive")
 DRIVE = Path("/content/drive/MyDrive/Vitruvius")
 if RUN == "the best":
-    RUN = next((r for r in ("fifth_run", "third_run", "fourth_run", "second_run") if (DRIVE / r / "vitruvius_lora/adapter_model.safetensors").exists()), "second_run")
+    RUN = next((r for r in ("sixth_run", "fifth_run", "third_run", "fourth_run", "second_run") if (DRIVE / r / "vitruvius_lora/adapter_model.safetensors").exists()), "second_run")
 TRAINED = DRIVE / RUN / "vitruvius_lora"
 if not (TRAINED / "adapter_model.safetensors").exists():
     raise SystemExit(f"I do not find the trained Vitruvius in {TRAINED}. Is this the Google account you trained him with?")
@@ -61,7 +61,7 @@ class InCircles(StoppingCriteria):          # he stops as soon as he begins to r
         if (ids.shape[1] - self.start) % 48: return False
         said = tokenizer.decode(ids[0][self.start:], skip_special_tokens=True).strip()
         return library.once(said) != said
-def ask(messages, most=1500, aloud=False):
+def ask(messages, most=6000, aloud=False):          # room for a whole map
     inputs = tokenizer.apply_chat_template(messages, tokenize=True, add_generation_prompt=True, return_tensors="pt", return_dict=True).to(model.device)
     room = TRY[0] - inputs["input_ids"].shape[1]
     if room < 200: return ""          # no room left for an answer
@@ -97,7 +97,9 @@ print("He is thinking. A map can take several minutes. Do not press the button a
 try: got = library.reply(aloud, talk[-6:], question)       # he remembers the last three exchanges
 except KeyboardInterrupt: raise SystemExit("\\nHe was stopped before he had finished. Press the button once to ask again.")
 talk += [{"role": "user", "content": question}, {"role": "assistant", "content": got["answer"]}]
-if got["mended"]: print("\\n--- His best answer: ---\\n\\n" + got["answer"])
+if got["mended"] or got.get("withheld"): print("\\n--- " + ("Not finished, so it is not given: ---" if got.get("withheld") else "His best answer: ---") + "\\n\\n" + got["answer"])
+file = library.keep_map(got["answer"], PLACE / "maps")
+if file: print("\\n---\\nThe whole map, signed, is saved in your Drive:", file)
 if got["taken_out"]: print("\\n---\\nOur checker took out lines that do nothing where he put them: " + "; ".join(got["taken_out"]))
 if got["faults"]: print("\\n---\\nOur checker still finds:\\n" + "\\n".join("- " + f for f in got["faults"]))
 elif got["mended"]: print("\\n---\\nOur checker finds no more faults.")
