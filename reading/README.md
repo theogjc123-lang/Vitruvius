@@ -1,6 +1,6 @@
 # The lessons of Vitruvius, for reading
 
-All 5,587 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
+All 6,557 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
 
 ## Facts: units, technologies, terrain, commands
 
@@ -76,6 +76,18 @@ All 5,587 lessons, as pages that fit a phone. Where a map or script is long, its
 24 lessons.
 
 - [Lessons 1 to 24](erudition_v1_01.md)
+
+## The language XS: its functions, its laws, and the false friends from C
+
+970 lessons.
+
+- [Lessons 1 to 137](xs_guide_v1_01.md)
+- [Lessons 138 to 289](xs_guide_v1_02.md)
+- [Lessons 290 to 421](xs_guide_v1_03.md)
+- [Lessons 422 to 556](xs_guide_v1_04.md)
+- [Lessons 557 to 702](xs_guide_v1_05.md)
+- [Lessons 703 to 833](xs_guide_v1_06.md)
+- [Lessons 834 to 970](xs_guide_v1_07.md)
 
 ## From the book of Zetnus: laws, sums, mendings and wishes
 

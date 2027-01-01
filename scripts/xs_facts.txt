@@ -1,0 +1,323 @@
+@ In here, create a new file with any name ending with `.xs`
+? Where do I put my .xs file so that the game finds it?
+? which folder do xs scripts go in
+= In the game's own folder `AoE2DE\resources\_common\xs`, under any name that ends in `.xs`. To send a script to others in a lobby keep it in your profile or mods folder instead, for the game does not hand out files from its own folder.
+@ Never write code in this file as this is a temporary file and can be overwritten by the game
+? I found default0.xs in the xs folder. Can I write my code there?
+= No. It is a temporary file, and the game may write over it at any time. Make a file with a name of your own.
+@ contains a list of constants that can be used in any XS Script directly, without needing to use an include statement
+? Do I have to include Constants.xs to use names like cAttributeGold?
+? where do names like cHitpoints come from
+= No include is needed. The game knows all the constants of `Constants.xs` in every XS script.
+@ then you will write `filename` in this field
+? My scenario does not find myscript.xs. I wrote "myscript.xs" in the Script Filename field.
+? How do I attach an XS file to a scenario?
+= Write the name without its ending: `myscript`, in the field `Script Filename` under the `Map` tab.
+@ only those functions that do not take any parameters work here
+? Can I call spawn(3) from a Script Call effect?
+? My Script Call does nothing and after it all my XS is dead. The call was test(1, 2);
+= A Script Call can only call functions without parameters. One with arguments stops all XS in silence, without an error. Write a small function with no parameters that calls yours with the numbers you want.
+@ that we made above is automatically run when the scenario is played
+? Who calls main() in XS?
+? Do I need a trigger to start main?
+= The game does, once, when the scenario or map begins. You need no trigger for it.
+@ At the very top, type `#includeXS filename.xs`
+? How do I use an XS file in a random map?
+? what line goes in the .rms to load my xs
+= Write `#includeXS myscript.xs` at the very top of the `.rms` file. Here the ending belongs to the name. `main()` then runs when the map is made.
+@ `xs-script-call "main"`
+? How does an AI run a function of an XS file?
+= Put `(include "myscript.xs")` at the top of the `.per` file. Then a rule may call a function by its name with `(xs-script-call "main")` among its actions.
+@ Each AI runs its XS code separately
+? Two AIs in the same game use the same XS file. Do they share their variables?
+= No. Each AI runs the code for itself, on the computer of the host, and has its own variables.
+@ There are a total of 5 data types supported by XS
+? Which data types does XS have?
+? Does XS have double, char or long?
+= Five: `int`, `float`, `bool`, `string` and `vector`. There is no `double`, `char` or `long`. Take `float` for the first, and `string` or `int` for the others.
+@ the variables cannot be declared by separating them with commas
+? Why is int a = 1, b = 2; an error in XS?
+? Can I declare two variables in one line?
+= XS takes one variable for each declaration. Write `int a = 1;` and then `int b = 2;`.
+@ Use `#!xs vector v = xsVectorSet(x, y, z);` instead
+? vector(x, y, 0) gives an error when x and y are variables. What now?
+= `vector(...)` accepts only plain numbers, no variables and no sums. Use `xsVectorSet(x, y, 0.0)`, which takes anything.
+@ will declare an immutable variable
+? How do I make a constant in XS?
+= Put `const` in front: `const int cKnight = 38;`. Nobody can change it after that.
+@ There is no unary negative operator in XS
+? Why does int b = -a; not work in XS?
+? How do I turn the sign of a variable around?
+= XS knows the minus only in front of a plain number, as in `-5`, not in front of a variable. Write `0 - a`, or `a * -1`.
+@ Prefix operations are not supported by XS
+? Does ++i work in XS?
+= No, only `i++` and `i--`, with the signs behind the name.
+@ Shorthand Assignment operations are not supported by XS
+? gold += 100 gives an error. Is that not allowed?
+? Does XS have += and -=?
+= XS has no `+=`, `-=`, `*=` or `/=`. Write it out: `gold = gold + 100;`.
+@ Bitwise operations are not supported by XS
+? How do I use &, | and << in XS?
+= Not as signs. The game now has functions for it: `bitAnd`, `bitOr`, `bitXor`, `bitNot`, `bitLsh` and `bitRsh`. The signs `&&` and `||` are for true and false only.
+@ These relational operators also work on strings
+? Can I compare two strings with == in XS?
+? How do I sort two names by the alphabet?
+= Yes. `==` and `!=` compare texts, and `<` tells whether the first comes earlier in the alphabet. No `strcmp` is needed.
+@ Negation is not supported by XS
+? Why is if (!alive) an error?
+? What do I write instead of ! in XS?
+= XS has no `!` for "not". Write `if (alive == false)`. The sign `!=` does exist.
+@ the data type of the answer of any operation is determined by the first operand
+? Why does 9 * 5.5 give 49 and not 49.5?
+? My percentage is always 0. I wrote kills / total * 100.
+? 1 / 2.0 gives 0 in xs, bug?
+= In XS the first number decides what kind the result is. If it is an int, everything behind the point is lost, even when a float follows. Put the float first: `5.5 * 9`, or `100.0 * kills / total`. To begin with an int variable, multiply by 1.0 in front: `1.0 * kills / total`.
+@ step sizes unfortunately cannot be changed
+? How do I count by twos in an XS for loop?
+? Can a for loop in XS take steps of 5?
+= A `for` always goes one step at a time. Either multiply inside the loop, `i * 2`, or use a `while` and write `i = i + 2;` yourself.
+@ you do not need to specify an increment or decrement
+? How does a for loop look in XS? for (int i = 0; i < 5; i++) is refused.
+? whats wrong with my for loop in xs
+= XS has a form of its own: `for (i = 0; < 5)`. No type, no name in the second part, and no third part at all. To count down write `for (i = 5; > 0)`, and it finds the direction by itself.
+@ you cannot modify 'a' inside the for loop
+? Can I change the counter of a for loop inside the loop to skip some numbers?
+= No, the counter must be left alone. Use an `if` with `continue`, or a `while` whose counter you move yourself.
+@ a `#!xs while` loop is much slower than a `#!xs for` loop in performance
+? Which is faster in XS, while or for?
+= The `for`. Use it wherever you know the first and the last number, and keep `while` for cases where you do not.
+@ your script would get stuck in an "infinite" loop
+? What happens if I forget i++ in a while loop?
+= The loop never ends, and the game can crash with it. In every `while`, look first for the line that brings the end nearer.
+@ This is the same as doing: ```xs void main() { int a = 10; if (a == 10) {
+? Do I need break in a switch in XS?
+? Does a case in XS fall through to the next one like in C?
+= No. A `switch` in XS behaves like a row of `if` and `else if`: only the fitting case runs. So no `break` is written. Put each case in braces.
+@ value must be enclosed by parantheses
+? return x; gives an error in XS. Why?
+= The value must stand in round brackets: `return (x);`. That holds even for a single number.
+@ returnType functionName(dataType parameter1 = defaultValue1, dataType parameter2 = defaultValue2)
+? Why can't I write int add(int a, int b) in XS?
+= Every parameter needs a value to start with: `int add(int a = 0, int b = 0)`. It is used when the caller leaves the argument out.
+@ The first definition must be marked `#!xs mutable`
+? How do I call a function that is defined further down in the file?
+? How do I declare a function ahead of its body in XS?
+? what does mutable mean in xs
+= A function must stand above its first call. If you cannot arrange that, write it first as `mutable` with an empty body, then define it in full later with the same return type and the same parameters. The last body always wins, even for calls above it.
+@ Defaults appear to be initialised separately
+? May a mutable function have other default values in its second definition?
+= It may, but do not rely on them: a call can take the defaults of the first and the body of the last. Keep the defaults the same in all of them.
+@ include "absolute/or/relative/path/to/file.xs";
+? How do I use functions from another .xs file?
+? Is it #include in XS, like in C?
+= Inside an XS file write `include "tools.xs";`, with no `#` and with a semicolon at the end. `#includeXS` belongs to `.rms` files only.
+@ Standard syntax like `#!xs int a[] = new int[10];` or `#!xs a[2];` is not supported by XS
+? How do I make an array in XS? int a[5]; does not work.
+? Can I write list[i] in XS?
+= XS has no square brackets. `xsArrayCreateInt(5, 0)` makes an array and gives you its number. You keep that number in an `int` and use it with `xsArrayGetInt(list, i)` and `xsArraySetInt(list, i, value)`. Places count from 0.
+@ Arrays are global and never go out of scope
+? I create an array inside a rule that runs every second. Is that bad?
+? When is an XS array deleted?
+= Never, and that is the danger: each run leaves another array behind and the memory fills. Create it once, in `main` or outside all functions, and use it again.
+@ all names must be unique
+? My second array cannot be created. Both are called "list".
+= The name of an array may be used only once in a game, and the second attempt fails. Leave the name out, or give each its own.
+@ then the default values for the data types are returned
+? What do I get if I read an array beyond its end?
+? Why does my array give me -1?
+= No crash, but a stand-in: -1 for an int, -1.0 for a float, false for a bool, an empty text for a string and a vector of zeros. If -1 turns up, check the index and whether the array was ever created.
+@ However, `#!xs string a = 5.5;` will not work, instead use: `#!xs string a = ""+5.5;`
+? How do I turn a number into a string in XS?
+? string s = 5; is an error, what should it be
+= Join it to an empty text: `string s = "" + 5;`.
+@ fractional part of the number is lost!
+? How do I turn a float into an int in XS?
+? Does int x = 3.9; round up?
+= Simply assign it: `int whole = 3.9;` gives 3. It is cut off, not rounded. To round first, use `round(x, 0)`, and to go up, `xsCeilToInt(x)`.
+@ Explicit type casting does not work on variables or at initialisation
+? Can I write (int)x in XS?
+? I converted with (float)count and got 0.
+= No. Casts in brackets do not work in XS and can quietly give 0. Assign the value to a variable of the kind you want: `float f = count;`.
+@ A rule is always initialised outside of a method
+? Can I write a rule inside main()?
+= No. A rule stands on its own beside the functions. `main` may wake it with `xsEnableRule("name");`.
+@ active means that runs by default
+? What do active and inactive mean in an XS rule?
+= They are its state at the start, like a trigger that is on or off. An `inactive` rule sleeps until `xsEnableRule` calls it.
+@ the minimum time interval that must pass before the block is executed again
+? How do I make something happen every 30 seconds in XS?
+= With a rule: `rule name active minInterval 30 { ... }`. It returns again and again until you disable it.
+@ Only one of "highFrequency" or "minInterval" and "maxInterval" are used
+? Can a rule have highFrequency and minInterval together?
+? What does highFrequency do?
+= `highFrequency` runs the rule some 60 times in each real second, whatever the speed of the game. It excludes `minInterval` and `maxInterval`: choose one or the other. Use it sparingly.
+@ It is currently unknown as to what this option does
+? What does runImmediately do in a rule?
+= Nobody has found out; the XS guide itself says so. Leave it away.
+@ rules are executed in order of their descending priority
+? In which order do my rules run?
+= From the highest `priority` to the lowest.
+@ gives the time of activation of the rule in seconds
+? How do I know how long a rule has been running?
+? what is cActivationTime
+= Inside the body of a rule, `cActivationTime` holds the second in which it was activated. So `xsGetGameTime() - cActivationTime` is its age.
+@ Note that chat data does not send the same thing multiple consecutively
+? I send the same chat message three times and see it only once.
+? My loop prints "hit" only one time although it runs five times.
+= The chat swallows a message that is the same as the one before. Put something that changes into it, such as the counter: `xsChatData("Hit " + i);`.
+@ the expression is evaluated left to right
+? Does && come before || in XS?
+? Is a || b && c the same in XS as in C?
+= No. In C the `&&` goes first. XS reads from left to right, so `a || b && c` means `(a || b) && c`. Always write the brackets.
+@ All of them can be implicitly casted into strings
+? What does a bool look like in the chat?
+= As 1 or 0, not as true or false. Use an `if` if you want words.
+@ it is the vector (-1, -1, -1)
+? What is cInvalidVector?
+= The vector (-1, -1, -1). It serves as a start value for a place not yet known, for no tile of the map lies there.
+@ trying to initialise a variable without a data type is also
+? count = 5; gives an error at the first use of count.
+= A new variable needs its type once, when it is made: `int count = 5;`. After that write only `count = 6;`. The counter of a `for` is the one exception.
+@ A variable name cannot start with a number
+? What names may a variable have in XS?
+= Letters, digits and underscores, but no digit in front, and no word that XS uses itself. Small and capital letters count as different.
+@ will declare a static variable
+? How can a function remember a number from the last time it was called?
+? what does static do in xs
+= Declare it inside the function as `static int count = 0;`. It gets its value only once and keeps what you give it from call to call.
+@ If a static variable is declared in the global scope, XS execution fails silently
+? I wrote static int total = 0; at the top of my file and now nothing runs, without any error.
+= `static` outside a function stops the whole script in silence. A global variable remembers its value anyway, so write only `int total = 0;`.
+@ If a static variable is declared inside a recursive function, its value cannot be changed
+? My static counter never rises in a function that calls itself.
+= In a function that calls itself a `static` variable keeps its first value. Use a global variable for the count.
+@ A string declared in the global scope doesn't retain its value
+? string title = "Roma"; at the top of my file prints garbage later.
+? Can I have a global string in XS?
+= A text given to a global variable at its declaration is lost. Declare it as `string title = "";` and set it inside `main()`. Or write a small function that returns the text.
+@ Using the modulo operator on floats does not return the fractional part
+? 5.5 % 1 gives 0. How do I get the fraction?
+= `%` works properly only with ints. For the fraction take `x - floor(x)`.
+@ gets used as an `#!xs int` and is not type casted
+? My function takes a float, I pass 5 and it calculates as if it were whole numbers.
+? Do I have to write 5.0 when a function wants a float?
+= Yes. XS does not turn your 5 into 5.0 on the way in, so the function goes on reckoning in ints. Pass `5.0`, and for an int variable `1.0 * count`. The same is true of `return`.
+@ The number of parameters that can be used IN a function call are limited to 12
+? How many parameters may an XS function have?
+= Twelve at most. If you need more, pass an array or keep the values in global variables.
+@ Cannot escape `%` symbols in the message
+? The game crashes when I chat "50% done".
+? How do I print a percent sign with xsChatData?
+= A lone `%` in `xsChatData` crashes the game, and there is no way to escape it. Write "50 percent". The sign is allowed only in `%d`, for an int that follows.
+@ Trying to chan an `#!xs int` that is bigger than `999_999_999` with `%d`
+? xsChatData("t %d", a) crashes with a large number.
+= `%d` breaks above 999,999,999. Join the number to the text instead: `xsChatData("t " + a);`.
+@ If a `#!xs 0` or `#!xs 1` character occurs at the beginning of a string
+? My message "1 minute left" shows up without the 1.
+= The chat swallows a 0 or 1 at the very beginning. Begin with a word: "Only 1 minute left".
+@ cannot be directly initialised a value greater than `999_999_999`
+? int a = 1000000000; is an error. Is that too large?
+= Written out, a number may have nine digits at most. Larger ones up to 2,147,483,647 you reach by reckoning: `int a = 500000000 * 2;`.
+@ The loop variable from a `#!xs for` loop can be used anywhere outside the body of the loop
+? What is i after for (i = 0; < 5)?
+= It lives on after the loop and holds 5. XS does not shut it into the loop as C does. You may use the same name in the next loop.
+@ `{}` cannot be used to explicitly create a scope
+? Can I put braces around a few lines to keep a variable local?
+= No. Braces belong only to functions, rules, `if`, loops and `switch`. On their own they are an error.
+@ It is not possible to declare a function parameter as a `#!xs const`
+? Can a parameter be const in XS?
+= No, `void f(const int a = 1)` is refused. Leave `const` away.
+@ Using single quotes (to construct strings) is not allowed
+? "could not emit quads" - what does this error mean?
+? Can I use 'text' instead of "text"?
+= Look for single quotes. XS takes texts only in double quotes: `"text"`.
+@ If a goto statement is used as shown below, it crashes the game
+? Does XS have goto?
+= The word exists, but nobody knows how to write a label for it, and using it crashes the game. Use functions, `if` and loops.
+@ so that ALL loops in that function run a maximum of `n+1` times
+? How do I stop a loop in XS from running forever by accident?
+? what does infiniteLoopLimit do
+= Write `infiniteLoopLimit = 1000;` in the function. Every loop in it then stops after that many repeats, or exactly one more.
+@ the function may only be called `n-1` times in one call stack
+? What happens when infiniteRecursionLimit is reached?
+= The whole script ends in silence, and already at the call before: with a limit of 10 only nine work. Do not use it as a brake; count for yourself and return in time.
+@ a parsing error is encountered
+? My Script Call box has a // comment in it and gives an error.
+= Comments are not understood inside the box of a Script Call. Keep them in the `.xs` file.
+@ Calling `xsResearchTechnology` twice for the same tech on the same player crashes the game
+? The game crashes when my trigger researches Loom a second time.
+= `xsResearchTechnology` must not be called twice for the same technology and player. Ask first: research only if `xsGetTechState(tech, player) != cTechStateDone`.
+@ you need to multiply the damage class by 256 and add its value
+? How do I set the pierce attack of a unit in XS? It does nothing when I write 5.
+? How are attack and armor values written in xsEffectAmount?
+= Attack and armor carry their damage class inside the number: class times 256, plus the value. So 5 pierce attack is `cDamageClassPierce * 256 + 5`.
+@ If you need a negative value you need to then multiply that whole number by -1
+? How do I take 3 pierce armor away from a unit?
+= Build the number for 3 first, class times 256 plus 3, then multiply the whole by -1 and use `cAddAttribute`: `(cDamageClassPierce * 256 + 3) * -1`.
+@ For `cMulAttribute` you need to also multiply the value by 100
+? How do I double the melee attack of a unit with cMulAttribute?
+= Here the value counts in hundredths: `cDamageClassMelee * 256 + 200` doubles it.
+@ in practice you can only multiply by 2.55 times at most
+? Why can I not multiply an attack by 4 in one step?
+= The value beside the damage class may be 255 at most, and it counts in hundredths, so 2.55 is the limit. Double it twice.
+@ You can unset the objects resource cost by multiplying its cost by -2
+? How do I make houses cost stone instead of wood?
+= Multiply the wood cost by -2 to take it off, multiply the stone cost by -1 to open it, then set the stone cost.
+@ make multiple calls to all players instead
+? Why do my auras not work when I pass -1 for all players?
+= Tasks are changed for one player at a time. Loop over the players and call it for each.
+@ To change the train location of a unit, you now have to give the index
+? How do I change where a unit is trained when it has two places?
+= First say which entry you mean: set `cTrainLocationsEntryMod` to its index, counted from 0. Then set `cTrainLocation` to the building.
+@ you can use mul attribute with 32767 to always insert an entry at the tail
+? How do I add one more building that trains a unit?
+= Multiply `cTrainLocationsEntryMod` by 32767: that adds an entry at the end, however many there are. Then set `cTrainLocation` for the new one.
+@ you use "multiply attribute" on entry mod with -3 and that specific element will be gone
+? How do I remove the third train location of a unit?
+= Multiply `cTrainLocationsEntryMod` by -3. Deleting counts from -1, so -1 is the first and -3 the third.
+@ Other commands `cSetTechCost`, `cAddTechCost` and `cModTechTime` no longer work
+? cSetTechCost does nothing any more. What replaced it?
+? How do I change the cost of a technology?
+= Use `cModifyTech` with the technology, then a command such as `cAttrSetGoldCost`, the amount and the player. For the time there is `cAttrSetTime`.
+@ You can not add or change which resources the tech cost, only their amounts
+? I set a food cost on Loom and nothing happens.
+= `cModifyTech` changes only the amounts of resources that the technology already costs. Loom costs gold, so a food cost is ignored.
+@ sometimes they take current tech price and sometimes the original price
+? Should I use cAttrMulGoldCost to raise a tech's price step by step?
+= Better not. Adding and multiplying start sometimes from the present price and sometimes from the first. Keep the price in a variable of your own and write it with `cAttrSetGoldCost`.
+@ will only create one task and subsequent calls will override the class field
+? I add the same aura for cavalry and for infantry with xsTask and only the last works.
+= `xsTask` does not look at the class when it compares tasks, so the second call overwrites the first. Use `xsModifyObjectTasks`, which puts each task at a place of its own.
+@ A linting tool for AoE2:DE's flavour of XS
+? Can I check an XS script without starting the game?
+? is there a linter for xs
+= Yes: `xs-check` by Alian713 reads your file and names errors and the usual traps with their lines. It catches much, but it does not play: test in a scenario afterwards.
+@ it is easier to debug them in the editor
+? What is the easiest way to test an XS script?
+= In a custom scenario. Put the script's name on the `Map` tab, add a Script Call effect and click on it: green means no errors, otherwise you see a message.
+@ allowing you to group related values of different types together
+? Does XS have classes or structs?
+= No. Keep one array for each property and use the same index in all of them. Or take the library `XsStructs` by KSneijders, which imitates structs.
+@ A small library for sorting int and float arrays in XS
+? Is there a sort function for arrays in XS?
+= None is built in. You can write a simple one with two loops, or use the library `aoe2_xsSort`.
+@ hash maps (int/vector keys)
+? Does XS have dictionaries or lists that grow?
+= Not by itself. The library `aoe2de_xslibs` by Kramb has lists and maps. For small things an array and `xsArrayResizeInt` will do.
+@ The upper bound for the range for the random number returned (excluded)
+? Does xsGetRandomNumberLH(1, 6) ever give 6?
+= No. The upper end is left out, so it gives 1 to 5. For a die write `xsGetRandomNumberLH(1, 7)`.
+@ otherwise it will cause a desync
+? What does "Unsync" in the names of some XS functions mean?
+? Why does my multiplayer game go out of sync when I use xsUnsyncGetLocalPlayerId?
+= Such a function gives another answer on each computer. If it decides anything that happens in the game, the computers no longer agree and the match breaks. Use it for texts and pictures only, or share the value first with `xsSendNetData`.
+@ Note: This only works in a custom scenario
+? xsTriggerVariable returns nothing useful in my random map.
+= It works only in custom scenarios, since a random map has no triggers of that kind. Use a global variable in XS.
+@ If unspecified, applies to all players except Gaia
+? What happens if I leave the player out of xsEffectAmount?
+= It then holds for all players except Gaia. For Gaia there are effects of their own, such as `cGaiaSetAttribute`.
+@ Variable names must not be keywords
+? "int class = 912;" is an error in XS. Why?
+? Which words may I not use as names of variables in XS?
+= Some quite common words belong to the language itself: `class`, `group`, `label`, `rule`, `active`, `inactive`, `priority`, `default`, `static`, `export`. Choose another name, such as `family` or `formation`.

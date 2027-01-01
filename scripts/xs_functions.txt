@@ -1,0 +1,1320 @@
+@ xsDisableRule
+? How do I stop one rule from inside another?
+= It puts the named rule to sleep. The name goes in double quotes, and `xsEnableRule` wakes the rule again.
+xsDisableRule("taxes");
+@ xsDisableSelf
+? I want a rule to run a single time and then never again.
+= Call it as the last line of the rule. It works only inside a rule, and the rule sleeps until somebody enables it again.
+RULE xsChatData("The gates are open.");
+xsDisableSelf();
+@ xsEnableRule
+? How can I start a rule that was written as inactive?
+= Give it the rule's name in double quotes. A rule marked `inactive` waits for exactly this call.
+xsEnableRule("taxes");
+@ xsIsRuleEnabled
+? How do I find out whether a rule is running at the moment?
+= It answers true while the named rule is awake.
+if (xsIsRuleEnabled("taxes")) {
+    xsChatData("The collectors are on the road.");
+}
+@ xsSetRulePriority
+? Two rules run at the same moment and I want one of them to go first.
+= Rules run from the highest priority to the lowest, and this changes the priority of a rule by its name.
+xsSetRulePriority("taxes", 90);
+@ xsSetRulePrioritySelf
+? Can a rule change its own priority?
+= Yes, with this, and only from inside the rule itself.
+RULE xsSetRulePrioritySelf(10);
+@ xsSetRuleMinInterval
+? How do I make a rule run less often once the game is under way?
+= It sets a new least pause for the named rule.
+xsSetRuleMinInterval("taxes", 60);
+@ xsSetRuleMinIntervalSelf
+? I want a rule that grows faster with every run.
+= The rule sets its own pause here. Keep the number in a global variable and lower it each time, but never to nothing.
+GLOBAL int pause = 30;
+RULE if (pause > 5) {
+    pause = pause - 5;
+}
+xsSetRuleMinIntervalSelf(pause);
+@ xsSetRuleMaxInterval
+? How do I change the longest pause a rule may take?
+= It sets the latest moment by which the named rule must run again.
+xsSetRuleMaxInterval("taxes", 90);
+@ xsSetRuleMaxIntervalSelf
+? Can a rule change its own maxInterval while it runs?
+= Yes, from inside its own body.
+RULE xsSetRuleMaxIntervalSelf(40);
+@ xsEnableRuleGroup
+? I have five rules for the final battle. Can I start them all with one call?
+= Give each of them the line `group finale`, and this wakes the whole group.
+xsEnableRuleGroup("finale");
+@ xsDisableRuleGroup
+? How do I switch off several rules at once?
+= Put them in one group with `group` in their heads, then put the group to sleep.
+xsDisableRuleGroup("finale");
+@ xsIsRuleGroupEnabled
+? How do I know that every rule of a group is on?
+= It answers true only if all the rules of the group are awake.
+if (xsIsRuleGroupEnabled("finale")) {
+    xsChatData("The last battle has begun.");
+}
+@ xsVectorGetX
+? How do I read the x of a vector? v.x gives an error.
+= A vector has no members with a dot in XS. This function takes out its first number.
+vector spot = vector(12.5, 40.0, 0.0);
+float x = xsVectorGetX(spot);
+xsChatData("x is " + x);
+@ xsVectorGetY
+? How do I get the y out of a position?
+= It takes out the second number of a vector.
+vector spot = vector(12.5, 40.0, 0.0);
+float y = xsVectorGetY(spot);
+xsChatData("y is " + y);
+@ xsVectorGetZ
+? What gives me the third number of a vector?
+= This does. On a map the third number is the height.
+vector spot = vector(12.5, 40.0, 2.0);
+float z = xsVectorGetZ(spot);
+xsChatData("z is " + z);
+@ xsVectorSetX
+? I call xsVectorSetX on my vector and nothing changes. Why?
+= It does not touch the vector that you give it. It returns a new one, so you must catch the result.
+vector spot = vector(10.0, 40.0, 0.0);
+spot = xsVectorSetX(spot, 25.0);
+xsChatData("x is now " + xsVectorGetX(spot));
+@ xsVectorSetY
+? How do I move a position along y only?
+= It returns a copy of the vector with another y. Put the copy back into your variable.
+vector spot = vector(10.0, 40.0, 0.0);
+spot = xsVectorSetY(spot, xsVectorGetY(spot) + 5.0);
+@ xsVectorSetZ
+? How do I replace the z of a vector?
+= Like its two sisters it returns a new vector and leaves the old one as it was.
+vector spot = vector(10.0, 40.0, 0.0);
+spot = xsVectorSetZ(spot, 1.0);
+@ xsVectorSet
+? How do I make a vector out of three variables? vector(x, y, z) is refused.
+= `vector(...)` takes only plain numbers. For variables and sums there is this function.
+float x = 30.0;
+float y = 45.5;
+vector spot = xsVectorSet(x, y + 2.0, 0.0);
+@ xsVectorLength
+? How long is a vector?
+= It gives the length. Take it of the difference of two positions, and you have the way between them.
+vector here = vector(10.0, 10.0, 0.0);
+vector there = vector(13.0, 14.0, 0.0);
+xsChatData("The way is " + xsVectorLength(there - here));
+@ xsVectorNormalize
+? I need the direction from one point to another, whatever the distance.
+= It returns a vector of length 1 that points the same way. Multiply it by as many tiles as you wish to go.
+vector here = vector(10.0, 10.0, 0.0);
+vector there = vector(50.0, 40.0, 0.0);
+vector step = xsVectorNormalize(there - here);
+@ xsArrayGetSize
+? How do I get the length of an array?
+= It takes the array's number, whatever kind of things are inside.
+int names = xsArrayCreateString(4, "nobody");
+xsChatData("There are %d places.", xsArrayGetSize(names));
+@ abs
+? How do I make a negative number positive?
+= It gives the size of a number without its sign.
+float gap = abs(12.0 - 20.0);
+xsChatData("The gap is " + gap);
+@ sqrt
+? Is there a square root in XS?
+= Yes, under its usual name.
+float side = sqrt(144.0);
+xsChatData("The side is " + side);
+@ pow
+? How do I raise a number to a power? There is no ^ for it.
+= The first number is raised to the second.
+float cube = pow(3.0, 3.0);
+xsChatData("The cube is " + cube);
+@ sin
+? I want to set objects in a circle. How do I get the sine?
+= It takes the angle in radians, not in degrees. A full circle is about 6.2832.
+float angle = 1.5708;
+float y = 60.0 + 20.0 * sin(angle);
+@ cos
+? How do I calculate the x of a point on a circle?
+= Middle plus radius times the cosine. The angle is in radians.
+float angle = 1.5708;
+float x = 60.0 + 20.0 * cos(angle);
+@ tan
+? Is there a tangent function?
+= There is, and like the others it takes radians.
+float slope = tan(0.7854);
+@ asin
+? How do I get an angle back from its sine?
+= It is the inverse of `sin`, and the answer is in radians.
+float angle = asin(0.5);
+xsChatData("The angle is " + degrees(angle));
+@ acos
+? I know the cosine and need the angle.
+= It is the inverse of `cos`. Give it a number from -1 to 1, and it answers in radians.
+float angle = acos(0.5);
+xsChatData("The angle is " + degrees(angle));
+@ atan
+? What is the inverse of tan in XS?
+= This one. It answers in radians. For a point with an x and a y take `atan2`, which knows all four quarters.
+float angle = atan(1.0);
+@ atan2
+? At what angle does one unit stand from another?
+= It gives the angle of a point measured from the x axis, from -π to π. Mind the order: y comes first.
+float angle = atan2(30.0, 40.0);
+xsChatData("It stands at " + degrees(angle) + " degrees.");
+@ atan2v
+? Can I get the angle of a vector without taking it apart?
+= Yes. It does what `atan2` does for a whole vector and ignores the height.
+vector way = vector(40.0, 30.0, 0.0);
+float angle = atan2v(way);
+@ exp
+? How do I write e to the power of x?
+= It raises e to the number that you give.
+float growth = exp(0.5);
+@ ceil
+? I need to round up but keep a float.
+= It rounds up and gives a float back. If you want an int, take `xsCeilToInt`.
+float rows = ceil(7.2);
+@ floor
+? How do I round down?
+= It gives the whole number below, still as a float.
+float rows = floor(7.9);
+@ bitCastToFloat
+? Why must a sound event pass through a strange function before xsEffectAmount takes it?
+= `xsEffectAmount` takes only a float. Some attributes, sound events among them, are really whole numbers, and this hands over the same bits unchanged under the name of a float. It does not convert 5 into 5.0; an assignment does that.
+int sound = 8000;
+float packed = bitCastToFloat(sound);
+@ bitCastToInt
+? How do I read a sound event of an object back as a number?
+= `xsGetObjectAttribute` gives a float. For such attributes this turns the same bits into the whole number again.
+float packed = bitCastToFloat(8000);
+int sound = bitCastToInt(packed);
+@ xsCeilToInt
+? I divide villagers into groups of 5 and need enough groups for all. How do I round up to an int?
+= It rounds up to the next whole number and gives an int. Begin the division with a float, or the fraction is lost before it can be rounded.
+float villagers = 23.0;
+int groups = xsCeilToInt(villagers / 5);
+xsChatData("Groups: " + groups);
+@ ln
+? Is there a natural logarithm in XS?
+= Yes, and `log2` and `log10` stand beside it.
+float a = ln(10.0);
+@ log2
+? How often can I halve a number before I reach 1?
+= That is the logarithm to the base 2.
+float times = log2(64.0);
+@ log10
+? How do I get the logarithm to base 10?
+= With this one.
+float a = log10(1000.0);
+@ round
+? My chat shows 33.333332. How do I shorten it?
+= Give the number and how many places you want. Left alone it keeps two; the most is eight.
+float share = 100.0 / 3;
+xsChatData("Each gets " + round(share, 1));
+@ radians
+? sin() wants radians and I think in degrees.
+= This turns degrees into radians.
+float y = sin(radians(30.0));
+@ degrees
+? How do I turn radians into degrees?
+= This is the way back from `radians`.
+float angle = degrees(3.14159);
+@ dist
+? How far are two units apart?
+= Give it two positions and it tells the distance in tiles.
+vector a = xsGetUnitPosition(101);
+vector b = xsGetUnitPosition(205);
+if (dist(a, b) < 10.0) {
+    xsChatData("They see the whites of each other's eyes.");
+}
+@ bitAnd
+? XS gives an error at 5 & 3. How do I do a bitwise and?
+= The operator does not exist, but the function does.
+int both = bitAnd(5, 3);
+@ bitOr
+? How do I set a flag in a number without |?
+= It joins the bits of two numbers.
+int flags = bitOr(1, 4);
+@ bitXor
+? Is there a bitwise exclusive or?
+= Yes, as a function. The sign `^` is unknown to XS.
+int changed = bitXor(6, 3);
+@ bitLsh
+? How do I write 1 << 4 in XS?
+= It moves the bits to the left by as many places as the second number says.
+int flag = bitLsh(1, 4);
+@ bitRsh
+? How do I shift bits to the right?
+= It moves them to the right by the second number.
+int half = bitRsh(64, 1);
+@ bitNot
+? What stands in for ~x?
+= It turns every bit of the number over.
+int mask = bitNot(4);
+@ xsGetRandomNumber
+? What does plain xsGetRandomNumber give?
+= A number between 0 and 32767. For a range of your own take `xsGetRandomNumberLH`.
+int roll = xsGetRandomNumber() % 100;
+@ xsGetRandomNumberLH
+? I want a number from 1 to 6 by chance in XS.
+= The low number can come, the high number never does. So a die from 1 to 6 is written 1, 7.
+int roll = xsGetRandomNumberLH(1, 7);
+xsChatData("Alea iacta est: " + roll);
+@ xsGetRandomNumberMax
+? Is there a random function with only one argument?
+= Yes. It starts at 0, and the upper end that you give never comes: 4 means 0, 1, 2 or 3.
+int pick = xsGetRandomNumberMax(4);
+@ xsResearchTechnology
+? How do I give a player a technology for free?
+= It takes the technology, whether to force it, whether it must be available, and the player. For one that the player could not research himself, force it and set the third to false. Never call it twice for the same technology and player: that crashes the game.
+const int cLoom = 22;
+bool done = xsResearchTechnology(cLoom, true, false, 1);
+@ xsGetTechName
+? How do I show the name of a technology in the chat?
+= It gives the name as that player sees it.
+xsChatData("Next comes " + xsGetTechName(22, 1));
+@ xsGetTechState
+? How do I know whether a player has finished Loom?
+= Compare its answer with the `cTechState` constants: `cTechStateDone` is finished, `cTechStateResearching` is under way.
+if (xsGetTechState(22, 1) == cTechStateDone) {
+    xsChatData("The villagers wear leather.");
+}
+@ xsGetTechAttribute
+? How do I read what a technology costs at the moment?
+= Player first, then the technology, then what you want to know. For a cost the last number is the resource.
+int gold = xsGetTechAttribute(1, 22, cTechCost, cAttributeGold);
+xsChatData("Loom costs " + gold + " gold.");
+@ xsSetTechName
+? Can I rename a technology for one player?
+= Yes, with the technology, the player and the new name.
+xsSetTechName(22, 1, "Leather Aprons");
+@ xsSetTechDescription
+? How do I change the text under a technology?
+= It sets the description for one player.
+xsSetTechDescription(22, 1, "Your villagers no longer fear the wolf.");
+@ xsInitiateResearch
+? I want a building to begin a research by itself, and the player should pay for it.
+= It takes the number of the building on the map and the technology. The technology must be available and the player must have the money, which is taken from him.
+int centers = xsGetPlayerUnitIds(1, 109);
+if (xsArrayGetSize(centers) > 0) {
+    bool begun = xsInitiateResearch(xsArrayGetInt(centers, 0), 22);
+}
+@ xsHasResearchedLocalTechnology
+? How do I check a technology that belongs to one building only?
+= Local technologies are asked of the building, not of the player.
+int building = 350;
+int localTech = 1000;
+if (xsHasResearchedLocalTechnology(building, localTech)) {
+    xsChatData("This one is ready.");
+}
+@ xsResearchLocalTechnology
+? How do I research a local technology at one building by script?
+= Give the building's number on the map and the technology. It must be available there.
+int building = 350;
+int localTech = 1000;
+bool done = xsResearchLocalTechnology(building, localTech);
+@ xsEffectAmount
+? How do I give the knights of player 2 twenty more hitpoints?
+= The order is: what to do, to which object, which attribute, how much, for whom. Without a player it holds for everyone but Gaia.
+const int cKnight = 38;
+xsEffectAmount(cAddAttribute, cKnight, cHitpoints, 20, 2);
+@ xsGetPlayerUnitIds
+? How do I get a list of all villagers of a player?
+= It makes an array with their numbers on the map. It takes an object or a whole class. Hand it an old array as the third argument when you call it again and again, for arrays never go away.
+int list = xsGetPlayerUnitIds(1, cVillagerClass);
+xsChatData("Villagers: " + xsArrayGetSize(list));
+@ xsGetHandicapMultiplier
+? How do I read the handicap of a player?
+= It gives a float between 1 and 2.
+float handicap = xsGetHandicapMultiplier(1);
+@ xsGetWorldPlayerId
+? My scenario speaks of player 3, but in the lobby he sits elsewhere. How do I find his place?
+= It takes the number in the scenario and gives the place in the lobby.
+int slot = xsGetWorldPlayerId(3);
+@ xsGetPlayerCivilization
+? How do I tell which civilization somebody plays?
+= It gives the number of the civilization. Compare it with the names in XS, such as `cFranks`.
+if (xsGetPlayerCivilization(1) == cFranks) {
+    xsChatData("Vive la France!");
+}
+@ xsGetPlayerInGame
+? How do I skip players who are already defeated?
+= It answers true while the player still lives.
+for (p = 1; <= xsGetNumPlayers()) {
+    if (xsGetPlayerInGame(p)) {
+        xsChatData(xsGetPlayerName(p) + " still stands.");
+    }
+}
+@ xsGetPlayerNumberOfTechs
+? How many technologies are there for a player?
+= It counts all that exist in the game for him, researched or not. Useful as the end of a loop over technologies.
+int count = xsGetPlayerNumberOfTechs(1);
+@ xsPlayerAttribute
+? How much gold does player 1 have right now?
+= It gives the stock of any resource as a float.
+float gold = xsPlayerAttribute(1, cAttributeGold);
+xsChatData("Gold: " + gold);
+@ xsSetPlayerAttribute
+? How do I give a player 500 wood?
+= It sets the amount, it does not add. So read what he has and write the sum.
+float wood = xsPlayerAttribute(1, cAttributeWood);
+xsSetPlayerAttribute(1, cAttributeWood, wood + 500);
+@ xsGetPlayerName
+? How do I write a player's name into a message?
+= It gives the name as text.
+xsChatData("Ave, " + xsGetPlayerName(1) + "!");
+@ xsGetPlayerType
+? How do I tell people from computer players?
+= Compare its answer with `cPlayerTypeHuman` and `cPlayerTypeComputer`.
+if (xsGetPlayerType(2) == cPlayerTypeComputer) {
+    xsChatData("Player 2 has no heart.");
+}
+@ xsGetDiplomacy
+? How do I check whether two players are allies?
+= It tells how the first stands towards the second. The second may think otherwise, so ask both ways.
+if (xsGetDiplomacy(1, 2) == cDiplomacyAlly && xsGetDiplomacy(2, 1) == cDiplomacyAlly) {
+    xsChatData("They are friends, for now.");
+}
+@ xsSetDiplomacy
+? How do I make two players enemies in the middle of the game?
+= Set the stance of the first towards the second. With true at the end the second answers in kind.
+bool changed = xsSetDiplomacy(1, 2, cDiplomacyEnemy, true);
+@ xsGetDifficulty
+? Can my script be kinder on easy difficulty?
+= Yes. Mind the order of the numbers: the easier, the larger. `cDifficultyEasiest` is 4 and `cDifficultyExtreme` is -1.
+if (xsGetDifficulty() >= cDifficultyEasy) {
+    xsSetPlayerAttribute(1, cAttributeGold, 1000);
+}
+@ xsDeclareVictory
+? How do I let a player win by script?
+= Give the player and true. With false he is defeated instead.
+xsDeclareVictory(1, true);
+@ xsGetPlayerCivName
+? How do I get the name of a civilization instead of its number?
+= It gives the name of the player's civilization as text.
+xsChatData("Player 1 leads the " + xsGetPlayerCivName(1));
+@ xsSetPlayerCivName
+? Can I call the Franks "Gauls" in my scenario?
+= You can give a player's civilization another name. Its bonuses stay as they are.
+bool named = xsSetPlayerCivName(1, "Gauls");
+@ xsSetPlayerName
+? How do I rename player 2 to Vercingetorix?
+= It sets the name for the rest of this game.
+bool named = xsSetPlayerName(2, "Vercingetorix");
+@ xsSetPlayerColor
+? Can a script change a player's colour?
+= Yes. The colours have names that begin with `cColorId`, and they count from 0, so player 1's blue is 0.
+bool painted = xsSetPlayerColor(2, cColorIdPurple);
+@ xsSetChatToPlayer
+? How do I switch the chat between players off?
+= It turns the local player's chat towards one player on or off. Use it together with a change of diplomacy.
+xsSetChatToPlayer(2, false);
+@ xsTaskAmount
+? How do I describe a new task for a unit?
+= XS keeps one task in hand for the whole script. You fill its fields one after another with this, then `xsTask` or `xsModifyObjectTasks` gives it to an object. Set every field that matters, or the last one's values linger.
+xsResetTaskAmount();
+xsTaskAmount(cTaskAttrWorkValue1, 2.0);
+xsTaskAmount(cTaskAttrWorkRange, 5.0);
+@ xsResetTaskAmount
+? Values of my last task slip into the next one. What do I do?
+= Call this first. It empties the task in hand.
+xsResetTaskAmount();
+@ xsGetObjectTaskCount
+? How many tasks does a kind of unit have?
+= It counts the tasks of an object for one player. They are numbered from 0.
+int tasks = xsGetObjectTaskCount(125, 1);
+@ xsGetUnitTaskCount
+? How do I count the tasks of one particular unit on the map?
+= It takes the unit's own number, not that of its kind.
+int tasks = xsGetUnitTaskCount(101);
+@ xsObjectTaskAmount
+? I want to change one field of an existing task and keep the rest.
+= First fetch the task into the hand with this, change the field, then write it back with `edit` set to true.
+bool got = xsObjectTaskAmount(125, 1, 0);
+if (got) {
+    xsTaskAmount(cTaskAttrWorkRange, 12.0);
+    bool put = xsModifyObjectTasks(125, 1, 0, true);
+}
+@ xsUnitTaskAmount
+? How do I copy a task from one single unit?
+= It fetches the task of that unit into the hand.
+bool got = xsUnitTaskAmount(101, 0);
+@ xsGetTaskAmount
+? How do I read a field of a task?
+= Fetch the task first, then ask for the field.
+if (xsObjectTaskAmount(125, 1, 0)) {
+    float range = xsGetTaskAmount(cTaskAttrWorkRange);
+    xsChatData("Range: " + range);
+}
+@ xsModifyObjectTasks
+? How do I remove the first task of a unit type?
+= The number of the task decides. 0 and above puts the task in hand at that place, or changes what is there if the last argument is true. To remove task N write -(N+1), so -1 removes the first.
+bool gone = xsModifyObjectTasks(125, 1, -1);
+@ xsModifyUnitTasks
+? Can I change the tasks of a single unit only?
+= Yes, with the unit's number on the map. The numbers of the tasks work as in `xsModifyObjectTasks`.
+bool gone = xsModifyUnitTasks(101, -1);
+@ xsTask
+? How do I give a unit type a new task? I found xsTask.
+= `xsTask` is outdated, and it overwrites a task that differs only in the class of its target. Fill the fields with `xsTaskAmount` and put the task in its place with `xsModifyObjectTasks`.
+xsResetTaskAmount();
+xsTaskAmount(cTaskAttrTaskType, 1.0 * cTaskTypeAura);
+xsTaskAmount(cTaskAttrWorkValue1, 1.0);
+xsTaskAmount(cTaskAttrObjectClass, 1.0 * cInfantryClass);
+xsModifyObjectTasks(125, 1, 0);
+@ xsRemoveTask
+? How do I take a task away from a unit type? Is it xsRemoveTask?
+= `xsRemoveTask` is outdated. Use `xsModifyObjectTasks` with a number below 0: -1 removes the first task, -2 the second.
+xsModifyObjectTasks(125, 1, -1);
+@ xsCreateUnit
+? How do I spawn a knight at tile 50 50?
+= It makes the unit and gives its number on the map, or -1 if there was no room. Always look at that number.
+const int cKnight = 38;
+int knight = xsCreateUnit(cKnight, 1, vector(50.0, 50.0, 0.0));
+if (knight == -1) {
+    xsChatData("No room for the knight.");
+}
+@ xsRemoveUnit
+? How do I delete a unit from the map?
+= It takes the unit's number on the map. Ask first whether it is still there.
+if (xsDoesUnitExist(101)) {
+    bool gone = xsRemoveUnit(101);
+}
+@ xsGetObjectAttribute
+? How do I read how many hitpoints the knights of a player have?
+= It reads the kind, with all upgrades of that player. For one wounded knight there is `xsGetUnitHitpoints`.
+float health = xsGetObjectAttribute(1, 38, cHitpoints);
+xsChatData("A knight has " + health);
+@ xsGetUnitAttribute
+? How do I read the melee attack of one unit on the map?
+= Attack and armor need the damage class as the last argument.
+float attack = xsGetUnitAttribute(101, cAttack, cDamageClassMelee);
+@ xsDoesUnitExist
+? How do I know whether my hero still lives?
+= It answers true while a unit with that number is on the map.
+int hero = 101;
+if (xsDoesUnitExist(hero) == false) {
+    xsChatData("The hero has fallen.");
+}
+@ xsGetUnitOwner
+? Who owns this unit?
+= It gives the number of the player.
+xsChatData("It belongs to " + xsGetPlayerName(xsGetUnitOwner(101)));
+@ xsGetUnitPosition
+? Where on the map does a unit stand?
+= It gives a vector. Take x and y out with `xsVectorGetX` and `xsVectorGetY`.
+vector spot = xsGetUnitPosition(101);
+xsChatData("x " + xsVectorGetX(spot) + ", y " + xsVectorGetY(spot));
+@ xsSetUnitPosition
+? How do I teleport a unit?
+= It sets the unit down at another place at once.
+bool moved = xsSetUnitPosition(101, vector(60.0, 60.0, 0.0));
+@ xsGetUnitName
+? How do I show the name of a unit on the map?
+= It gives the present name of that one unit.
+xsChatData("Here comes " + xsGetUnitName(101));
+@ xsGetObjectName
+? How do I get the name of a unit type from its ID?
+= It takes the ID and a player, for an upgrade can change the name.
+xsChatData("You may build a " + xsGetObjectName(12, 1));
+@ xsGetUnitTargetUnitId
+? How do I know whom a unit is attacking?
+= It gives the number of the unit that it has as its target.
+int target = xsGetUnitTargetUnitId(101);
+@ xsGetUnitMoveTarget
+? Where is a unit going?
+= It gives the place towards which the unit walks.
+vector goal = xsGetUnitMoveTarget(101);
+@ xsGetUnitGroupId
+? How do I find the formation a unit belongs to?
+= It gives the number of the formation, and `xsGetGroupMoveTarget` tells where that one is going.
+int formation = xsGetUnitGroupId(101);
+@ xsGetGroupMoveTarget
+? Where is a whole formation marching?
+= Ask with the number of the formation, not of a unit.
+int formation = xsGetUnitGroupId(101);
+vector goal = xsGetGroupMoveTarget(formation);
+@ xsIsObjectAvailable
+? How do I check whether a player can already build a castle?
+= It answers true if the object can be trained or built by that player now.
+if (xsIsObjectAvailable(82, 1)) {
+    xsChatData("The Castle Age is here.");
+}
+@ xsGetUnitHitpoints
+? How much life does one unit have left?
+= It gives the present hitpoints of the unit with that number.
+float health = xsGetUnitHitpoints(101);
+@ xsSetUnitHitpoints
+? How do I heal a unit by script?
+= It sets the hitpoints of one unit. Read the full number of its kind, and you heal it wholly.
+int kind = xsGetUnitObjectId(101);
+int owner = xsGetUnitOwner(101);
+bool healed = xsSetUnitHitpoints(101, xsGetObjectAttribute(owner, kind, cHitpoints));
+@ xsGetUnitBuildPoints
+? How far is a building under construction?
+= It gives the build points that the foundation has by now.
+float points = xsGetUnitBuildPoints(350);
+@ xsSetUnitBuildPoints
+? Can a script push a foundation forward?
+= Yes, by setting its build points.
+bool pushed = xsSetUnitBuildPoints(350, 50.0);
+@ xsGetUnitObjectId
+? I have a unit's number on the map. What kind of unit is it?
+= It gives the ID of its kind in the game's data.
+int kind = xsGetUnitObjectId(101);
+if (kind == 38) {
+    xsChatData("A knight!");
+}
+@ xsGetUnitCopyId
+? What is the copy ID of a unit?
+= Some kinds are copies of another in the game's data. This tells, for one unit on the map, which one it was copied from.
+int copy = xsGetUnitCopyId(101);
+@ xsGetObjectCopyId
+? How do I get the copy ID of a unit type?
+= It reads it for an object and a player.
+int copy = xsGetObjectCopyId(1, 38);
+@ xsGetUnitClass
+? How do I find out whether a unit on the map is cavalry?
+= It gives the class. Compare it with the names that end in `Class`.
+if (xsGetUnitClass(101) == cCavalryClass) {
+    xsChatData("It rides.");
+}
+@ xsGetObjectClass
+? To which class does a unit type belong?
+= It gives the class of the object, a number from 900 on.
+int family = xsGetObjectClass(1, 38);
+@ xsGetUnitType
+? How do I tell a building from a soldier?
+= The type says it: `cObjectTypeBuilding` is 80, `cObjectTypeCreatable` is 70.
+if (xsGetUnitType(350) == cObjectTypeBuilding) {
+    xsChatData("It will not run away.");
+}
+@ xsGetObjectType
+? Is there a type for a kind of object, and not only for a unit on the map?
+= Yes. Player first, then the object.
+int type = xsGetObjectType(1, 82);
+@ xsGetUnitAttributeTypesHeld
+? What is a villager carrying?
+= It gives an array with the resources that the unit holds. Only trade units ever hold more than one.
+int kinds = xsGetUnitAttributeTypesHeld(101);
+if (xsArrayGetSize(kinds) > 0) {
+    xsChatData("Resource number " + xsArrayGetInt(kinds, 0));
+}
+@ xsGetUnitAttributeHeld
+? How much food is a villager carrying?
+= It gives the amount. Without the second argument it is the first resource that the unit holds.
+float load = xsGetUnitAttributeHeld(101);
+xsChatData("It carries " + load);
+@ xsSetUnitAttributeHeld
+? Can I change how much gold is left in a mine?
+= Yes. What a mine or a villager holds is set here.
+bool filled = xsSetUnitAttributeHeld(101, 800.0);
+@ xsGetUnitCharge
+? How do I read the charge of a Coustillier?
+= It gives the charge of one unit at this moment.
+float charge = xsGetUnitCharge(101);
+@ xsSetUnitCharge
+? How do I fill a unit's charge at once?
+= It sets the charge of that unit.
+bool filled = xsSetUnitCharge(101, 25.0);
+@ xsGetGarrisonedInUnitId
+? In which building is this unit sitting?
+= It gives the number of the building, ram or ship around it.
+int shelter = xsGetGarrisonedInUnitId(101);
+@ xsGetGarrisonedUnitIds
+? How do I list everyone inside a castle?
+= It gives an array with the numbers of all who are inside.
+int inside = xsGetGarrisonedUnitIds(350);
+xsChatData("Within the walls: " + xsArrayGetSize(inside));
+@ xsGetObjectCount
+? How do I count the houses of a player?
+= It counts those that stand, or live. Foundations and what is still in training count only in `xsGetObjectCountTotal`.
+xsChatData("Houses: " + xsGetObjectCount(1, 70));
+@ xsGetObjectCountTotal
+? I want to count units including those in the queue.
+= This counts the living together with foundations and all that is queued.
+int all = xsGetObjectCountTotal(1, cVillagerClass);
+@ xsObjectHasAction
+? How do I know whether any villager of a player is building?
+= It answers true if at least one such unit does that action. More filters may follow: against whom, and on what.
+if (xsObjectHasAction(1, cVillagerClass, cUnitActionBuild)) {
+    xsChatData("The masons are at work.");
+}
+@ xsIsObjectValid
+? Some IDs belong only to Gaia. How do I check before I use one?
+= It tells whether the object exists for that player.
+if (xsIsObjectValid(594, 1)) {
+    xsChatData("Player 1 knows sheep.");
+}
+@ xsGetPlayerNumberOfObjects
+? Up to what number do I loop if I want to go through all objects?
+= It gives how many objects the data hold for that player.
+int last = xsGetPlayerNumberOfObjects(1);
+@ xsTrainObject
+? How do I queue five archers at an archery range by script?
+= It takes the building's number on the map, the unit's ID and how many. The player pays, and gets only as many as he can afford. Always name the first unit of a line: for an Arbalester, still the Archer.
+int ranges = xsGetPlayerUnitIds(1, 87);
+if (xsArrayGetSize(ranges) > 0) {
+    bool queued = xsTrainObject(xsArrayGetInt(ranges, 0), 4, 5);
+}
+@ xsSetUnitGatherPoint
+? How do I set the gather point of a building?
+= Give the place. A unit's number as third argument sets it on that unit, and then the place does not matter.
+bool set = xsSetUnitGatherPoint(350, vector(55.0, 60.0, 0.0));
+@ xsGetUnitGatherPoint
+? How do I read where a building sends its soldiers?
+= It gives a vector. If the point was set on an object, the z holds that object's number, and x and y mean nothing.
+vector flag = xsGetUnitGatherPoint(350);
+@ xsGetUnitCaption
+? How do I read the caption over a unit?
+= It gives the text that stands over it.
+string words = xsGetUnitCaption(101);
+@ xsSetUnitCaption
+? How do I write a text above a unit's head?
+= It sets the caption of that one unit.
+bool set = xsSetUnitCaption(101, "Spartacus");
+@ xsSetUnitName
+? How do I give one single soldier a name of his own?
+= It names that unit only; the others of its kind keep theirs.
+bool named = xsSetUnitName(101, "Titus Pullo");
+@ xsGetUnitCivName
+? How do I read the civilization name shown for a unit?
+= It gives it as text.
+string people = xsGetUnitCivName(101);
+@ xsSetUnitCivName
+? Can one unit show another civilization's name?
+= Yes, this changes what is shown for that unit.
+bool set = xsSetUnitCivName(101, "Helvetii");
+@ xsGetUnitPlayerName
+? How do I read the player name shown for a unit?
+= It gives it as text.
+string lord = xsGetUnitPlayerName(101);
+@ xsSetUnitPlayerName
+? I want a mercenary to show another lord's name.
+= This changes the name of the player that is shown for one unit. It still belongs to the same player.
+bool set = xsSetUnitPlayerName(101, "Crassus");
+@ xsSetObjectDescription
+? How do I change the description of a unit type?
+= Player, object, text.
+bool set = xsSetObjectDescription(1, 38, "A rider who has seen too many winters.");
+@ xsGetUnitProperty
+? Is there one function for the many small properties of a unit?
+= Yes. The property is a constant that begins with `cUnit`, such as `cUnitDeletable` or `cUnitLocked`.
+float locked = xsGetUnitProperty(350, cUnitLocked);
+@ xsSetUnitProperty
+? How do I keep a player from deleting a building?
+= Set its property `cUnitDeletable` to 0.
+bool kept = xsSetUnitProperty(350, cUnitDeletable, 0.0);
+@ xsSetUnitOwner
+? How do I give a unit to another player?
+= Name the unit and its new lord. With false at the end it does not flash.
+bool given = xsSetUnitOwner(101, 2);
+@ xsFlashUnit
+? How do I draw the player's eye to a unit?
+= It lets the unit flash, for all or only for the player you name.
+bool flashed = xsFlashUnit(101, 1);
+@ xsStopUnit
+? How do I halt a unit?
+= It stops it, as the button would.
+bool halted = xsStopUnit(101);
+@ xsBuildUnit
+? How do I send villagers to build a barracks?
+= It takes an array of builders, the building and the place. The place must be seen, the building available, and the player pays. For a wall a second place tells where it ends.
+int builders = xsGetPlayerUnitIds(1, cVillagerClass);
+bool sent = xsBuildUnit(builders, 12, vector(48.0, 52.0, 0.0));
+@ xsTaskUnits
+? How do I send a whole army somewhere by script?
+= It takes an array of units, the order and the place. The orders begin with `cActionType`.
+int riders = xsGetPlayerUnitIds(2, cCavalryClass);
+bool sent = xsTaskUnits(riders, cActionTypeAttackMove, vector(60.0, 60.0, 0.0));
+@ xsGetMapName
+? How do I get the name of the map in XS?
+= It gives the name. With true the ending of the file comes too, so you can tell a random map from a scenario.
+string map = xsGetMapName(true);
+xsChatData("We fight on " + map);
+@ xsGetMapID
+? Which function tells the AI map type?
+= This one. It gives the number that `ai_info_map_type` set in the map script.
+int type = xsGetMapID();
+@ xsGetMapHeight
+? How do I find the size of the map in XS?
+= It gives the number of tiles on that side.
+int height = xsGetMapHeight();
+@ xsGetMapWidth
+? How do I find the middle of the map?
+= Halve the width, and begin with a float so that nothing is cut off.
+float middle = xsGetMapWidth();
+middle = middle / 2;
+vector center = xsVectorSet(middle, middle, 0.0);
+@ xsGetColorMood
+? What light is the map in at the moment?
+= It gives the colour mood, one of the constants that begin with `cColorMood`.
+if (xsGetColorMood() == cColorMoodNight) {
+    xsChatData("Light the torches.");
+}
+@ xsSetColorMood
+? How do I let night fall slowly?
+= Give the mood and the seconds of the change.
+bool dusk = xsSetColorMood(cColorMoodNight, 60);
+@ xsGetMapSeed
+? Can I read the seed of the random map?
+= Yes. In the editor it gives -1.
+xsChatData("Seed: " + xsGetMapSeed());
+@ xsTriggerVariable
+? How does XS read a variable of my triggers?
+= It takes the variable's number. It works only in a custom scenario, not in a random map.
+int score = xsTriggerVariable(0);
+@ xsSetTriggerVariable
+? How do I hand a number from XS to my triggers?
+= It writes into the variable with that number, and a trigger can test it. Only in custom scenarios.
+xsSetTriggerVariable(0, 5);
+@ xsGetMapTileAttribute
+? How do I read which terrain lies on a tile?
+= It takes x, y and what you want to know: `cTileTerrainId` for the ground, `cTileElevation` for the height.
+int ground = xsGetMapTileAttribute(40, 40, cTileTerrainId);
+@ xsGetNumPlayers
+? How many players are in the game?
+= It gives their number. Players count from 1, so a loop over them starts there.
+int players = xsGetNumPlayers();
+@ xsGetTime
+? What is the difference between xsGetTime and xsGetGameTime?
+= `xsGetTime` runs one second behind: it gives the game time less 1. For the true second take `xsGetGameTime`.
+int late = xsGetTime();
+@ xsGetGameTime
+? How do I get the time of the game in seconds?
+= It counts the seconds of the game.
+int minutes = xsGetGameTime() / 60;
+xsChatData("Minutes played: " + minutes);
+@ xsGetWorldTime
+? I need the time more precisely than in seconds.
+= It gives the game time in thousandths of a second.
+int now = xsGetWorldTime();
+@ xsGetTurn
+? What does xsGetTurn count?
+= The ticks of the game. They may differ between a game and its replay, so build nothing upon them.
+int tick = xsGetTurn();
+@ xsGetVictoryType
+? How do I read the victory setting of the lobby?
+= 0 is standard, 1 conquest, 2 time limit, 3 score and 4 custom. Last Man Standing gives 0 too.
+if (xsGetVictoryType() == 1) {
+    xsChatData("Conquest: no quarter.");
+}
+@ xsGetVictoryPlayer
+? How do I know who is about to win?
+= In a normal game it gives the player with the highest score. With a wonder or all five relics it is their owner, and in King of the Hill the owner of the monument.
+int leader = xsGetVictoryPlayer();
+@ xsGetVictoryPlayerForSecondaryGameMode
+? Who holds the monument when King of the Hill is only the second game mode?
+= It gives the owner. Without a second mode it gives 1, so check the mode first.
+int holder = xsGetVictoryPlayerForSecondaryGameMode();
+@ xsGetVictoryTime
+? How much time is left on the victory timer?
+= It counts in half seconds, so halve it. Without a timer it gives -1.
+int left = xsGetVictoryTime();
+if (left > 0) {
+    xsChatData("Seconds left: " + (left / 2));
+}
+@ xsGetVictoryTimeForSecondaryGameMode
+? How do I read the timer of the second game mode?
+= It works like `xsGetVictoryTime`: half seconds, and -1 when there is no timer.
+int left = xsGetVictoryTimeForSecondaryGameMode();
+@ xsGetVictoryCondition
+? How do I tell whether the running timer is for a wonder or for relics?
+= It gives `cWonderVictory`, `cRelicVictory`, `cKingOfTheHillVictory` or `cStandardVictory`.
+if (xsGetVictoryCondition() == cWonderVictory) {
+    xsChatData("Somebody is building for eternity.");
+}
+@ xsGetVictoryConditionForSecondaryGameMode
+? Which victory belongs to the second game mode?
+= It answers with the same four constants as `xsGetVictoryCondition`.
+int kind = xsGetVictoryConditionForSecondaryGameMode();
+@ xsGetCivName
+? How do I turn a civilization number into its name?
+= It takes the number of the civilization, not of a player.
+xsChatData("The " + xsGetCivName(cFranks) + " are coming.");
+@ xsChatData
+? How do I print a number in the chat?
+= Join it to a text with `+`, or write `%d` in the text and give an int as the second argument. Never leave any other percent sign in the text, for it crashes the game.
+int score = 42;
+xsChatData("Score: " + score);
+xsChatData("Score: %d", score);
+@ xsGetLocale
+? How do I know which language a player uses?
+= It gives a `cLocale` constant. It differs from one player to the next, so use it only for texts, or the game falls out of sync.
+if (xsGetLocale() == cLocaleItalian) {
+    xsChatData("Salve!");
+}
+@ xsGetString
+? How do I get a text of the game by its number?
+= It gives the text with that ID.
+string text = xsGetString(5083);
+@ xsGetPlayerAttributeName
+? How do I get the name of a resource as text?
+= It takes the resource's number.
+xsChatData("You lack " + xsGetPlayerAttributeName(cAttributeGold));
+@ xsGetObjectAttributeName
+? Can XS tell me the name of an object attribute?
+= Yes, as text, from its number.
+string name = xsGetObjectAttributeName(cHitpoints);
+@ xsGetDamageClassName
+? How do I print the name of a damage class?
+= It takes the number of the class.
+string name = xsGetDamageClassName(cDamageClassPierce);
+@ xsPlaySound
+? How do I play a sound from XS?
+= Give the name of the sound file or event. The player may follow; -1 is everyone.
+bool played = xsPlaySound("horn", -1);
+@ xsDisplayInstructions
+? How do I show a big message on the screen instead of the chat?
+= The text, for how many seconds, and whose colours the sign wears. After that an icon and the place may follow.
+bool shown = xsDisplayInstructions("Hold the bridge until nightfall!", 15, 1);
+@ xsClearInstructions
+? How do I take the message off the screen again?
+= It clears the panel. `cPanelTop` is the one that is used when you name none.
+bool cleared = xsClearInstructions(cPanelTop);
+@ xsDisplayTimer
+? How do I show a countdown on the screen?
+= A number of your own for the timer, a text with `<TIMER>` where the time shall stand, and how long.
+bool shown = xsDisplayTimer(1, "The siege begins in <TIMER>", 300);
+@ xsClearTimer
+? How do I remove a timer?
+= Give the number with which you made it.
+bool cleared = xsClearTimer(1);
+@ xsUnsyncGetTimerTimeRemaining
+? How do I read how much time a timer has left?
+= It gives the rest. Keep the player at -1: for a single player the answers may differ between machines, and that breaks the game.
+float left = xsUnsyncGetTimerTimeRemaining(1, cTimerUnitSeconds);
+@ xsSendChat
+? How do I send a chat message to only one player?
+= `xsChatData` speaks to all. This takes a player as its second argument.
+bool sent = xsSendChat("Only you may read this.", 1);
+@ xsUnsyncGetLocalPlayerId
+? How do I find the player who sits at this computer?
+= It gives a different number on each machine. So use it for texts and pictures alone; anything in the game itself that hangs upon it breaks the game for all.
+int me = xsUnsyncGetLocalPlayerId();
+@ xsGetPlayerColorTag
+? How do I write a message in the player's own colour?
+= It gives the tag, such as `<RED>`, which you put before the text.
+xsChatData(xsGetPlayerColorTag(1) + xsGetPlayerName(1) + " has taken the hill.");
+@ xsSetViewPosition
+? How do I move a player's camera to the battle?
+= Player, or -1 for all, then the place. A third number lets it glide there in that time.
+bool moved = xsSetViewPosition(-1, vector(60.0, 60.0, 0.0), 2);
+@ xsUnsyncGetViewPosition
+? How do I know where the player is looking?
+= It gives the place on this machine only, so it must not decide anything in a game with others.
+vector view = xsUnsyncGetViewPosition();
+@ xsSetZoom
+? Can XS zoom the camera?
+= Yes, between 0.75, which is far, and 1.25, which is near.
+bool zoomed = xsSetZoom(1, 1.25, 3.0);
+@ xsUnsyncGetZoom
+? How do I read the player's zoom?
+= It gives the zoom of this machine alone. Do not build the game upon it.
+float zoom = xsUnsyncGetZoom();
+@ xsUnsyncGetPlayerSelectedUnitIds
+? How do I get the units a player has selected?
+= It gives an array of their numbers on this machine. With others in the game you must share it first through `xsSendNetData`.
+int chosen = xsUnsyncGetPlayerSelectedUnitIds();
+@ xsUnsyncIsUnitVisible
+? Can the player see this unit?
+= It answers for the player at this machine, so it differs from one to the next.
+if (xsUnsyncIsUnitVisible(101)) {
+    xsChatData("There they are!");
+}
+@ xsCreateFile
+? How do I save numbers from my game into a file?
+= It opens an `.xsdat` file named after the map or scenario. With false it starts afresh, and left alone it writes on at the end. Close it when you are done.
+if (xsCreateFile(false)) {
+    bool a = xsWriteInt(7);
+    bool b = xsCloseFile();
+}
+@ xsOpenFile
+? How do I read a file that my scenario saved earlier?
+= Give its name without `.xsdat`. Then read in the same order in which you wrote. Online every player needs the same file.
+if (xsOpenFile("my_scenario")) {
+    int level = xsReadInt();
+    bool b = xsCloseFile();
+}
+@ xsWriteString
+? How do I write a text into the file?
+= Create the file first, or it is an error. The text takes 4 bytes for its length and then its letters.
+if (xsCreateFile(false)) {
+    bool a = xsWriteString("Veni, vidi, vici");
+    bool b = xsCloseFile();
+}
+@ xsWriteInt
+? Which function writes a whole number into the file?
+= This one. Each int takes 4 bytes.
+if (xsCreateFile(false)) {
+    bool a = xsWriteInt(1453);
+    bool b = xsCloseFile();
+}
+@ xsWriteFloat
+? How do I save a float?
+= It writes the number in 4 bytes. Read it back with `xsReadFloat`, not with `xsReadInt`.
+if (xsCreateFile(false)) {
+    bool a = xsWriteFloat(2.75);
+    bool b = xsCloseFile();
+}
+@ xsWriteVector
+? Can I save a position in one go?
+= Yes, it writes the three numbers one after another, 12 bytes in all.
+if (xsCreateFile(false)) {
+    bool a = xsWriteVector(xsGetUnitPosition(101));
+    bool b = xsCloseFile();
+}
+@ xsReadString
+? How do I read a text back?
+= It reads what comes next as a text. It does not check whether a text was written there.
+if (xsOpenFile("my_scenario")) {
+    xsChatData("It says: " + xsReadString());
+    bool b = xsCloseFile();
+}
+@ xsReadInt
+? My loaded numbers are nonsense. What did I do wrong?
+= The reader never checks the kind. If a float was written and you read an int, you get rubbish. Read in the order and with the kinds of the writing.
+if (xsOpenFile("my_scenario")) {
+    int level = xsReadInt();
+    bool b = xsCloseFile();
+}
+@ xsReadFloat
+? How do I read a saved float?
+= It reads the next 4 bytes as a float and moves on.
+if (xsOpenFile("my_scenario")) {
+    float speed = xsReadFloat();
+    bool b = xsCloseFile();
+}
+@ xsReadVector
+? How do I load a saved position?
+= It reads 12 bytes and gives the vector.
+if (xsOpenFile("my_scenario")) {
+    vector spot = xsReadVector();
+    bool b = xsCloseFile();
+}
+@ xsSetFilePosition
+? How do I jump to a certain place in the file?
+= It takes the byte, counted from 0. The third int of a file of ints begins at 8.
+if (xsOpenFile("my_scenario")) {
+    bool a = xsSetFilePosition(8);
+    int third = xsReadInt();
+    bool b = xsCloseFile();
+}
+@ xsOffsetFilePosition
+? How do I skip one value while reading?
+= Say what kind of value to step over: `cOffsetInteger`, `cOffsetFloat`, `cOffsetString` or `cOffsetVector`. With false it steps back.
+if (xsOpenFile("my_scenario")) {
+    bool a = xsOffsetFilePosition(cOffsetInteger);
+    int second = xsReadInt();
+    bool b = xsCloseFile();
+}
+@ xsCloseFile
+? Must I close a file?
+= Yes, when you have written or read all you want.
+if (xsCreateFile(true)) {
+    bool a = xsWriteInt(1);
+    bool b = xsCloseFile();
+}
+@ xsGetFilePosition
+? How do I know where in the file I am?
+= It gives the byte that is read next, counted from 0.
+if (xsOpenFile("my_scenario")) {
+    int first = xsReadInt();
+    xsChatData("Now at byte " + xsGetFilePosition());
+    bool b = xsCloseFile();
+}
+@ xsGetDataTypeSize
+? How many bytes does a value take?
+= It gives the size of a kind of value, so you need not count yourself.
+int size = xsGetDataTypeSize(cOffsetVector);
+@ xsGetFileSize
+? How do I read until the end of a file?
+= It gives the size in bytes. Read on while the position is below it.
+if (xsOpenFile("my_scenario")) {
+    while (xsGetFilePosition() < xsGetFileSize()) {
+        xsChatData("Value: " + xsReadInt());
+    }
+    bool b = xsCloseFile();
+}
+@ xsGetGoal
+? How does XS read a goal of my AI?
+= It gives the value of the goal with that number, for the AI that runs the script.
+int plan = xsGetGoal(10);
+@ xsGetStrategicNumber
+? Can XS read a strategic number?
+= Yes, by its number, from the AI that runs the script.
+int percent = xsGetStrategicNumber(117);
+@ xsSetGoal
+? My AI calculates something in XS. How do I hand the result back to the rules?
+= Write it into a goal. The rules then test it with `(goal 10 3)`.
+xsSetGoal(10, 3);
+@ xsSetStrategicNumber
+? How do I set a strategic number from XS?
+= It takes the number of the setting and its value.
+xsSetStrategicNumber(117, 40);
+@ xsGetAiSignal
+? How does XS read a signal from an AI?
+= It gives the value of that signal.
+int signal = xsGetAiSignal(3);
+@ xsSetAiSignal
+? How do I send a signal to the AI from XS?
+= Name the signal and its value.
+xsSetAiSignal(3, 1);
+@ xsGetAiScriptGoal
+? How do I check an AI script goal of a scenario in XS?
+= It answers true if the goal is set.
+if (xsGetAiScriptGoal(2)) {
+    xsChatData("The AI has reached its goal.");
+}
+@ xsSetAiScriptGoal
+? How do I set an AI script goal?
+= The goal's number, then true or false.
+bool set = xsSetAiScriptGoal(2, true);
+@ xsDumpArrays
+? Does xsDumpArrays print my arrays?
+= It was meant to, but at present it does nothing. Write the values to the chat in a loop instead.
+int list = xsArrayCreateInt(3, 5);
+for (i = 0; < 3) {
+    xsChatData("Value " + xsArrayGetInt(list, i));
+}
+@ xsGetContextPlayer
+? What is the context player?
+= The player whom the functions mean when you give them -1 as the player. This tells who it is now.
+int now = xsGetContextPlayer();
+@ xsSetContextPlayer
+? Can I set a player once instead of writing it in every call?
+= Yes. Functions that get -1 as the player then take this one. Only `xsEffectAmount` wants -2 for it.
+xsSetContextPlayer(2);
+xsEffectAmount(cAddAttribute, 38, cHitpoints, 10, -2);
+@ xsGetFunctionID
+? What is xsGetFunctionID good for?
+= For nothing in practice. It gives an inner number of a function, and the game seems to keep it for itself.
+int id = xsGetFunctionID("main");
+@ xsBreakPoint
+? Can I debug XS with a break point?
+= The function exists, but it is no help to us, and in earlier versions it crashed the game. Write to the chat instead.
+int step = 3;
+xsChatData("Step " + step + " reached.");
+@ xsAddRuntimeEvent
+? I want to call a function with an argument as soon as the script has loaded.
+= It calls your function once the whole script has run and before the rules begin. The first text is `"Random Map"` in a map and `"Scenario Triggers"` in a scenario. Your function must take one int.
+GLOBAL void greet(int player = 1) {
+    xsChatData("Ave, player " + player);
+}
+bool set = xsAddRuntimeEvent("Random Map", "greet", 2);
+@ ord
+? How do I get the code of a letter?
+= It gives the ASCII number, as in Python.
+int code = ord("A");
+@ chr
+? How do I make a letter from its code?
+= It is the way back from `ord`.
+string letter = chr(65);
+@ strLen
+? How long is a string in XS?
+= It counts the characters.
+int length = strLen("Vitruvius");
+@ strCharAt
+? How do I read one character of a text? s[0] does not work.
+= XS has no square brackets. This takes the text and the place, counted from 0, and gives an empty text beyond the end.
+string first = strCharAt("Roma", 0);
+@ strSubstring
+? How do I cut a piece out of a text?
+= From the first place up to the second, which is not included, as in Python. Places below 0 count from the end.
+string part = strSubstring("Vitruvius", 0, 4);
+@ strContains
+? How do I check whether a text contains a word?
+= It answers true if the second text is found in the first.
+if (strContains(xsGetPlayerName(1), "Caesar")) {
+    xsChatData("Hail!");
+}
+@ strStartsWith
+? How do I test the beginning of a string?
+= It answers true if the text begins so.
+bool roman = strStartsWith("Roma aeterna", "Roma");
+@ strEndsWith
+? How do I see whether the map is an .rms file?
+= Take its name with the ending and test the end.
+if (strEndsWith(xsGetMapName(true), ".rms")) {
+    xsChatData("A random map.");
+}
+@ strRemovePrefix
+? How do I cut a known beginning off a text?
+= It gives the text without it, or unchanged if it does not begin so.
+string name = strRemovePrefix("map_italia", "map_");
+@ strRemoveSuffix
+? How do I cut the ending .rms off a name?
+= It takes a known ending away and gives the rest.
+string name = strRemoveSuffix("italia.rms", ".rms");
+@ strIndexOf
+? At what place does a word stand in a text?
+= It gives the first place, counted from 0, or -1 if it is not there.
+int at = strIndexOf("Ave Caesar", "Caesar");
+@ strLastIndexOf
+? How do I search a text from behind?
+= It gives the last place where the piece stands, or -1.
+int at = strLastIndexOf("a/b/c", "/");
+@ strReplace
+? How do I replace a word in a text?
+= It gives a new text and leaves the old one alone, so catch the result.
+string line = strReplace("Ave Gaius", "Gaius", "Iulius");
+@ strInsert
+? How do I put something into the middle of a text?
+= The text, the place, the piece.
+string line = strInsert("Ave Iuli", 4, "amice ");
+@ strRemove
+? How do I delete some characters from a text?
+= The text, where to begin, and how many.
+string line = strRemove("Ave amice Iuli", 4, 6);
+@ strSplit
+? How do I split a text at the commas?
+= It gives the number of an array of texts. The third argument, the most cuts, must be given.
+int parts = strSplit("gold,wood,stone", ",", 10);
+for (i = 0; < xsArrayGetSize(parts)) {
+    xsChatData("Part: " + xsArrayGetString(parts, i));
+}
+@ strJoin
+? How do I join an array of texts with commas?
+= It makes one text, with the second argument between the parts.
+int parts = xsArrayCreateString(3, "ave");
+string line = strJoin(parts, ", ");
+@ strTrim
+? How do I remove the spaces around a text?
+= It cuts them off at both ends.
+string clean = strTrim("  Roma  ");
+@ strTrimStart
+? How do I remove only the spaces in front?
+= It cleans the beginning and leaves the end.
+string clean = strTrimStart("  Roma");
+@ strTrimEnd
+? How do I remove the spaces behind a text?
+= It cleans the end only.
+string clean = strTrimEnd("Roma  ");
+@ strToUpper
+? How do I write a text in capitals?
+= It gives a copy in capitals. Only plain letters change, not those with accents.
+string loud = strToUpper("victoria");
+@ strToLower
+? How do I compare two names without minding capitals?
+= Make both small first.
+if (strToLower(xsGetPlayerName(1)) == "iulius") {
+    xsChatData("Ave, Iuli!");
+}
+@ strReverse
+? Can XS turn a text around?
+= Yes, it gives it backwards.
+string back = strReverse("Roma");
+@ strToInt
+? How do I turn the text "25" into a number?
+= It reads the text as an int. The second argument is the base, commonly 10, and the third is what you get if it is no number.
+int amount = strToInt("25", 10, 0);
+@ strToFloat
+? How do I read a float from a text?
+= It gives the number, or the second argument if the text is none.
+float speed = strToFloat("1.35", 0.0);
+@ hex
+? Can I write a hexadecimal number in XS?
+= Write it as a text and let this read it.
+int colour = hex("FF", 0);
+@ bin
+? How do I write a number in binary?
+= As a text of ones and zeros. The second argument, for the case of failure, must be given.
+int flags = bin("1010", 0);
+@ fstr
+? Is there something like Python's f-string?
+= Yes. Names of variables in braces are replaced by their values. Only names, no sums.
+string who = "Iulius";
+int gold = 250;
+xsChatData(fstr("{who} has {gold} gold."));
+@ xsResetNetData
+? How do I empty the network buffer before I write into it?
+= With this. Do it before each message.
+xsResetNetData();
+@ xsWriteNetInt
+? I read a file, and online the players fall out of sync. How do I share the number safely?
+= One machine writes the value into the buffer and sends it, and every machine then uses it in the function that is called.
+GLOBAL void receive(int sender = 0) {
+    bool start = xsSetReadNetDataPosition(0);
+    int level = xsReadNetInt();
+    xsChatData("Level " + level);
+}
+xsResetNetData();
+int at = xsWriteNetInt(3);
+bool sent = xsSendNetData("receive");
+@ xsWriteNetFloat
+? How do I send a float to the other machines?
+= Write it into the buffer, then send.
+xsResetNetData();
+int at = xsWriteNetFloat(1.5);
+@ xsWriteNetVector
+? Can I send a position over the network?
+= Yes, a vector goes into the buffer whole.
+xsResetNetData();
+int at = xsWriteNetVector(xsUnsyncGetViewPosition());
+@ xsWriteNetString
+? Can I send a text over the network in XS?
+= Yes, but keep it short: one sending holds 256 bytes in all.
+xsResetNetData();
+int at = xsWriteNetString("Ad arma!");
+@ xsSendNetData
+? How often may I send data between the machines?
+= At most four times a second for each player, and 256 bytes at once. Your function is called on every machine with the number of the sender, and must take one int.
+GLOBAL void receive(int sender = 0) {
+    xsChatData("Word from player " + sender);
+}
+xsResetNetData();
+bool sent = xsSendNetData("receive");
+@ xsReadNetString
+? How do I read a text that was sent?
+= Inside the function that `xsSendNetData` calls. Read in the order of the writing.
+GLOBAL void receive(int sender = 0) {
+    bool start = xsSetReadNetDataPosition(0);
+    xsChatData("They say: " + xsReadNetString());
+}
+bool sent = xsSendNetData("receive");
+@ xsReadNetInt
+? How do I read a whole number out of the network buffer?
+= It reads the next value as an int.
+GLOBAL void receive(int sender = 0) {
+    int value = xsReadNetInt();
+}
+bool sent = xsSendNetData("receive");
+@ xsReadNetFloat
+? How do I read a sent float?
+= It reads the next value as a float.
+GLOBAL void receive(int sender = 0) {
+    float value = xsReadNetFloat();
+}
+bool sent = xsSendNetData("receive");
+@ xsReadNetVector
+? How do I read a sent position?
+= It reads the next value as a vector.
+GLOBAL void receive(int sender = 0) {
+    vector spot = xsReadNetVector();
+}
+bool sent = xsSendNetData("receive");
+@ xsSetWriteNetDataPosition
+? Can I overwrite something in the network buffer?
+= Set the place of writing back to it, then write.
+bool set = xsSetWriteNetDataPosition(0);
+@ xsSetReadNetDataPosition
+? How do I read the network buffer from the beginning?
+= Set the place of reading to 0.
+bool set = xsSetReadNetDataPosition(0);
+@ xsGetWriteNetDataPosition
+? How much have I written into the buffer so far?
+= It gives the place where the next writing goes. Keep it below 256.
+int used = xsGetWriteNetDataPosition();
+@ xsGetReadNetDataPosition
+? Where in the network buffer am I reading?
+= It gives the place of the next reading.
+int at = xsGetReadNetDataPosition();
+@ xsUnsyncIsSandboxMode
+? How do I know that somebody is only watching a replay?
+= It is true in replays, and in campaigns played in sandbox mode.
+if (xsUnsyncIsSandboxMode()) {
+    xsChatData("The past cannot be changed.");
+}

@@ -1,0 +1,18 @@
+{"id": "X1", "question": "Write XS that gives every player 75 extra stone at the start of the game."}
+{"id": "X2", "question": "What is 11 * 2.5 in XS, and how do I get the true result?"}
+{"id": "X3", "question": "Turn this into XS:\n\n```c\nint total(int a, int b) {\n    a += b;\n    return a;\n}\n```"}
+{"id": "X4", "question": "I get an error at `if (!xsDoesUnitExist(77))`. Give me the correct line in a small rule that announces the death of unit 77 once."}
+{"id": "X5", "question": "Write an XS function that adds up all numbers of an int array, and use it."}
+{"id": "X6", "question": "My script says xsChatData(\"20% of the time is over\"); and the game crashes. Why, and what should I write?"}
+{"id": "X7", "question": "Which values does i take in `for (i = 4; > 1)`?"}
+{"id": "X8", "question": "I need a vector from two float variables x and y. Write the line."}
+{"id": "X9", "question": "Make an XS rule that spawns one boar (48) for Gaia at a random tile between 20 and 100 every 4 minutes, and tells us if it found no room."}
+{"id": "X10", "question": "Which value sets the pierce armor of a unit to 9 in xsEffectAmount?"}
+{"id": "X11", "question": "Does a case in an XS switch need a break to stop it from running into the next?"}
+{"id": "X12", "question": "How do I declare a helper function that stands further down in my XS file?"}
+{"id": "X13", "question": "I wrote `static int kills = 0;` at the top of my file, outside all functions, and the whole script is dead. Why?"}
+{"id": "X14", "question": "Write an XS rule that sends all cavalry of player 2 to attack-move to tile 70 70 every 5 minutes."}
+{"id": "X15", "question": "Can I build the spawn places of my multiplayer map on xsUnsyncGetLocalPlayerId()?"}
+{"id": "X16", "question": "Give a three-stage XS scenario script: at minute 2 player 1 gets 300 food, at minute 6 night falls, at minute 12 player 1 wins. Each only once."}
+{"id": "X17", "question": "Name the five data types of XS."}
+{"id": "X18", "question": "Which line in an .rms file loads tools.xs, and which line in another .xs file?"}
