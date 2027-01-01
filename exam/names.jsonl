@@ -1,0 +1,8 @@
+{"id": "N1", "question": "In one sentence each: what is `#define` for in a map script, and what is `#const` for?"}
+{"id": "N2", "question": "My script begins with `#define VULTURE_BIRD 917` and then `create_object VULTURE_BIRD`. No bird is seen. Mend it."}
+{"id": "N3", "question": "I want `if SANDSTORM` to be true in about a third of all games. Write the lines that decide it."}
+{"id": "N4", "question": "Put 5 packs of 3 wolves on my map, at least 35 tiles from the players, and let each wolf carry 80 food."}
+{"id": "N5", "question": "Every pile of stone near the towns should hold 60 less than usual. Write the block: 5 stone for each player."}
+{"id": "N6", "question": "I wrote `#const DEER 48` so that my deer turn into boars. Will that work?"}
+{"id": "N7", "question": "Is `#const TOWER_COUNT = 4` right?"}
+{"id": "N8", "question": "The Stork is object 1028 and has no ready name that I know of. Place 6 single storks, belonging to nobody."}

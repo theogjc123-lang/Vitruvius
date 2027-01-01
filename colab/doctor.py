@@ -129,7 +129,51 @@ def frame(text):
     return out
 
 
-# ---------------------------------------------------------------- 2. words and names
+# ---------------------------------------------------------------- 2. names of his own: #const gives a number a name, #define raises a flag
+@functools.lru_cache(None)
+def numbered():
+    """{predefined object name: its number}, where two sources agree."""
+    return {r['constant']: r['id'] for r in library.rows('knowledge/rms/object_constants.csv') if r['status'] == 'two_sources_agree' and r['id'].isdigit()}
+
+
+@functools.lru_cache(None)
+def extra():
+    """Names from UserPatch's own list of definitions: a script may use them only after it has defined them."""
+    return {r['constant'].lower() for r in library.rows('knowledge/rms/userpatch_constants.csv') if r['kind'] == 'Extra'} - {n.lower() for n in numbered()} - {n.lower() for n in library.used_names()}
+
+
+def naming(text):
+    """The mix-ups of #const and #define. A name asked only by `if` is a flag; a name that stands anywhere else must have a number."""
+    words, _, _ = lex(text); out = []; n = len(words); word = lambda i: words[i].text if i < n else ''; is_name = lambda w: bool(re.fullmatch(r'[^\W\d]\w*', w)) and w.lower() not in tables()[0]
+    marks = ('#const', '#define', '#undefine'); at = lambda i: word(i).lower(); flags, things = set(), set(); consts = {word(i + 1) for i in range(n) if at(i) == '#const'}
+    for i in range(1, n):
+        if at(i - 1) in ('if', 'elseif'): flags.add(word(i))
+    for i in range(n):          # a name is used only where a command waits for its value
+        if at(i) in tables()[0] and not word(i).isupper():
+            for j in range(i + 1, min(n, i + 1 + max(len(r['arguments'].split()) for r in tables()[0][at(i)]))):
+                if words[j].line != words[i].line or not is_name(word(j)): break
+                things.add(word(j))
+    for i in range(n):
+        w, key = words[i], at(i); same = lambda j: j < n and words[j].line == w.line; a, b = word(i + 1), word(i + 2); number = lambda x: bool(re.fullmatch(r'-?\d+(\.\d+)?', x))
+        if key in ('const', 'define', '#constant', '#def', '#defined') and same(i + 1) and is_name(a) and a.isupper() and (number(b) or key != 'const') and (i == 0 or words[i - 1].line != w.line):
+            right = '#const' if key.startswith(('const', '#const')) else '#define'
+            out.append(find(BROKEN, w.line, f'`{w.text}` is no word of this language. It is written `{right}`.', [(w.at, w.end, right)]))
+        elif key in ('#const', '#define') and same(i + 2) and b == '=':
+            out.append(find(BROKEN, w.line, f'`{key}` takes no `=`. Only spaces stand between the name and the number.', [(words[i + 1].end, words[i + 2].end, '')]))
+        elif key == '#const' and number(a) and same(i + 2) and is_name(b):
+            out.append(find(BROKEN, w.line, f'The name comes first and the number after it: `#const {b} {a}`.', [(words[i + 1].at, words[i + 2].end, f'{b} {a}')]))
+        elif key == '#define' and is_name(a) and a in things and a not in consts:
+            if same(i + 2) and number(b): out.append(find(BROKEN, w.line, f'`#define` only raises a flag for `if` to ask about, and the number after it is lost. `{a}` is used as a thing or a number, so it needs `#const {a} {b}`.', [(w.at, w.end, '#const')] if a not in flags else [(w.at, w.at, f'#const {a} {b}\n')]))
+            elif (a.lower() not in tables()[1] or a.lower() in extra()) and not same(i + 2): out.append(find(BROKEN, w.line, f'`#define {a}` only raises a flag, and further on `{a}` is used as a thing. It needs its number: `#const {a}` and then the number of the object or terrain. Which one you meant, I cannot know.'))
+        elif key == '#const' and is_name(a) and (i + 2 >= n or not same(i + 2) or b in marks):
+            if a in flags and a not in things: out.append(find(BROKEN, w.line, f'`#const {a}` has no number, and only `if` asks about `{a}`. That is a flag: `#define {a}`.', [(w.at, w.end, '#define')]))
+            elif '#include' not in text.lower() and (i + 2 >= n or b.startswith(('#', '<', 'create_')) or at(i + 2) in ('if', 'endif', 'start_random')): out.append(find(BROKEN, w.line, f'`#const {a}` has no number. A name without a number means nothing.'))
+        elif key == '#const' and number(b) and numbered().get(a, b) != b and a in things:
+            out.append(find(LOOK, w.line, f'The game already knows `{a}`, by our tables as number {numbered()[a]}. A name that it knows cannot be given to another number ({b}). Choose a name of your own, such as `MY_{a}`.'))
+    return out
+
+
+# ---------------------------------------------------------------- 3. words and names
 def alike(word, among):
     """The one real name that was surely meant, or ''."""
     word = word.lower(); near = sorted(((difflib.SequenceMatcher(None, word, n).ratio(), n) for n in among if abs(len(n) - len(word)) <= 3 and n[:1] == word[:1]), reverse=True)[:2]
@@ -212,7 +256,7 @@ def spelling(text):
     return out
 
 
-# ---------------------------------------------------------------- 3. settings that undo each other
+# ---------------------------------------------------------------- 4. settings that undo each other
 def sense(text):
     words, _, _ = lex(text); out, i = [], 0
     while i < len(words):
@@ -251,8 +295,10 @@ def examine(text):
     """Every finding. While the build is broken only that is shown, for the rest cannot be read yet."""
     built = frame(text)
     if any(f.edits for f in built): return built
+    named = naming(text)
+    if any(f.edits for f in named): return built + named
     spelt = spelling(text); lost = {f.line for f in spelt if f.kind == BROKEN and f.edits}
-    return built + sorted(spelt + [f for f in sense(text) if not lost], key=lambda f: f.line)          # a misspelt line may be the very one that seems to be missing
+    return built + sorted(named + spelt + [f for f in sense(text) if not lost], key=lambda f: f.line)          # a misspelt line may be the very one that seems to be missing
 
 
 # ---------------------------------------------------------------- mending

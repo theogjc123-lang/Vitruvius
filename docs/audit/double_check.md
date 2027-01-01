@@ -20,6 +20,7 @@ Its lesson files must not change while it runs.
 
 1. `training/vitruvius_v1.jsonl`, lines 452, 453, 454 and `knowledge/ai/commands.csv`: `set-author-email`, `set-author-name` and `set-author-version` each take **one String**. We teach "no parameters". airef added this on 31 December 2026, after we had read it.
 2. `knowledge/ai/commands.csv`: two commands are missing, `skybox-clear-signal` (`SignalId`) and `skybox-set-name-mode` (`Option`).
+3. Give the next run `next_class/names_v1.jsonl` and its exam `exam/names.jsonl` (`scripts/names_lessons.py`).
 
 ## The converter against the studio's own conversions
 

@@ -1,6 +1,6 @@
 # The lessons of Vitruvius, for reading
 
-All 4,740 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
+All 4,797 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
 
 ## Facts: units, technologies, terrain, commands
 
@@ -76,6 +76,12 @@ All 4,740 lessons, as pages that fit a phone. Where a map or script is long, its
 24 lessons.
 
 - [Lessons 1 to 24](erudition_v1_01.md)
+
+## Names and flags: #const, #define, and meat on wolves
+
+57 lessons.
+
+- [Lessons 1 to 57](names_v1_01.md)
 
 ## The laws of the fog, after Andrés Sebastián Cortés
 
