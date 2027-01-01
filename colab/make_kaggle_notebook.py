@@ -11,8 +11,8 @@ def only_if(name, otherwise, code):
     title, body = code.split("\n", 1); return f"{title}\nif not {name}: print({otherwise!r})\nelse:\n" + "\n".join("    " + l if l.strip() else l for l in body.split("\n"))
 
 
-INSTALL = """#@title 1. Install (a few minutes)
-%%capture
+INSTALL = """%%capture
+# 1. Install (a few minutes). Kaggle wants the line with %% at the very top.
 !pip install unsloth "sentencepiece<0.2.3"
 !unsloth install-kernels xformers
 !pip install --no-deps --upgrade "torchao>=0.16.0"
@@ -33,7 +33,7 @@ PLACE.mkdir(parents=True, exist_ok=True)
 done, step, answers = how_far(PLACE)
 print("So far:", "trained to the end," if done else f"step {step} of his training,", answers, "answers in the exams.")
 print(f"He stops by himself after {HOURS} hours and keeps his place.")'''
-SETTINGS = change(SETTINGS[:a] + PLACE, ('TIMES = 1 ', 'SITTING = 1           # write 2 the second time, 3 the third time\nHOURS = 8.5           # he stops by himself after so many hours. Kaggle stops everything after 9 or 12\nTIMES = 1 '), ("import json, os, sys\n", 'import json, os, sys, time\nos.environ["CUDA_VISIBLE_DEVICES"] = "0"      # Kaggle gives two cards, and he needs one\nEND = time.time() + HOURS * 3600; TRAINED = EXAMINED = False\n'),
+SETTINGS = change(SETTINGS[:a] + PLACE, ('TIMES = 1 ', 'SITTING = 1           # write 2 the second time, 3 the third time\nHOURS = 8.5           # he stops by himself after so many hours. Kaggle stops everything after 9 or 12\nTIMES = 1 '), ("import json, os, sys\n", 'import json, os, sys, time\nfrom importlib import util\nif not util.find_spec("unsloth") or not util.find_spec("trl"): raise SystemExit("Box 1 could not install what he needs. Is Internet switched on in the settings of this notebook? Nothing was trained.")\nos.environ["CUDA_VISIBLE_DEVICES"] = "0"      # Kaggle gives two cards, and he needs one\nEND = time.time() + HOURS * 3600; TRAINED = EXAMINED = False\n'),
     ('"No GPU. Choose Runtime, Change runtime type, T4 GPU, Save. Then Run all again."', '"No GPU. In the settings of the notebook choose Accelerator, GPU T4 x2. Then save and run all again."'),
     ('if not Path("Vitruvius").exists():', 'if not Path("/tmp/Vitruvius").exists():'), ("https://github.com/theogjc123-lang/Vitruvius.git\n", "https://github.com/theogjc123-lang/Vitruvius.git /tmp/Vitruvius\n"), ('sys.path[:0] = ["Vitruvius/colab", "Vitruvius/scripts"]', 'sys.path[:0] = ["/tmp/Vitruvius/colab", "/tmp/Vitruvius/scripts"]'))
 TRAIN = change(TRAIN, ('    try:\n        trainer.train(', '''    from transformers import TrainerCallback
@@ -71,7 +71,7 @@ The same lessons, training and exams as on the Colab page. Here he works with th
 
 If Kaggle hides these two, it wants your phone number verified first, in the settings of your account.
 
-**Then:** press **Save Version**, choose **Save & Run All (Commit)**, and press **Save**. You may close the page. He works up to eight and a half hours and then stops by himself, with his place kept.
+**Then:** press **Save Version**, choose **Save & Run All (Commit)**, and press **Save**. You may close the page. **Look again after half an hour:** if that version has not failed by then, he is at work. He works up to eight and a half hours and then stops by himself, with his place kept.
 
 **The next sitting:**
 1. Open this notebook again and choose **Edit**.

@@ -37,7 +37,7 @@ class Kaggle(unittest.TestCase):
         papers = workshop_exam.PAPERS
         try:
             with contextlib.redirect_stdout(said):
-                exec(change(BOX[2]).replace('SITTING = 1 ', f'SITTING = {number} ').replace('HOURS = 8.5', f'HOURS = {hours}'), room); (room['PLACE'] / 'longest.json').write_text('8192')
+                exec(change(BOX[2]).replace('util.find_spec(', '(lambda name: True)(').replace('SITTING = 1 ', f'SITTING = {number} ').replace('HOURS = 8.5', f'HOURS = {hours}'), room); (room['PLACE'] / 'longest.json').write_text('8192')
                 for name in ('safetensors', 'peft'): sys.modules[name] = types.ModuleType(name)
                 st = sys.modules['safetensors.torch'] = types.ModuleType('safetensors.torch'); st.load_file = lambda f: {}; st.save_file = lambda d, f, **k: Path(f).write_text('x'); sys.modules['peft'].set_peft_model_state_dict = lambda m, l: types.SimpleNamespace(unexpected_keys=[])
                 exec(change(BOX[5]), room)
@@ -53,6 +53,12 @@ class Kaggle(unittest.TestCase):
             for k in ('torch', 'transformers', 'safetensors', 'safetensors.torch', 'peft'): sys.modules.pop(k, None)
             sys.modules.update({k: v for k, v in outside.items() if k not in sys.modules})
         return said.getvalue(), room
+
+    def test_magic_lines_stand_first(self):
+        """Colab forgives a title above %%capture. Kaggle does not: the whole box would fail."""
+        cells = ["".join(c["source"]) for c in json.loads((ROOT / "colab/seventh_run_kaggle.ipynb").read_text(encoding="utf-8"))["cells"] if c["cell_type"] == "code"]
+        for c in cells: self.assertFalse([l for l in c.split("\n")[1:] if l.startswith("%%")])
+        self.assertTrue(cells[0].startswith("%%capture\n")); self.assertIn('find_spec("unsloth")', cells[1])
 
     def test_sittings(self):
         with tempfile.TemporaryDirectory() as d:
