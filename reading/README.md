@@ -1,6 +1,6 @@
 # The lessons of Vitruvius, for reading
 
-All 12,070 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
+All 13,826 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
 
 ## Facts: units, technologies, terrain, commands
 
@@ -178,6 +178,36 @@ All 12,070 lessons, as pages that fit a phone. Where a map or script is long, it
 - [Lessons 654 to 671](grow_v1_32.md)
 - [Lessons 672 to 690](grow_v1_33.md)
 - [Lessons 691 to 697](grow_v1_34.md)
+
+## For the next class: real rules of real AIs, to read, write, change and mend
+
+1,756 lessons.
+
+- [Lessons 1 to 70](rules_v1_01.md)
+- [Lessons 71 to 139](rules_v1_02.md)
+- [Lessons 140 to 211](rules_v1_03.md)
+- [Lessons 212 to 284](rules_v1_04.md)
+- [Lessons 285 to 354](rules_v1_05.md)
+- [Lessons 355 to 422](rules_v1_06.md)
+- [Lessons 423 to 492](rules_v1_07.md)
+- [Lessons 493 to 559](rules_v1_08.md)
+- [Lessons 560 to 631](rules_v1_09.md)
+- [Lessons 632 to 701](rules_v1_10.md)
+- [Lessons 702 to 775](rules_v1_11.md)
+- [Lessons 776 to 848](rules_v1_12.md)
+- [Lessons 849 to 917](rules_v1_13.md)
+- [Lessons 918 to 984](rules_v1_14.md)
+- [Lessons 985 to 1055](rules_v1_15.md)
+- [Lessons 1056 to 1124](rules_v1_16.md)
+- [Lessons 1125 to 1200](rules_v1_17.md)
+- [Lessons 1201 to 1275](rules_v1_18.md)
+- [Lessons 1276 to 1344](rules_v1_19.md)
+- [Lessons 1345 to 1414](rules_v1_20.md)
+- [Lessons 1415 to 1481](rules_v1_21.md)
+- [Lessons 1482 to 1550](rules_v1_22.md)
+- [Lessons 1551 to 1624](rules_v1_23.md)
+- [Lessons 1625 to 1693](rules_v1_24.md)
+- [Lessons 1694 to 1756](rules_v1_25.md)
 
 ## For the next class: a place or a battle in plain words, and the plan or the map for it
 

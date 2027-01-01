@@ -16,6 +16,7 @@ TITLES = {"vitruvius_v1": "Facts: units, technologies, terrain, commands", "mann
           "joined_v1": "Pieces that work together: guards, islands, prizes, whole maps",
           "variants_v1": "One map, another game: Nomad, Regicide, duel, teams", "great_v1": "Giant maps, chapter by chapter",
           "grow_v1": "For the next class: a finished map grows, piece by piece",
+          "rules_v1": "For the next class: real rules of real AIs, to read, write, change and mend",
           "brief_v1": "For the next class: a place or a battle in plain words, and the plan or the map for it",
           "tune_v1": "For the next class: small wishes about a real map, number by number", "great_v2": "For the next class: more chapters of giant maps",
           "pieces_v1": "Map pieces, and how to fit them into a map",
