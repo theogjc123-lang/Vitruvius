@@ -178,7 +178,7 @@ def build(ask, wish, names, folder, versions=1, say=print):
             what = next(j[2] for j in W.JOBS if j[0] == key.replace('_2', ''))
             if key == 'town' and i > 1: continue
             if p['spare']: notes.append(f'{tag}, {what}: all or some of it is our plain spare part.')
-            elif not p['code'] and '_2' not in key: notes.append(f'{tag}, {what}: left out, for he did not write it soundly.')
+            elif not p['code'] and '_2' not in key and not p.get('unwanted'): notes.append(f'{tag}, {what}: left out, for he did not write it soundly.')
             if p['faults'] and p['code']: notes.append(f"{tag}, {what}: not quite as planned: {'; '.join(p['faults'])}.")
             if p['gone']: notes.append(f"{tag}, {what}: the checker took out {'; '.join(p['gone'])}.")
     report = [f'# A map with {len(done)} layouts', '', f'**The wish:** {wish}', '', '## The layouts', ''] + [f"{i}. **{l['name']}**: {l['looks']}" for i, l in enumerate(done, 1)]

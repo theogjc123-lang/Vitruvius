@@ -1,0 +1,21 @@
+# Rules for whoever works on Vitruvius
+
+## Before every batch of map lessons: study the dictionary again
+The owner asks for this each time, so that nothing is invented. Do not rely on memory: the syntax of `.rms` is easy to believe you know.
+1. Read `knowledge/rms/de_commands.csv` whole: every command, where it may stand, its arguments, what excludes what.
+2. Read the matching sections of Zetnus's guide (DE random map scripting guide), with their notes and bugs.
+3. Take names only from the tables: `terrains_in_use.csv`, `names_in_use.csv`, `de_constants.csv`, `object_constants.csv`.
+4. When the guide is silent, count what the real maps in `rms/` do. If none does it, do not teach it.
+5. Run the checker on every script in a lesson, and the tests before every push. Say plainly what was not tried in the game.
+
+## Found by such a study, and easily forgotten
+- Gold, stone and other resources cannot stand on road terrains, and gold not on `DLC_ROCK`. No map here places them on beach by name.
+- `set_place_for_every_player` needs `set_gaia_object_only` for gold, stone, berries, deer and boar. `land_id` inside `create_player_lands` switches it off.
+- If `min_distance_to_players` is larger than the maximum, nothing is placed. Distances are a square unless `set_circular_placement` is there.
+- Hills see only the terrains laid in `<LAND_GENERATION>`. Lands with `base_elevation` need an `<ELEVATION_GENERATION>` section, even an empty one.
+- `rnd(4,7)` has no space inside. `start_random` cannot be nested.
+
+## Always
+- Never put a question, an answer or a map of `exam/` into `training/`.
+- Other people's maps are used with credit, in the `_sources.csv` files.
+- No private data, no keys, in this public repository.

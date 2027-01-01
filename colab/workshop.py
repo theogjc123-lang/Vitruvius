@@ -280,6 +280,7 @@ def part_question(n, job, wish, plan, before, other=''):
 
 
 def one_part(ask, n, job, wish, plan, before, other='', tries=2):
+    if job[0] == 'heights' and plan['Heights'].lower().startswith('no hills'): return {'code': '', 'mended': 0, 'gone': [], 'faults': [], 'spare': False, 'unwanted': True}      # flat ground is a wish too
     start = [{'role': 'system', 'content': library.SYSTEM}, {'role': 'user', 'content': part_question(n, job, wish, plan, before, other)}]
     best, rounds, talk = None, 0, start
     while True:
@@ -355,7 +356,7 @@ def build(ask, wish, plan, folder, versions=1, say=print):
     notes = []
     for name, p in parts.items():
         if p['spare']: notes.append(f'{label[name]}: he did not manage it, so all or some of it is our plain spare part.')
-        elif not p['code']: notes.append(f'{label[name]}: left out, for he did not write it soundly.')
+        elif not p['code'] and not p.get('unwanted'): notes.append(f'{label[name]}: left out, for he did not write it soundly.')
         if p['faults'] and p['code']: notes.append(f"{label[name]}: not quite as planned: {'; '.join(p['faults'])}.")
         if p['gone']: notes.append(f"{label[name]}: the checker took out {'; '.join(p['gone'])}.")
     report = ['# ' + plan['Theme'], '', f'**The wish:** {wish}', '', '## The plan', ''] + [f'- **{k}:** {plan[k]}' for k in PLAN[1:]] + ['', '## What the script holds', ''] + [f'- {k}: {v}' for k, v in held.items()]

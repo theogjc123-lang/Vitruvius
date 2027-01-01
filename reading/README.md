@@ -1,6 +1,6 @@
 # The lessons of Vitruvius, for reading
 
-All 3,961 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
+All 4,625 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
 
 ## Facts: units, technologies, terrain, commands
 
@@ -187,6 +187,53 @@ All 3,961 lessons, as pages that fit a phone. Where a map or script is long, its
 
 - [Lessons 1 to 25](mending_v4_01.md)
 - [Lessons 26 to 40](mending_v4_02.md)
+
+## Whole plans for our giant layouts, and a change of mind
+
+132 lessons.
+
+- [Lessons 1 to 24](giant_v2_01.md)
+- [Lessons 25 to 48](giant_v2_02.md)
+- [Lessons 49 to 73](giant_v2_03.md)
+- [Lessons 74 to 97](giant_v2_04.md)
+- [Lessons 98 to 120](giant_v2_05.md)
+- [Lessons 121 to 132](giant_v2_06.md)
+
+## More parts of real maps
+
+156 lessons.
+
+- [Lessons 1 to 14](part_v3_01.md)
+- [Lessons 15 to 29](part_v3_02.md)
+- [Lessons 30 to 44](part_v3_03.md)
+- [Lessons 45 to 58](part_v3_04.md)
+- [Lessons 59 to 73](part_v3_05.md)
+- [Lessons 74 to 87](part_v3_06.md)
+- [Lessons 88 to 102](part_v3_07.md)
+- [Lessons 103 to 118](part_v3_08.md)
+- [Lessons 119 to 134](part_v3_09.md)
+- [Lessons 135 to 151](part_v3_10.md)
+- [Lessons 152 to 156](part_v3_11.md)
+
+## The map doctor: mended, explained, counted, and given a new look
+
+376 lessons.
+
+- [Lessons 1 to 27](doctor_v1_01.md)
+- [Lessons 28 to 54](doctor_v1_02.md)
+- [Lessons 55 to 80](doctor_v1_03.md)
+- [Lessons 81 to 104](doctor_v1_04.md)
+- [Lessons 105 to 130](doctor_v1_05.md)
+- [Lessons 131 to 153](doctor_v1_06.md)
+- [Lessons 154 to 177](doctor_v1_07.md)
+- [Lessons 178 to 203](doctor_v1_08.md)
+- [Lessons 204 to 227](doctor_v1_09.md)
+- [Lessons 228 to 256](doctor_v1_10.md)
+- [Lessons 257 to 284](doctor_v1_11.md)
+- [Lessons 285 to 311](doctor_v1_12.md)
+- [Lessons 312 to 333](doctor_v1_13.md)
+- [Lessons 334 to 359](doctor_v1_14.md)
+- [Lessons 360 to 376](doctor_v1_15.md)
 
 ## The workshop: a part that breaks the plan, and the mended part
 

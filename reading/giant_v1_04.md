@@ -703,8 +703,8 @@ spot WATER radius 5 at 32 33
 ### 112
 
 > **They ask:** We draw the land of a map. The wish: One big random map for 1v1 ladder practice: every kind of open map there is, nothing silly
-> This layout is The Crossroads: two roads that meet in the middle on a great square, with gold at the meeting
-> The plan says of the lands: grass everywhere, one land for each player, and two roads that meet in the middle on a great square, with gold at the meeting
+> This layout is The Crossroads: two roads that meet in the middle on a great square, with gold on the dust all round it
+> The plan says of the lands: grass everywhere, one land for each player, and two roads that meet in the middle on a great square, with gold on the dust all round it
 > The plan says of the roads and fords: all players can reach each other on foot
 >
 > The ground everywhere is GRASS. Say in two to eight lines what is drawn on it, and a program will work out every point. The kinds of line:

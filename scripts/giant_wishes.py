@@ -34,7 +34,7 @@ The Long Hill | one long hill from west to east that both sides want to hold | G
 Four Ponds | four ponds in a square around an open middle | GRASS | spot WATER radius 5 at 50 28; spot WATER radius 5 at 72 50; spot WATER radius 5 at 50 72; spot WATER radius 5 at 28 50
 Broken Woods | four strips of forest between the towns that are easy to walk around | GRASS | line FOREST width 4 through 38 30, 50 26, 62 30; line FOREST width 4 through 38 70, 50 74, 62 70; line FOREST width 4 through 30 40, 26 50, 30 60; line FOREST width 4 through 70 40, 74 50, 70 60
 The Dry Stream | the bed of a dead stream from the northwest side to the southeast side: slow, shallow, and no wall against anyone | DIRT | line SHALLOW width 4 through 48 0, 54 32, 46 66, 52 99
-The Crossroads | two roads that meet in the middle on a great square, with gold at the meeting | GRASS | line ROAD width 2 through 0 0, 50 50, 99 99; line ROAD width 2 through 99 0, 50 50, 0 99; spot ROAD radius 6 at 50 50
+The Crossroads | two roads that meet in the middle on a great square, with gold on the dust all round it | GRASS | line ROAD width 2 through 0 0, 50 50, 99 99; line ROAD width 2 through 99 0, 50 50, 0 99; spot ROAD radius 6 at 50 50
 
 # Water maps only! islands, straits, lagoons, i want to be surprised each time but always ships
 The Lagoon | a ring of land around still water, open to the sea at four places, towns out in the deep | WATER | ring GRASS width 6 radius 20 around 50 50 gaps 4; spot SHALLOW radius 7 at 50 50

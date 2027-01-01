@@ -540,7 +540,7 @@ The Long Hill: one long hill from west to east that both sides want to hold
 Four Ponds: four ponds in a square around an open middle
 Broken Woods: four strips of forest between the towns that are easy to walk around
 The Dry Stream: the bed of a dead stream from the northwest side to the southeast side: slow, shallow, and no wall against anyone
-The Crossroads: two roads that meet in the middle on a great square, with gold at the meeting
+The Crossroads: two roads that meet in the middle on a great square, with gold on the dust all round it
 
 ---
 

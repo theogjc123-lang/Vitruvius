@@ -7,8 +7,8 @@ import make_notebook, make_third_notebook as third
 change = third.change
 _, INSTALL, SETTINGS, LOAD, MEASURE, TRAIN, EXAM, TALK = [text for _, text in third.CELLS]
 AT_MOST = {"vitruvius_v1": 60, "costs_v1": 30, "denials_v1": 60, "library_v1": 110, "restored_v1": 60, "talk_v1": 70, "mending_v1": 40, "maps_v1": 10, "maps_long_v1": 0, "scripts_v1": 10,
-           "sense_v1": 0, "sense_v2": 0, "mending_v2": 0, "features_v1": 0, "giant_v1": 0, "part_v2": 0, "mending_v4": 0}
-OLD = 'AT_MOST = {"maps_v1": 25, "vitruvius_v1": 150, "costs_v1": 60, "denials_v1": 90, "mending_v1": 90, "features_v1": 0, "plan_v1": 0, "part_v1": 0, "mending_v3": 0, "giant_v1": 0, "part_v2": 0, "mending_v4": 0}   # only so many lessons from these files'
+           "sense_v1": 0, "sense_v2": 0, "mending_v2": 0, "features_v1": 0, "giant_v1": 0, "part_v2": 0, "mending_v4": 0, "giant_v2": 0, "part_v3": 0, "doctor_v1": 0}
+OLD = 'AT_MOST = {"maps_v1": 25, "vitruvius_v1": 150, "costs_v1": 60, "denials_v1": 90, "mending_v1": 90, "features_v1": 0, "plan_v1": 0, "part_v1": 0, "mending_v3": 0, "giant_v1": 0, "part_v2": 0, "mending_v4": 0, "giant_v2": 0, "part_v3": 0, "doctor_v1": 0}   # only so many lessons from these files'
 ASK = EXAM[EXAM.index("from transformers import"):EXAM.index("FastLanguageModel.for_inference(model)")]
 
 CELLS = [

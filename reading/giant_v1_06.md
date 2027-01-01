@@ -62,7 +62,7 @@ spot DLC_ROCK radius 5 height 5 at 54 68
 >
 > These we have already. Give others:
 > Plain Grass: open grass with one small pond in the middle and nothing else in the way
-> The Crossroads: two roads that meet in the middle on a great square, with gold at the meeting
+> The Crossroads: two roads that meet in the middle on a great square, with gold on the dust all round it
 > The Dry Stream: the bed of a dead stream from the northwest side to the southeast side: slow, shallow, and no wall against anyone
 
 **Vitruvius:** The Long Hill: one long hill from west to east that both sides want to hold

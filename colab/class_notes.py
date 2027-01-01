@@ -7,7 +7,7 @@ FACTS = ("vitruvius_v1", "denials_v1")     # the numbers in their answers must s
 LAST_ONLY = ("mending_v1", "mending_v2", "mending_v3", "mending_v4")                                       # the first answer is wrong on purpose and must not be learned
 
 
-WORKSHOP = ("plan_v1", "part_v1", "mending_v3", "giant_v1", "part_v2", "mending_v4")     # the workshop asks these without notes, for its question holds all he needs
+WORKSHOP = ("plan_v1", "part_v1", "mending_v3", "giant_v1", "part_v2", "mending_v4", "giant_v2", "part_v3")     # the workshop asks these without notes, for its question holds all he needs
 
 
 def numbers(text):
