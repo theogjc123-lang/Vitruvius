@@ -6,7 +6,7 @@ Our lessons and tools, held against the raw files in this repository and the sou
 |---|---|---|
 | 397 object and technology numbers | `Reference/units_buildings_techs.json`, adex, airef | every number points at the right thing |
 | 238 whole maps quoted in lessons | `rms/` | identical (spaces aside) |
-| 27 script lessons | `per/`, `xs/` | 23 whole files identical, 1 a part of a real file, 3 not matched by this check |
+| 27 script lessons | `per/`, `xs/`, `Tools/`, and for two of them the earlier repository | 26 quote whole files, identical; 1 quotes a part of a real file |
 | 50,539 map-script words in answers | 700 real scripts, both older guides, Zetnus's guide | none invented |
 | 555 lessons on AI commands and strategic numbers | airef as of 31 December 2026 | 552 agree, **3 wrong** (below) |
 | 137 lessons on map commands | 667 real maps | 118 agree at once; 14 read by eye, no fault found; 5 are used in none of the maps and rest on the guide alone |
