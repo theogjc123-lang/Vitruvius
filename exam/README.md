@@ -26,3 +26,5 @@ Save his answers as `{"id": "A1", "answer": "..."}`, one on each line, then run 
 `workshop_2.jsonl` holds 33 more tasks for the workshop (6 wishes, 27 parts), from real maps that no lesson of any kind uses; `scripts/longer_exam.py` made it. The third paper, twelve wishes that each need a whole map, is in `scripts/whole_exam.py`: a program looks whether the map is finished, signed, without faults, and holds the three things that were asked for. None of these may ever be taught.
 
 `names.jsonl`: 8 questions worth 18 marks on `#const`, `#define` and `resource_delta`, for the run after the sixth. Marked by `python3 scripts/names_lessons.py mark answers.jsonl`.
+
+`guide.jsonl`: 20 questions worth 50 marks from Zetnus's guide, for the same run. Marked by `python3 scripts/guide_lessons.py mark answers.jsonl`.

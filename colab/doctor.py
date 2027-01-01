@@ -187,7 +187,7 @@ def alike(word, among):
 def spelling(text):
     """Words that are no command, commands in the wrong place, names that we do not know."""
     commands, names, ground = tables(); words, _, _ = lex(text); out = []; includes = '#include' in text.lower()
-    own = {words[i + 1].text.lower() for i, w in enumerate(words[:-1]) if w.text.lower() in ('#const', '#define')}
+    own = {words[i + 1].text.lower() for i, w in enumerate(words[:-1]) if w.text.lower() in ('#const', '#define', 'create_object_group')}
     section, block, head, i = '', None, None, 0; twice = collections.Counter()
     fits = lambda key: [r for r in commands.get(key, []) if (r['kind'] == 'attribute' and block in r['belongs_to'].split() if block else r['kind'] == 'command' and r['section'] == section)]
     here = lambda: {k for k in commands if fits(k)}

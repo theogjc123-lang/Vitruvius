@@ -1,6 +1,6 @@
 # The lessons of Vitruvius, for reading
 
-All 4,797 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
+All 5,587 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
 
 ## Facts: units, technologies, terrain, commands
 
@@ -76,6 +76,17 @@ All 4,797 lessons, as pages that fit a phone. Where a map or script is long, its
 24 lessons.
 
 - [Lessons 1 to 24](erudition_v1_01.md)
+
+## From the book of Zetnus: laws, sums, mendings and wishes
+
+790 lessons.
+
+- [Lessons 1 to 159](guide_v1_01.md)
+- [Lessons 160 to 320](guide_v1_02.md)
+- [Lessons 321 to 479](guide_v1_03.md)
+- [Lessons 480 to 634](guide_v1_04.md)
+- [Lessons 635 to 785](guide_v1_05.md)
+- [Lessons 786 to 790](guide_v1_06.md)
 
 ## Names and flags: #const, #define, and meat on wolves
 

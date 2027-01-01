@@ -1,0 +1,1174 @@
+@ You can have multiple sections of the same type
+? Can I write <OBJECTS_GENERATION> twice in one script?
+? is it bad if a section header appears two times
+= You may. Two sections of the same kind work as one. Only mind the order of your names: a `#const` or `#define` is known only below the line where it stands, whatever the header says.
+@ The sections can be written in any order, but the game uses them in the order above
+? Does it matter in which order I write the sections of a map?
+? I put my terrains above my lands in the file, will the forests be placed first?
+= Not to the game. It always works in its own order: players, lands, elevation, cliffs, terrains, connections, objects. Write them in that order all the same, so that a reader follows what the game does.
+@ You could write the entire script in one line
+? Do tabs and line breaks matter in an .rms file?
+? My map works but the indentation is a mess. Is that a problem?
+= Only to human eyes. Spaces, tabs and new lines are all mere separators, and a whole map could stand on one line. What does matter is that something separates the words: `{` and `}` need a space beside them as much as names do.
+@ It will ignore things it cannot interpret or cannot place and still move on
+? Why does the game never show an error when my map script has a typo?
+? no error message but half my map is missing, why
+= Because its reader forgives everything. What it does not understand, or cannot place, it passes over in silence and goes on. So a missing forest is often a misspelt word. Test after every few lines, and you will know which line was at fault.
+@ Syntax is case-sensitive
+? Is create_object the same as Create_Object?
+? does upper and lower case matter in rms
+= No, they are two different words to the game, and it knows only the first. Commands are written small, as in `create_object`, and names of things large, as in `TOWN_CENTER`.
+@ if you duplicate an attribute or use mutually exclusive attributes, the final one will apply
+? I wrote number_of_objects twice in the same block. Which one counts?
+? what happens when two attributes contradict each other
+= The last one. The same is true of two that exclude each other, such as `set_tight_grouping` and `set_loose_grouping`.
+@ it will ignore everything past the decimal point
+? Can I write 2.5 in a map script?
+? does number_of_objects 3.7 round up
+= It depends on the word. Most take whole numbers only and cut off what follows the point, so `number_of_objects 3.7` is 3. Definitive Edition accepts fractions in some, among them `land_percent`, `land_position`, the four borders, `circle_radius` and `terrain_cost`.
+@ Make sure not to include any spaces in the whole construct
+? How do I pick a random number in a map script?
+? rnd(3, 7) does nothing, whats wrong
+= With `rnd(3,7)`, and not one space inside it. Both ends are possible, so this gives 3, 4, 5, 6 or 7.
+
+```rms
+<OBJECTS_GENERATION>
+create_object RELIC {
+  number_of_objects rnd(3,7)
+  set_gaia_object_only
+  min_distance_to_players 25
+}
+```
+@ In all versions prior to DE, this limit is only 99 commands
+? Is there a limit to how many create_object commands I can use?
+? how many create_land can one map have
+= In Definitive Edition 100,000 `create_` commands in each section, which you will not reach. Before it the limit was 99, and that is why old maps are so sparing. Commands in a branch that was not chosen do not count.
+@ random_placement\nGame versions: All
+? Must I write random_placement?
+? I left PLAYER_SETUP empty. how will players be placed
+= No. It is what the game does anyway: the players stand in a circle, with some variation.
+@ Distance between team members is double the base_size
+? How do I place allies next to each other?
+? how close together does grouped_by_team put allies
+= Write `grouped_by_team` in `<PLAYER_SETUP>`. The distance between allies is twice the `base_size` of your player lands, so a larger base spreads them further. It works only with the Team Together box ticked in the lobby, which is so by default.
+@ these lands will be positioned entirely at random (ignoring the normal circular positioning)
+? I use direct_placement with create_player_lands and the players stand anywhere. Why?
+? direct_placement made my player positions chaotic
+= In Definitive Edition `direct_placement` switches off the circle, and `create_player_lands` then throws its lands down at random. Use one or the other: either drop `direct_placement`, or give every player a `create_land` of his own with `assign_to_player` and `land_position`.
+@ On DE, it disables random_placement and grouped_by_team
+? Can I use direct_placement together with grouped_by_team?
+= Not in Definitive Edition: `direct_placement` switches `grouped_by_team` off. You decide every position yourself, so put the allies side by side with your own `land_position` lines. `assign_to AT_TEAM` chooses by team who receives which land.
+@ In DE, this adds the actual cost of a town center for the player's civilization
+? What does nomad_resources give the players?
+? how much wood does nomad_resources add
+= The price of a Town Center: usually 275 wood and 100 stone. Definitive Edition adds the true price for each civilization, so the Incas receive 85 stone instead of 100.
+@ lasts until every player has completed a town center or until 5 min have elapsed
+? What is force_nomad_treaty?
+? how do i stop people fighting with villagers on my nomad map
+= A peace at the beginning of a nomad game. Nobody can fight, and nobody can build within 10 tiles of another's Town Center, until every player has one or five minutes are past. It is for Definitive Edition only.
+
+```rms
+<PLAYER_SETUP>
+nomad_resources
+force_nomad_treaty
+```
+@ tournament games often intentionally choose not to have a nomad treaty
+? Why do tournament nomad maps leave out force_nomad_treaty?
+= Because the treaty betrays you. Its border of 10 tiles is visible on explored ground, so an enemy Town Center is easily found. Tournaments prefer a rule against early villager fights.
+@ To update an old map, you must increase number_of_tiles by ((base_size*2)+1)
+? What does behavior_version 1 change?
+? I added behavior_version 1 and all my lands shrank
+= How the size of a land is counted. In the old way the square under the land, set by `base_size`, comes on top of `number_of_tiles` or `land_percent`. With `behavior_version 1` it is included, so the lands become smaller. To keep an old size, add the square to your number: (2 × base_size + 1)².
+@ values smaller than 36 or larger than 480 will clamp to those limits
+? Can I make my map 600 tiles wide?
+? what sizes does override_map_size allow
+= No. `override_map_size` takes 36 to 480 and pulls anything else back to those limits. The map is always square.
+@ Does not influence the length of the wonder timer
+? Does override_map_size change the wonder timer?
+= No. The timer follows only the size chosen in the lobby. Some use this on purpose: eight players choose Tiny, the script enlarges the map, and the Wonder stands for a shorter time.
+@ For general usage it should be used prior to any land generation
+? Where should override_map_size stand?
+= Before the lands. It may stand anywhere, but lands are laid on the size that holds at that point of the script. It also governs everything that scales afterwards: hills, terrains and objects.
+@ This command works differently in different versions of the game
+? Do I need ai_info_map_type on my map?
+? what are the three numbers after ai_info_map_type
+= Only if your map begins without Town Centers or has forests closed like Michi. After the map type come three yes-or-no numbers: nomad, Michi, and show the type, of which the last works only in UserPatch. If your map is like no other, leave the line out. Older scripts write `CUSTOM` as the type, but that name left the game in September 2026.
+@ Ignores border restrictions
+? Does land_position respect my borders?
+? I set left_border 30 but the land sits at the left edge
+= It does not. `land_position` puts the land exactly where you say, even beyond a border. But a land whose origin lies outside its borders does not grow: you get only its square base.
+@ Since none of the constants are pre-defined, you will have to define them yourself with #const before using them
+? Does water_definition have names I can use?
+? how do i make the water stormy
+= Yes. Zetnus's guide first says that you must name them yourself, but its own notes of October 2025 add the names, `WD_DEFAULT` to `WD_TROPICAL`. Storm is `WD_STORMY`, and for a worse one there is `WD_HURRICANE`.
+
+```rms
+<PLAYER_SETUP>
+water_definition WD_STORMY
+```
+
+On an older version, write `#const WD_STORMY 16` above it.
+@ Not visible if the "Render 3D Water" setting is disabled
+? I set water_definition but my water looks the same
+= Look in your graphics settings: it is seen only with "Render 3D Water" on. Your players may have it off, so let nothing in the game depend on it.
+@ Not visible if the "Map Lighting" setting is disabled
+? color_correction does nothing for my friend. Is the map broken?
+= No. It is seen only by those who have "Map Lighting" on in their settings.
+@ In DE, use color_correction and water_definition instead
+? Does weather_type work in Definitive Edition?
+? how can i make it rain on my DE map
+= No, it belongs to UserPatch, and so does its rain and snow. In Definitive Edition you have only light and water: `color_correction CC_MURKY` for a dull sky, `water_definition WD_STORMY` for rough water.
+@ Only one guard_state command can be active in your script
+? What does guard_state do?
+? can I make players lose when they lose a certain unit
+= It ties defeat, a small income, or both to one kind of object. Here whoever loses the King is beaten, in any game mode:
+
+```rms
+<PLAYER_SETUP>
+guard_state KING AMOUNT_GOLD 0 1
+```
+
+Only one `guard_state` may stand in a script.
+@ add the values to apply multiple flags
+? What do the flags of guard_state mean?
+= The last number is a sum. 1: you lose when you no longer have the object. 2: you receive a trickle of the resource while you have it. 4: turn the condition round, so that it holds while you do not have it. So 3 is defeat and income together, and 6 is an effect for those who lack the object.
+@ for villagers use VILLAGER_CLASS instead of VILLAGER
+? guard_state VILLAGER doesn't count all my villagers
+? How do I give +5 HP to every villager in a map script?
+= Villagers are many objects under one name: men, women, and one for each trade. `VILLAGER_CLASS` means them all. For five more hitpoints:
+
+```rms
+<PLAYER_SETUP>
+effect_amount ADD_ATTRIBUTE VILLAGER_CLASS ATTR_HITPOINTS 5
+```
+@ you may need to target ALL hidden variations, one-by-one
+? I changed the house with effect_amount but after Feudal Age it went back
+= A building has a separate object for each age. `HOUSE` is only the first; the others are `HOUSE_F`, `HOUSE_C` and `HOUSE_I`. Give each its line.
+@ If an object ends up with more than 32767 hitpoints, it is instantly destroyed
+? I gave my wonder 40000 hitpoints and it vanishes at once
+? whats the max HP with effect_amount
+= 32,767 is the most that an object can bear; above it, it is destroyed at once. Keep well below, for upgrades and civilization bonuses are added later.
+@ The specified value is divided by 100
+? When do I need effect_percent instead of effect_amount?
+= In Definitive Edition hardly ever, since `effect_amount` accepts fractions itself. `effect_percent` divides its number by 100, so `effect_percent ADD_ATTRIBUTE VILLAGER_CLASS ATTR_MOVE_SPEED 30` adds 0.3 to the speed. UserPatch needs it, for it knows only whole numbers.
+@ note that ENABLE_TECH does not exist in DE, use MODIFY_TECH instead
+? ENABLE_TECH doesn't work in my DE map
+= It no longer exists there. Use `MODIFY_TECH` with `ATTR_SET_STATE`. To switch a technology off, `DISABLE_TECH` still works, with its number at the end.
+@ No technologies have predefined constants
+? effect_amount SET_TECH_COST LOOM does nothing
+? how do I make loom cheaper on my map
+= The game gives no technology a name in map scripts. Name it yourself first; Loom is 22:
+
+```rms
+#const RI_LOOM 22
+
+<PLAYER_SETUP>
+effect_amount SET_TECH_COST RI_LOOM AMOUNT_GOLD 10
+```
+@ ATTR_NAME_ID 21285
+? Can I rename an animal in my map?
+= Yes, with the number of a text that the game already has. Nine are named for you, `STRING_ALLIGATOR` among them:
+
+```rms
+<PLAYER_SETUP>
+effect_amount GAIA_SET_ATTRIBUTE DLC_CROCODILE ATTR_NAME_ID STRING_ALLIGATOR
+```
+@ When using set_gaia_civilization, gaia effects will no longer function on objects that can be player-controlled
+? What do effects that begin with GAIA_ do?
+= They touch only what belongs to nobody: animals, mines, guards of Gaia. Without `GAIA_` an effect is for the players. One warning: if the script also uses `set_gaia_civilization`, such effects fail on things that a player could own.
+@ The default gaia civ in DE uses the western European architectural style
+? How do I make gaia buildings look Japanese?
+? all my neutral buildings look western european
+= Without a word from you, Gaia builds in the western European manner. Give it a people:
+
+```rms
+<PLAYER_SETUP>
+set_gaia_civilization CIVILIZATION_JAPANESE
+```
+
+The last such line counts for the whole map, so there can be only one style. The scenario editor does not show it: test in a real game.
+@ After all origins are placed, all lands grow simultaneously
+? Does the first create_land get more room than the later ones?
+? do lands grow one after another
+= Not by being first. The square bases are laid in order, and then all lands grow at the same time, until each has its size or meets a border or a neighbour. Order matters only for the bases: where two overlap, the later one is seen.
+@ Maps with forest on the outside usually use forest terrain
+? What should base_terrain in LAND_GENERATION be?
+= What you want to see wherever no land reaches. Water for islands and rivers, a forest for closed maps, grass or dirt for open ones. If you leave it out, it is `GRASS`.
+@ Must be used AFTER base_terrain
+? How do I use base_layer for the whole map?
+? base_layer SNOW above base_terrain does nothing
+= Write it after `base_terrain`. It lays a second look over the ground but changes nothing else: you walk and build on the terrain below.
+
+```rms
+<LAND_GENERATION>
+base_terrain DIRT3
+base_layer SNOW
+```
+
+If you want hills on it, name the same `base_layer` in `create_elevation`.
+@ you must specify the same base_layer in create_elevation
+? My hills disappeared after I added base_layer to the map
+= `create_elevation` must name both, the ground and the layer on it:
+
+```rms
+<LAND_GENERATION>
+base_terrain DIRT3
+base_layer SNOW
+
+<ELEVATION_GENERATION>
+create_elevation 5 {
+  base_terrain DIRT3
+  base_layer SNOW
+  number_of_tiles 3000
+  number_of_clumps 12
+  enable_balanced_elevation
+}
+```
+@ This setting only applies to waves where water borders land
+? How do I turn off the waves on the beach?
+= `enable_waves 0` in `<LAND_GENERATION>`. It stills only the waves on the shore; the open water is governed by `water_definition`.
+@ it can be repeated to, for example, give every player two starting towns
+? Can every player start with two towns?
+? what happens if i write create_player_lands twice
+= Yes: write `create_player_lands` twice, and each player has two lands. Every object with `set_place_for_every_player` is then placed on both. What must exist once, such as a King, needs `generate_for_first_land_only`.
+@ They will start at an entirely random location with only a town center, villagers and scout
+? What happens if my map has no player lands at all?
+= Each player starts somewhere at random with a Town Center, villagers and a scout, and you can give them nothing else: no gold, no sheep. So always have `create_player_lands`, or a `create_land` assigned to each player.
+@ For player lands (create_player_lands) the percentage is divided equally between all players
+? I want each player to have 10% of the map. Is land_percent 10 right?
+? does land_percent in create_player_lands count per player
+= No, the percentage is shared. With `land_percent 10` eight players have 1.25 each. For a fixed size that does not depend on their number, use `number_of_tiles`: that is given to each.
+@ each player is given the specified number of tiles
+? number_of_tiles or land_percent for player lands?
+= `number_of_tiles` gives every player the same land in every game. `land_percent` divides one share among all, so four players receive twice as much as eight. For a town that must always fit its walls, take tiles; for a map that should be filled, take the percentage.
+@ Square radius of the initially placed land origin, before any growth
+? What is base_size?
+? base_size 3 what does that mean exactly
+= The square that a land stands on before it grows, measured from its centre. The ordinary 3 is 3 tiles to each side and one in the middle: 7 × 7.
+@ base_size will produce a perfect square
+? How can I make a perfectly square land?
+= Forbid it to grow, and only its base remains:
+
+```rms
+<LAND_GENERATION>
+create_land {
+  terrain_type ICE
+  land_position 50 50
+  base_size 6
+  number_of_tiles 0
+}
+```
+
+The square is 13 tiles by 13. Add `set_circular_base` and it becomes a circle.
+@ base_size is also the minimum distance that a land will be placed from the edge of the map
+? How close to the map edge can a random land be?
+= As close as its `base_size`. With 10 its centre stays at least 10 tiles from the edge.
+@ If base_size for non-player lands is too large, the land will fail to find a valid position
+? All my lakes end up in the middle of the map on top of each other
+? my neutral lands stack in the center
+= They find no room, and a land without room is put in the centre. Either `base_size` is too large, or `min_placement_distance` or `other_zone_avoidance_distance` asks for more space than the map has. Make them smaller, or give each lake its own `land_position`.
+@ will still be a perfect square, while larger bases will be more obviously circular
+? set_circular_base doesn't make a circle on my small land
+= With a `base_size` of 3 or less it stays a square: there are too few tiles to round it. From about 6 the circle can be seen.
+@ when combined with base_elevation, the whole square will be elevated
+? I have a round land with base_elevation but the hill is square
+= That is a fault of the game: the whole square under a `set_circular_base` is raised. Zetnus gives the remedy, `land_conformity 99` in the same land.
+@ By default lands are positioned at random in a cross-shaped area, and will never be in the corners
+? My random lakes never appear in the corners of the map
+? how do I let lands spawn in the corners
+= By default the game places lands in a cross, and the corners stay empty. `generate_mode 1` inside the land allows them everywhere. It is for Definitive Edition.
+
+```rms
+<LAND_GENERATION>
+create_land {
+  generate_mode 1
+  terrain_type WATER
+  land_percent 2
+}
+```
+@ Note that 100 for the X coordinate, 99 for the Y coordinate (or anything outside the map) will crash the game
+? Can land_position 100 50 crash the game?
+? my map crashes the game when it loads, I use land_position 100 99
+= It can. Outside the map the game crashes if a connection must reach that land, if the land belongs to a player, or if you place objects on it by its number. Zetnus puts the danger at 100 for X and already at 99 for Y, so stay between 1 and 98.
+@ land_position 0 0 is the west corner, 99 99 is the east corner, 99 0 is the north corner, 0 99 is the south corner
+? Which corner is land_position 0 0?
+? which way do the two numbers of land_position run
+= The west corner, on the left of your screen. 99 0 is north at the top, 99 99 east on the right, 0 99 south at the bottom. Seen on the screen, the first number leads up and to the right, the second down and to the right.
+@ Disabled for create_player_lands
+? land_position in create_player_lands has no effect
+= It is not meant for it: all those lands share one block, so they cannot share one place. For exact places write `direct_placement`, and one `create_land` with `assign_to_player` for each player.
+@ The standard radius for unconstrained lands is around 40
+? What is a normal value for circle_radius?
+? how do i put players closer to the middle
+= About 40 is what you get without it. 20 brings the players close to the centre, and 50 or more drives them to the edges and corners. A second number gives the variation: 0 is a perfect circle, and about 20 is the ordinary scatter.
+@ That command is non-functional
+? What does circle_placement do?
+= Nothing. It stands in some of the official maps and in the official notes, but it has no effect. `circle_radius` is the one that works.
+@ only the final radius will apply
+? Can I have an inner and an outer ring of player lands with two circle_radius values?
+= No. Only the last `circle_radius` counts, for all player lands. Different borders do not help either, for all the lands stay in one circle. For two rings, place each land yourself with `direct_placement`.
+@ the additional land positions will not generate properly
+? Can I use circle_radius with grouped_by_team and two lands per player?
+= Better not: with `grouped_by_team` and more than one land for each player, `circle_radius` leaves the further lands badly placed. Drop one of the three.
+@ Left is southwest; right is northeast, top is northwest; bottom is southeast
+? Which side of the map is top_border?
+? left_border pushes my land from which side
+= The sides are those of the slanted map: left is the southwest edge, right the northeast, top the northwest, bottom the southeast. Each number is a percentage of the map that the land keeps free from that edge.
+@ asymmetric borders for player lands can cause issues when the top_border is larger
+? Is there a bug with top_border?
+= Yes, for player lands: if `top_border` is larger than the other borders, their placement may go wrong. Zetnus's advice is never to use it alone, but always with another border beside it.
+@ 0 causes land growth to ignore borders entirely
+? What does border_fuzziness do?
+? I want ragged edges where my land meets its border, how
+= It says how strictly a land obeys its borders. 100 gives a straight edge, 20 is usual, 2 a torn one, and at 0 the land ignores its borders altogether.
+@ different than for terrains
+? What is a good clumping_factor for a land?
+? is clumping_factor the same for lands and terrains
+= For lands the ordinary value is 8, and 11 to 40 makes them rounder, while under 10 they become irregular. For terrains it is 20, and there only about 0 to 25 is useful. Below zero both grow like snakes.
+@ We have been advised to avoid using it
+? Should I use land_conformity?
+= Avoid it. It is meant to hold a land to the shape of its base, but it is faulty, and the makers themselves advise against it. `clumping_factor` with a larger `base_size` does most of the work. The one use Zetnus recommends is `land_conformity 99` on a raised round land.
+@ Requires: <ELEVATION_GENERATION> section (can be empty)
+? base_elevation 4 but my land is flat
+? why isn't my land raised
+= Without `<ELEVATION_GENERATION>` nothing is raised. The section may be empty, but it must stand there:
+
+```rms
+<LAND_GENERATION>
+create_land {
+  terrain_type DIRT
+  land_percent 6
+  land_position 50 50
+  base_elevation 4
+}
+
+<ELEVATION_GENERATION>
+```
+@ In HD/DE this will not work for lands with a water terrain_type
+? Can I raise a lake with base_elevation?
+= Not in Definitive Edition: a land of water stays low. Raise a land of grass, and lay the lake on it afterwards with `create_terrain`.
+@ In DE, elevations higher than 7 can be used
+? How high can base_elevation be?
+= Up to 16 in Definitive Edition, though above 7 the ground may be drawn badly on some screens. Before it, 7 was the most. Up to 9 the slope lies in the ground around the land; what is higher climbs inside the land itself and takes its room.
+@ Refers to lobby order
+? Is assign_to_player 1 always the blue player?
+= No. It means the first in the lobby, whatever their colour. For a colour there is `assign_to AT_COLOR`.
+@ Lands assigned to players who are not playing will not be created
+? I assigned lands to 8 players. What happens in a 1v1?
+? do i need an if for every player count with direct_placement
+= The six lands without a player are simply not made, and their ground stays what it was. So you need no `if` for it. But think whether places 1 and 2 are fair to each other when only these two are taken.
+@ If you want to support 8 players, you must individually assign lands to all 8 players
+? My direct_placement map only gives the first 4 players a base
+= Count your `create_land` blocks. Each player needs his own, from `assign_to_player 1` to `assign_to_player 8`. Whoever has none starts somewhere at random without your resources.
+@ All lands belonging to players will be in a circle and land_position will be ignored
+? I gave assign_to_player lands a land_position but they still stand in a circle
+= `direct_placement` is missing in `<PLAYER_SETUP>`. Without it the game puts every player's land on its circle and ignores your positions.
+@ Teams containing only 1 player do not count as teams
+? assign_to AT_TEAM 1 does not work in my 1v1 test
+= A team needs two. Whoever plays alone belongs to no team, which is number 0. Test it with two against two, or assign by player instead.
+@ Do not specify any zone if you want each player to be on their own island
+? How do I give every player his own island?
+? players on one island instead of separate ones
+= Use `create_player_lands` on water, with `other_zone_avoidance_distance` and without any `zone`. Each player's land then has a zone of its own, and lands of different zones keep their distance. With the same `zone` for all they grow together.
+@ To keep two lands separated, both lands must have this attribute
+? other_zone_avoidance_distance is set but my island touches the next one
+= Both lands must have it. If only one does, they may meet. And when the two numbers differ, the smaller one counts.
+@ If used with create_land, it will assign the land to the same zone as the team of player 1
+? Can I use set_zone_by_team in create_land?
+= Do not. There it always gives the zone of player 1's team, whoever owns the land. It belongs in `create_player_lands`. In a `create_land` write the number with `zone`.
+@ Archipelago-styled map where players might be on the same island with allies, enemies or nobody
+? What does set_zone_randomly do?
+= It draws lots for who shares an island. Lands with the same zone grow together, and here each land receives its zone by chance, so you may stand with an ally, an enemy, or nobody. Archipelago works in this way.
+@ it will be placed in the center, regardless of other lands already in or near the center
+? What if min_placement_distance is too large?
+= Then the land finds no place and is put in the centre, on top of whatever is there. If several lands heap up in the middle, this number is the first to lower.
+@ min_placement_distance uses the center of the origins
+? Whats the difference between min_placement_distance and other_zone_avoidance_distance?
+= `min_placement_distance` is measured from centre to centre, and only when a random land chooses its place. `other_zone_avoidance_distance` is measured from edge to edge, and it also stops the growth of lands of different zones. Use the first to scatter lakes, the second to keep a channel open.
+@ Must be used after assign_to_player / assign_to since they will reset the ID
+? place_on_specific_land_id finds nothing on my assigned land
+? order of land_id and assign_to_player
+= Write `land_id` after `assign_to_player`. The other way round, the assignment wipes the number away.
+@ will disable the ability to use set_place_for_every_player for object placement
+? Can I put land_id into create_player_lands?
+= You can, but those lands then no longer count as the players' own, and `set_place_for_every_player` finds nothing there. It serves for false player lands, such as a pond between every two players. Your real towns must go without it.
+@ Note that objects may be placed on surrounding terrain rather than the land itself
+? I placed gold on land_id 5 but some of it lies outside that land
+= `place_on_specific_land_id` measures from the land but does not stop at its edge. Add `avoid_other_land_zones 0` and everything stays on the land; a larger number also keeps it away from the edge.
+@ Elevation avoids the origins of player lands by about 9 tiles
+? Can hills appear under my town center?
+= Hills keep about 9 tiles from the centre of each player's land, without your asking. Beyond that they come as close as they like. For a wider flat town, give the player's land another terrain and make your hills only on the ground outside.
+@ Hills with a small number of base tiles are not able to reach as high
+? I wrote create_elevation 7 but my hills are only 2 high
+= They are too small. A hill rises step by step and needs breadth for every step. Give more `number_of_tiles` or fewer `number_of_clumps`, for the tiles are shared among the hills.
+@ When creating a single hill, this hill will always attempt to reach the height specified
+? Does create_elevation 5 always make hills of height 5?
+= No, 5 is the most. With several clumps each has a height drawn by lot up to it. Only a single hill always tries to reach the full height.
+@ new hills will be relative to that height
+? Can I put hills on top of a land that has base_elevation?
+= Yes, and in Definitive Edition they stand on it: on a land of height 3, `create_elevation 4` can reach 7. In UserPatch the height is counted from the ground of the map instead.
+@ Numbers larger than 1 will produce rings of flat terrain on each level of a hill
+? How do I make hills with gentle terraces?
+? what does spacing do in create_elevation
+= `spacing` sets the tiles between two steps of height. 1 is an unbroken slope; with 3 or 4 each step becomes a flat ring where one can build. The hill needs more tiles for it, or it stays low.
+@ Elevation will still be slightly biased towards the south, even with this attribute
+? Why are all my hills at the bottom of the map?
+? Should I always use enable_balanced_elevation?
+= The game favours the south when it places hills. In Definitive Edition put `enable_balanced_elevation` into every `create_elevation`. A slight leaning to the south remains even so.
+@ you need multiple create_elevation commands
+? How do I get hills on both grass and desert?
+= One `create_elevation` for each ground, for each block takes only one `base_terrain`:
+
+```rms
+<ELEVATION_GENERATION>
+create_elevation 5 {
+  base_terrain GRASS
+  number_of_tiles 2000
+  number_of_clumps 10
+  enable_balanced_elevation
+}
+create_elevation 5 {
+  base_terrain DESERT
+  number_of_tiles 2000
+  number_of_clumps 10
+  enable_balanced_elevation
+}
+```
+
+Only grounds from `<LAND_GENERATION>` count here. What `create_terrain` lays down does not exist yet.
+@ Note that you only need to consider terrains from <LAND_GENERATION>
+? create_elevation with base_terrain FOREST makes no hills but I do have forests
+= Your forests come from `<TERRAIN_GENERATION>`, and that is done after the hills. When the hills rise, there is only the ground of `<LAND_GENERATION>`. Name that one; the forests will grow on the hills afterwards.
+@ Unlike for terrains, for elevation this attribute does NOT increase the total tile count
+? Why do my hills get smaller on bigger maps with set_scale_by_groups?
+= For hills it raises only their number. The tiles remain the same and are divided among more hills, so each is smaller. Use `set_scale_by_size` to scale the tiles. If you want both, calculate one of the two yourself.
+@ only the final attribute will apply
+? Can I use set_scale_by_size and set_scale_by_groups together?
+? the official maps use both set_scale_by_size and set_scale_by_groups, should i?
+= They exclude each other, and only the last one counts. Many official maps do write both, but it gains them nothing. For terrains `set_scale_by_groups` already scales number and tiles together.
+@ the total tiles are also scaled to map size as well (but only for terrains, not for elevation)
+? Which scaling should I use for forests?
+= `set_scale_by_groups`. For terrains it multiplies both the clumps and the tiles, so a large map has more forests of the same size. `set_scale_by_size` keeps their number and makes each of them larger.
+@ Simply typing the section header will generate default cliffs
+? I wrote only <CLIFF_GENERATION> with nothing in it and got cliffs. Why?
+? how do i remove cliffs from a map
+= The header alone is an order: 3 to 8 cliffs of ordinary length. If you want none, strike out the header too.
+@ Cliffs avoid the origins of all lands by 22 tiles
+? How far do cliffs stay from players?
+= 22 tiles from the centre of every land, the players' and the neutral ones alike. They also avoid water and slopes. So a map full of small lands may have no room for cliffs at all.
+@ This is terrain 16, and looks like the normal grass
+? What terrain is under cliffs?
+= Number 16, which looks like grass, whatever your map is made of. Before the objects are placed it becomes the base terrain of the map. Until then `create_terrain` may cover it, and a connection that should avoid cliffs must avoid the map's base terrain.
+@ The actual number of cliffs is chosen at random from between min (inclusive) and max (exclusive)
+? min_number_of_cliffs 4 and max_number_of_cliffs 7: how many do I get?
+= 4, 5 or 6. The smaller number can be drawn, the larger cannot. If both are the same, you get exactly that many. They do not grow with the map.
+@ Minimum must be at least 3 for cliffs to appear at all
+? min_length_of_cliff 1 gives me no cliffs
+= 3 is the least. The unit is not a tile but a piece of cliff: 3 makes 12 tiles, and every further piece adds 3.
+@ The chance that a cliff changes direction at each segment
+? How do I get straight cliffs?
+= `cliff_curliness 5`. It is the chance that the cliff turns at each piece. 36 is usual; near 0 it runs straight, and at 50 and more it winds.
+@ Choose the color of the cliffs to match the theme of your map
+? My desert map has grey cliffs. Can I change the colour?
+? which cliff types exist
+= Yes, in Definitive Edition: `cliff_type CT_DESERT` in `<CLIFF_GENERATION>`. Besides it there are `CT_GRANITE`, which is the usual one, `CT_SNOW`, `CT_MARBLE`, `CT_LIMESTONE` and `CT_TERRACE`.
+@ Terrain positions cannot be directly specified
+? Can I place a forest at an exact spot with create_terrain?
+= No, `create_terrain` takes no position. For an exact place make the forest a land: `create_land` with `terrain_type FOREST` and `land_position`. Or lay a land of some rare terrain there, and use that as the `base_terrain` of your forest.
+@ Terrains are generated sequentially in the order they appear in the script
+? Does the order of create_terrain blocks matter?
+= Very much. They are worked from top to bottom, and each changes what the next one finds. Forests come first, then patches of other ground, and the small decorations last, for a patch of dirt laid first takes the grass from your forest.
+@ If a non-beach terrain type is specified, players will not be able to build docks on this coastline
+? Nobody can build docks on my coast
+? what does beach_terrain do
+= Look at `beach_terrain`. It sets what lies between your new terrain and the water, and if that is no beach, docks cannot be built there. Name a true beach such as `DLC_BEACH2`, or leave it out for the ordinary `BEACH`.
+@ it will fully replace the terrain specified in create_terrain
+? Can beach_terrain be water?
+= Do not. A water terrain there replaces the whole `create_terrain`, not just its edge.
+@ new terrain is masked over the base terrain and inherits its properties
+? What is the difference between terrain_mask 1 and terrain_mask 2?
+? what does terrain_mask do
+= Both blend two terrains. With `terrain_mask 1` the new one lies on top and is only paint: the old ground keeps its trees, its rules and its colour on the minimap. With `terrain_mask 2` the new one lies below and gives all of these itself. For patches of dirt on grass, take 1.
+@ Legacy terrains that are already a blend of two texture files cannot be visually masked
+? terrain_mask on GRASS_SNOW looks wrong
+= That terrain is already a blend of two pictures and cannot be blended again. The same holds for `DIRT_SNOW`, `DLC_MOORLAND`, `DLC_JUNGLELEAVES`, `DLC_DRYROAD`, `DLC_JUNGLEROAD` and `DLC_ROADGRAVEL`. Take the pure one instead, such as `SNOW` on `GRASS`.
+@ terrains generated later will need their own spacing
+? My forest avoids the lake but the later dirt touches it
+= Spacing binds only the block in which it stands, and looks only at what is there at that moment. Each later terrain needs its own `spacing_to_other_terrain_types`.
+@ Terrains will not stay away from the same terrain type created previously
+? Two of my FOREST blocks grow into each other, even with spacing
+= `spacing_to_other_terrain_types` means other terrains, and a forest is not another terrain to a forest. Make the first one of a placeholder that you use nowhere else, let the second keep away from it, and turn the placeholder into forest at the end. Or make the two of different trees.
+@ because cliffs generate their own terrain underneath them
+? How do I keep forests away from cliffs?
+= `spacing_to_other_terrain_types` does it, for under each cliff lies a terrain of its own. 2 or 3 leaves a passage to walk through.
+@ it will only place single-tile clumps
+? I used spacing_to_specific_terrain FOREST inside create_terrain FOREST and got single trees
+= A terrain must not avoid itself: the second tile already flees from the first, so only single tiles remain. Name only other terrains there.
+@ The patch notes say you are limited to using this 4 times, but this is NOT true
+? How many spacing_to_specific_terrain lines may one block have?
+= As many as you need. The makers' notes speak of four, but Zetnus found that this is not so. If `spacing_to_other_terrain_types` is larger, it wins.
+@ Only works when a distance of at least 1 has been specified
+? set_flat_terrain_only doesn't keep my terrain off the slopes
+= It needs a distance beside it: `spacing_to_other_terrain_types 1` or more. That number is then also the distance from every slope.
+@ it will not necessarily fill 100% of the map if set to 100
+? land_percent 100 in create_terrain does not cover everything. Why?
+= It makes only as many clumps as you allow, and without a number that is one. It also replaces only the `base_terrain` that you name. To cover all of a ground, add `number_of_clumps 9320`.
+@ Number of individual terrain patches to create
+? I get one giant forest instead of many
+= `number_of_clumps` is missing, and without it there is one. Write for instance `number_of_clumps 40`, and the tiles are divided among 40 forests. If they still run together, add more spacing or lower the share of the land.
+@ Defaults to 13, if you specify the argument but omit the distance
+? How far does set_avoid_player_start_areas keep forests away?
+= 13 tiles from the centre of each player's land, if you write no number. In Definitive Edition you may give your own, such as `set_avoid_player_start_areas 18`. Without the word, forests may grow right under the Town Center.
+@ The terrain will only be placed on tiles of height between min and max (inclusive)
+? How do I put snow only on high ground?
+= With `height_limits`, the lowest and the highest step, both included. 0 is the plain and 7 the usual top.
+
+```rms
+<TERRAIN_GENERATION>
+create_terrain SNOW {
+  base_terrain GRASS
+  land_percent 100
+  number_of_clumps 9320
+  height_limits 4 7
+}
+```
+@ You can only specify whole systems of connections, not individual connections
+? Can I draw one single road from player 1 to the middle?
+= Not as one road by itself in the old way, for connections come as whole systems: all players, teams, or all lands. In Definitive Edition `create_connect_land_zones` comes near: player 1's land has zone -9. Give the middle a `zone` of its own, and connect these two.
+@ If the connection between two locations is not possible, that connection will not be produced at all
+? Some of my players have no road
+= Then the way is barred, and a barred road is not half built but left out. Look for `terrain_cost` with 0: nothing may pass there. Give such ground a high price instead, perhaps 15.
+@ Using this allows you to directly replace terrains created in previous connections
+? My second connection ignores the first one in DE
+? what is accumulate_connections for
+= In Definitive Edition every connection sees the ground as it was before the first. `accumulate_connections` at the head of `<CONNECTION_GENERATION>` changes that, and the second may build on the first: a broad gap through the forest, then a road inside it.
+@ By default, players are on their own team in the scenario editor
+? create_connect_teams_lands makes no roads in the scenario editor
+= There everyone is alone, and a team of one has nobody to reach. Set the teams in the diplomacy tab, then generate again.
+@ Behaves identically to create_connect_all_lands
+? create_connect_same_land_zones connects lands of every zone. Bug?
+= It promises more than it does: it works exactly like `create_connect_all_lands`. To choose by zone use `create_connect_land_zones` with two numbers, in Definitive Edition.
+@ create_connect_to_nonplayer_land blocks all future connection generation
+? After create_connect_to_nonplayer_land my other connections are missing
+= A known fault: it blocks every connection after it. It also spoils team connections that stand before it, except those of player 1. Let it be the only connection of your map, or use `create_connect_land_zones` instead.
+@ Useful for debugging purposes to quickly visualize all connection paths
+? How can I see where my connections run?
+= Paint them: `default_terrain_replacement ICE` in the block turns every tile of the way to ice. Generate, look, and take it out again.
+@ Overrides any previously specified replace_terrain attributes
+? Should default_terrain_replacement come before or after replace_terrain?
+= Before. It replaces everything and overrules the `replace_terrain` lines above it, while those below it still hold:
+
+```rms
+<CONNECTION_GENERATION>
+create_connect_all_players_land {
+  default_terrain_replacement ROAD
+  replace_terrain WATER SHALLOW
+}
+```
+@ Connections can pass through terrains even if they are not specified
+? My connection crosses the forest but the trees are still there
+= The way passes through everything, but it changes only what you name. Add `replace_terrain FOREST LEAVES`, and the same for each forest of your map.
+@ 0 (or any negative value) means that the connection CANNOT pass through
+? What does terrain_cost 0 mean?
+? is terrain_cost 0 the cheapest
+= It means forbidden, not free. 1 is the cheapest. If a land can be reached only through forbidden ground, it gets no road at all.
+@ If all costs are equal, the connections will be straight lines
+? How do I make roads go around forests?
+= Make the forest dear and the grass cheap: `terrain_cost FOREST 7` and `terrain_cost GRASS 1`. The road then prefers a detour. With equal prices it runs straight.
+@ A radius of 0 will still replace a single-tile width path
+? How wide is terrain_size GRASS 1 0?
+= Three tiles: the one in the middle and one to each side. 0 makes a path of one tile, and 2 makes five. The second number is the variation, which makes the edge ragged.
+@ it can reduce the radius to a negative value
+? My shallows across the river have gaps in them
+= Your variation is larger than the radius. Where the lot falls badly the width drops below zero, and that piece stays deep water. Write `terrain_size WATER 3 1` rather than `terrain_size WATER 1 3`.
+@ Normally, only 1 object can be placed per tile
+? Should I place relics or trees first?
+? in what order should objects be placed
+= Relics. Objects are set in the order of the script, one to a tile, and what finds no room is left out without a word. So: Town Centers, villagers, each player's mines and animals, relics, neutral mines, and last of all trees and ornament.
+@ In DE this has changed and everyone gets 3 villagers to start
+? How do I give Chinese 6 villagers and everyone else 3?
+? why don't I need number_of_objects for VILLAGER
+= Leave `number_of_objects` out. In Definitive Edition everyone then has 3, and the Town Center sends out the additional ones of such peoples as the Chinese. On a nomad map without a Town Center they come when the first is built.
+@ The object SCOUT will give an eagle to mesoamerican civilizations
+? Do I need an if to give Aztecs an eagle scout?
+= No. `SCOUT` becomes an Eagle Scout for the peoples of Mesoamerica by itself, and a scout on horseback for the others.
+@ Note that the X and Y coordinates are in tiles, NOT % of map width
+? create_actor_area 50 50 should be the middle, but it isn't
+= These two numbers are tiles, not hundredths of the map. On a Medium map of 168 tiles the middle is 84 84. Write one for each size with `if`, or calculate it from the side of the map.
+@ create_actor_area will crash the game if no lands are generated
+? Can create_actor_area crash the game?
+= Yes, if the map has no lands at all. A finished map always has some, but a small trial with objects alone may fall over this.
+@ If the percentages add up to less than 100, the first object is chosen for the missing percentage
+? How do I mix different cows in one herd?
+? what is create_object_group
+= A pool from which each object is drawn by lot. Make it once, then use its name like an object:
+
+```rms
+<OBJECTS_GENERATION>
+create_object_group HERD_MIX {
+  add_object DLC_COW 25
+  add_object DLC_COW_B 25
+  add_object DLC_COW_C 25
+  add_object DLC_COW_D 25
+}
+create_object HERD_MIX {
+  number_of_objects 4
+  number_of_groups 10
+  set_gaia_object_only
+}
+```
+
+What is missing to 100 goes to the first.
+@ a group generally should not contain objects with different resource amounts
+? Can I put sheep and boars into one create_object_group for the players?
+= For players, no. The lot is drawn for each anew, so one would have a boar where another has a sheep. Use it for variants of equal worth, such as the colours of a cow.
+@ The first entry is selected disproportionately often
+? My create_object_group picks the first animal too often
+= You see rightly: since the update of September 2026 the first entry comes too often, and that is the game's fault. Put there the one that may safely be common.
+@ A maximum of 9320 should be used when also specifying set_scaling_to_map_size
+? Why do people write number_of_objects 9320?
+? what is special about the number 9320
+= It means "as many as fit". It is the largest number that can still be scaled to the greatest map size without breaking. The true count is then held down by something else, usually `temp_min_distance_group_placement`.
+@ with maximum variance in the positive direction being reduced by 1
+? number_of_objects 6 and group_variance 2: how many do I get?
+= 4 to 7. Downwards the full variation counts, upwards one less. There is always at least one object.
+@ each group varies independently, so this is not suitable for ensuring fair player starting resources
+? Can I use group_variance for the players' gold?
+= You can, but it is not just: the lot is drawn for each player alone, and one gets 9 piles where another gets 5. Draw once for all, with `rnd(6,8)` or `start_random` around the number.
+@ Useful for keeping gold/stone/berries from forming long lines
+? My gold forms a long thin line instead of a pile
+= Add `group_placement_radius 2` beside `set_tight_grouping`. It holds the group to five tiles by five.
+@ If the number_of_objects exceeds the available number of tiles
+? I asked for 30 gold with group_placement_radius 1 and only 9 appear
+= A radius of 1 is three tiles by three, and nine is all it holds. Use 2 for up to 25, or 3 for up to 49.
+@ Objects that are larger than one tile and cannot overlap (most buildings), will not be placed when using tight grouping
+? set_tight_grouping with houses places nothing
+= Tight means side by side on neighbouring tiles, and a house covers more than one. Use `set_loose_grouping` with a wide `group_placement_radius`.
+@ apply only to the center of the group, not the individual group members
+? avoid_forest_zone is set, yet part of my gold sticks in the trees
+? do distance rules apply to every object in a group
+= With `set_tight_grouping` most of these rules are asked only of the middle of the group. Raise the distance by the breadth of the group, or use `set_loose_grouping`, where each member obeys for itself.
+@ the game doesn't check if there is enough room for the whole group to spawn
+? I place 7 deer but sometimes a player gets only 5
+= Your group is loose. The game chooses the place without asking whether all find room there, and those who do not are left out. Fewer conditions, a wider `group_placement_radius` or `set_tight_grouping` help.
+@ making this attribute useless for the intended purpose
+? Is min_connected_tiles useful?
+= No. It should keep groups off tiny islands and clearings, but it drives everything to the top left of the map. Zetnus advises `max_distance_to_other_zones` or `avoid_forest_zone` instead.
+@ second_object can be used to bypass terrain restrictions
+? What is second_object good for?
+= It sets a second thing on the same tile as the first. That is how a villager stands on a farm, or a cow under the Town Center. And it breaks rules of ground: an invisible placeholder that may stand anywhere carries an object that otherwise could not.
+@ Official placeholders are
+? Is there an invisible object for placing things in DE?
+= Several, made for this. 1543 may stand on any ground, 1544 on land, 1545 on land and beaches, 1546 on beaches, shallows and water, 1547 on water. They stand in the middle of a tile. Give one a name with `#const` and put the real thing on it with `second_object`.
+@ If no grouping is present, scaling applies to number_of_objects instead
+? What exactly does set_scaling_to_map_size multiply?
+= The number of groups. If there are no groups, the number of objects. The size of each group stays as it is.
+@ This means x2 for a 2-player game and x8 for an 8-player game
+? How do I get 2 relics per player?
+= `number_of_objects 2` with `set_scaling_to_player_number`. Two players then have 4 on the map and eight have 16. It does not say where they lie; for a fixed place near each player you need `set_place_for_every_player`.
+@ Objects that cannot be owned by players (boar, gold, trees, etc.) also require set_gaia_object_only
+? I used set_place_for_every_player for gold and nothing appears
+= `set_gaia_object_only` is missing. Gold, stone, berries, boars and trees cannot belong to a player, so without it they are not placed.
+@ This means that on islands your resources will only end up on your own island
+? Can a player's gold end up on another island?
+= No. It is placed only where no forbidden ground lies between it and the middle of the land, and for gold, water is such ground. That is also why it is missing when the island is too small.
+@ Even though road terrains are restricted for resources, they do not form a separation
+? Does a road cut my land in two for resource placement?
+= No. Nothing is placed on the road, but beyond it goes on. Water and the like do divide.
+@ Smaller values will not place the object at all
+? place_on_specific_land_id -11: what is that?
+= It means no land at all: in Definitive Edition the object falls on a random spot of the map. Anything lower places nothing.
+@ Even if 0 or a negative value is specified, this attribute will still force objects to stay on the land
+? avoid_other_land_zones 0 still changes where my gold goes
+= Yes. Its mere presence binds the object to its own land; the number only adds a distance from the edge. If things may lie beyond the edge, leave the word out.
+@ Units and buildings will permanently join the player who first finds them
+? I want neutral guards, but the first scout takes them over
+? gaia castle converts to whoever finds it, how to prevent
+= Add `set_gaia_unconvertible` after `set_gaia_object_only`. They then stay with Gaia and fight whoever comes near. The scenario editor does not show it; test in a true game.
+@ Gaia animals such as boar cannot be lured with the attribute active
+? My boars cannot be lured
+= See whether their block has `set_gaia_unconvertible`. It is for guards and buildings; on a boar it prevents the luring. Take it out.
+@ Use object 1646 to give gaia an indestructible market for players to trade with
+? How do I place a neutral market to trade with?
+= Use object 1646, which was made for it: nobody can destroy it, and all can trade there. An ordinary `MARKET` with `set_gaia_unconvertible` cannot be traded with.
+
+```rms
+#const NEUTRAL_MARKET 1646
+
+<OBJECTS_GENERATION>
+create_object NEUTRAL_MARKET {
+  set_gaia_object_only
+  number_of_objects 2
+  min_distance_to_players 40
+  temp_min_distance_group_placement 50
+}
+```
+@ Used to make a building switch control to whoever most recently has units nearby
+? How do I make an outpost that changes hands?
+? king of the hill style building that can be captured again and again
+= `set_building_capturable`: the building always goes to the one who last has units beside it.
+
+```rms
+<OBJECTS_GENERATION>
+create_object OUTPOST {
+  set_gaia_object_only
+  make_indestructible
+  set_building_capturable
+}
+```
+
+Without `make_indestructible` it can be razed. Do not combine it with `set_gaia_unconvertible`; they exclude each other.
+@ The building receives 9999 HP, 1000/1000 armor
+? Does make_indestructible work on units?
+= No, only on buildings. They receive 9,999 hitpoints and armour of 1,000, and cannot even be attacked. Remember that a player whose Town Center cannot fall cannot be beaten.
+@ will cause the game to crash when attempting to do "test map" from the scenario editor
+? The editor crashes when I test my map with make_indestructible
+= A known fault of "test map" in the scenario editor. Start a real single-player game instead, or take the word out while you test there.
+@ If min exceeds max, no objects are placed
+? min_distance_to_players 30 and max_distance_to_players 20: what happens?
+= Nothing is placed. The smallest distance must not be greater than the largest.
+@ maximum distance has no effect
+? max_distance_to_players is ignored for my neutral gold
+= Without `set_place_for_every_player` or `place_on_specific_land_id` it has no meaning, for there is no one land to measure from. The smallest distance does work, and counts for every player.
+@ objects are noticeably biased towards being placed in the west
+? My starting villagers are always on the left side
+= Your two distances are equal or nearly so, and then the game leans to the west. Give more room, for example 6 and 9. `enable_tile_shuffling` does not cure this case.
+@ Distances are a square, not a circle, unless set_circular_placement is specified
+? Why is some player gold further away than other gold at the same distance setting?
+= Because the distance is a square. At "20 tiles" a corner of it is 28 tiles away. `set_circular_placement` makes it a true circle, and is right for nearly all that belongs to a player, unless he stands within square walls.
+@ Works for terrain_mask 1, but not when set to 2
+? When do I use layer_to_place_on instead of terrain_to_place_on?
+= For ground that you painted on with `terrain_mask 1` or `base_layer`: that is a layer. With `terrain_mask 2` the new terrain is the true ground, and `terrain_to_place_on` finds it.
+@ Objects can be placed on terrains they are normally restricted from
+? Can I put a dock on dry land or a fish in the grass?
+= In Definitive Edition, with `ignore_terrain_restrictions`. It works only for things tied to a land, by `set_place_for_every_player` or `place_on_specific_land_id`.
+@ Minimum (NOT maximum) distance, in tiles, that objects will stay away from terrains
+? What does max_distance_to_other_zones really do?
+? max_distance_to_other_zones 3 should keep gold near water right?
+= The opposite of its name. It is the least distance that an object keeps from ground on which it may not stand. `max_distance_to_other_zones 3` keeps gold three tiles away from water.
+@ Place objects only on, and directly next to, tiles with trees on them
+? How do I put deer right at the edge of the woods?
+= `place_on_forest_zone`. It allows only tiles with trees and those beside them. It is for Definitive Edition.
+@ Note that the forest trees themselves are being avoided
+? avoid_forest_zone 1 is not enough on my baobab map
+= It counts from the trees, not from the edge of the forest terrain. Baobabs stand far apart, and gold fits between them. Take a larger number, such as 4.
+@ you need to specify at least a distance of 2 to actually create a gap
+? How large should avoid_cliff_zone be?
+= At least 2. A cliff is broader than its tile, and with 1 your gold still leans on the rock. Count one more than the gap that you want.
+@ must stay away from each object
+? min_distance_group_placement or temp_min_distance_group_placement?
+? what's the difference between the two group placement distances
+= `min_distance_group_placement` also binds everything you place afterwards, so keep it small, about 4. `temp_min_distance_group_placement` holds only for its own block, so it may be large: 35 or more scatters relics over the map. They work well together.
+@ Best used with small values, to keep different resources from being directly next to each other
+? After I added relics with min_distance_group_placement 40 my other objects are gone
+= That distance binds all later objects too, and 40 tiles around each relic leave nothing free. Use `temp_min_distance_group_placement 40` for the relics, which ends with the block.
+@ find_closest uses the circular (Euclidean) distance
+? My two player golds always sit at right angles to each other
+? find_closest with min_distance_to_players gives predictable spots
+= `find_closest` measures in a circle, but `min_distance_to_players` in a square, and the nearest points of a square are the middles of its sides. Add `set_circular_placement` and `enable_tile_shuffling`, and they can lie in any direction.
+@ now it places it one tile away
+? find_closest puts my object beside the centre, not on it
+= So it has been since a change in the game. For the very centre of the land use `max_distance_to_players 0`.
+@ Overridden by find_closest
+? Can I combine find_closest with find_closest_to_map_center?
+= No. `find_closest` overrules `find_closest_to_map_center`, and both overrule `find_closest_to_map_edge`. Choose one.
+@ Place the object on the closest free tile to the center of the map
+? How do I put each player's second gold on the side facing the enemy?
+= Draw it towards the middle with `find_closest_to_map_center`, and limit it by the greatest distance:
+
+```rms
+<OBJECTS_GENERATION>
+create_object GOLD {
+  number_of_objects 4
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 18
+  max_distance_to_players 26
+  set_circular_placement
+  find_closest_to_map_center
+}
+```
+
+For the safe side there is `find_closest_to_map_edge`.
+@ Should NOT be used when attempting to place objects in a specific precise location
+? When should I not use enable_tile_shuffling?
+= When the place must be exact, such as sheep or villagers under the Town Center. It is made to disorder.
+@ Use this attribute to prevent player resources from being trapped in or behind forests
+? Sometimes a player's boar is locked behind trees. How do I prevent that?
+? what does require_path do
+= `require_path 1` asks for a mostly straight way from the town to the object, and without a number, or with 0, for any way at all. Greater numbers allow more of a detour.
+
+```rms
+<OBJECTS_GENERATION>
+create_object BOAR {
+  number_of_objects 1
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 16
+  max_distance_to_players 22
+  require_path 1
+}
+```
+@ Walls (and gates) count as obstructing a path
+? require_path on a walled map removes the outer gold
+= Walls and gates bar the way in its eyes, so nothing outside them passes the test. Leave it out for everything that lies beyond the walls.
+@ Disabled when using set_loose_grouping
+? force_placement does not stack my sheep
+= It is switched off by `set_loose_grouping`. And it works only for what can share a tile: units, not buildings.
+@ If you create several objects with the same actor_area, all of them will share the radius of the first object successfully created
+? I changed actor_area_radius but it stays the same size
+= Several objects share that number, and the radius of the first holds for all. Give this one a number of its own.
+@ Radius - number (default: 1 = 3x3 area)
+? What is an actor_area?
+? how do I place deer around a mill
+= A marked square around an object, with a number. Later objects can be told to stand in it or to keep out.
+
+```rms
+<OBJECTS_GENERATION>
+create_object MILL {
+  set_place_for_every_player
+  min_distance_to_players 16
+  max_distance_to_players 20
+  actor_area 61
+  actor_area_radius 7
+}
+create_object DEER {
+  number_of_objects 5
+  set_place_for_every_player
+  set_gaia_object_only
+  actor_area_to_place_in 61
+}
+```
+
+Without a radius it is three tiles by three.
+@ Only player objects should be placed into player-referenced actor areas
+? My neutral wolves don't spawn in the players' actor areas
+= An area made by an object with `set_place_for_every_player` is for the objects of that player. Give the wolves `set_place_for_every_player` and `set_gaia_object_only`, and each finds the area of his own player.
+@ The same object can only have one actor_area_to_place_in
+? Can an object be in two actor areas at once?
+= It can have only one `actor_area_to_place_in`. But it may avoid as many as you like, each with its own `avoid_actor_area` line, or all of them with `avoid_all_actor_areas`.
+@ it may be due to having many instances of actor_area_to_place_in
+? My small script takes forever to load. Why?
+= The usual culprits are many `actor_area_to_place_in` lines, or connections that are hard to calculate. Take out one half, measure, and you will soon find the guilty one. The very first loading is always slower.
+@ Bug: doesn't work for buildings
+? How do I make all trees look the same?
+= `set_facet` chooses the picture: `set_facet 30` in a block of trees gives them all the same form. For units it is the direction in which they look. On buildings it does not work.
+@ Make sure to always include a separator between the comment character and the comment text
+? Why is /*note*/ dangerous in a map script?
+? do comments need spaces
+= Because the game does not see a comment there. `/*` and `*/` must stand alone, with a space on each side. If the closing one sticks to a word, the comment never ends, and the rest of the map is gone.
+
+```rms
+/* this is right */
+```
+@ Comments can be nested
+? Can I comment out a part that already has comments in it?
+= Yes. Comments can stand inside each other, and the inner end does not close the outer. Your editor may colour it wrongly; the game reads it rightly.
+@ An incomplete comment (one that opens but doesn't close) can quickly be used to disable large parts
+? Quick way to switch off the second half of my script while testing?
+= Write `/*` alone where it should stop, and never close it. All that follows is passed over. Remember to take it out again.
+@ Included rms files are NOT transferred in the lobby
+? Can I split my map into several files with #include_drs?
+? my friends see a broken map when I use #include_drs with my own file
+= Not for playing with others: the lobby sends only the map itself, never the files it includes. The game's own files, such as `F_seasons.inc`, are safe, since everyone has them. Put the rest into the one script.
+@ Unlike included rms files, included XS files DO transfer automatically
+? Do my friends need the .xs file that my map uses?
+= In the lobby it is sent to them by itself, unlike a file of `#include_drs`. But it is not kept in recorded games, so a recording may not play back rightly without it.
+@ You cannot surround your path with quotation marks
+? #includeXS with a file name in quotes doesn't load
+= It takes no quotation marks, so the name must have no spaces either. `#include_drs` does allow them.
+@ They cannot be nested
+? Can I put start_random inside another start_random?
+= No. Let the first raise a flag, and ask for that flag later:
+
+```rms
+start_random
+  percent_chance 50 #define COLD
+  percent_chance 49 #define WARM
+end_random
+
+if COLD
+start_random
+  percent_chance 50 #define DEEP_SNOW
+  percent_chance 49 #define THIN_ICE
+end_random
+endif
+```
+@ If the total percentages add up to less than 99%, there is a chance that none of them get chosen
+? My percent_chance lines add up to 80. What happens in the other 20?
+= Nothing: in about a fifth of all games none of them is chosen. If you want that, good. If not, fill up to 99 or 100, or write an `else` for the empty case.
+@ Do not include a percent_chance 0 as the first branch
+? Can percent_chance 0 still happen?
+= If it stands first, yes, now and then. It is a fault of the game. Delete the branch instead of setting it to 0.
+@ note that KING_OF_THE_HILL is a map type, and is always true
+? if KING_OF_THE_HILL is always true on my map
+= That name was a type of map, not the mode of the game, and types of maps are always true. In September 2026 it was taken out of the game altogether. The mode is `KING_OT_HILL`, and its odd spelling is the game's own.
+@ GIGANTIC_MAP\nMAPSIZE_HUGE
+? Is "Huge" in the lobby the same as HUGE_MAP in a script?
+= No, and this has caught many. The old names run one step ahead: what the lobby calls Huge, 240 tiles, is `GIGANTIC_MAP`, while `HUGE_MAP` is the lobby's Large, 220 tiles. The newer names are honest: `MAPSIZE_HUGE` is Huge.
+@ These are accessible in the lobby and scenario editor to players who use the launch option MORE_MAP_SIZES
+? How do I play on map sizes like 300x300?
+= Add the word MORE_MAP_SIZES to the launch options of the game. Then Miniature, Giant, Massive, Enormous, Colossal, Incredible and Monstrous can be chosen. In a script they have names of the new kind only, such as `MAPSIZE_ENORMOUS`.
+@ The legacy RMS conditionals continue to work as expected
+? Do I have to replace TINY_MAP with MAPSIZE_TINY?
+= No, the old labels go on working. You need the new ones only for the seven additional sizes, which have no old name.
+@ detect if AI players are present
+? Can a map script know whether computer players take part?
+= Yes: `if AI_PLAYERS` is true when there is at least one. It was brought by UserPatch and works in Definitive Edition.
+@ a team is only detected if at least 2 players are on the same team
+? if 2_TEAM_GAME isn't true in my 1v1
+= A single player is no team. In a duel it is `0_TEAM_GAME`. Ask with `2_PLAYER_GAME` if you mean the duel.
+@ Set up a NOT conditional
+? How do I write "if not" in a map script?
+= There is no word for it. Leave the first branch empty and write in the `else`:
+
+```rms
+<OBJECTS_GENERATION>
+if INFINITE_RESOURCES
+else
+create_object RELIC {
+  number_of_objects 5
+  set_gaia_object_only
+}
+endif
+```
+@ will stop checking further conditions
+? If two conditions are true, do both branches run?
+= Not within one `if`. The first that is true is taken, and the remaining `elseif` are not even asked. So put the narrower one first. If both should run, write two separate `if` with an `endif` each.
+@ Operations are simply processed left to right
+? What is (2 + 3 * 4) in a map script?
+? math expressions order of operations rms
+= 20, not 14. The game reckons from left to right and knows no precedence. Write the multiplication first: `(3 * 4 + 2)`.
+@ Numbers and constants must not have spaces to the bounding parentheses
+? ( LENGTH / 4 ) does not work
+= No space may follow the opening bracket or stand before the closing one, but there must be one on each side of the sign: `(LENGTH / 4)`.
+@ Nesting with further parentheses is not possible
+? Can I write ((A + 2) * 3)?
+= No, brackets cannot stand within brackets. Name the first part, then go on with it:
+
+```rms
+#const A 5
+#const B (A + 2)
+#const C (B * 3)
+```
+
+Here `(A + 2 * 3)` would even give the same, for the game counts from left to right.
+@ rnd(min,max) cannot be used inside an operation, but it can be used with #const
+? How do I calculate with a random number?
+= Give the lot a name first, then reckon with the name:
+
+```rms
+#const PILES rnd(4,6)
+
+<OBJECTS_GENERATION>
+create_object GOLD {
+  number_of_objects (PILES + 1)
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 12
+  max_distance_to_players 16
+}
+```
+@ Dividing by 0 returns 0
+? What happens if I divide by zero in an rms expression?
+= The game answers 0 and goes on. No crash, and no warning either.
+@ Once defined with #const, the constant cannot be re-defined or changed
+? Can I count up a #const like a variable?
+= No, a name keeps its first value. Make a new one from it: `#const NEXT (FIRST + 1)`.
+@ Math operations were added to DE in April 2025
+? Will (LENGTH * 2) work in the HD edition or UserPatch?
+= No. Calculating came to Definitive Edition in April 2025, and nothing earlier knows it. There you write out each map size with `if`.
+@ set both of these to the same value to get square walls
+? How do I put stone walls around every player?
+? my walls don't generate at all
+= Equal distances, and no number of objects:
+
+```rms
+<OBJECTS_GENERATION>
+create_object TOWN_CENTER {
+  set_place_for_every_player
+  max_distance_to_players 0
+}
+create_object WALL {
+  set_place_for_every_player
+  min_distance_to_players 15
+  max_distance_to_players 15
+}
+```
+
+Without `max_distance_to_players` no wall is built. The gates come by themselves.
+@ otherwise the walls will be buggy and centered around the middle of the map
+? My walls surround the centre of the map and not the towns
+= Place the Town Center or the villagers before the walls. The game needs something there first to build around.
+@ Walls do not work properly if the players are completely separated by water
+? Walls are broken on my islands map
+= On islands they do not work well, and Zetnus says so plainly. They may also fail if all players are on one team. Use towers or leave walls to the players.
+@ The only game-mode that you absolutely must support is regicide
+? Which game modes must my map support?
+= Regicide above all: whoever has no King has lost in the first second. Give each player one with `if REGICIDE`, and usually a Castle and 7 more villagers. Empire Wars plays like an ordinary game if you do nothing. In Death Match, leaving out berries and sheep is only tidiness.
+@ Usually a castle and 7 additional villagers are given as well
+? What do players normally start with in regicide?
+= A King, a Castle and 7 villagers more than usual; the Castle houses them. Some maps give a tower instead.
+@ Do not include a scout or predators, as these would be able to kill villagers very early
+? Should a nomad map have wolves?
+? anything to remember when making a nomad map?
+= No wolves and no scout, for both can kill a villager while no Town Center stands. Further: `nomad_resources`, so that the first Town Center can be paid, `ai_info_map_type NOMAD 1 0 0` for the computer players, and `force_nomad_treaty` if you want peace at the beginning.
+@ Do not remove relics, because some civilizations use them for their bonus
+? Should I remove relics for infinite resources games?
+= Keep them. Gold has no worth there, but some peoples draw strength from relics, as the Lithuanians do. Mines and berries may go.
+@ Remove berries, sheep, deer, boar, wolves, straggler trees and shore fish
+? What can I leave out of a Death Match map?
+= Berries, sheep, deer, boars, wolves, single trees and fish at the shore. Nobody has time for them with 20,000 wood and food in store, and they stand in the way.
+@ A total of 28 villagers distributed across various resources
+? What does a standard Empire Wars start contain?
+= A working town of the Feudal Age with 28 villagers: 2 on farms, 4 at the berries, 4 at the gold, 12 at three lumber camps and 6 idle beneath the Town Center. With them a mill, a mining camp, a blacksmith, a barracks, 6 houses and a scout. The game does nothing of this for you. You must place it all under `if EMPIRE_WARS`.
+@ 1 group of 7 gold mines at least 10 tiles away
+? What are the standard starting resources in DE?
+? how much gold should each player get near the town
+= For each player: 7 gold at 10 tiles or more, then 4 at 18 and 4 at 21. Stone: 5 at 12, 4 at 16. Six berry bushes at 10. Four sheep at about 7 and two pairs further out, two boars from 16, three or four deer at 14 to 24. Two trees at 4 to 5 tiles and three at 6 to 8.
+@ relics on tiny/small/medium/large/huge/gigantic/ludicrous maps
+? How many relics are normal?
+= 5 on Tiny, Small and Medium, 7 on the size for six players, 8 on that for eight, and beyond it as many as fit at a good distance.
+@ it is best to randomize them in bands, so that no player gets a super far distance
+? How do I make deer distance random but fair?
+= Draw the distance once for all, in narrow bands:
+
+```rms
+<OBJECTS_GENERATION>
+create_object DEER {
+  number_of_objects 4
+  set_loose_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  start_random
+    percent_chance 33
+      min_distance_to_players 14
+      max_distance_to_players 17
+    percent_chance 33
+      min_distance_to_players 17
+      max_distance_to_players 20
+    percent_chance 34
+      min_distance_to_players 20
+      max_distance_to_players 23
+  end_random
+}
+```
+
+Some games have near deer and some far, but never one player alone.
+@ On island-style maps, extra resources are instead placed per-player
+? How should I scatter extra gold on an islands map?
+= Not by chance over the map, or one island becomes rich and another poor. Give each player the same additional amount with `set_place_for_every_player`, and put the rest on a neutral island in the middle.
+@ set_gaia_civilization resource_delta set_gaia_unconvertible all do not work when testing from the editor
+? What can't be tested in the scenario editor?
+? resource_delta does nothing in the editor
+= `resource_delta`, `set_gaia_civilization`, `set_gaia_unconvertible` and much of what `effect_amount` changes. Start a single-player game for these, with all visible. For lands, forests and distances the editor is the quicker way.
+@ You do not need to restart the game; just save changes to your script
+? Do I have to restart the game after changing my map script?
+? fastest way to test a map
+= No. Keep the script and the scenario editor open side by side, save, and press "generate map" again. Use the same seed while you hunt a fault, and then change the seed to see whether it is truly gone.
+@ this will regenerate the map from the same seed, but will use any changes
+? What does "restart" do when I test my map in single player?
+= It makes the map anew from the same seed, but with the script as you have saved it since. For another seed begin a new game.
+@ may change which random branch is chosen at a different (earlier) point
+? I deleted a random block at the end and now the whole map looks different with the same seed
+= All the lots come from one urn. If you take out one drawing, the others may fall differently, even those before it. It is no fault in your script.
+@ can be used to visualize all possible spawn locations for that object
+? How can I see where an object is allowed to spawn?
+= Place far too many of it: `number_of_objects 9320`, and no grouping. Every tile that remains empty is forbidden by one of your conditions. Then set the true number again.
+@ Maps that are over 1 MB in file size will take several seconds to parse
+? How big can an .rms file be?
+? is 300 KB too much for a map script
+= The game reads large ones. MegaRandom has about 380 KB and Dire Straits about 1,700. Above 1 MB it seems to hang for some seconds, and above about 500 KB the lobby may become slow. So 300 KB is large but sound.
+@ it will still go through everything in the file, including comments and logical branches that are not chosen
+? Do long comments slow down my map?
+= A little. The game reads every letter, comments and unused branches too. In an ordinary map you will not notice it; in one of a million letters it is worth clearing out.
+@ if you see a folder with the same name as your zip, this will NOT work
+? I uploaded my map as a mod but it does not show up in game
+= Open your zip. The first thing in it must be the folder `resources`, and not another folder with the name of your mod. The right way is `resources/_common/random-map-scripts/` and then your `.rms`. Pack it again so, and upload.
+@ subscribing in your browser downloads nothing
+? I subscribed to a map on the website but don't have it
+= The website only notes your wish. Open the mods within the game and subscribe there, and it is loaded.
+@ provide a .png file of the same name as your map script, in the same folder
+? How do I give my map its own icon?
+= Put a `.png` with the same name as the map beside the `.rms`. The corners should be transparent. Restart the game once, or it will not be seen.
+@ where they are only stored until you exit the game
+? Where does DE save a map that I received in a lobby?
+= Only in a temporary folder, `AppData\Local\Temp\AOE2DE_Temp`, and it is emptied when you leave the game. Copy it out before that if you wish to keep it, and ask its author.
+@ This folder does not exist by default, so you must first create it
+? Where do I put my .rms file on Windows with the Steam version of DE?
+= In `Users\<you>\Games\Age of Empires 2 DE\<a long number>\resources\_common\random-map-scripts`. The last folders do not exist at first; make them. In the game the map is under "Custom".
+@ you need to look under "random map", not in your scenarios list
+? I can't find my map in the scenario list
+= An `.rms` is no scenario. Choose "Random Map" as the game, and set the map style to "Custom". There it stands.
+@ Do NOT start out with modern tournament versions of maps
+? Which official maps should a beginner read?
+? is the DE Arabia script good to learn from
+= The old ones from the time of the Conquerors, which are short and clear. Zetnus warns expressly against today's Arabia and the maps of Red Bull Wololo: they are made of many layers and hard to read.
+@ Note that you must create a separate renamed copy if you want to edit the official maps
+? Can I edit the official Arabia script directly?
+= Make a copy with another name and change that. The originals lie in `AoE2DE\resources\_common\drs\gamedata_x2`.
+@ you should use the new IDs instead because AIs need the 900s
+? Should I use the object number 936 for the elephant?
+= No, take 1301 and its like: in Definitive Edition everything in the 900s was copied into the 1300s, because the 900s are needed for classes. Look up the new number of your animal before you write it.
+@ only the default version (the one with the standard predefined constant) will actually be functional
+? I placed a Castle Age barracks by its ID but it cannot train units
+= Use `BARRACKS`. A building has one object for every age, but only the ordinary one works. It takes on the right look by itself.
+@ Neither feature was commonly used in UP map scripts
+? Does terrain_state work in DE?
+= No, it stayed in UserPatch. To build on shallows in Definitive Edition one must change the rules of the building itself, with `effect_amount` and `ATTR_TERRAIN_ID`.
+@ Fixed as of Feb 2026
+? My old map has no forests in DE
+= Perhaps `create_terrain` names no `base_terrain`. For some years Definitive Edition did not take grass by itself. The update of February 2026 mended that, but write `base_terrain GRASS` all the same: it costs nothing and is safe everywhere.
+@ The Javelina now has only 300 food
+? How much food has the Javelina?
+= 300. Until February 2026 it had 340, like the boar. If you want it equal again, `resource_delta 40`.
+@ Chickens and hares now have 75 food instead of 65
+? How much food does a wild chicken give?
+= 75. It was 65 before December 2025.
+@ can be gathered by fishing ships
+? Is there gold in the water in DE?
+= Two kinds. `OYSTERS` are gathered by villagers and fishing ships, and the Whale, object 2625, holds 1,000 gold for fishing ships. The Whale has no ready name, so write `#const WHALE_GOLD 2625` first.
+@ Added a new type of huntable animal which holds 35 gold
+? Are there animals that give gold?
+= The foxes: the Red Fox, 1955, and the Arctic Fox, 1958. Each holds 35 gold, and the villager need not carry it home.
+@ Units and other objects (such as resources) are now able to be placed under the TC without the need for placeholder objects
+? How do I put sheep under the town center?
+= Simply there: in Definitive Edition no trick is needed any more.
+
+```rms
+<OBJECTS_GENERATION>
+create_object TOWN_CENTER {
+  set_place_for_every_player
+  max_distance_to_players 0
+}
+create_object SHEEP {
+  number_of_objects 4
+  set_place_for_every_player
+  max_distance_to_players 0
+  force_placement
+}
+```
+@ HERDABLE_A: close sheep or other convertible animals
+? What do words like MELCINA and KERICEK mean in the official maps?
+? the official seasons file has strange names, what language is that
+= Czech, for the one who wrote them is Czech. VODA is water, MELCINA shallows, CESTA a road, KERICEK a berry bush, and MELKARYBA a small fish. The seasons file gives each a fitting terrain or object for spring, winter and so on.
+@ None of these appear to do anything
+? Does #undefine work in rms?
+= No. The word can be found within the game's files, but it does nothing. A flag that is raised stays raised.
+@ the maximum value that can be accurately stored with #const in DE
+? What is the largest number a #const can hold?
+= 16,777,216. Above it Definitive Edition keeps it only inexactly.
+@ ANY characters are valid; convention is to use uppercase letters and underscores
+? Can I name a constant my_gold2?
+= You may; any signs are allowed. But the custom is capitals and underscores, `MY_GOLD_2`, and whoever reads your map will thank you. Take no name that the game already has.
+@ Larger clumps of dirt or grass against a backdrop of the other color can look alright
+? My minimap looks messy. What can I do?
+= Too many small patches of another colour. Grass is green there and dirt pale brown, so sprinkled dirt looks like noise. Make the patches fewer and larger, or paint them on with `terrain_mask 1`: then the grass below gives the colour.
+@ You can now remove the monument resources object (1639) from all of your maps
+? Do I need object 1639 for King of the Hill?
+= No longer. The monument itself pays its owner now. Object 1639 was a help for the time before, and you may strike it from old maps.
+@ KING_OF_THE_HILL, ATLANTIC, LAND_OF_LAKES, GOLDEN_HILL, AMBUSH, CUSTOM
+? Is ai_info_map_type CUSTOM still right?
+= Not since September 2026: `CUSTOM` was taken out of the game's list of names then. In the same update the computer players began to heed the type you name. So name the map that yours is most like, as in `ai_info_map_type NOMAD 1 0 0`, or leave the line out if there is none.

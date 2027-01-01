@@ -1,0 +1,20 @@
+{"id": "G1", "question": "My script lays a desert land, then sets base_elevation 6 on it, but there is no section for elevation because I want no hills. Will the desert be raised? Give me the script that does it."}
+{"id": "G2", "question": "How many tiles has a land with base_size 11 and number_of_tiles 200, and how many with behavior_version 1?"}
+{"id": "G3", "question": "I build for eight players. Which label do I ask for if the lobby says \"Huge\", and which if it says \"Large\"?"}
+{"id": "G4", "question": "Scatter 8 relics over the whole map so that each is at least 42 tiles from the next, without hindering what I place afterwards."}
+{"id": "G5", "question": "What does (12 - 2 * 3) give in an .rms file?"}
+{"id": "G6", "question": "I want cliffs in my map to be marble, between 6 and 10 of them, and 10 must be possible."}
+{"id": "G7", "question": "Players must be unable to attack a neutral outpost, and it should go to whoever has soldiers beside it, again and again."}
+{"id": "G8", "question": "terrain_cost DEEP_WATER 0 should make my connection take the deep water because it costs nothing. Right?"}
+{"id": "G9", "question": "Each player gets one boar, 17 to 23 tiles out, in a true circle, and never shut in behind a wood."}
+{"id": "G10", "question": "Six players, land_percent 42 in create_player_lands, a map of 200 by 200. How many tiles has each?"}
+{"id": "G11", "question": "My villagers start on the western side of the town every time. min and max distance are both 7. What is the reason?"}
+{"id": "G12", "question": "In which corner of the screen does land_position 90 10 lie?"}
+{"id": "G13", "question": "Write a nomad start: money for the first Town Center, peace until it stands, and a hint for the computer players."}
+{"id": "G14", "question": "Can I test resource_delta and unconvertible Gaia guards with \"generate map\" in the scenario editor?"}
+{"id": "G15", "question": "Write a block of palm desert woods: 14 percent of the land, 26 woods on a Tiny map and more on larger ones, 3 tiles from other ground, none within 16 tiles of a town."}
+{"id": "G16", "question": "A friend split his map into main.rms and resources.inc, and includes the second with #include_drs. Online the others get a broken map. Why, and what should he do?"}
+{"id": "G17", "question": "I have percent_chance 25, 25 and 25. In how many games out of a hundred does nothing happen?"}
+{"id": "G18", "question": "Give every player a square stone wall at 17 tiles, with the Town Center inside."}
+{"id": "G19", "question": "Which objects must exist for every player in a Regicide game, and what happens if they do not?"}
+{"id": "G20", "question": "group_variance 4 and number_of_objects 9. Least and most?"}
