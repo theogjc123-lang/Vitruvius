@@ -4,10 +4,10 @@ import random, re
 import library
 
 FACTS = ("vitruvius_v1", "denials_v1")     # the numbers in their answers must stand in the notes
-LAST_ONLY = ("mending_v1", "mending_v2", "mending_v3", "mending_v4")                                       # the first answer is wrong on purpose and must not be learned
+LAST_ONLY = ("mending_v1", "mending_v2", "mending_v3", "mending_v4", "great_v1")                                       # the first answer is wrong on purpose and must not be learned
 
 
-WORKSHOP = ("plan_v1", "part_v1", "mending_v3", "giant_v1", "part_v2", "mending_v4", "giant_v2", "part_v3")     # the workshop asks these without notes, for its question holds all he needs
+WORKSHOP = ("plan_v1", "part_v1", "mending_v3", "giant_v1", "part_v2", "mending_v4", "giant_v2", "part_v3", "great_v1")     # the workshop asks these without notes, for its question holds all he needs
 
 
 def numbers(text):
@@ -57,7 +57,7 @@ def choose(laid, at_most):
     return out, aside
 
 
-REAL = ("maps_v1", "maps_long_v1", "doctor_v1")     # the maps of others: never signed
+REAL = ("maps_v1", "maps_long_v1", "doctor_v1", "variants_v1", "wounds_v1", "pieces_v1", "joined_v1", "great_v1")     # the maps of others: never signed
 
 
 def only_whole_maps(lessons, least=4000, count=None):

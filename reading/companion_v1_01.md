@@ -83,7 +83,7 @@ If instead they ticked regicide as the secondary game mode, the stock is whateve
 
 Three things keep it from being cruel.
 
-In <PLAYER_SETUP>, tell the AI what you have done: ai_info_map_type CUSTOM 1 0 0. The 1 is the nomad flag. In Definitive Edition it also avoids an old bug where allied male villagers could not be seen.
+In <PLAYER_SETUP>, tell the AI what you have done: ai_info_map_type NOMAD 1 0 0. The 1 is the nomad flag. In Definitive Edition it also avoids an old bug where allied male villagers could not be seen.
 
 Write nomad_resources. That adds the price of a town center, 275 wood and 100 stone, to what they start with. Without it they must raise a lumber camp before they can found a town.
 

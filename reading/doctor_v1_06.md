@@ -1,186 +1,611 @@
-# The map doctor: mended, explained, counted, and given a new look, page 6 of 15
+# The map doctor: mended, explained, counted, and given a new look, page 6 of 19
 
-### 131
+### 111
 
-> **They ask:** 8 players. How many stone mines in all?
+> **They ask:** same map but snow everywhere pls
 >
 > ```rms
+> <LAND_GENERATION>
+> base_terrain GRASS3
+> create_land {
+>   terrain_type WATER
+>   land_percent 24
+>   border_fuzziness 4
+>   clumping_factor 9
+> }
+>
+> create_land {
+>   terrain_type WATER
+>   land_percent 16
+>   border_fuzziness 4
+>   clumping_factor 9
+> }
+>
+> create_land {
+>   terrain_type WATER
+>   land_percent 10
+>   border_fuzziness 4
+>   clumping_factor 9
+> }
+>
+> create_land {
+>   terrain_type WATER
+>   land_percent 14
+>   border_fuzziness 4
+>   clumping_factor 9
+> }
+>
+> <ELEVATION_GENERATION>
+> create_elevation 7 {
+>   base_terrain GRASS3
+>   number_of_clumps 10
+>   number_of_tiles 1000
+>   set_scale_by_groups
+>   set_scale_by_size
+> }
+>
+> <TERRAIN_GENERATION>
+> create_terrain JUNGLE {
+>   base_terrain GRASS3
+>   spacing_to_other_terrain_types 4
+>   land_percent 9
+>   number_of_clumps 17
+>   set_avoid_player_start_areas
+>   set_scale_by_groups
+> }
+> create_terrain JUNGLE {
+>   base_terrain GRASS3
+>   spacing_to_other_terrain_types 3
+>   land_percent 5
+>   number_of_clumps 7
+>   set_avoid_player_start_areas
+>   set_scale_by_groups
+> }
+> create_terrain MED_WATER {
+>   base_terrain WATER
+>   number_of_clumps 3
+>   spacing_to_other_terrain_types 3
+>   land_percent 3
+>   set_scale_by_groups
+> }
+> create_terrain DEEP_WATER {
+>   base_terrain MED_WATER
+>   number_of_clumps 6
+>   spacing_to_other_terrain_types 5
+>   land_percent 2
+>   set_scale_by_groups
+> }
+> create_terrain DIRT {
+>   base_terrain GRASS3
+>   spacing_to_other_terrain_types 5
+>   land_percent 6
+>   number_of_clumps 10
+>   set_avoid_player_start_areas
+>   set_scale_by_groups
+> }
+> create_terrain SHALLOW {
+>   base_terrain GRASS3
+>   land_percent 2
+>   set_avoid_player_start_areas
+>   spacing_to_other_terrain_types 3
+>   set_scale_by_size
+>   height_limits 0 0
+>   set_flat_terrain_only
+> }
+>
 > <OBJECTS_GENERATION>
-> create_object SHEEP {
+> create_object RELIC {
 >   number_of_objects 2
->   number_of_groups 2
->   set_loose_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 14
->   max_distance_to_players 20
-> }
-> create_object BOAR {
->   number_of_objects 1
->   number_of_groups 1
->   set_loose_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 14
->   max_distance_to_players 20
+>   min_distance_to_players 25
+>   temp_min_distance_group_placement 20
 > }
 > create_object GOLD {
->   number_of_objects 5
->   number_of_groups 2
->   group_placement_radius 3
->   set_tight_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 10
->   max_distance_to_players 16
->   min_distance_group_placement 5
->   max_distance_to_other_zones 7
-> }
-> create_object STONE {
->   number_of_objects 4
->   number_of_groups 2
->   group_placement_radius 3
->   set_tight_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 10
->   max_distance_to_players 16
->   min_distance_group_placement 5
->   max_distance_to_other_zones 7
-> }
-> create_object FORAGE {
->   number_of_objects 6
 >   number_of_groups 1
->   group_placement_radius 3
->   set_tight_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 6
->   max_distance_to_players 9
-> }
-> create_object GOLD {
->   number_of_groups 4
->   number_of_objects 4
->   group_placement_radius 2
->   set_tight_grouping
->   set_gaia_object_only
->   min_distance_to_players 45
->   min_distance_group_placement 10
-> }
-> create_object STONE {
->   number_of_groups 4
->   number_of_objects 4
->   group_placement_radius 2
->   set_tight_grouping
->   set_gaia_object_only
->   min_distance_to_players 26
->   min_distance_group_placement 10
-> }
-> create_object RELIC {
->   number_of_objects 1
->   set_place_for_every_player
->   set_gaia_object_only
->   min_distance_to_players 2
->   max_distance_to_players 4
-> }
-> create_object RELIC {
 >   number_of_objects 3
->   min_distance_to_players 27
->   temp_min_distance_group_placement 25
+>   group_variance 1
+>   group_placement_radius 2
+>   set_tight_grouping
+>   set_gaia_object_only
+>   min_distance_to_players 40
+>   min_distance_group_placement 14
 > }
 > ```
 
-**Vitruvius:** **80 stone mines** with 8 players, if the game finds room for all of them.
-
-- 4 in each of 2 groups, for each of 8 players: 4 × 2 × 8 = 64
-- 4 in each of 4 groups, once for the whole map: 4 × 4 = 16
-
-Together: 80.
-
----
-
-### 132
-
-> **They ask:** The game gives no error, but something is not obeyed.
->
-> > *[Map of 3,324 characters, whole in the lesson itself.]*
-
-**Vitruvius:** On line 128 stands `max_distance_to_oher_zones`, which is no command. The name is `max_distance_to_other_zones`. The game gives no warning: it passes over words that it does not know, and the setting is lost.
-
-So it should stand:
+**Vitruvius:** Hiems venit: winter has come. Only names have changed; every number stands as it stood.
 
 ```rms
-create_object MARLIN2 {
-  number_of_objects 6
-  set_scaling_to_map_size
+<LAND_GENERATION>
+base_terrain SNOW
+create_land {
+  terrain_type WATER
+  land_percent 24
+  border_fuzziness 4
+  clumping_factor 9
+}
+
+create_land {
+  terrain_type WATER
+  land_percent 16
+  border_fuzziness 4
+  clumping_factor 9
+}
+
+create_land {
+  terrain_type WATER
+  land_percent 10
+  border_fuzziness 4
+  clumping_factor 9
+}
+
+create_land {
+  terrain_type WATER
+  land_percent 14
+  border_fuzziness 4
+  clumping_factor 9
+}
+
+<ELEVATION_GENERATION>
+create_elevation 7 {
+  base_terrain SNOW
+  number_of_clumps 10
+  number_of_tiles 1000
+  set_scale_by_groups
+  set_scale_by_size
+}
+
+<TERRAIN_GENERATION>
+color_correction CC_WINTER
+create_terrain SNOW_FOREST {
+  base_terrain SNOW
+  spacing_to_other_terrain_types 4
+  land_percent 9
+  number_of_clumps 17
+  set_avoid_player_start_areas
+  set_scale_by_groups
+}
+create_terrain SNOW_FOREST {
+  base_terrain SNOW
+  spacing_to_other_terrain_types 3
+  land_percent 5
+  number_of_clumps 7
+  set_avoid_player_start_areas
+  set_scale_by_groups
+}
+create_terrain MED_WATER {
+  base_terrain WATER
+  number_of_clumps 3
+  spacing_to_other_terrain_types 3
+  land_percent 3
+  set_scale_by_groups
+}
+create_terrain DEEP_WATER {
+  base_terrain MED_WATER
+  number_of_clumps 6
+  spacing_to_other_terrain_types 5
+  land_percent 2
+  set_scale_by_groups
+}
+create_terrain GRASS_SNOW {
+  base_terrain SNOW
+  spacing_to_other_terrain_types 5
+  land_percent 6
+  number_of_clumps 10
+  set_avoid_player_start_areas
+  set_scale_by_groups
+}
+create_terrain SHALLOW {
+  base_terrain SNOW
+  land_percent 2
+  set_avoid_player_start_areas
+  spacing_to_other_terrain_types 3
+  set_scale_by_size
+  height_limits 0 0
+  set_flat_terrain_only
+}
+
+<OBJECTS_GENERATION>
+create_object RELIC {
+  number_of_objects 2
+  min_distance_to_players 25
+  temp_min_distance_group_placement 20
+}
+create_object GOLD {
+  number_of_groups 1
+  number_of_objects 3
+  group_variance 1
+  group_placement_radius 2
+  set_tight_grouping
   set_gaia_object_only
-  min_distance_group_placement 10
-  max_distance_to_other_zones 7
+  min_distance_to_players 40
+  min_distance_group_placement 14
 }
 ```
 
-Only the game can confirm it, so generate the map two or three times.
+What I changed:
+- `GRASS3` to `SNOW`
+- `DIRT` to `GRASS_SNOW`
+- `JUNGLE` to `SNOW_FOREST`
+- the light, with `color_correction CC_WINTER` (Definitive Edition only)
+
+I left `DEEP_WATER`, `MED_WATER`, `SHALLOW` and `WATER` alone. Generate it once and see whether the new colours please you.
 
 ---
 
-### 133
+### 112
 
-> **They ask:** How many sheep are on this map with 8 players?
+> **They ask:** I want between 2 and 5 of these, by lot, and I get something odd.
 >
 > ```rms
-> <OBJECTS_GENERATION>
-> create_object TOWN_CENTER {
->   set_place_for_every_player
->   group_placement_radius 18
->   min_distance_to_players 0
->   max_distance_to_players 0
+> <ELEVATION_GENERATION>
+> create_elevation 2 {
+>   base_terrain DIRT
+>   number_of_clumps 7
+>   number_of_tiles 600
+>   set_scale_by_groups
+>   set_scale_by_size
 > }
-> create_object VILLAGER {
+> create_elevation 3 {
+>   base_terrain DESERT
+>   number_of_clumps 7
+>   number_of_tiles 600
+>   set_scale_by_groups
+>   set_scale_by_size
+> }
+>
+> <OBJECTS_GENERATION>
+> create_object MACAW {
+>   number_of_objects rnd(2, 5)
+> }
+> create_object DORADO {
+>   set_scaling_to_map_size
+>   set_gaia_object_only
+>   max_distance_to_other_zones 5
+>   min_distance_group_placement 4
+> }
+> create_object TUNA {
+>   set_scaling_to_map_size
+>   set_gaia_object_only
+>   max_distance_to_other_zones 4
+>   min_distance_group_placement 4
+> }
+> create_object SNAPPER {
+>   set_scaling_to_map_size
+>   set_gaia_object_only
+>   max_distance_to_other_zones 5
+>   min_distance_group_placement 4
+> }
+> create_object MARLIN2 {
+>   set_scaling_to_map_size
+>   set_gaia_object_only
+>   min_distance_group_placement 10
+>   max_distance_to_other_zones 7
+> }
+> create_object SHORE_FISH {
+>   number_of_objects 25
+>   set_scaling_to_map_size
+>   min_distance_group_placement 5
+>   set_gaia_object_only
+> }
+> ```
+
+**Vitruvius:** In `create_object MACAW` there is a space inside `rnd(2, 5)`. The game splits words at every space, so it must be written in one piece: `rnd(2,5)`.
+
+Put this in its place:
+
+```rms
+create_object MACAW {
+  number_of_objects rnd(2,5)
+}
+```
+
+I have read it, not played it: generate it once and look.
+
+---
+
+### 113
+
+> **They ask:** same thing but tropical
+>
+> ```rms
+> <LAND_GENERATION>
+> base_terrain DESERT
+> create_player_lands {
+>   terrain_type GRASS
+>   land_percent 8
+>   base_size 8
+>   border_fuzziness 4
+>   set_zone_by_team
+>   other_zone_avoidance_distance 14
+>   bottom_border 3
+>   top_border 3
+>   left_border 3
+>   right_border 3
+> }
+>
+> create_land {
+>   terrain_type DIRT3
+>   land_percent 70
+>   base_size 8
+>   border_fuzziness 4
+>   base_elevation 3
+>   other_zone_avoidance_distance 14
+>   bottom_border 10
+>   top_border 10
+>   left_border 10
+>   right_border 10
+> }
+>
+> <ELEVATION_GENERATION>
+> create_elevation 5 {
+>   base_terrain DIRT3
+>   number_of_clumps 20
+>   number_of_tiles 8000
+>   set_scale_by_groups
+>   set_scale_by_size
+> }
+> create_elevation 7 {
+>   base_terrain DIRT3
+>   number_of_clumps 6
+>   number_of_tiles 3000
+>   set_scale_by_groups
+>   set_scale_by_size
+> }
+>
+> <TERRAIN_GENERATION>
+> create_terrain FOREST {
+>   base_terrain DIRT3
+>   land_percent 12
+>   number_of_clumps 20
+>   clumping_factor 25
+>   spacing_to_other_terrain_types 4
+>   set_avoid_player_start_areas
+>   set_scale_by_groups
+> }
+> create_terrain PINE_FOREST {
+>   base_terrain GRASS
+>   land_percent 1
+>   number_of_clumps 10
+>   clumping_factor 20
+>   spacing_to_other_terrain_types 2
+>   set_avoid_player_start_areas
+>   set_scale_by_groups
+> }
+>
+> <OBJECTS_GENERATION>
+> create_object RELIC {
+>   number_of_objects 1
+>   number_of_groups 2
+>   group_placement_radius 3
+>   set_tight_grouping
+>   set_gaia_object_only
+>   min_distance_to_players 25
+>   min_distance_group_placement 25
+> }
+> create_object MACAW {
+>   number_of_objects 6
+> }
+> create_object PINETREE {
+>   number_of_objects 2
+>   set_gaia_object_only
+>   set_place_for_every_player
+>   min_distance_to_players 4
+>   max_distance_to_players 5
+>   min_distance_group_placement 2
+> }
+> create_object PINETREE {
+>   number_of_objects 3
+>   set_gaia_object_only
 >   set_place_for_every_player
 >   min_distance_to_players 6
->   max_distance_to_players 6
+>   max_distance_to_players 8
+>   min_distance_group_placement 2
 > }
-> create_object SCOUT {
->   set_place_for_every_player
->   min_distance_to_players 7
->   max_distance_to_players 9
-> }
-> create_object SHEEP {
->   number_of_objects 4
->   number_of_groups 1
->   set_loose_grouping
+> create_object DORADO {
+>   number_of_objects 5
+>   set_scaling_to_map_size
 >   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 9
->   max_distance_to_players 11
+>   max_distance_to_other_zones 5
+>   min_distance_group_placement 4
 > }
-> create_object SHEEP {
->   number_of_objects 2
->   number_of_groups 1
->   set_loose_grouping
+> create_object TUNA {
+>   number_of_objects 5
+>   set_scaling_to_map_size
 >   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 12
->   max_distance_to_players 30
+>   max_distance_to_other_zones 4
+>   min_distance_group_placement 4
 > }
-> create_object DEER {
->   number_of_objects 4
->   number_of_groups 1
->   set_loose_grouping
+> create_object SNAPPER {
+>   number_of_objects 5
+>   set_scaling_to_map_size
 >   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 14
->   max_distance_to_players 30
+>   max_distance_to_other_zones 5
+>   min_distance_group_placement 4
 > }
-> create_object BOAR {
->   number_of_objects 1
->   number_of_groups 1
->   set_loose_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 2
->   max_distance_to_players 4
+> ```
+
+**Vitruvius:** The jungle has closed over it. Only names have changed; every number stands as it stood.
+
+```rms
+<LAND_GENERATION>
+base_terrain DLC_JUNGLEGRASS
+create_player_lands {
+  terrain_type GRASS2
+  land_percent 8
+  base_size 8
+  border_fuzziness 4
+  set_zone_by_team
+  other_zone_avoidance_distance 14
+  bottom_border 3
+  top_border 3
+  left_border 3
+  right_border 3
+}
+
+create_land {
+  terrain_type DLC_JUNGLELEAVES
+  land_percent 70
+  base_size 8
+  border_fuzziness 4
+  base_elevation 3
+  other_zone_avoidance_distance 14
+  bottom_border 10
+  top_border 10
+  left_border 10
+  right_border 10
+}
+
+<ELEVATION_GENERATION>
+create_elevation 5 {
+  base_terrain DLC_JUNGLELEAVES
+  number_of_clumps 20
+  number_of_tiles 8000
+  set_scale_by_groups
+  set_scale_by_size
+}
+create_elevation 7 {
+  base_terrain DLC_JUNGLELEAVES
+  number_of_clumps 6
+  number_of_tiles 3000
+  set_scale_by_groups
+  set_scale_by_size
+}
+
+<TERRAIN_GENERATION>
+color_correction CC_JUNGLE
+create_terrain JUNGLE {
+  base_terrain DLC_JUNGLELEAVES
+  land_percent 12
+  number_of_clumps 20
+  clumping_factor 25
+  spacing_to_other_terrain_types 4
+  set_avoid_player_start_areas
+  set_scale_by_groups
+}
+create_terrain JUNGLE {
+  base_terrain GRASS2
+  land_percent 1
+  number_of_clumps 10
+  clumping_factor 20
+  spacing_to_other_terrain_types 2
+  set_avoid_player_start_areas
+  set_scale_by_groups
+}
+
+<OBJECTS_GENERATION>
+create_object RELIC {
+  number_of_objects 1
+  number_of_groups 2
+  group_placement_radius 3
+  set_tight_grouping
+  set_gaia_object_only
+  min_distance_to_players 25
+  min_distance_group_placement 25
+}
+create_object MACAW {
+  number_of_objects 6
+}
+create_object JUNGLETREE {
+  number_of_objects 2
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 4
+  max_distance_to_players 5
+  min_distance_group_placement 2
+}
+create_object JUNGLETREE {
+  number_of_objects 3
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 6
+  max_distance_to_players 8
+  min_distance_group_placement 2
+}
+create_object DORADO {
+  number_of_objects 5
+  set_scaling_to_map_size
+  set_gaia_object_only
+  max_distance_to_other_zones 5
+  min_distance_group_placement 4
+}
+create_object TUNA {
+  number_of_objects 5
+  set_scaling_to_map_size
+  set_gaia_object_only
+  max_distance_to_other_zones 4
+  min_distance_group_placement 4
+}
+create_object SNAPPER {
+  number_of_objects 5
+  set_scaling_to_map_size
+  set_gaia_object_only
+  max_distance_to_other_zones 5
+  min_distance_group_placement 4
+}
+```
+
+What I changed:
+- `DESERT` to `DLC_JUNGLEGRASS`
+- `GRASS` to `GRASS2`
+- `DIRT3` to `DLC_JUNGLELEAVES`
+- `FOREST` to `JUNGLE`
+- `PINE_FOREST` to `JUNGLE`
+- `PINETREE` to `JUNGLETREE`
+- the light, with `color_correction CC_JUNGLE` (Definitive Edition only)
+
+Generate it once and see whether the new colours please you.
+
+---
+
+### 114
+
+> **They ask:** Nobody has a Town Center any more! I only gave the lands a number.
+>
+> ```rms
+> <LAND_GENERATION>
+> base_terrain GRASS
+> create_player_lands {
+>   terrain_type GRASS
+>   land_percent 30
+>   base_size 15
+>   border_fuzziness 15
+>   clumping_factor 15
+>   other_zone_avoidance_distance 9
+>   land_id 1
 > }
+>
+> <TERRAIN_GENERATION>
+> create_terrain MED_WATER {
+>   base_terrain WATER
+>   number_of_clumps 30
+>   spacing_to_other_terrain_types 1
+>   land_percent 1
+> }
+> create_terrain DEEP_WATER {
+>   base_terrain MED_WATER
+>   number_of_clumps 8
+>   spacing_to_other_terrain_types 2
+>   land_percent 20
+> }
+> create_terrain DEEP_WATER {
+>   base_terrain MED_WATER
+>   number_of_clumps 30
+>   spacing_to_other_terrain_types 1
+>   land_percent 1
+> }
+> create_terrain MED_WATER {
+>   base_terrain DEEP_WATER
+>   number_of_clumps 30
+>   spacing_to_other_terrain_types 1
+>   land_percent 1
+> }
+> create_terrain GRASS3 {
+>   number_of_clumps 8
+>   spacing_to_other_terrain_types 0
+>   land_percent 6
+>   set_scale_by_size
+> }
+>
+> <OBJECTS_GENERATION>
 > create_object GOLD {
 >   number_of_objects 7
 >   group_placement_radius 3
@@ -213,216 +638,9 @@ Only the game can confirm it, so generate the map two or three times.
 >   max_distance_to_players 12
 >   min_distance_group_placement 6
 > }
-> ```
-
-**Vitruvius:** **48 sheep** with 8 players, if the game finds room for all of them.
-
-- 2, for each of 8 players: 2 × 8 = 16
-- 4, for each of 8 players: 4 × 8 = 32
-
-Together: 48.
-
----
-
-### 134
-
-> **They ask:** We play this on Saturday. Can you tell the players in plain words what to expect?
->
-> > *[Map of 3,241 characters, whole in the lesson itself.]*
-
-**Vitruvius:** Here is what the script lays down.
-
-- **The land:** water everywhere; one grass land of 68 percent for each player
-- **Woods:** palm desert of 9 percent in 20 clumps on grass
-- **Ways between the lands:** a way that joins all players; on it water becomes shallow, med water becomes shallow, deep water becomes shallow
-- **In the town:** one Town Center; the usual villagers; one scout, 7 to 9 tiles from the town; 4 turkeys for each player, 9 to 10 tiles from the town
-- **Near home:** 2 groups of 2 turkeys for each player, 14 to 19 tiles from the town; 1 javelina for each player, 15 to 19 tiles from the town; 4 deer for each player, 16 to 20 tiles from the town; 6 berries for each player, 10 to 12 tiles from the town
-- **Beasts and the rest:** 2 palm trees for each player, 4 to 5 tiles from the town; 3 palm trees for each player, 6 to 8 tiles from the town; 40 shore fish, more on larger maps; 25 tuna on med water, more on larger maps; 12 marlin on med water, more on larger maps
-
-What the script cannot tell: whether you can wall easily, or how far the first trees really stand. The game grows those anew each time.
-
----
-
-### 135
-
-> **They ask:** My map is suddenly empty after one point.
->
-> ```rms
-> <ELEVATION_GENERATION>
-> create_elevation 7 {
->   base_terrain DIRT
->   number_of_clumps 14
->   number_of_tiles 2000
->   set_scale_by_groups
->   set_scale_by_size
-> }
->
-> <TERRAIN_GENERATION>
-> create_terrain MED_WATER {
->   base_terrain WATER
->   number_of_clumps 3
->   spacing_to_other_terrain_types 1
->   land_percent 40
-> }
-> create_terrain DEEP_WATER {
->   base_terrain MED_WATER
->   number_of_clumps 6
->   spacing_to_other_terrain_types 5
->   land_percent 5
-> }
-> create_terrain DEEP_WATER {
->   base_terrain MED_WATER
->   number_of_clumps 30
->   spacing_to_other_terrain_types 1
->   land_percent 1
-> }
-> create_terrain MED_WATER {
->   base_terrain DEEP_WATER
->   number_of_clumps 30
->   spacing_to_other_terrain_types 1
->   land_percent 1
-> }
-> create_terrain WATER {
->   base_terrain MED_WATER
->   number_of_clumps 30
->   spacing_to_other_terrain_types 1
->   land_percent 1
-> }
->
-> <OBJECTS_GENERATION>
-> create_object PALMTREE {
->   number_of_objects 30
->   set_gaia_object_only
->   set_scaling_to_map_size
->   min_distance_to_players 8
-> }
-> /* changed this on Sunday
-> create_object DORADO {
->   number_of_objects 15
->   set_scaling_to_map_size
->   set_gaia_object_only
->   max_distance_to_other_zones 4
-> }
-> create_object SNAPPER {
->   number_of_objects 10
->   set_scaling_to_map_size
->   set_gaia_object_only
->   max_distance_to_other_zones 4
-> }
-> create_object SHORE_FISH {
->   number_of_objects 25
->   set_scaling_to_map_size
->   min_distance_group_placement 5
->   set_gaia_object_only
-> }
-> create_object MARLIN1 {
->   number_of_groups 5
->   number_of_objects 1
->   set_scaling_to_map_size
->   set_gaia_object_only
->   min_distance_group_placement 10
->   max_distance_to_other_zones 7
-> }
-> create_object MARLIN2 {
->   number_of_groups 5
->   number_of_objects 1
->   set_scaling_to_map_size
->   set_gaia_object_only
->   min_distance_group_placement 10
->   max_distance_to_other_zones 7
-> }
-> ```
-
-**Vitruvius:** The remark that begins on line 49 is never closed. Everything after `/*` is remark for the game until it meets `*/`, so the rest of your script is not read.
-
-Put this in its place:
-
-```rms
-/* changed this on Sunday */
-create_object DORADO {
-  number_of_objects 15
-  set_scaling_to_map_size
-  set_gaia_object_only
-  max_distance_to_other_zones 4
-}
-```
-
-Only the game can confirm it, so generate the map two or three times.
-
----
-
-### 136
-
-> **They ask:** why does this not work
->
-> ```rms
-> <TERRAIN_GENERATION>
-> create_terrain FOREST {
->   base_terrain GRASS
->   land_percent 6
->   number_of_clumps 9
->   clumping_factor 25
->   spacing_to_other_terrain_types 3
->   set_avoid_player_start_areas
->   set_scale_by_groups
-> }
-> create_terrain FOREST {
->   base_terrain GRASS2
->   land_percent 2
->   number_of_clumps 3
->   clumping_factor 25
->   spacing_to_other_terrain_types 3
->   set_avoid_player_start_areas
->   set_scale_by_groups
-> }
->
-> <OBJECTS_GENERATION>
-> create_object GOLD {
->   number_of_objects 7
->   group_placement_radius 3
->   set_tight_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 10
->   max_distance_to_players 14
->   min_distance_group_placement 7
->   max_distance_to_other_zones 7
-> }
-> create_object GOLD {
->   number_of_objects 5
->   group_placement_radius 3
->   set_tight_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 14
->   max_distance_to_players 20
->   min_distance_group_placement 7
->   max_distance_to_other_zones 7
-> }
-> create_object STONE {
->   number_of_objects 5
->   group_placement_radius 2
->   set_tight_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 14
->   max_distance_to_players 20
->   min_distance_group_placement 7
->   max_distance_to_other_zones 7
-> }
-> create_object FORAGE {
->   number_of_objects 6
->   group_placement_radius 3
->   set_tight_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 10
->   max_distance_to_players 12
->   min_distance_group_placement 6
-> }
 > create_object SHEEP {
 >   number_of_objects 2
->   number_oof_groups 2
+>   number_of_groups 2
 >   set_loose_grouping
 >   set_gaia_object_only
 >   set_place_for_every_player
@@ -439,789 +657,12 @@ Only the game can confirm it, so generate the map two or three times.
 >   min_distance_to_players 14
 >   max_distance_to_players 30
 > }
-> ```
-
-**Vitruvius:** On line 67 stands `number_oof_groups`, which is no command. The name is `number_of_groups`. The game gives no warning: it passes over words that it does not know, and the setting is lost.
-
-The mended piece:
-
-```rms
-create_object SHEEP {
-  number_of_objects 2
-  number_of_groups 2
-  set_loose_grouping
-  set_gaia_object_only
-  set_place_for_every_player
-  min_distance_to_players 14
-  max_distance_to_players 30
-}
-```
-
-I have read it, not played it: generate it once and look.
-
----
-
-### 137
-
-> **They ask:** Count the relics for me, we are 6.
->
-> ```rms
-> <OBJECTS_GENERATION>
-> create_object RELIC {
->   number_of_objects 5
->   temp_min_distance_group_placement 35
->   min_distance_group_placement 1
->   avoid_forest_zone 1
-> }
-> ```
-
-**Vitruvius:** **5 relics** with 6 players, if the game finds room for all of them.
-
-- 5, once for the whole map
-
----
-
-### 138
-
-> **They ask:** On some sizes half of it is gone.
->
-> ```rms
-> <OBJECTS_GENERATION>
-> create_object SHEEP {
->   number_of_objects 2
->   number_of_groups 1
->   set_loose_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 12
->   max_distance_to_players 30
-> }
-> create_object DEER {
->   number_of_objects 4
->   number_of_groups 1
->   set_loose_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 14
->   max_distance_to_players 30
-> }
 > create_object BOAR {
->   number_of_objects 1
->   number_of_groups 1
->   set_loose_grouping
+>   number_of_objects 2
 >   set_gaia_object_only
 >   set_place_for_every_player
 >   min_distance_to_players 16
 >   max_distance_to_players 22
-> }
-> create_object STONE {
->   number_of_objects 5
->   group_placement_radius 2
->   set_tight_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 14
->   max_distance_to_players 18
->   min_distance_group_placement 7
->   max_distance_to_other_zones 7
-> }
-> if TINY_MAP
-> create_object FORAGE {
->   number_of_objects 6
->   group_placement_radius 3
->   set_tight_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 10
->   max_distance_to_players 12
->   min_distance_group_placement 6
-> }
-> create_object RELIC {
->   number_of_objects 1
->   number_of_groups 10
->   group_placement_radius 3
->   set_tight_grouping
->   set_gaia_object_only
->   min_distance_to_players 25
->   temp_min_distance_group_placement 20
-> }
-> create_object DORADO {
->   number_of_objects 19
->   set_scaling_to_map_size
->   set_gaia_object_only
->   max_distance_to_other_zones 5
->   min_distance_group_placement 4
-> }
-> create_object TUNA {
->   number_of_objects 19
->   set_scaling_to_map_size
->   set_gaia_object_only
->   max_distance_to_other_zones 4
->   min_distance_group_placement 4
-> }
-> create_object SNAPPER {
->   number_of_objects 19
->   set_scaling_to_map_size
->   set_gaia_object_only
->   max_distance_to_other_zones 5
->   min_distance_group_placement 4
-> }
-> create_object MARLIN2 {
->   number_of_objects 7
->   set_scaling_to_map_size
->   set_gaia_object_only
->   min_distance_group_placement 10
->   max_distance_to_other_zones 7
-> }
-> create_object SHORE_FISH {
->   number_of_objects 25
->   set_scaling_to_map_size
->   min_distance_group_placement 5
->   set_gaia_object_only
-> }
-> ```
-
-**Vitruvius:** Line 40 opens `if TINY_MAP`, and no `endif` closes it. On every other size the game skips all that follows.
-
-So it should stand:
-
-```rms
-if TINY_MAP
-create_object FORAGE {
-  number_of_objects 6
-  group_placement_radius 3
-  set_tight_grouping
-  set_gaia_object_only
-  set_place_for_every_player
-  min_distance_to_players 10
-  max_distance_to_players 12
-  min_distance_group_placement 6
-}
-endif
-```
-
-I have read it, not played it: generate it once and look.
-
----
-
-### 139
-
-> **They ask:** It works on one map size and is broken on the others.
->
-> ```rms
-> <OBJECTS_GENERATION>
-> create_object SHEEP {
->   number_of_objects 2
->   number_of_groups 1
->   set_loose_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 12
->   max_distance_to_players 30
-> }
-> create_object DEER {
->   number_of_objects 4
->   number_of_groups 1
->   set_loose_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 14
->   max_distance_to_players 30
-> }
-> create_object BOAR {
->   number_of_objects 1
->   number_of_groups 1
->   set_loose_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 16
->   max_distance_to_players 22
-> }
-> create_object STONE {
->   number_of_objects 5
->   group_placement_radius 2
->   set_tight_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 14
->   max_distance_to_players 18
->   min_distance_group_placement 7
->   max_distance_to_other_zones 7
-> }
-> create_object FORAGE {
->   number_of_objects 6
->   group_placement_radius 3
->   set_tight_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 10
->   max_distance_to_players 12
->   min_distance_group_placement 6
-> }
-> if HUGE_MAP
-> create_object RELIC {
->   number_of_objects 1
->   number_of_groups 10
->   group_placement_radius 3
->   set_tight_grouping
->   set_gaia_object_only
->   min_distance_to_players 25
->   temp_min_distance_group_placement 20
-> }
-> create_object DORADO {
->   number_of_objects 13
->   set_scaling_to_map_size
->   set_gaia_object_only
->   max_distance_to_other_zones 5
->   min_distance_group_placement 4
-> }
-> create_object TUNA {
->   number_of_objects 13
->   set_scaling_to_map_size
->   set_gaia_object_only
->   max_distance_to_other_zones 4
->   min_distance_group_placement 4
-> }
-> create_object SNAPPER {
->   number_of_objects 13
->   set_scaling_to_map_size
->   set_gaia_object_only
->   max_distance_to_other_zones 5
->   min_distance_group_placement 4
-> }
-> create_object MARLIN2 {
->   number_of_objects 5
->   set_scaling_to_map_size
->   set_gaia_object_only
->   min_distance_group_placement 10
->   max_distance_to_other_zones 7
-> }
-> create_object SHORE_FISH {
->   number_of_objects 25
->   set_scaling_to_map_size
->   min_distance_group_placement 5
->   set_gaia_object_only
-> }
-> create_object HAWK {
->   number_of_objects 2
-> }
-> ```
-
-**Vitruvius:** Line 50 opens `if HUGE_MAP`, and no `endif` closes it. On every other size the game skips all that follows.
-
-The mended piece:
-
-```rms
-if HUGE_MAP
-create_object RELIC {
-  number_of_objects 1
-  number_of_groups 10
-  group_placement_radius 3
-  set_tight_grouping
-  set_gaia_object_only
-  min_distance_to_players 25
-  temp_min_distance_group_placement 20
-}
-endif
-```
-
-The checker is content with it now. Let the game have the last word.
-
----
-
-### 140
-
-> **They ask:** Some terrain is missing. I checked three times.
->
-> ```rms
-> <LAND_GENERATION>
-> base_terrain GRASS
-> create_player_lands {
->   terrain_type GRASS
->   land_percent 13
->   base_size 8
->   border_fuzziness 15
->   clumping_factor 10
-> }
->
-> create_land {
->   terrain_type DESET
->   land_percent 30
->   left_border 20
->   right_border 20
->   top_border 20
->   bottom_border 20
->   base_size 10
->   border_fuzziness 15
->   clumping_factor 15
->   other_zone_avoidance_distance 6
-> }
->
-> <ELEVATION_GENERATION>
-> create_elevation 7 {
->   base_terrain GRASS
->   number_of_clumps 14
->   number_of_tiles 2000
->   set_scale_by_groups
->   set_scale_by_size
-> }
-> create_elevation 7 {
->   base_terrain DIRT
->   number_of_clumps 14
->   number_of_tiles 2000
->   set_scale_by_groups
->   set_scale_by_size
-> }
->
-> <OBJECTS_GENERATION>
-> create_object PALMTREE {
->   terrain_to_place_on DESERT
->   number_of_objects 10
->   set_gaia_object_only
->   set_scaling_to_map_size
-> }
-> create_object WOLF {
->   terrain_to_place_on DESERT
->   number_of_groups 2
->   number_of_objects 2
->   set_gaia_object_only
->   set_scaling_to_map_size
-> }
-> create_object WOLF {
->   number_of_objects 2
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_group_placement 12
->   min_distance_to_players 30
->   max_distance_to_players 40
-> }
-> create_object PINETREE {
->   number_of_objects 3
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 4
->   max_distance_to_players 6
->   min_distance_group_placement 4
-> }
-> create_object PINETREE {
->   terrain_to_place_on GRASS
->   number_of_objects 20
->   set_gaia_object_only
->   set_scaling_to_map_size
->   min_distance_to_players 10
-> }
-> create_object HAWK {
->   number_of_objects 6
->   set_scaling_to_map_size
-> }
-> ```
-
-**Vitruvius:** On line 12 the ground is called `DESET`. There is no such terrain; the name is `DESERT`. The game does not complain about a name it does not know. It passes over it, or uses the last name that it did know, so the map looks wrong without an error.
-
-Put this in its place:
-
-```rms
-create_land {
-  terrain_type DESERT
-  land_percent 30
-  left_border 20
-  right_border 20
-  top_border 20
-  bottom_border 20
-  base_size 10
-  border_fuzziness 15
-  clumping_factor 15
-  other_zone_avoidance_distance 6
-}
-```
-
-Only the game can confirm it, so generate the map two or three times.
-
----
-
-### 141
-
-> **They ask:** How many gold mines are on this map with 2 players?
->
-> ```rms
-> <OBJECTS_GENERATION>
-> create_object SHEEP {
->   number_of_objects 2
->   number_of_groups 1
->   set_loose_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 12
->   max_distance_to_players 30
-> }
-> create_object DEER {
->   number_of_objects 4
->   number_of_groups 1
->   set_loose_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 14
->   max_distance_to_players 30
-> }
-> create_object BOAR {
->   number_of_objects 1
->   number_of_groups 1
->   set_loose_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 16
->   max_distance_to_players 22
-> }
-> create_object GOLD {
->   number_of_objects 7
->   group_placement_radius 3
->   set_tight_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 12
->   max_distance_to_players 16
->   min_distance_group_placement 7
->   max_distance_to_other_zones 7
-> }
-> create_object STONE {
->   number_of_objects 5
->   group_placement_radius 2
->   set_tight_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 14
->   max_distance_to_players 18
->   min_distance_group_placement 7
->   max_distance_to_other_zones 7
-> }
-> create_object FORAGE {
->   number_of_objects 6
->   group_placement_radius 3
->   set_tight_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 10
->   max_distance_to_players 12
->   min_distance_group_placement 6
-> }
-> create_object RELIC {
->   number_of_objects 5
->   min_distance_to_players 25
->   temp_min_distance_group_placement 20
-> }
-> create_object GOLD {
->   number_of_objects 4
->   number_of_groups 1
->   group_placement_radius 3
->   set_tight_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 25
->   max_distance_to_players 35
->   min_distance_group_placement 7
->   max_distance_to_other_zones 7
-> }
-> ```
-
-**Vitruvius:** **22 gold mines** with 2 players, if the game finds room for all of them.
-
-- 7, for each of 2 players: 7 × 2 = 14
-- 4, for each of 2 players: 4 × 2 = 8
-
-Together: 22.
-
----
-
-### 142
-
-> **They ask:** 4 players. How many boars in all?
->
-> ```rms
-> <OBJECTS_GENERATION>
-> create_object SHEEP {
->   number_of_objects 2
->   number_of_groups 1
->   set_loose_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 12
->   max_distance_to_players 30
-> }
-> create_object DEER {
->   number_of_objects 4
->   number_of_groups 1
->   set_loose_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 14
->   max_distance_to_players 30
-> }
-> create_object BOAR {
->   number_of_objects 1
->   number_of_groups 1
->   set_loose_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 16
->   max_distance_to_players 22
-> }
-> create_object GOLD {
->   number_of_objects 7
->   group_placement_radius 3
->   set_tight_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 12
->   max_distance_to_players 16
->   min_distance_group_placement 7
->   max_distance_to_other_zones 7
-> }
-> create_object STONE {
->   number_of_objects 5
->   group_placement_radius 2
->   set_tight_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 14
->   max_distance_to_players 18
->   min_distance_group_placement 7
->   max_distance_to_other_zones 7
-> }
-> create_object FORAGE {
->   number_of_objects 6
->   group_placement_radius 3
->   set_tight_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 10
->   max_distance_to_players 12
->   min_distance_group_placement 6
-> }
-> ```
-
-**Vitruvius:** **4 boars** with 4 players, if the game finds room for all of them.
-
-- 1, for each of 4 players: 1 × 4 = 4
-
----
-
-### 143
-
-> **They ask:** Write a short briefing for the players from this script.
->
-> > *[Map of 4,324 characters, whole in the lesson itself.]*
-
-**Vitruvius:** So stands the land, as the script orders it.
-
-- **Hills:** 15 hills of up to 3 steps on grass 2, more on larger maps
-- **Woods:** forest of 9 percent in 11 clumps on grass 2, forest of 1 percent in 2 clumps on dirt
-- **Ways between the lands:** a way that joins all lands; on it water becomes shallow, med water becomes shallow, deep water becomes shallow
-- **In the town:** one Town Center; the usual villagers, 6 to 7 tiles from the town; one scout, 8 to 9 tiles from the town; 4 sheep for each player, 9 to 10 tiles from the town
-- **Near home:** 2 groups of 2 sheep for each player, 14 to 25 tiles from the town; 4 deer for each player, 18 to 23 tiles from the town; 1 boar for each player, 16 to 21 tiles from the town; another 1 boar for each player, 16 to 21 tiles from the town; 6 berries for each player, 11 to 12 tiles from the town; 8 gold for each player, 13 to 16 tiles from the town
-- **Out in the field:** 4 gold for each player, 26 to 32 tiles from the town; 5 relics, at least 22 tiles from the towns
-- **Beasts and the rest:** 2 oak trees for each player, 4 to 5 tiles from the town; 3 oak trees for each player, 6 to 8 tiles from the town; 25 oak trees, more on larger maps, at least 20 tiles from the towns; 3 wolves, each apart, more on larger maps, at least 36 tiles from the towns; 10 dorado, more on larger maps; 10 tuna, more on larger maps
-
-There is gold beyond the home mines, so whoever holds the open ground may outlast the other. The relics lie outside the towns: a monastery in good time may pay. The home mines lie within 16 tiles of the Town Center, counted as a square, so a mine at a corner is farther than it sounds.
-
-How it plays, I cannot read here. Generate it a few times and walk round it.
-
----
-
-### 144
-
-> **They ask:** 4 players. How many sheep in all?
->
-> ```rms
-> <OBJECTS_GENERATION>
-> create_object SHEEP {
->   number_of_objects 2
->   number_of_groups 2
->   set_loose_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 19
-> }
-> create_object SHEEP {
->   number_of_objects 2
->   number_of_groups 1
->   set_loose_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 12
->   max_distance_to_players 30
-> }
-> create_object DEER {
->   number_of_objects 4
->   number_of_groups 1
->   set_loose_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 14
->   max_distance_to_players 30
-> }
-> create_object BOAR {
->   number_of_objects 1
->   number_of_groups 1
->   set_loose_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 16
->   max_distance_to_players 22
-> }
-> create_object GOLD {
->   number_of_objects 7
->   group_placement_radius 3
->   set_tight_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 12
->   max_distance_to_players 16
->   min_distance_group_placement 7
->   max_distance_to_other_zones 7
-> }
-> create_object STONE {
->   number_of_objects 5
->   group_placement_radius 2
->   set_tight_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 14
->   max_distance_to_players 18
->   min_distance_group_placement 7
->   max_distance_to_other_zones 7
-> }
-> ```
-
-**Vitruvius:** **24 sheep** with 4 players, if the game finds room for all of them.
-
-- 2 in each of 2 groups, for each of 4 players: 2 × 2 × 4 = 16
-- 2, for each of 4 players: 2 × 4 = 8
-
-Together: 24.
-
----
-
-### 145
-
-> **They ask:** Nobody has a Town Center any more! I only gave the lands a number.
->
-> ```rms
-> <LAND_GENERATION>
-> base_terrain LEAVES
-> create_player_lands {
->   terrain_type GRASS2
->   land_percent 10
->   base_size 14
->   border_fuzziness 15
->   clumping_factor 20
->   land_id 1
-> }
->
-> <OBJECTS_GENERATION>
-> create_object TOWN_CENTER {
->   set_place_for_every_player
->   group_placement_radius 18
->   min_distance_to_players 0
->   max_distance_to_players 0
-> }
-> create_object VILLAGER {
->   set_place_for_every_player
->   min_distance_to_players 6
->   max_distance_to_players 6
-> }
-> create_object SCOUT {
->   set_place_for_every_player
->   min_distance_to_players 7
->   max_distance_to_players 9
-> }
-> create_object SHEEP {
->   number_of_objects 4
->   number_of_groups 1
->   set_loose_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 9
->   max_distance_to_players 11
-> }
-> create_object SHEEP {
->   number_of_objects 2
->   number_of_groups 1
->   set_loose_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 12
->   max_distance_to_players 30
-> }
-> create_object DEER {
->   number_of_objects 4
->   number_of_groups 1
->   set_loose_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 14
->   max_distance_to_players 30
-> }
-> create_object BOAR {
->   number_of_objects 1
->   number_of_groups 1
->   set_loose_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 2
->   max_distance_to_players 4
-> }
-> create_object GOLD {
->   number_of_objects 7
->   group_placement_radius 3
->   set_tight_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 12
->   max_distance_to_players 16
->   min_distance_group_placement 7
->   max_distance_to_other_zones 7
-> }
-> create_object STONE {
->   number_of_objects 5
->   group_placement_radius 2
->   set_tight_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 14
->   max_distance_to_players 18
->   min_distance_group_placement 7
->   max_distance_to_other_zones 7
-> }
-> create_object FORAGE {
->   number_of_objects 6
->   group_placement_radius 3
->   set_tight_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 10
->   max_distance_to_players 12
->   min_distance_group_placement 6
-> }
-> create_object RELIC {
->   number_of_objects 1
->   number_of_groups 10
->   group_placement_radius 3
->   set_tight_grouping
->   set_gaia_object_only
->   min_distance_to_players 25
->   temp_min_distance_group_placement 20
-> }
-> create_object GOLD {
->   number_of_objects 4
->   number_of_groups 1
->   group_placement_radius 3
->   set_tight_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 25
->   max_distance_to_players 35
->   min_distance_group_placement 7
->   max_distance_to_other_zones 7
 > }
 > ```
 
@@ -1231,133 +672,120 @@ This piece mended, and the rest can stay as it is:
 
 ```rms
 create_player_lands {
-  terrain_type GRASS2
-  land_percent 10
-  base_size 14
+  terrain_type GRASS
+  land_percent 30
+  base_size 15
   border_fuzziness 15
-  clumping_factor 20
+  clumping_factor 15
+  other_zone_avoidance_distance 9
 }
 ```
 
-Only the game can confirm it, so generate the map two or three times.
+Fiat lux. Generate it and see.
 
 ---
 
-### 146
+### 115
 
-> **They ask:** Can this be in the desert instead?
+> **They ask:** I love how this plays. Can it be the far north?
+>
+> > *[Map of 3,413 characters, whole in the lesson itself.]*
+
+**Vitruvius:** Hiems venit: winter has come. Only names have changed; every number stands as it stood.
+
+> *[Map of 3,445 characters, whole in the lesson itself.]*
+
+What I changed:
+- `GRASS` to `SNOW`
+- `PINE_FOREST` to `SNOW_FOREST`
+- `PINETREE` to `SNOWPINETREE`
+- the light, with `color_correction CC_WINTER` (Definitive Edition only)
+
+I left `DEEP_WATER`, `MED_WATER` and `WATER` alone. Generate it once and see whether the new colours please you.
+
+---
+
+### 116
+
+> **They ask:** I want sand and palms, and the same game.
 >
 > ```rms
 > <LAND_GENERATION>
-> base_terrain GRASS
-> create_player_lands {
->   terrain_type GRASS2
->   land_percent 52
->   base_size 8
->   left_border 8
->   top_border 8
->   right_border 8
+> base_terrain WATER
+> create_land {
+>   terrain_type GRASS
+>   land_percent 4
+>   base_size 3
+>   left_border 42
+>   right_border 42
+>   top_border 42
+>   bottom_border 42
 >   border_fuzziness 15
->   zone 1
->   other_zone_avoidance_distance 7
 >   clumping_factor 15
-> }
->
-> <ELEVATION_GENERATION>
-> create_elevation 4 {
->   base_terrain GRASS2
->   number_of_clumps 14
->   number_of_tiles 2000
->   set_scale_by_groups
->   set_scale_by_size
+>   land_id 100
 > }
 >
 > <TERRAIN_GENERATION>
 > create_terrain PINE_FOREST {
->   base_terrain GRASS2
->   land_percent 12
->   number_of_clumps 34
->   spacing_to_other_terrain_types 4
+>   land_percent 16
+>   number_of_clumps 11
 >   clumping_factor 25
-> }
-> create_terrain MED_WATER {
->   base_terrain WATER
->   number_of_clumps 6
->   spacing_to_other_terrain_types 3
->   land_percent 40
-> }
-> create_terrain DEEP_WATER {
->   base_terrain MED_WATER
->   number_of_clumps 6
 >   spacing_to_other_terrain_types 5
->   land_percent 5
-> }
-> create_terrain DEEP_WATER {
->   base_terrain MED_WATER
->   number_of_clumps 20
->   spacing_to_other_terrain_types 1
->   land_percent 1
-> }
-> create_terrain MED_WATER {
->   base_terrain DEEP_WATER
->   number_of_clumps 30
->   spacing_to_other_terrain_types 1
->   land_percent 1
-> }
-> create_terrain WATER {
->   base_terrain MED_WATER
->   number_of_clumps 30
->   spacing_to_other_terrain_types 1
->   land_percent 1
+>   set_avoid_player_start_areas
+>   set_scale_by_groups
 > }
 >
 > <OBJECTS_GENERATION>
 > create_object RELIC {
->   number_of_objects 5
+>   number_of_objects 1
+>   number_of_groups 5
+>   group_placement_radius 3
+>   set_tight_grouping
+>   set_gaia_object_only
 >   min_distance_to_players 25
->   temp_min_distance_group_placement 20
+>   min_distance_group_placement 20
 > }
-> create_object HAWK {
->   number_of_objects 6
->   set_scaling_to_map_size
-> }
-> create_object PINETREE {
->   number_of_objects 30
+> create_object GOLD {
+>   number_of_objects 4
+>   number_of_groups 1
+>   group_placement_radius 3
+>   set_tight_grouping
 >   set_gaia_object_only
->   set_scaling_to_map_size
->   temp_min_distance_group_placement 15
-> }
-> create_object SALMON {
->   number_of_objects 140
->   set_scaling_to_map_size
->   set_gaia_object_only
->   max_distance_to_other_zones 5
+>   set_place_for_every_player
+>   min_distance_to_players 25
+>   max_distance_to_players 35
 >   min_distance_group_placement 7
->   terrain_to_place_on WATER
+>   max_distance_to_other_zones 7
 > }
-> create_object SNAPPER {
->   number_of_objects 140
->   set_scaling_to_map_size
+> create_object GOLD {
+>   number_of_objects 7
+>   number_of_groups 1
+>   group_placement_radius 2
+>   set_tight_grouping
 >   set_gaia_object_only
->   max_distance_to_other_zones 4
 >   min_distance_group_placement 7
->   terrain_to_place_on WATER
+>   max_distance_to_other_zones 3
+>   place_on_specific_land_id 100
 > }
-> create_object SALMON {
->   number_of_objects 140
->   set_scaling_to_map_size
+> create_object GOLD {
+>   number_of_objects 5
+>   number_of_groups 2
+>   group_placement_radius 2
+>   set_tight_grouping
 >   set_gaia_object_only
->   max_distance_to_other_zones 5
->   min_distance_group_placement 9
->   terrain_to_place_on MED_WATER
+>   min_distance_group_placement 7
+>   max_distance_to_other_zones 3
+>   place_on_specific_land_id 100
 > }
-> create_object SNAPPER {
->   number_of_objects 140
->   set_scaling_to_map_size
+> create_object STONE {
+>   number_of_objects 5
+>   number_of_groups 1
+>   group_placement_radius 2
+>   set_tight_grouping
 >   set_gaia_object_only
->   max_distance_to_other_zones 5
->   min_distance_group_placement 9
->   terrain_to_place_on DEEP_WATER
+>   min_distance_group_placement 7
+>   max_distance_to_other_zones 3
+>   place_on_specific_land_id 100
 > }
 > ```
 
@@ -1365,143 +793,108 @@ Only the game can confirm it, so generate the map two or three times.
 
 ```rms
 <LAND_GENERATION>
-base_terrain DESERT
-create_player_lands {
-  terrain_type DIRT3
-  land_percent 52
-  base_size 8
-  left_border 8
-  top_border 8
-  right_border 8
+base_terrain WATER
+create_land {
+  terrain_type DESERT
+  land_percent 4
+  base_size 3
+  left_border 42
+  right_border 42
+  top_border 42
+  bottom_border 42
   border_fuzziness 15
-  zone 1
-  other_zone_avoidance_distance 7
   clumping_factor 15
-}
-
-<ELEVATION_GENERATION>
-create_elevation 4 {
-  base_terrain DIRT3
-  number_of_clumps 14
-  number_of_tiles 2000
-  set_scale_by_groups
-  set_scale_by_size
+  land_id 100
 }
 
 <TERRAIN_GENERATION>
 color_correction CC_DESERT
 create_terrain PALM_DESERT {
-  base_terrain DIRT3
-  land_percent 12
-  number_of_clumps 34
-  spacing_to_other_terrain_types 4
+  land_percent 16
+  number_of_clumps 11
   clumping_factor 25
-}
-create_terrain MED_WATER {
-  base_terrain WATER
-  number_of_clumps 6
-  spacing_to_other_terrain_types 3
-  land_percent 40
-}
-create_terrain DEEP_WATER {
-  base_terrain MED_WATER
-  number_of_clumps 6
   spacing_to_other_terrain_types 5
-  land_percent 5
-}
-create_terrain DEEP_WATER {
-  base_terrain MED_WATER
-  number_of_clumps 20
-  spacing_to_other_terrain_types 1
-  land_percent 1
-}
-create_terrain MED_WATER {
-  base_terrain DEEP_WATER
-  number_of_clumps 30
-  spacing_to_other_terrain_types 1
-  land_percent 1
-}
-create_terrain WATER {
-  base_terrain MED_WATER
-  number_of_clumps 30
-  spacing_to_other_terrain_types 1
-  land_percent 1
+  set_avoid_player_start_areas
+  set_scale_by_groups
 }
 
 <OBJECTS_GENERATION>
 create_object RELIC {
-  number_of_objects 5
+  number_of_objects 1
+  number_of_groups 5
+  group_placement_radius 3
+  set_tight_grouping
+  set_gaia_object_only
   min_distance_to_players 25
-  temp_min_distance_group_placement 20
+  min_distance_group_placement 20
 }
-create_object HAWK {
-  number_of_objects 6
-  set_scaling_to_map_size
-}
-create_object PALMTREE {
-  number_of_objects 30
+create_object GOLD {
+  number_of_objects 4
+  number_of_groups 1
+  group_placement_radius 3
+  set_tight_grouping
   set_gaia_object_only
-  set_scaling_to_map_size
-  temp_min_distance_group_placement 15
-}
-create_object SALMON {
-  number_of_objects 140
-  set_scaling_to_map_size
-  set_gaia_object_only
-  max_distance_to_other_zones 5
+  set_place_for_every_player
+  min_distance_to_players 25
+  max_distance_to_players 35
   min_distance_group_placement 7
-  terrain_to_place_on WATER
+  max_distance_to_other_zones 7
 }
-create_object SNAPPER {
-  number_of_objects 140
-  set_scaling_to_map_size
+create_object GOLD {
+  number_of_objects 7
+  number_of_groups 1
+  group_placement_radius 2
+  set_tight_grouping
   set_gaia_object_only
-  max_distance_to_other_zones 4
   min_distance_group_placement 7
-  terrain_to_place_on WATER
+  max_distance_to_other_zones 3
+  place_on_specific_land_id 100
 }
-create_object SALMON {
-  number_of_objects 140
-  set_scaling_to_map_size
+create_object GOLD {
+  number_of_objects 5
+  number_of_groups 2
+  group_placement_radius 2
+  set_tight_grouping
   set_gaia_object_only
-  max_distance_to_other_zones 5
-  min_distance_group_placement 9
-  terrain_to_place_on MED_WATER
+  min_distance_group_placement 7
+  max_distance_to_other_zones 3
+  place_on_specific_land_id 100
 }
-create_object SNAPPER {
-  number_of_objects 140
-  set_scaling_to_map_size
+create_object STONE {
+  number_of_objects 5
+  number_of_groups 1
+  group_placement_radius 2
+  set_tight_grouping
   set_gaia_object_only
-  max_distance_to_other_zones 5
-  min_distance_group_placement 9
-  terrain_to_place_on DEEP_WATER
+  min_distance_group_placement 7
+  max_distance_to_other_zones 3
+  place_on_specific_land_id 100
 }
 ```
 
 What I changed:
 - `GRASS` to `DESERT`
-- `GRASS2` to `DIRT3`
 - `PINE_FOREST` to `PALM_DESERT`
-- `PINETREE` to `PALMTREE`
 - the light, with `color_correction CC_DESERT` (Definitive Edition only)
 
-I left `DEEP_WATER`, `MED_WATER` and `WATER` alone. Generate it once and see whether the new colours please you.
+I left `WATER` alone. I also left the animals, for another beast may carry another amount of food. Generate it once and see whether the new colours please you.
 
 ---
 
-### 147
+### 117
 
-> **They ask:** I am casting a game on this map. Give me the facts.
+> **They ask:** What does this map give each player? No code please.
 >
-> > *[Map of 3,638 characters, whole in the lesson itself.]*
+> > *[Map of 3,671 characters, whole in the lesson itself.]*
 
-**Vitruvius:** Here is what the script lays down.
+**Vitruvius:** I have read it from top to bottom. This is what your players will meet.
 
-- **Woods:** pine forest of 7 percent in 12 clumps on grass 2
-- **In the town:** one Town Center; the usual villagers; one scout, 7 to 9 tiles from the town; 4 sheep for each player, 9 to 11 tiles from the town
-- **Near home:** 2 sheep for each player, 12 to 30 tiles from the town; 4 deer for each player, 14 to 30 tiles from the town; 1 boar for each player, 16 to 22 tiles from the town; 7 gold for each player, 12 to 16 tiles from the town; 5 stone for each player, 14 to 18 tiles from the town; 6 berries for each player, 10 to 12 tiles from the town
-- **Out in the field:** 7 relics, each apart, at least 25 tiles from the towns; 4 gold for each player, 25 to 35 tiles from the town
-- **Beasts and the rest:** 22 dorado, more on larger maps; 22 tuna, more on larger maps; 22 snapper, more on larger maps; 8 marlin, more on larger maps; 25 shore fish, more on larger maps; 2 pine trees for each player, 4 to 5 tiles from the town
+- **Hills:** 30 hills of up to 7 steps on dirt, more on larger maps
+- **Woods:** palm desert of 8 percent in 30 clumps on dirt, palm desert of 4 percent in 20 clumps on desert
+- **Ways between the lands:** a way that joins all players; on it water becomes grass 2, beach becomes grass 2
+- **Near home:** 6 berries for each player, 10 to 12 tiles from the town; 1 boar for each player, 16 to 22 tiles from the town; another 1 boar for each player, 16 to 22 tiles from the town; 4 stone for each player, 14 to 18 tiles from the town; 5 gold for each player, 12 to 16 tiles from the town; 2 groups of 2 sheep for each player, 14 to 24 tiles from the town
+- **Out in the field:** 5 relics, at least 25 tiles from the towns; 100 groups of 4 gold, at least 30 tiles from the towns; 100 groups of 3 stone, at least 30 tiles from the towns
+- **Beasts and the rest:** 6 hawks; 6 macaw; 2 pine trees for each player, 4 to 5 tiles from the town; 3 pine trees for each player, 6 to 8 tiles from the town; 18 pine trees, more on larger maps, at least 8 tiles from the towns; 2 wolves for each player, 30 to 40 tiles from the town
 
 There is gold beyond the home mines, so whoever holds the open ground may outlast the other. The relics lie outside the towns: a monastery in good time may pay. The home mines lie within 18 tiles of the Town Center, counted as a square, so a mine at a corner is farther than it sounds.
 
@@ -1509,146 +902,13 @@ How it plays, I cannot read here. Generate it a few times and walk round it.
 
 ---
 
-### 148
+### 118
 
-> **They ask:** Some terrain is missing. I checked three times.
+> **They ask:** Nobody has a Town Center any more! I only gave the lands a number.
 >
 > ```rms
 > <LAND_GENERATION>
-> base_terrain DIRT
-> create_player_lands {
->   terrain_type DIRT
->   land_percent 20
->   base_size 12
->   other_zone_avoidance_distance 20
->   top_border 3
->   bottom_border 3
->   left_border 3
->   right_border 3
-> }
->
-> <TERRAIN_GENERATION>
-> create_terrain PALM_DESERT {
->   base_terrain DIRT
->   spacing_to_other_terrain_types 3
->   land_percent 5
->   number_of_clumps 13
->   set_avoid_player_start_areas
->   set_scale_by_groups
-> }
-> create_terrain MED_WATER {
->   base_terrain WATER
->   number_of_clumps 3
->   spacing_to_other_terrain_types 2
->   land_percent 2
-> }
-> create_terrain DEEP_WATER {
->   base_terrain MED_WATR
->   number_of_clumps 6
->   spacing_to_other_terrain_types 3
->   land_percent 1
-> }
->
-> <OBJECTS_GENERATION>
-> create_object TOWN_CENTER {
->   set_place_for_every_player
->   group_placement_radius 18
->   min_distance_to_players 0
->   max_distance_to_players 0
-> }
-> create_object VILLAGER {
->   set_place_for_every_player
->   min_distance_to_players 6
->   max_distance_to_players 7
-> }
-> create_object SCOUT {
->   number_of_objects 1
->   set_place_for_every_player
->   min_distance_to_players 8
->   max_distance_to_players 9
-> }
-> create_object SHEEP {
->   number_of_objects 4
->   set_loose_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 9
->   max_distance_to_players 10
-> }
-> create_object GOLD {
->   number_of_objects 4
->   group_placement_radius 3
->   set_tight_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 25
->   max_distance_to_players 32
->   min_distance_group_placement 9
->   max_distance_to_other_zones 7
-> }
-> create_object STONE {
->   number_of_objects 4
->   group_placement_radius 3
->   set_tight_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 22
->   max_distance_to_players 28
->   min_distance_group_placement 10
->   max_distance_to_other_zones 7
-> }
-> create_object GOLD {
->   number_of_objects 3
->   number_of_groups 1
->   group_placement_radius 2
->   set_tight_grouping
->   set_gaia_object_only
->   min_distance_to_players 40
->   set_scaling_to_map_size
->   min_distance_group_placement 15
-> }
-> create_object STONE {
->   number_of_objects 3
->   number_of_groups 1
->   group_placement_radius 2
->   set_tight_grouping
->   set_gaia_object_only
->   min_distance_to_players 40
->   set_scaling_to_map_size
->   min_distance_group_placement 15
-> }
-> create_object RELIC {
->   number_of_objects 5
->   min_distance_to_players 25
->   min_distance_group_placement 5
->   temp_min_distance_group_placement 20
-> }
-> ```
-
-**Vitruvius:** On line 30 the ground is called `MED_WATR`. There is no such terrain; the name is `MED_WATER`. The game does not complain about a name it does not know. It passes over it, or uses the last name that it did know, so the map looks wrong without an error.
-
-This piece mended, and the rest can stay as it is:
-
-```rms
-create_terrain DEEP_WATER {
-  base_terrain MED_WATER
-  number_of_clumps 6
-  spacing_to_other_terrain_types 3
-  land_percent 1
-}
-```
-
-Only the game can confirm it, so generate the map two or three times.
-
----
-
-### 149
-
-> **They ask:** Since my last change the players start with nothing.
->
-> ```rms
-> <LAND_GENERATION>
-> base_terrain PINE_FOREST
+> base_terrain WATER
 > create_land {
 >   terrain_type GRASS2
 >   land_percent 60
@@ -1664,81 +924,16 @@ Only the game can confirm it, so generate the map two or three times.
 >   terrain_type GRASS
 >   land_percent 20
 >   base_size 12
->   left_border 3
->   right_border 3
->   top_border 3
->   bottom_border 3
+>   left_border 5
+>   right_border 5
+>   top_border 5
+>   bottom_border 5
 >   border_fuzziness 1
 >   other_zone_avoidance_distance 30
 >   land_id 1
 > }
 >
-> <TERRAIN_GENERATION>
-> create_terrain PINE_FOREST {
->   base_terrain GRASS2
->   spacing_to_other_terrain_types 5
->   land_percent 1
->   number_of_clumps 3
->   set_avoid_player_start_areas
->   set_scale_by_groups
-> }
->
 > <OBJECTS_GENERATION>
-> create_object SHEEP {
->   number_of_objects 2
->   number_of_groups 1
->   set_loose_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 12
->   max_distance_to_players 30
-> }
-> create_object DEER {
->   number_of_objects 4
->   group_variance 1
->   group_placement_radius 3
->   set_loose_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 14
->   max_distance_to_players 30
-> }
-> create_object BOAR {
->   number_of_objects 1
->   set_loose_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 16
->   max_distance_to_players 22
-> }
-> create_object BOAR {
->   number_of_objects 1
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 16
->   max_distance_to_players 22
-> }
-> create_object FORAGE {
->   number_of_objects 6
->   group_placement_radius 3
->   set_tight_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 10
->   max_distance_to_players 12
->   min_distance_group_placement 6
-> }
-> create_object GOLD {
->   number_of_objects 7
->   group_placement_radius 3
->   set_tight_grouping
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 12
->   max_distance_to_players 16
->   min_distance_group_placement 7
->   max_distance_to_other_zones 7
-> }
 > create_object DORADO {
 >   number_of_objects 13
 >   set_scaling_to_map_size
@@ -1785,19 +980,235 @@ Only the game can confirm it, so generate the map two or three times.
 
 **Vitruvius:** The line `land_id 1` inside `create_player_lands` is the cause. A land with an id no longer counts as the land of a player for `set_place_for_every_player`, and every object placed in that way is lost. Use `land_id` only in `create_land`.
 
-Put this in its place:
+So it should stand:
 
 ```rms
 create_player_lands {
   terrain_type GRASS
   land_percent 20
   base_size 12
-  left_border 3
-  right_border 3
-  top_border 3
-  bottom_border 3
+  left_border 5
+  right_border 5
+  top_border 5
+  bottom_border 5
   border_fuzziness 1
   other_zone_avoidance_distance 30
+}
+```
+
+Try it in the game before you trust it; I can only read.
+
+---
+
+### 119
+
+> **They ask:** Everything after one point is ignored. Where is the mistake?
+>
+> ```rms
+> <OBJECTS_GENERATION>
+> create_object DEER {
+>   number_of_objects 3
+>   group_placement_radius 3
+>   set_loose_grouping
+>   set_gaia_object_only
+>   set_place_for_every_player
+>   min_distance_to_players 11
+>   max_distance_to_players 13
+>   temp_min_distance_group_placement 15
+>   terrain_to_place_on GRASS2
+> }
+> create_object DEER {
+>   number_of_objects 3
+>   group_placement_radius 3
+>   set_loose_grouping
+>   set_gaia_object_only
+>   set_place_for_every_player
+>   min_distance_to_players 15
+>   max_distance_to_players 18
+>   temp_min_distance_group_placement 15
+>   terrain_to_place_on GRASS2
+> create_object FORAGE {
+>   number_of_objects 6
+>   group_placement_radius 3
+>   set_tight_grouping
+>   set_gaia_object_only
+>   set_place_for_every_player
+>   min_distance_to_players 9
+>   max_distance_to_players 11
+>   min_distance_group_placement 4
+>   terrain_to_place_on GRASS2
+> }
+> create_object STONE {
+>   number_of_objects 2
+>   set_tight_grouping
+>   set_gaia_object_only
+>   set_place_for_every_player
+>   min_distance_to_players 12
+>   max_distance_to_players 14
+>   temp_min_distance_group_placement 10
+>   min_distance_group_placement 3
+>   terrain_to_place_on GRASS2
+> }
+> create_object STONE {
+>   number_of_objects 2
+>   set_tight_grouping
+>   set_gaia_object_only
+>   set_place_for_every_player
+>   min_distance_to_players 15
+>   max_distance_to_players 18
+>   temp_min_distance_group_placement 10
+>   min_distance_group_placement 3
+>   terrain_to_place_on GRASS2
+> }
+> create_object JUNGLETREE {
+>   number_of_objects 2
+>   set_gaia_object_only
+>   set_place_for_every_player
+>   min_distance_to_players 4
+>   max_distance_to_players 5
+>   min_distance_group_placement 2
+> }
+> create_object JUNGLETREE {
+>   number_of_objects 3
+>   set_gaia_object_only
+>   set_place_for_every_player
+>   min_distance_to_players 6
+>   max_distance_to_players 8
+>   min_distance_group_placement 2
+> }
+> ```
+
+**Vitruvius:** The block `create_object DEER`, which opens on line 13, is never closed: its `}` is missing. From there on the script no longer says what you meant.
+
+This piece mended, and the rest can stay as it is:
+
+```rms
+create_object DEER {
+  number_of_objects 3
+  group_placement_radius 3
+  set_loose_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 15
+  max_distance_to_players 18
+  temp_min_distance_group_placement 15
+  terrain_to_place_on GRASS2
+}
+```
+
+I have read it, not played it: generate it once and look.
+
+---
+
+### 120
+
+> **They ask:** My random number is not random.
+>
+> ```rms
+> <LAND_GENERATION>
+> base_terrain DIRT
+> create_land {
+>   terrain_type WATER
+>   land_percent 80
+>   left_border 15
+>   right_border 20
+>   top_border 15
+>   bottom_border 20
+>   border_fuzziness 40
+>   other_zone_avoidance_distance 2
+>   zone 16
+> }
+>
+> create_player_lands {
+>   terrain_type DIRT
+>   land_percent 30
+>   base_size 7
+>   zone 1
+>   other_zone_avoidance_distance 5
+>   border_fuzziness 10
+> }
+>
+> <ELEVATION_GENERATION>
+> create_elevation 7 {
+>   base_terrain DIRT
+>   number_of_clumps 14
+>   number_of_tiles 2000
+>   set_scale_by_groups
+>   set_scale_by_size
+> }
+>
+> <TERRAIN_GENERATION>
+> create_terrain MED_WATER {
+>   base_terrain WATER
+>   number_of_clumps 3
+>   spacing_to_other_terrain_types 1
+>   land_percent 40
+> }
+> create_terrain DEEP_WATER {
+>   base_terrain MED_WATER
+>   number_of_clumps 6
+>   spacing_to_other_terrain_types 5
+>   land_percent 5
+> }
+> create_terrain DEEP_WATER {
+>   base_terrain MED_WATER
+>   number_of_clumps 30
+>   spacing_to_other_terrain_types 1
+>   land_percent 1
+> }
+> create_terrain MED_WATER {
+>   base_terrain DEEP_WATER
+>   number_of_clumps 30
+>   spacing_to_other_terrain_types 1
+>   land_percent 1
+> }
+> create_terrain WATER {
+>   base_terrain MED_WATER
+>   number_of_clumps 30
+>   spacing_to_other_terrain_types 1
+>   land_percent 1
+> }
+>
+> <OBJECTS_GENERATION>
+> create_object HAWK {
+>   number_of_objects rnd(2, 5)
+> }
+> create_object MACAW {
+>   number_of_objects 3
+> }
+> create_object DORADO {
+>   set_scaling_to_map_size
+>   set_gaia_object_only
+>   max_distance_to_other_zones 5
+>   min_distance_group_placement 4
+> }
+> create_object TUNA {
+>   set_scaling_to_map_size
+>   set_gaia_object_only
+>   max_distance_to_other_zones 4
+>   min_distance_group_placement 4
+> }
+> create_object SNAPPER {
+>   set_scaling_to_map_size
+>   set_gaia_object_only
+>   max_distance_to_other_zones 5
+>   min_distance_group_placement 4
+> }
+> create_object MARLIN1 {
+>   set_scaling_to_map_size
+>   set_gaia_object_only
+>   min_distance_group_placement 10
+>   max_distance_to_other_zones 7
+> }
+> ```
+
+**Vitruvius:** In `create_object HAWK` there is a space inside `rnd(2, 5)`. The game splits words at every space, so it must be written in one piece: `rnd(2,5)`.
+
+This piece mended, and the rest can stay as it is:
+
+```rms
+create_object HAWK {
+  number_of_objects rnd(2,5)
 }
 ```
 
@@ -1805,21 +1216,12 @@ Fiat lux. Generate it and see.
 
 ---
 
-### 150
+### 121
 
-> **They ask:** On some sizes half of it is gone.
+> **They ask:** 6 players. How many relics in all?
 >
 > ```rms
 > <OBJECTS_GENERATION>
-> create_object RELIC {
->   number_of_objects 1
->   number_of_groups 10
->   group_placement_radius 3
->   set_tight_grouping
->   set_gaia_object_only
->   min_distance_to_players 25
->   temp_min_distance_group_placement 20
-> }
 > create_object GOLD {
 >   number_of_objects 4
 >   number_of_groups 1
@@ -1832,76 +1234,59 @@ Fiat lux. Generate it and see.
 >   min_distance_group_placement 7
 >   max_distance_to_other_zones 7
 > }
-> if GIGANTIC_MAP
-> create_object DORADO {
->   number_of_objects 13
->   set_scaling_to_map_size
+> create_object GOLD {
+>   number_of_groups 3
+>   number_of_objects 3
+>   group_variance 1
+>   group_placement_radius 2
+>   set_tight_grouping
 >   set_gaia_object_only
->   max_distance_to_other_zones 5
->   min_distance_group_placement 4
+>   min_distance_to_players 40
+>   min_distance_group_placement 9
 > }
-> create_object TUNA {
->   number_of_objects 13
->   set_scaling_to_map_size
+> create_object STONE {
+>   number_of_groups 2
+>   number_of_objects 4
+>   group_variance 1
+>   group_placement_radius 2
+>   set_tight_grouping
 >   set_gaia_object_only
->   max_distance_to_other_zones 4
->   min_distance_group_placement 4
+>   min_distance_to_players 40
+>   min_distance_group_placement 9
 > }
-> create_object SNAPPER {
->   number_of_objects 13
->   set_scaling_to_map_size
+> create_object RELIC {
+>   number_of_objects 1
+>   number_of_groups 4
+>   group_placement_radius 3
+>   set_tight_grouping
 >   set_gaia_object_only
->   max_distance_to_other_zones 5
->   min_distance_group_placement 4
-> }
-> create_object MARLIN2 {
->   number_of_objects 5
->   set_scaling_to_map_size
->   set_gaia_object_only
->   min_distance_group_placement 10
->   max_distance_to_other_zones 7
-> }
-> create_object SHORE_FISH {
->   number_of_objects 25
->   set_scaling_to_map_size
->   min_distance_group_placement 5
->   set_gaia_object_only
-> }
-> create_object OAKTREE {
->   number_of_objects 2
->   set_gaia_object_only
->   set_place_for_every_player
->   min_distance_to_players 4
->   max_distance_to_players 5
->   min_distance_group_placement 2
+>   min_distance_to_players 25
+>   min_distance_group_placement 20
 > }
 > ```
 
-**Vitruvius:** Line 23 opens `if GIGANTIC_MAP`, and no `endif` closes it. On every other size the game skips all that follows.
+**Vitruvius:** **4 relics** with 6 players, if the game finds room for all of them.
 
-This piece mended, and the rest can stay as it is:
-
-```rms
-if GIGANTIC_MAP
-create_object DORADO {
-  number_of_objects 13
-  set_scaling_to_map_size
-  set_gaia_object_only
-  max_distance_to_other_zones 5
-  min_distance_group_placement 4
-}
-endif
-```
-
-Fiat lux. Generate it and see.
+- 1 in each of 4 groups, once for the whole map: 1 × 4 = 4
 
 ---
 
-### 151
+### 122
 
-> **They ask:** I added one line and it changes nothing.
+> **They ask:** Is every line here in its right place?
 >
 > ```rms
+> <TERRAIN_GENERATION>
+> create_terrain JUNGLE {
+>   number_of_objects 5
+>   base_terrain DIRT
+>   spacing_to_other_terrain_types 4
+>   land_percent 20
+>   number_of_clumps 35
+>   set_avoid_player_start_areas
+>   set_scale_by_groups
+> }
+>
 > <OBJECTS_GENERATION>
 > create_object SHEEP {
 >   number_of_objects 2
@@ -1913,7 +1298,6 @@ Fiat lux. Generate it and see.
 >   max_distance_to_players 30
 > }
 > create_object DEER {
->   land_percent 10
 >   number_of_objects 4
 >   number_of_groups 1
 >   set_loose_grouping
@@ -1930,6 +1314,17 @@ Fiat lux. Generate it and see.
 >   set_place_for_every_player
 >   min_distance_to_players 16
 >   max_distance_to_players 22
+> }
+> create_object GOLD {
+>   number_of_objects 7
+>   group_placement_radius 3
+>   set_tight_grouping
+>   set_gaia_object_only
+>   set_place_for_every_player
+>   min_distance_to_players 12
+>   max_distance_to_players 16
+>   min_distance_group_placement 7
+>   max_distance_to_other_zones 7
 > }
 > create_object STONE {
 >   number_of_objects 5
@@ -1952,30 +1347,289 @@ Fiat lux. Generate it and see.
 >   max_distance_to_players 12
 >   min_distance_group_placement 6
 > }
-> create_object RELIC {
->   number_of_objects 1
->   number_of_groups 7
->   group_placement_radius 3
->   set_tight_grouping
+> create_object MACAW {
+>   number_of_objects 3
+> }
+> create_object DORADO {
+>   set_scaling_to_map_size
 >   set_gaia_object_only
->   min_distance_to_players 25
->   temp_min_distance_group_placement 20
+>   max_distance_to_other_zones 5
+>   min_distance_group_placement 4
+> }
+> create_object TUNA {
+>   set_scaling_to_map_size
+>   set_gaia_object_only
+>   max_distance_to_other_zones 4
+>   min_distance_group_placement 4
+> }
+> create_object SNAPPER {
+>   set_scaling_to_map_size
+>   set_gaia_object_only
+>   max_distance_to_other_zones 5
+>   min_distance_group_placement 4
+> }
+> create_object MARLIN2 {
+>   set_scaling_to_map_size
+>   set_gaia_object_only
+>   min_distance_group_placement 10
+>   max_distance_to_other_zones 7
+> }
+> create_object SHORE_FISH {
+>   number_of_objects 25
+>   set_scaling_to_map_size
+>   min_distance_group_placement 5
+>   set_gaia_object_only
 > }
 > ```
 
-**Vitruvius:** Line 12, `land_percent 10`, stands inside `create_object`, where it has no meaning. That word belongs inside `create_land`, `create_player_lands` or `create_terrain`. I took it out.
+**Vitruvius:** Line 3, `number_of_objects 5`, stands inside `create_terrain`, where it has no meaning. That word belongs inside `create_object`. I took it out.
+
+Put this in its place:
+
+```rms
+create_terrain JUNGLE {
+  base_terrain DIRT
+  spacing_to_other_terrain_types 4
+  land_percent 20
+  number_of_clumps 35
+  set_avoid_player_start_areas
+  set_scale_by_groups
+}
+```
+
+Try it in the game before you trust it; I can only read.
+
+---
+
+### 123
+
+> **They ask:** Count the berry bushes for me, we are 4.
+>
+> ```rms
+> <OBJECTS_GENERATION>
+> create_object FORAGE {
+>   number_of_objects 6
+>   group_placement_radius 3
+>   set_tight_grouping
+>   set_gaia_object_only
+>   set_place_for_every_player
+>   min_distance_to_players 10
+>   max_distance_to_players 12
+>   min_distance_group_placement 6
+> }
+> create_object GOLD {
+>   number_of_objects 7
+>   group_placement_radius 3
+>   set_tight_grouping
+>   set_gaia_object_only
+>   set_place_for_every_player
+>   min_distance_to_players 12
+>   max_distance_to_players 16
+>   min_distance_group_placement 7
+>   max_distance_to_other_zones 7
+> }
+> create_object STONE {
+>   number_of_objects 5
+>   group_placement_radius 2
+>   set_tight_grouping
+>   set_gaia_object_only
+>   set_place_for_every_player
+>   min_distance_to_players 14
+>   max_distance_to_players 18
+>   min_distance_group_placement 7
+>   max_distance_to_other_zones 7
+> }
+> create_object SHEEP {
+>   number_of_objects 2
+>   number_of_groups 2
+>   set_loose_grouping
+>   set_gaia_object_only
+>   set_place_for_every_player
+>   min_distance_to_players 14
+>   max_distance_to_players 30
+> }
+> create_object DEER {
+>   number_of_objects 4
+>   group_variance 1
+>   group_placement_radius 3
+>   set_loose_grouping
+>   set_gaia_object_only
+>   set_place_for_every_player
+>   min_distance_to_players 14
+>   max_distance_to_players 30
+> }
+> create_object BOAR {
+>   number_of_objects 1
+>   set_loose_grouping
+>   set_gaia_object_only
+>   set_place_for_every_player
+>   min_distance_to_players 16
+>   max_distance_to_players 22
+> }
+> ```
+
+**Vitruvius:** **24 berry bushes** with 4 players, if the game finds room for all of them.
+
+- 6, for each of 4 players: 6 × 4 = 24
+
+---
+
+### 124
+
+> **They ask:** I want the gold on the road, but there is none.
+>
+> ```rms
+> <TERRAIN_GENERATION>
+> create_terrain PINE_FOREST {
+>   base_terrain DIRT3
+>   land_percent 10
+>   number_of_clumps 100
+>   set_scale_by_groups
+>   set_avoid_player_start_areas
+> }
+> create_terrain FOREST {
+>   base_terrain GRASS3
+>   land_percent 6
+>   number_of_clumps 350
+>   set_scale_by_groups
+>   spacing_to_other_terrain_types 1
+>   set_avoid_player_start_areas
+> }
+> create_terrain SHALLOW {
+>   base_terrain WATER
+>   land_percent 5
+>   number_of_clumps 100
+> }
+>
+> <OBJECTS_GENERATION>
+> create_object TOWN_CENTER {
+>   set_place_for_every_player
+>   min_distance_to_players 0
+>   max_distance_to_players 0
+> }
+> create_object VILLAGER {
+>   set_place_for_every_player
+>   min_distance_to_players 6
+>   max_distance_to_players 6
+> }
+> create_object SCOUT {
+>   set_place_for_every_player
+>   min_distance_to_players 7
+>   max_distance_to_players 9
+> }
+> create_object SHEEP {
+>   number_of_objects 5
+>   set_loose_grouping
+>   set_gaia_object_only
+>   set_place_for_every_player
+>   min_distance_to_players 6
+>   max_distance_to_players 8
+> }
+> create_object STONE {
+>   number_of_objects 3
+>   group_placement_radius 3
+>   set_tight_grouping
+>   set_gaia_object_only
+>   set_place_for_every_player
+>   min_distance_to_players 8
+>   max_distance_to_players 11
+>   min_distance_group_placement 7
+> }
+> create_object GOLD {
+>   number_of_objects 1
+>   number_of_groups 1
+>   group_placement_radius 1
+>   set_tight_grouping
+>   set_gaia_object_only
+>   set_place_for_every_player
+>   min_distance_to_players 8
+>   max_distance_to_players 8
+>   min_distance_group_placement 5
+>   terrain_to_place_on ROAD
+> }
+> create_object SHEEP {
+>   number_of_objects 1
+>   number_of_groups 5
+>   set_loose_grouping
+>   set_gaia_object_only
+>   set_place_for_every_player
+>   min_distance_to_players 12
+>   max_distance_to_players 18
+> }
+> create_object FORAGE {
+>   number_of_objects 7
+>   set_tight_grouping
+>   group_placement_radius 4
+>   set_gaia_object_only
+>   set_place_for_every_player
+>   min_distance_to_players 7
+>   max_distance_to_players 9
+> }
+> create_object DEER {
+>   number_of_objects 4
+>   number_of_groups 1
+>   set_place_for_every_player
+>   set_gaia_object_only
+>   set_loose_grouping
+>   min_distance_to_players 9
+>   max_distance_to_players 11
+> }
+> create_object BOAR {
+>   number_of_objects 1
+>   set_loose_grouping
+>   set_gaia_object_only
+>   set_place_for_every_player
+>   min_distance_to_players 7
+>   max_distance_to_players 13
+> }
+> create_object RELIC {
+>   number_of_objects 10
+>   min_distance_to_players 10
+>   set_gaia_object_only
+>   temp_min_distance_group_placement 20
+>   terrain_to_place_on DIRT3
+> }
+> create_object GRAVE {
+>   number_of_objects 27
+>   set_gaia_object_only
+>   set_scaling_to_map_size
+>   terrain_to_place_on LEAVES
+>   min_distance_group_placement 5
+> }
+> create_object OAKTREE {
+>   number_of_objects 3
+>   set_gaia_object_only
+>   set_place_for_every_player
+>   min_distance_to_players 4
+>   max_distance_to_players 5
+>   min_distance_group_placement 2
+> }
+> create_object HAWK {
+>   number_of_objects 12
+>   set_scaling_to_map_size
+> }
+> create_object MACAW {
+>   number_of_objects 12
+>   set_scaling_to_map_size
+> }
+> ```
+
+**Vitruvius:** `create_object GOLD` asks for `terrain_to_place_on ROAD`, and resources cannot stand on a road. So the game finds no place and lays nothing. I put it on `GRASS3`. If you want it beside a road, lay the road through that ground.
 
 The mended piece:
 
 ```rms
-create_object DEER {
-  number_of_objects 4
+create_object GOLD {
+  number_of_objects 1
   number_of_groups 1
-  set_loose_grouping
+  group_placement_radius 1
+  set_tight_grouping
   set_gaia_object_only
   set_place_for_every_player
-  min_distance_to_players 14
-  max_distance_to_players 30
+  min_distance_to_players 8
+  max_distance_to_players 8
+  min_distance_group_placement 5
+  terrain_to_place_on GRASS3
 }
 ```
 
@@ -1983,56 +1637,46 @@ The checker is content with it now. Let the game have the last word.
 
 ---
 
-### 152
+### 125
 
 > **They ask:** An African savannah look for this one, with the same numbers.
 >
 > ```rms
 > <LAND_GENERATION>
-> base_terrain LEAVES
+> base_terrain SHALLOW
 > create_player_lands {
->   terrain_type LEAVES
->   land_percent 25
->   zone 1
->   base_size 8
-> }
->
-> <ELEVATION_GENERATION>
-> create_elevation 3 {
->   base_terrain LEAVES
->   number_of_clumps 10
->   number_of_tiles 600
->   set_scale_by_groups
+>   terrain_type GRASS2
+>   land_percent 87
+>   base_size 14
+>   border_fuzziness 2
+>   clumping_factor 4
+>   right_border 11
+>   bottom_border 11
+>   left_border 11
+>   top_border 11
 > }
 >
 > <TERRAIN_GENERATION>
 > create_terrain PINE_FOREST {
->   base_terrain LEAVES
->   number_of_clumps 40
->   land_percent 5
+>   base_terrain GRASS2
+>   land_percent 14
+>   number_of_clumps 25
+>   clumping_factor 15
+>   spacing_to_other_terrain_types 4
 >   set_avoid_player_start_areas
 >   set_scale_by_groups
+> }
+> create_terrain LEAVES {
+>   base_terrain GRASS2
+>   number_of_clumps 10
+>   spacing_to_other_terrain_types 2
+>   land_percent 40
 > }
 > create_terrain WATER {
->   base_terrain LEAVES
->   number_of_clumps 5
->   land_percent 3
->   height_limits 0 0
->   set_flat_terrain_only
->   set_avoid_player_start_areas
->   set_scale_by_groups
->   spacing_to_other_terrain_types 1
-> }
-> create_terrain GRASS3 {
->   base_terrain LEAVES
->   number_of_clumps 35
->   land_percent 8
->   clumping_factor 6
-> }
-> create_terrain DIRT2 {
->   base_terrain LEAVES
->   number_of_clumps 35
->   land_percent 3
+>   base_terrain SHALLOW
+>   number_of_clumps 25
+>   spacing_to_other_terrain_types 2
+>   land_percent 5
 > }
 >
 > <OBJECTS_GENERATION>
@@ -2042,15 +1686,432 @@ The checker is content with it now. Let the game have the last word.
 >   temp_min_distance_group_placement 20
 > }
 > create_object GOLD {
->   number_of_groups 2
 >   number_of_objects 4
+>   number_of_groups 1
 >   group_placement_radius 3
 >   set_tight_grouping
 >   set_gaia_object_only
 >   set_place_for_every_player
 >   min_distance_to_players 25
 >   max_distance_to_players 35
->   min_distance_group_placement 4
+>   min_distance_group_placement 7
+>   max_distance_to_other_zones 7
+> }
+> ```
+
+**Vitruvius:** Dry grass and acacias, and the same bones. Only names have changed; every number stands as it stood.
+
+```rms
+<LAND_GENERATION>
+base_terrain SHALLOW
+create_player_lands {
+  terrain_type DLC_SAVANNAH
+  land_percent 87
+  base_size 14
+  border_fuzziness 2
+  clumping_factor 4
+  right_border 11
+  bottom_border 11
+  left_border 11
+  top_border 11
+}
+
+<TERRAIN_GENERATION>
+color_correction CC_SAVANNAH
+create_terrain DLC_ACACIAFOREST {
+  base_terrain DLC_SAVANNAH
+  land_percent 14
+  number_of_clumps 25
+  clumping_factor 15
+  spacing_to_other_terrain_types 4
+  set_avoid_player_start_areas
+  set_scale_by_groups
+}
+create_terrain DLC_DRYGRASS {
+  base_terrain DLC_SAVANNAH
+  number_of_clumps 10
+  spacing_to_other_terrain_types 2
+  land_percent 40
+}
+create_terrain WATER {
+  base_terrain SHALLOW
+  number_of_clumps 25
+  spacing_to_other_terrain_types 2
+  land_percent 5
+}
+
+<OBJECTS_GENERATION>
+create_object RELIC {
+  number_of_objects 5
+  min_distance_to_players 25
+  temp_min_distance_group_placement 20
+}
+create_object GOLD {
+  number_of_objects 4
+  number_of_groups 1
+  group_placement_radius 3
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 25
+  max_distance_to_players 35
+  min_distance_group_placement 7
+  max_distance_to_other_zones 7
+}
+```
+
+What I changed:
+- `GRASS2` to `DLC_SAVANNAH`
+- `LEAVES` to `DLC_DRYGRASS`
+- `PINE_FOREST` to `DLC_ACACIAFOREST`
+- the light, with `color_correction CC_SAVANNAH` (Definitive Edition only)
+
+I left `SHALLOW` and `WATER` alone. Generate it once and see whether the new colours please you.
+
+---
+
+### 126
+
+> **They ask:** How many sheep are on this map with 2 players?
+>
+> ```rms
+> <OBJECTS_GENERATION>
+> create_object TOWN_CENTER {
+>   set_place_for_every_player
+>   group_placement_radius 18
+>   min_distance_to_players 0
+>   max_distance_to_players 0
+> }
+> create_object VILLAGER {
+>   set_place_for_every_player
+>   min_distance_to_players 6
+>   max_distance_to_players 6
+> }
+> create_object SCOUT {
+>   set_place_for_every_player
+>   min_distance_to_players 7
+>   max_distance_to_players 9
+> }
+> create_object SHEEP {
+>   number_of_objects 4
+>   set_loose_grouping
+>   set_gaia_object_only
+>   set_place_for_every_player
+>   min_distance_to_players 9
+>   max_distance_to_players 11
+> }
+> create_object SHEEP {
+>   number_of_objects 2
+>   number_of_groups 2
+>   set_loose_grouping
+>   set_gaia_object_only
+>   set_place_for_every_player
+>   min_distance_to_players 14
+>   max_distance_to_players 30
+> }
+> create_object FORAGE {
+>   number_of_objects 6
+>   set_tight_grouping
+>   group_placement_radius 4
+>   set_gaia_object_only
+>   set_place_for_every_player
+>   min_distance_to_players 10
+>   max_distance_to_players 12
+> }
+> create_object BOAR {
+>   number_of_objects 2
+>   set_place_for_every_player
+>   set_gaia_object_only
+>   min_distance_to_players 16
+>   max_distance_to_players 22
+> }
+> create_object DEER {
+>   number_of_objects 4
+>   set_place_for_every_player
+>   set_gaia_object_only
+>   set_loose_grouping
+>   min_distance_to_players 18
+>   max_distance_to_players 24
+> }
+> create_object GOLD {
+>   number_of_objects 7
+>   group_placement_radius 3
+>   set_tight_grouping
+>   set_gaia_object_only
+>   set_place_for_every_player
+>   min_distance_to_players 12
+>   max_distance_to_players 16
+>   min_distance_group_placement 7
+>   max_distance_to_other_zones 7
+> }
+> create_object STONE {
+>   number_of_objects 5
+>   group_placement_radius 2
+>   set_tight_grouping
+>   set_gaia_object_only
+>   set_place_for_every_player
+>   min_distance_to_players 14
+>   max_distance_to_players 18
+>   min_distance_group_placement 7
+>   max_distance_to_other_zones 7
+> }
+> ```
+
+**Vitruvius:** **16 sheep** with 2 players, if the game finds room for all of them.
+
+- 2 in each of 2 groups, for each of 2 players: 2 × 2 × 2 = 8
+- 4, for each of 2 players: 4 × 2 = 8
+
+Together: 16.
+
+---
+
+### 127
+
+> **They ask:** Explain this script to me like I have never seen one.
+>
+> > *[Map of 4,624 characters, whole in the lesson itself.]*
+
+**Vitruvius:** A short briefing, taken from the script alone.
+
+- **The land:** grass 3 everywhere; a bamboo land of 99 percent; a desert land of 99 percent; one grass land of 99 percent for each player
+- **Hills:** 15 hills of up to 5 steps on grass 3, more on larger maps
+- **Woods:** palm desert of 3 percent in 6 clumps on grass 3
+- **Ways between the lands:** a way that joins the members of each team; on it bamboo becomes grass 3
+- **In the town:** one Town Center; the usual villagers; one scout, 7 to 9 tiles from the town; 4 sheep for each player, 9 to 11 tiles from the town
+- **Near home:** 2 sheep for each player, 12 to 30 tiles from the town; 4 deer for each player, 14 to 30 tiles from the town; 1 boar for each player, 16 to 22 tiles from the town; 7 gold for each player, 12 to 16 tiles from the town; 5 stone for each player, 14 to 18 tiles from the town; 6 berries for each player, 10 to 12 tiles from the town
+- **Out in the field:** 5 relics, at least 25 tiles from the towns; 4 gold for each player, 25 to 35 tiles from the town; 3 groups of 3 gold, at least 40 tiles from the towns; 2 groups of 4 stone, at least 40 tiles from the towns
+- **Beasts and the rest:** 3 macaw; 1 dorado, more on larger maps; 1 tuna, more on larger maps; 1 snapper, more on larger maps; 1 marlin, more on larger maps; 25 shore fish, more on larger maps
+
+There is gold beyond the home mines, so whoever holds the open ground may outlast the other. The relics lie outside the towns: a monastery in good time may pay. The home mines lie within 18 tiles of the Town Center, counted as a square, so a mine at a corner is farther than it sounds.
+
+What the script cannot tell: whether you can wall easily, or how far the first trees really stand. The game grows those anew each time.
+
+---
+
+### 128
+
+> **They ask:** We play this on Saturday. Can you tell the players in plain words what to expect?
+>
+> > *[Map of 3,241 characters, whole in the lesson itself.]*
+
+**Vitruvius:** Here is what the script lays down.
+
+- **The land:** water everywhere; one grass land of 65 percent for each player
+- **Woods:** pine forest of 2 percent in 20 clumps on grass
+- **In the town:** one Town Center; the usual villagers; one scout, 7 to 9 tiles from the town; 4 sheep for each player, 9 to 11 tiles from the town
+- **Near home:** 2 sheep for each player, 12 to 30 tiles from the town; 4 deer for each player, 14 to 30 tiles from the town; 1 boar for each player, 16 to 22 tiles from the town; 7 gold for each player, 12 to 16 tiles from the town; 5 stone for each player, 14 to 18 tiles from the town; 6 berries for each player, 10 to 12 tiles from the town
+- **Out in the field:** 5 relics, at least 25 tiles from the towns
+- **Beasts and the rest:** 3 macaw; 1 dorado, more on larger maps; 1 tuna, more on larger maps; 1 snapper, more on larger maps; 1 marlin, more on larger maps; 25 shore fish, more on larger maps
+
+This script lays no second gold in the field, so guard the home mine well. The relics lie outside the towns: a monastery in good time may pay. The home mines lie within 18 tiles of the Town Center, counted as a square, so a mine at a corner is farther than it sounds.
+
+How it plays, I cannot read here. Generate it a few times and walk round it.
+
+---
+
+### 129
+
+> **They ask:** I added one line and it changes nothing.
+>
+> ```rms
+> <ELEVATION_GENERATION>
+> create_elevation 4 {
+>   base_terrain DIRT
+>   number_of_clumps 15
+>   number_of_tiles 3000
+>   set_scale_by_groups
+>   set_scale_by_size
+> }
+>
+> <TERRAIN_GENERATION>
+> create_terrain JUNGLE {
+>   number_of_objects 5
+>   base_terrain GRASS2
+>   number_of_clumps 20
+>   spacing_to_other_terrain_types 3
+>   land_percent 12
+>   set_scale_by_groups
+>   clumping_factor 25
+> }
+> create_terrain FOREST {
+>   base_terrain GRASS3
+>   number_of_clumps 8
+>   spacing_to_other_terrain_types 7
+>   land_percent 5
+>   set_scale_by_groups
+> }
+> ```
+
+**Vitruvius:** Line 12, `number_of_objects 5`, stands inside `create_terrain`, where it has no meaning. That word belongs inside `create_object`. I took it out.
+
+So it should stand:
+
+```rms
+create_terrain JUNGLE {
+  base_terrain GRASS2
+  number_of_clumps 20
+  spacing_to_other_terrain_types 3
+  land_percent 12
+  set_scale_by_groups
+  clumping_factor 25
+}
+```
+
+Only the game can confirm it, so generate the map two or three times.
+
+---
+
+### 130
+
+> **They ask:** Give this an autumn look, please.
+>
+> ```rms
+> <LAND_GENERATION>
+> base_terrain WATER
+> create_player_lands {
+>   terrain_type GRASS
+>   land_percent 65
+>   border_fuzziness 15
+>   clumping_factor 20
+>   other_zone_avoidance_distance 6
+>   base_size 14
+>   bottom_border 16
+>   top_border 16
+>   left_border 16
+>   right_border 16
+> }
+>
+> <TERRAIN_GENERATION>
+> create_terrain PINE_FOREST {
+>   base_terrain GRASS
+>   spacing_to_other_terrain_types 3
+>   land_percent 2
+>   number_of_clumps 20
+>   set_avoid_player_start_areas
+> }
+>
+> <OBJECTS_GENERATION>
+> create_object RELIC {
+>   number_of_objects 5
+>   min_distance_to_players 25
+>   temp_min_distance_group_placement 20
+> }
+> ```
+
+**Vitruvius:** The leaves have turned. Only names have changed; every number stands as it stood.
+
+```rms
+<LAND_GENERATION>
+base_terrain WATER
+create_player_lands {
+  terrain_type LEAVES
+  land_percent 65
+  border_fuzziness 15
+  clumping_factor 20
+  other_zone_avoidance_distance 6
+  base_size 14
+  bottom_border 16
+  top_border 16
+  left_border 16
+  right_border 16
+}
+
+<TERRAIN_GENERATION>
+color_correction CC_AUTUMN
+create_terrain DLC_FORESTAUTUMN {
+  base_terrain LEAVES
+  spacing_to_other_terrain_types 3
+  land_percent 2
+  number_of_clumps 20
+  set_avoid_player_start_areas
+}
+
+<OBJECTS_GENERATION>
+create_object RELIC {
+  number_of_objects 5
+  min_distance_to_players 25
+  temp_min_distance_group_placement 20
+}
+```
+
+What I changed:
+- `GRASS` to `LEAVES`
+- `PINE_FOREST` to `DLC_FORESTAUTUMN`
+- the light, with `color_correction CC_AUTUMN` (Definitive Edition only)
+
+I left `WATER` alone. I also left the animals, for another beast may carry another amount of food. Generate it once and see whether the new colours please you.
+
+---
+
+### 131
+
+> **They ask:** Give this an autumn look, please.
+>
+> ```rms
+> <LAND_GENERATION>
+> base_terrain DESERT
+> create_player_lands {
+>   terrain_type DESERT
+>   land_percent 50
+>   base_size 20
+>   border_fuzziness 20
+>   clumping_factor 20
+>   left_border 5
+>   right_border 5
+>   top_border 5
+>   bottom_border 5
+>   other_zone_avoidance_distance 0
+> }
+>
+> create_land {
+>   terrain_type GRASS2
+>   land_percent 25
+>   border_fuzziness 10
+>   clumping_factor 15
+>   land_id 3
+>   left_border 26
+>   right_border 26
+>   top_border 26
+>   bottom_border 26
+> }
+>
+> <TERRAIN_GENERATION>
+> create_terrain PALM_DESERT {
+>   base_terrain DESERT
+>   spacing_to_other_terrain_types 5
+>   land_percent 5
+>   number_of_clumps 100
+>   set_avoid_player_start_areas
+>   set_scale_by_groups
+> }
+> create_terrain JUNGLE {
+>   base_terrain GRASS2
+>   spacing_to_other_terrain_types 0
+>   land_percent 3
+>   number_of_clumps 20
+> }
+>
+> <OBJECTS_GENERATION>
+> create_object RELIC {
+>   number_of_objects 1
+>   number_of_groups 3
+>   group_placement_radius 3
+>   set_tight_grouping
+>   set_gaia_object_only
+>   min_distance_to_players 25
+>   min_distance_group_placement 20
+> }
+> create_object GOLD {
+>   number_of_objects 4
+>   number_of_groups 1
+>   group_placement_radius 3
+>   set_tight_grouping
+>   set_gaia_object_only
+>   set_place_for_every_player
+>   min_distance_to_players 25
+>   max_distance_to_players 35
+>   min_distance_group_placement 7
 >   max_distance_to_other_zones 7
 > }
 > create_object GOLD {
@@ -2061,7 +2122,7 @@ The checker is content with it now. Let the game have the last word.
 >   set_tight_grouping
 >   set_gaia_object_only
 >   min_distance_to_players 40
->   min_distance_group_placement 4
+>   min_distance_group_placement 9
 > }
 > create_object STONE {
 >   number_of_groups 2
@@ -2071,116 +2132,117 @@ The checker is content with it now. Let the game have the last word.
 >   set_tight_grouping
 >   set_gaia_object_only
 >   min_distance_to_players 40
->   min_distance_group_placement 4
+>   min_distance_group_placement 9
 > }
-> create_object FRIAR_TUCK {
->   number_of_objects 1
->   set_place_for_every_player
->   min_distance_to_players 8
->   max_distance_to_players 15
-> }
-> create_object ROBIN_HOOD {
->   number_of_objects 1
->   set_place_for_every_player
->   min_distance_to_players 8
->   max_distance_to_players 15
-> }
-> create_object OAKTREE {
->   number_of_objects 6
->   min_distance_to_players 3
->   max_distance_to_players 9
->   set_place_for_every_player
+> create_object JAGUAR {
+>   number_of_objects 2
 >   set_gaia_object_only
+>   set_place_for_every_player
+>   min_distance_group_placement 12
+>   min_distance_to_players 30
+>   max_distance_to_players 40
 > }
-> create_object HAWK {
->   number_of_objects 7
->   set_scaling_to_map_size
-> }
-> create_object OAKTREE {
->   number_of_groups 70
->   number_of_objects 7
+> create_object JAGUAR {
+>   number_of_groups 2
 >   set_loose_grouping
->   min_distance_group_placement 2
->   set_gaia_object_only
->   min_distance_to_players 12
->   terrain_to_place_on LEAVES
+>   number_of_objects 1
 >   set_scaling_to_map_size
+>   set_gaia_object_only
+>   min_distance_group_placement 12
+>   min_distance_to_players 40
+>   max_distance_to_players 120
+> }
+> create_object PALMTREE {
+>   number_of_objects 2
+>   set_gaia_object_only
+>   set_place_for_every_player
+>   min_distance_to_players 4
+>   max_distance_to_players 5
+>   min_distance_group_placement 2
+> }
+> create_object PALMTREE {
+>   number_of_objects 3
+>   set_gaia_object_only
+>   set_place_for_every_player
+>   min_distance_to_players 6
+>   max_distance_to_players 8
+>   min_distance_group_placement 2
 > }
 > create_object SHORE_FISH {
->   number_of_objects 21
->   set_gaia_object_only
->   min_distance_group_placement 2
+>   number_of_objects 25
 >   set_scaling_to_map_size
+>   min_distance_group_placement 5
+>   set_gaia_object_only
 > }
 > ```
 
-**Vitruvius:** Dry grass and acacias, and the same bones. Only names have changed; every number stands as it stood.
+**Vitruvius:** The leaves have turned. Only names have changed; every number stands as it stood.
 
 ```rms
 <LAND_GENERATION>
-base_terrain DLC_SAVANNAH
+base_terrain LEAVES
 create_player_lands {
-  terrain_type DLC_SAVANNAH
-  land_percent 25
-  zone 1
-  base_size 8
+  terrain_type LEAVES
+  land_percent 50
+  base_size 20
+  border_fuzziness 20
+  clumping_factor 20
+  left_border 5
+  right_border 5
+  top_border 5
+  bottom_border 5
+  other_zone_avoidance_distance 0
 }
 
-<ELEVATION_GENERATION>
-create_elevation 3 {
-  base_terrain DLC_SAVANNAH
-  number_of_clumps 10
-  number_of_tiles 600
-  set_scale_by_groups
+create_land {
+  terrain_type GRASS3
+  land_percent 25
+  border_fuzziness 10
+  clumping_factor 15
+  land_id 3
+  left_border 26
+  right_border 26
+  top_border 26
+  bottom_border 26
 }
 
 <TERRAIN_GENERATION>
-color_correction CC_SAVANNAH
-create_terrain DLC_ACACIAFOREST {
-  base_terrain DLC_SAVANNAH
-  number_of_clumps 40
+color_correction CC_AUTUMN
+create_terrain DLC_FORESTAUTUMN {
+  base_terrain LEAVES
+  spacing_to_other_terrain_types 5
   land_percent 5
+  number_of_clumps 100
   set_avoid_player_start_areas
   set_scale_by_groups
 }
-create_terrain WATER {
-  base_terrain DLC_SAVANNAH
-  number_of_clumps 5
+create_terrain DLC_FORESTAUTUMN {
+  base_terrain GRASS3
+  spacing_to_other_terrain_types 0
   land_percent 3
-  height_limits 0 0
-  set_flat_terrain_only
-  set_avoid_player_start_areas
-  set_scale_by_groups
-  spacing_to_other_terrain_types 1
-}
-create_terrain DLC_DRYGRASS {
-  base_terrain DLC_SAVANNAH
-  number_of_clumps 35
-  land_percent 8
-  clumping_factor 6
-}
-create_terrain DIRT3 {
-  base_terrain DLC_SAVANNAH
-  number_of_clumps 35
-  land_percent 3
+  number_of_clumps 20
 }
 
 <OBJECTS_GENERATION>
 create_object RELIC {
-  number_of_objects 5
+  number_of_objects 1
+  number_of_groups 3
+  group_placement_radius 3
+  set_tight_grouping
+  set_gaia_object_only
   min_distance_to_players 25
-  temp_min_distance_group_placement 20
+  min_distance_group_placement 20
 }
 create_object GOLD {
-  number_of_groups 2
   number_of_objects 4
+  number_of_groups 1
   group_placement_radius 3
   set_tight_grouping
   set_gaia_object_only
   set_place_for_every_player
   min_distance_to_players 25
   max_distance_to_players 35
-  min_distance_group_placement 4
+  min_distance_group_placement 7
   max_distance_to_other_zones 7
 }
 create_object GOLD {
@@ -2191,7 +2253,7 @@ create_object GOLD {
   set_tight_grouping
   set_gaia_object_only
   min_distance_to_players 40
-  min_distance_group_placement 4
+  min_distance_group_placement 9
 }
 create_object STONE {
   number_of_groups 2
@@ -2201,78 +2263,154 @@ create_object STONE {
   set_tight_grouping
   set_gaia_object_only
   min_distance_to_players 40
-  min_distance_group_placement 4
+  min_distance_group_placement 9
 }
-create_object FRIAR_TUCK {
-  number_of_objects 1
-  set_place_for_every_player
-  min_distance_to_players 8
-  max_distance_to_players 15
-}
-create_object ROBIN_HOOD {
-  number_of_objects 1
-  set_place_for_every_player
-  min_distance_to_players 8
-  max_distance_to_players 15
-}
-create_object DLC_ACACIATREE {
-  number_of_objects 6
-  min_distance_to_players 3
-  max_distance_to_players 9
-  set_place_for_every_player
+create_object JAGUAR {
+  number_of_objects 2
   set_gaia_object_only
+  set_place_for_every_player
+  min_distance_group_placement 12
+  min_distance_to_players 30
+  max_distance_to_players 40
 }
-create_object HAWK {
-  number_of_objects 7
-  set_scaling_to_map_size
-}
-create_object DLC_ACACIATREE {
-  number_of_groups 70
-  number_of_objects 7
+create_object JAGUAR {
+  number_of_groups 2
   set_loose_grouping
-  min_distance_group_placement 2
-  set_gaia_object_only
-  min_distance_to_players 12
-  terrain_to_place_on DLC_SAVANNAH
+  number_of_objects 1
   set_scaling_to_map_size
+  set_gaia_object_only
+  min_distance_group_placement 12
+  min_distance_to_players 40
+  max_distance_to_players 120
+}
+create_object DLC_AUTUMNTREE {
+  number_of_objects 2
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 4
+  max_distance_to_players 5
+  min_distance_group_placement 2
+}
+create_object DLC_AUTUMNTREE {
+  number_of_objects 3
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 6
+  max_distance_to_players 8
+  min_distance_group_placement 2
 }
 create_object SHORE_FISH {
-  number_of_objects 21
-  set_gaia_object_only
-  min_distance_group_placement 2
+  number_of_objects 25
   set_scaling_to_map_size
+  min_distance_group_placement 5
+  set_gaia_object_only
 }
 ```
 
 What I changed:
-- `LEAVES` to `DLC_SAVANNAH`
-- `GRASS3` to `DLC_DRYGRASS`
-- `DIRT2` to `DIRT3`
-- `PINE_FOREST` to `DLC_ACACIAFOREST`
-- `OAKTREE` to `DLC_ACACIATREE`
-- the light, with `color_correction CC_SAVANNAH` (Definitive Edition only)
+- `DESERT` to `LEAVES`
+- `GRASS2` to `GRASS3`
+- `PALM_DESERT` to `DLC_FORESTAUTUMN`
+- `JUNGLE` to `DLC_FORESTAUTUMN`
+- `PALMTREE` to `DLC_AUTUMNTREE`
+- the light, with `color_correction CC_AUTUMN` (Definitive Edition only)
 
-I left `WATER` alone. I also left the animals, for another beast may carry another amount of food. Generate it once and see whether the new colours please you.
+I also left the animals, for another beast may carry another amount of food. Generate it once and see whether the new colours please you.
 
 ---
 
-### 153
+### 132
 
-> **They ask:** My friend sent me this. What kind of map is it?
+> **They ask:** Nobody has a Town Center any more! I only gave the lands a number.
 >
-> > *[Map of 3,895 characters, whole in the lesson itself.]*
+> ```rms
+> <LAND_GENERATION>
+> base_terrain WATER
+> create_land {
+>   terrain_type LEAVES
+>   left_border 15
+>   right_border 15
+>   bottom_border 15
+>   top_border 15
+>   land_percent 50
+>   clumping_factor 100
+>   border_fuzziness 8
+>   other_zone_avoidance_distance 8
+> }
+>
+> create_player_lands {
+>   terrain_type GRASS
+>   land_percent 20
+>   base_size 13
+>   other_zone_avoidance_distance 25
+>   clumping_factor 100
+>   border_fuzziness 100
+>   land_id 1
+> }
+>
+> <TERRAIN_GENERATION>
+> create_terrain BAMBOO {
+>   base_terrain GRASS
+>   land_percent 3
+>   number_of_clumps 6
+>   set_scale_by_groups
+>   clumping_factor 100
+>   set_avoid_player_start_areas
+>   spacing_to_other_terrain_types 3
+> }
+> create_terrain BAMBOO {
+>   base_terrain LEAVES
+>   land_percent 5
+>   number_of_clumps 15
+>   set_scale_by_groups
+>   clumping_factor 100
+>   spacing_to_other_terrain_types 2
+> }
+>
+> <OBJECTS_GENERATION>
+> create_object TOWN_CENTER {
+>   set_place_for_every_player
+>   group_placement_radius 18
+>   min_distance_to_players 0
+>   max_distance_to_players 0
+> }
+> create_object VILLAGER {
+>   set_place_for_every_player
+>   min_distance_to_players 6
+>   max_distance_to_players 6
+> }
+> create_object SCOUT {
+>   set_place_for_every_player
+>   min_distance_to_players 7
+>   max_distance_to_players 9
+> }
+> create_object SHEEP {
+>   number_of_objects 1
+>   number_of_groups 4
+>   set_tight_grouping
+>   set_gaia_object_only
+>   set_place_for_every_player
+>   min_distance_to_players 2
+>   max_distance_to_players 4
+> }
+> ```
 
-**Vitruvius:** So stands the land, as the script orders it.
+**Vitruvius:** The line `land_id 1` inside `create_player_lands` is the cause. A land with an id no longer counts as the land of a player for `set_place_for_every_player`, and every object placed in that way is lost. Use `land_id` only in `create_land`.
 
-- **The land:** dirt everywhere; one desert land of 5 percent for each player
-- **Woods:** forest of 20 percent in 10 clumps on dirt, palm desert of 1 percent in 16 clumps on desert
-- **Near home:** 2 sheep for each player, 12 to 30 tiles from the town; 4 deer for each player, 14 to 30 tiles from the town; 1 boar for each player, 16 to 22 tiles from the town; 7 gold for each player, 12 to 16 tiles from the town; 5 stone for each player, 14 to 18 tiles from the town; 6 berries for each player, 10 to 12 tiles from the town
-- **Out in the field:** 4 gold for each player, 25 to 35 tiles from the town; 3 groups of 3 gold, at least 40 tiles from the towns; 2 groups of 4 stone, at least 40 tiles from the towns; 2 relics, each apart, at least 25 tiles from the towns
-- **Beasts and the rest:** 13 dorado, more on larger maps; 13 tuna, more on larger maps; 13 snapper, more on larger maps; 5 marlin, more on larger maps; 25 shore fish, more on larger maps; 2 wolves for each player, 30 to 40 tiles from the town
+Put this in its place:
 
-There is gold beyond the home mines, so whoever holds the open ground may outlast the other. The relics lie outside the towns: a monastery in good time may pay. The home mines lie within 18 tiles of the Town Center, counted as a square, so a mine at a corner is farther than it sounds.
+```rms
+create_player_lands {
+  terrain_type GRASS
+  land_percent 20
+  base_size 13
+  other_zone_avoidance_distance 25
+  clumping_factor 100
+  border_fuzziness 100
+}
+```
 
-How it plays, I cannot read here. Generate it a few times and walk round it.
+I have read it, not played it: generate it once and look.
 
 ---
 

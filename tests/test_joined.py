@@ -6,7 +6,7 @@ sys.path[:0] = [str(ROOT / 'colab'), str(ROOT / 'scripts')]
 import join_lessons as J, library, wound_lessons as W
 rows = lambda p: [json.loads(l) for l in (ROOT / p).read_text(encoding='utf-8').splitlines()]
 code = lambda t: re.findall(r'```rms\n(.*?)\n```', t, re.S)
-LESSONS = [[t['parts'][0]['text'] for t in r['contents']] for r in rows('next_class/joined_v1.jsonl')]; SOURCE = list(csv.DictReader((ROOT / 'next_class/joined_v1_sources.csv').read_text(encoding='utf-8').splitlines()))
+LESSONS = [[t['parts'][0]['text'] for t in r['contents']] for r in rows('training/joined_v1.jsonl')]; SOURCE = list(csv.DictReader((ROOT / 'training/joined_v1_sources.csv').read_text(encoding='utf-8').splitlines()))
 def head(c): return c if re.search(r'^<\w+>', c, re.M) else f'<{"LAND" if "create_player_lands" in c else "OBJECTS"}_GENERATION>\n{c}'
 
 

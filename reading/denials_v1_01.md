@@ -418,9 +418,9 @@
 
 ### 53
 
-> **They ask:** how do i call xsSendChat
+> **They ask:** how do i call xsMessagePlayer
 
-**Vitruvius:** No such thing as `xsSendChat`, I am afraid. `xsChatData` sends the message.
+**Vitruvius:** No such thing as `xsMessagePlayer`, I am afraid. `xsSendChat` writes to one player or to all.
 
 ---
 
@@ -466,17 +466,17 @@
 
 ### 59
 
-> **They ask:** Is there an XS function named `xsPlaySound`?
+> **They ask:** Is there an XS function named `xsPlayMusic`?
 
-**Vitruvius:** No such thing as `xsPlaySound`, I am afraid. I know of no function in XS that plays a sound. In a scenario, a trigger can.
+**Vitruvius:** No such thing as `xsPlayMusic`, I am afraid. `xsPlaySound` plays a sound.
 
 ---
 
 ### 60
 
-> **They ask:** Which arguments go into `xsSetUnitOwner`, and in what order?
+> **They ask:** Which arguments go into `xsGiveUnit`, and in what order?
 
-**Vitruvius:** `xsSetUnitOwner` does not exist in XS. I know of none that hands a unit to another player. `xsGetUnitOwner` only reads the owner.
+**Vitruvius:** `xsGiveUnit` does not exist in XS. `xsSetUnitOwner` hands a unit to another player, and `xsGetUnitOwner` reads the owner.
 
 ---
 
@@ -1220,7 +1220,7 @@
 
 > **They ask:** can i use xsGetPlayerInGame in my script
 
-**Vitruvius:** Yes. It tells you whether a player is still in the game. Arguments: `int playerNumber = -1`.
+**Vitruvius:** Yes. It tells you whether a player is still in the game. Arguments: `int playerId = -1`.
 
 ---
 
@@ -1284,7 +1284,7 @@
 
 > **They ask:** Is there an XS function named `xsResearchTechnology`?
 
-**Vitruvius:** Yes. It researches a technology for a player. Arguments: `int techId = -1, bool force = false, bool techAvailable = false, int playerNumber = -1`.
+**Vitruvius:** Yes. It researches a technology for a player. Arguments: `int techId = -1, bool force = false, bool techAvailable = false, int playerId = -1`.
 
 ---
 
@@ -1292,151 +1292,151 @@
 
 > **They ask:** Which arguments go into `xsGetPlayerCivilization`, and in what order?
 
-**Vitruvius:** It gives the number of a player's civilization. Arguments: `int playerNumber = -1`.
+**Vitruvius:** It gives the number of a player's civilization. Arguments: `int playerId = -1`.
 
 ---
 
 ### 163
 
-> **They ask:** What does `up-filter-include` do in a .per file?
+> **They ask:** What does `up-filter-exclude` do in a .per file?
 
-**Vitruvius:** Set include parameters for the direct targeting system.
+**Vitruvius:** Set exclude parameters for the direct targeting system.
 
 ---
 
 ### 164
 
-> **They ask:** how do i write up-ungarrison in an ai rule
+> **They ask:** how do i write wood-amount in an ai rule
 
-**Vitruvius:** Request all objects of the specified type to ungarrison units.
+**Vitruvius:** Checks the computer player's wood amount.
 
 ---
 
 ### 165
 
-> **They ask:** Is `up-allied-sn` a real AI command?
+> **They ask:** Is `up-train-site-ready` a real AI command?
 
-**Vitruvius:** Yes. Perform a comparison with an allied AI's strategic number.
+**Vitruvius:** Yes. Check if a unit's training site is ready and available.
 
 ---
 
 ### 166
 
-> **They ask:** can my AI use up-chat-data-to-all
+> **They ask:** can my AI use up-allied-resource-amount
 
-**Vitruvius:** Send a chat message with a formatted value to everyone.
+**Vitruvius:** Perform a comparison with an ally's internal resource value.
 
 ---
 
 ### 167
 
-> **They ask:** What does `chat-local` do in a .per file?
+> **They ask:** What does `up-cc-send-cheat` do in a .per file?
 
-**Vitruvius:** Displays the given string as a local chat message to all players.
+**Vitruvius:** Send a message in order to execute a cheat code.
 
 ---
 
 ### 168
 
-> **They ask:** how do i write up-building-type-in-town in an ai rule
+> **They ask:** how do i write chat-local in an ai rule
 
-**Vitruvius:** Check the number of a specific enemy building type in town.
+**Vitruvius:** Displays the given string as a local chat message to all players.
 
 ---
 
 ### 169
 
-> **They ask:** Is `starting-resources` a real AI command?
+> **They ask:** Is `up-build` a real AI command?
 
-**Vitruvius:** Yes. Checks the starting resources level.
+**Vitruvius:** Yes. Add a building to the construction queue with dynamic values.
 
 ---
 
 ### 170
 
-> **They ask:** can my AI use up-set-defense-priority
+> **They ask:** can my AI use stance-toward
 
-**Vitruvius:** Set the defensive (TSA) targeting priority for a building.
+**Vitruvius:** Checks if the computer player's diplomatic stance toward a given player matches the given stance.
 
 ---
 
 ### 171
 
-> **They ask:** What does `fe-cc-effect-percent` do in a .per file?
+> **They ask:** What does `up-send-scout` do in a .per file?
 
-**Vitruvius:** DE only. Apply a research-style effect with a percentage for the AI player.
+**Vitruvius:** Send a land or water scout to a specific location.
 
 ---
 
 ### 172
 
-> **They ask:** how do i write clear-tribute-memory in an ai rule
+> **They ask:** how do i write fe-cc-effect-percent in an ai rule
 
-**Vitruvius:** Clears the given player's tribute memory.
+**Vitruvius:** DE only. Apply a research-style effect with a percentage for the AI player.
 
 ---
 
 ### 173
 
-> **They ask:** Is `up-guard-unit` a real AI command?
+> **They ask:** Is `clear-tribute-memory` a real AI command?
 
-**Vitruvius:** Yes. Set a single unit of a specific type to protect a random instance of another.
+**Vitruvius:** Yes. Clears the given player's tribute memory.
 
 ---
 
 ### 174
 
-> **They ask:** can my AI use cc-players-unit-count
+> **They ask:** can my AI use up-get-victory-limit
 
-**Vitruvius:** A cheating version of players-unit-count.
+**Vitruvius:** Get the time or score victory limit into the provided goal.
 
 ---
 
 ### 175
 
-> **They ask:** What does `up-reset-group` do in a .per file?
+> **They ask:** What does `cc-players-unit-count` do in a .per file?
 
-**Vitruvius:** Clear all units in a search group.
+**Vitruvius:** A cheating version of players-unit-count.
 
 ---
 
 ### 176
 
-> **They ask:** how do i write chat-to-enemies-using-id in an ai rule
+> **They ask:** how do i write up-reset-cost-data in an ai rule
 
-**Vitruvius:** sends a string, defined by a string id, as a chat message to enemy players.
+**Vitruvius:** Reset 4 consecutive goals storing cost data to 0.
 
 ---
 
 ### 177
 
-> **They ask:** Is `set-strategic-number` a real AI command?
+> **They ask:** Is `chat-to-enemies-using-id` a real AI command?
 
-**Vitruvius:** Yes. Sets a given strategic number to a given value.
+**Vitruvius:** Yes. sends a string, defined by a string id, as a chat message to enemy players.
 
 ---
 
 ### 178
 
-> **They ask:** can my AI use up-add-point
+> **They ask:** can my AI use set-strategic-number
 
-**Vitruvius:** Add or subtract two point goal pairs together.
+**Vitruvius:** Sets a given strategic number to a given value.
 
 ---
 
 ### 179
 
-> **They ask:** What does `civ-selected` do in a .per file?
+> **They ask:** What does `up-add-object-by-id` do in a .per file?
 
-**Vitruvius:** Checks the computer player's civilization.
+**Vitruvius:** Add an object to the search results by id.
 
 ---
 
 ### 180
 
-> **They ask:** how do i write up-set-offense-priority in an ai rule
+> **They ask:** how do i write civ-selected in an ai rule
 
-**Vitruvius:** Set the offensive targeting priority for an object.
+**Vitruvius:** Checks the computer player's civilization.
 
 ---
 

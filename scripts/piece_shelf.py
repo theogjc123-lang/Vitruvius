@@ -1,4 +1,4 @@
-"""A shelf of map pieces cut from real maps, and the lessons on fitting them in. Writes pieces/, next_class/pieces_v1.jsonl and its _sources.csv.
+"""A shelf of map pieces cut from real maps, and the lessons on fitting them in. Writes pieces/, training/pieces_v1.jsonl and its _sources.csv.
 
     python3 scripts/piece_shelf.py
 
@@ -196,10 +196,10 @@ def build():
 if __name__ == '__main__':
     shelf, out, done = build(); asked = [o[0] for o in out]; uniq = {}
     for o in out: uniq.setdefault(o[0], o)
-    out = list(uniq.values()); old = {json.loads(l)['contents'][0]['parts'][0]['text'] for p in [*(ROOT / 'training').glob('*.jsonl'), *(ROOT / 'next_class').glob('*.jsonl')] if p.name != 'pieces_v1.jsonl' for l in p.read_text(encoding='utf-8').splitlines()}
+    out = list(uniq.values()); old = {json.loads(l)['contents'][0]['parts'][0]['text'] for p in (ROOT / 'training').glob('*.jsonl') if p.name != 'pieces_v1.jsonl' for l in p.read_text(encoding='utf-8').splitlines()}
     assert not old & set(uniq); random.Random(2).shuffle(out)
-    (ROOT / 'next_class/pieces_v1.jsonl').write_text(''.join(json.dumps({'contents': [{'role': 'user', 'parts': [{'text': o[0]}]}, {'role': 'model', 'parts': [{'text': o[1]}]}]}, ensure_ascii=False) + '\n' for o in out), encoding='utf-8')
-    with (ROOT / 'next_class/pieces_v1_sources.csv').open('w', newline='', encoding='utf-8') as f: w = csv.writer(f, lineterminator='\n'); w.writerow(['line', 'form', 'kind', 'map', 'piece_from']); w.writerows([i, *o[2:]] for i, o in enumerate(out, 1))
+    (ROOT / 'training/pieces_v1.jsonl').write_text(''.join(json.dumps({'contents': [{'role': 'user', 'parts': [{'text': o[0]}]}, {'role': 'model', 'parts': [{'text': o[1]}]}]}, ensure_ascii=False) + '\n' for o in out), encoding='utf-8')
+    with (ROOT / 'training/pieces_v1_sources.csv').open('w', newline='', encoding='utf-8') as f: w = csv.writer(f, lineterminator='\n'); w.writerow(['line', 'form', 'kind', 'map', 'piece_from']); w.writerows([i, *o[2:]] for i, o in enumerate(out, 1))
     (ROOT / 'pieces').mkdir(exist_ok=True); index = ['# A shelf of map pieces', '', 'Cut from real maps, each sound by itself; the map it comes from is named. Checked by program, not played one by one. Made by `scripts/piece_shelf.py`.', '']
     for k, (title, home, *_) in KINDS.items():
         some = shelf[k][:12]; index.append(f'- [{title}]({k}.md): {len(some)} pieces'); (ROOT / f'pieces/{k}.md').write_text(f'# {title}\n\nSection `<{home}_GENERATION>`. {NEED[k]}\n\n' + '\n\n'.join(f'## {i}. From {Path(n).stem}\n\n{tell(k, c)}\n\n{W.fence(dress(k, c))}' for i, (c, n) in enumerate(some, 1)) + '\n', encoding='utf-8')

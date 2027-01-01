@@ -1,4 +1,4 @@
-"""Build next_class/names_v1.jsonl and exam/names.jsonl: #const and #define, the names that the game already knows, and animals or mines that hold more, less, or something at all.
+"""Build training/names_v1.jsonl and exam/names.jsonl: #const and #define, the names that the game already knows, and animals or mines that hold more, less, or something at all.
 
     python3 scripts/names_lessons.py                       build both
     python3 scripts/names_lessons.py mark answers.jsonl    one {"id": ..., "answer": ...} on each line
@@ -137,5 +137,5 @@ if __name__ == '__main__':
         for i, v in got.items(): print(i, *(('+ ' if ok else '- ') + why for ok, why in v), sep='  ')
         print(f'{sum(ok for ok, _ in flat)} of {len(flat)}'); sys.exit()
     made = lessons(); dump = lambda name, rows: (ROOT / name).write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in rows), encoding='utf-8')
-    dump('next_class/names_v1.jsonl', [{'contents': [{'role': 'user', 'parts': [{'text': q}]}, {'role': 'model', 'parts': [{'text': a}]}]} for q, a in made])
+    dump('training/names_v1.jsonl', [{'contents': [{'role': 'user', 'parts': [{'text': q}]}, {'role': 'model', 'parts': [{'text': a}]}]} for q, a in made])
     dump('exam/names.jsonl', [{'id': i, 'question': q} for i, q, _ in ASK]); print(len(made), 'lessons,', len(ASK), 'questions worth', sum(len(c) for *_, c in ASK))

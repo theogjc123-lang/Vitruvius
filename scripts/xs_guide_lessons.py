@@ -1,4 +1,4 @@
-"""Build next_class/xs_guide_v1.jsonl and exam/xs.jsonl: the XS language, for one who knows C, Java or Python and is misled by them.
+"""Build training/xs_guide_v1.jsonl and exam/xs.jsonl: the XS language, for one who knows C, Java or Python and is misled by them.
 
     python3 scripts/xs_guide_lessons.py                       build both
     python3 scripts/xs_guide_lessons.py mark answers.jsonl    one {"id": ..., "answer": ...} on each line
@@ -84,7 +84,7 @@ def arrays():
 def signatures():
     """name -> (returns, 'int a, int b = -1', what may be left out) from the prelude's table, the newest we have"""
     import csv
-    return {r['name']: (r['returns'], r['parameters'], r['may_be_left_out'].split()) for r in csv.DictReader((ROOT / 'next_class/xs_functions.csv').open(encoding='utf-8'))}
+    return {r['name']: (r['returns'], r['parameters'], r['may_be_left_out'].split()) for r in csv.DictReader((ROOT / 'knowledge/xs/functions.csv').open(encoding='utf-8'))}
 
 
 GIVES = {'void': 'It gives nothing back.', 'int': 'It gives back an `int`.', 'float': 'It gives back a `float`.', 'bool': 'It gives back a `bool`.', 'string': 'It gives back a `string`.', 'vector': 'It gives back a `vector`.'}
@@ -207,7 +207,7 @@ def lessons():
         with ThreadPoolExecutor(8) as pool:
             wrong += [('checker', whole[c], *f) for c, f in zip(whole, pool.map(check, whole)) if f]
             wrong += [('the checker finds nothing in the broken script', q) for (q, _, c), f in zip(bad, pool.map(check, [c for *_, c in bad])) if not f and 'without an error' not in q and 'No error' not in q]          # a sum of ints only is lawful and still wrong
-    old = {json.loads(l)['contents'][0]['parts'][0]['text'] for p in [*(ROOT / 'training').glob('*.jsonl'), *(ROOT / 'next_class').glob('*.jsonl')] if p.name != 'xs_guide_v1.jsonl' for l in p.read_text(encoding='utf-8').splitlines()}
+    old = {json.loads(l)['contents'][0]['parts'][0]['text'] for p in (ROOT / 'training').glob('*.jsonl') if p.name != 'xs_guide_v1.jsonl' for l in p.read_text(encoding='utf-8').splitlines()}
     wrong += [('asked before', q) for q, _ in made if q in old]; seen = set(); wrong += [('twice', q) for q, _ in made if q in seen or seen.add(q)]
     if wrong: sys.exit('\n'.join(map(str, wrong)) + f'\n{len(wrong)} faults')
     rng.shuffle(made); return made
@@ -269,6 +269,6 @@ if __name__ == '__main__':
     if not checker(): sys.exit('xs-check is missing: pip install AoE2ScenarioParser, or XS_CHECK=path')
     made = lessons(); dump = lambda name, rows: (ROOT / name).write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in rows), encoding='utf-8')
     asked = {q for _, q, _ in ASK}; assert not asked & {q for q, _ in made}
-    dump('next_class/xs_guide_v1.jsonl', [{'contents': [{'role': 'user', 'parts': [{'text': q}]}, {'role': 'model', 'parts': [{'text': a}]}]} for q, a in made])
+    dump('training/xs_guide_v1.jsonl', [{'contents': [{'role': 'user', 'parts': [{'text': q}]}, {'role': 'model', 'parts': [{'text': a}]}]} for q, a in made])
     dump('exam/xs.jsonl', [{'id': i, 'question': q} for i, q, _ in ASK])
     print(len(facts()), 'on the laws,', len(functions()), 'on the functions,', sum(len(a) for a, *_ in programs()), 'wishes,', len(wounds()), 'mendings,', len(sums()), 'sums:', len(made), 'lessons;', len(ASK), 'questions worth', sum(len(c) for *_, c in ASK))

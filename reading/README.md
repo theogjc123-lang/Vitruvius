@@ -1,6 +1,6 @@
 # The lessons of Vitruvius, for reading
 
-All 9,630 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
+All 10,586 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
 
 ## Facts: units, technologies, terrain, commands
 
@@ -8,9 +8,9 @@ All 9,630 lessons, as pages that fit a phone. Where a map or script is long, its
 
 - [Lessons 1 to 214](vitruvius_v1_01.md)
 - [Lessons 215 to 426](vitruvius_v1_02.md)
-- [Lessons 427 to 682](vitruvius_v1_03.md)
-- [Lessons 683 to 932](vitruvius_v1_04.md)
-- [Lessons 933 to 1121](vitruvius_v1_05.md)
+- [Lessons 427 to 681](vitruvius_v1_03.md)
+- [Lessons 682 to 931](vitruvius_v1_04.md)
+- [Lessons 932 to 1121](vitruvius_v1_05.md)
 - [Lessons 1122 to 1146](vitruvius_v1_06.md)
 - [Lessons 1147 to 1183](vitruvius_v1_07.md)
 
@@ -90,6 +90,55 @@ All 9,630 lessons, as pages that fit a phone. Where a map or script is long, its
 - [Lessons 329 to 383](joined_v1_07.md)
 - [Lessons 384 to 433](joined_v1_08.md)
 - [Lessons 434 to 435](joined_v1_09.md)
+
+## One map, another game: Nomad, Regicide, duel, teams
+
+387 lessons.
+
+- [Lessons 1 to 48](variants_v1_01.md)
+- [Lessons 49 to 100](variants_v1_02.md)
+- [Lessons 101 to 145](variants_v1_03.md)
+- [Lessons 146 to 195](variants_v1_04.md)
+- [Lessons 196 to 241](variants_v1_05.md)
+- [Lessons 242 to 283](variants_v1_06.md)
+- [Lessons 284 to 325](variants_v1_07.md)
+- [Lessons 326 to 374](variants_v1_08.md)
+- [Lessons 375 to 387](variants_v1_09.md)
+
+## Giant maps, chapter by chapter
+
+446 lessons.
+
+- [Lessons 1 to 17](great_v1_01.md)
+- [Lessons 18 to 33](great_v1_02.md)
+- [Lessons 34 to 48](great_v1_03.md)
+- [Lessons 49 to 63](great_v1_04.md)
+- [Lessons 64 to 78](great_v1_05.md)
+- [Lessons 79 to 93](great_v1_06.md)
+- [Lessons 94 to 109](great_v1_07.md)
+- [Lessons 110 to 125](great_v1_08.md)
+- [Lessons 126 to 140](great_v1_09.md)
+- [Lessons 141 to 156](great_v1_10.md)
+- [Lessons 157 to 170](great_v1_11.md)
+- [Lessons 171 to 184](great_v1_12.md)
+- [Lessons 185 to 196](great_v1_13.md)
+- [Lessons 197 to 212](great_v1_14.md)
+- [Lessons 213 to 227](great_v1_15.md)
+- [Lessons 228 to 243](great_v1_16.md)
+- [Lessons 244 to 257](great_v1_17.md)
+- [Lessons 258 to 272](great_v1_18.md)
+- [Lessons 273 to 288](great_v1_19.md)
+- [Lessons 289 to 303](great_v1_20.md)
+- [Lessons 304 to 321](great_v1_21.md)
+- [Lessons 322 to 337](great_v1_22.md)
+- [Lessons 338 to 356](great_v1_23.md)
+- [Lessons 357 to 369](great_v1_24.md)
+- [Lessons 370 to 383](great_v1_25.md)
+- [Lessons 384 to 400](great_v1_26.md)
+- [Lessons 401 to 415](great_v1_27.md)
+- [Lessons 416 to 430](great_v1_28.md)
+- [Lessons 431 to 443](great_v1_29.md)
+- [Lessons 444 to 446](great_v1_30.md)
 
 ## Map pieces, and how to fit them into a map
 
@@ -219,46 +268,46 @@ All 9,630 lessons, as pages that fit a phone. Where a map or script is long, its
 
 ## The workshop: from a wish to a plan
 
-88 lessons.
+66 lessons.
 
-- [Lessons 1 to 19](plan_v1_01.md)
-- [Lessons 20 to 34](plan_v1_02.md)
-- [Lessons 35 to 52](plan_v1_03.md)
-- [Lessons 53 to 70](plan_v1_04.md)
-- [Lessons 71 to 88](plan_v1_05.md)
+- [Lessons 1 to 18](plan_v1_01.md)
+- [Lessons 19 to 34](plan_v1_02.md)
+- [Lessons 35 to 53](plan_v1_03.md)
+- [Lessons 54 to 66](plan_v1_04.md)
 
 ## The workshop: from the plan to a part of the map
 
-373 lessons.
+387 lessons.
 
 - [Lessons 1 to 12](part_v1_01.md)
 - [Lessons 13 to 27](part_v1_02.md)
-- [Lessons 28 to 41](part_v1_03.md)
-- [Lessons 42 to 55](part_v1_04.md)
-- [Lessons 56 to 68](part_v1_05.md)
-- [Lessons 69 to 82](part_v1_06.md)
-- [Lessons 83 to 95](part_v1_07.md)
-- [Lessons 96 to 107](part_v1_08.md)
-- [Lessons 108 to 122](part_v1_09.md)
-- [Lessons 123 to 135](part_v1_10.md)
-- [Lessons 136 to 148](part_v1_11.md)
-- [Lessons 149 to 161](part_v1_12.md)
-- [Lessons 162 to 174](part_v1_13.md)
-- [Lessons 175 to 187](part_v1_14.md)
-- [Lessons 188 to 201](part_v1_15.md)
-- [Lessons 202 to 214](part_v1_16.md)
-- [Lessons 215 to 227](part_v1_17.md)
-- [Lessons 228 to 239](part_v1_18.md)
-- [Lessons 240 to 254](part_v1_19.md)
-- [Lessons 255 to 269](part_v1_20.md)
-- [Lessons 270 to 283](part_v1_21.md)
-- [Lessons 284 to 298](part_v1_22.md)
-- [Lessons 299 to 312](part_v1_23.md)
-- [Lessons 313 to 323](part_v1_24.md)
-- [Lessons 324 to 336](part_v1_25.md)
-- [Lessons 337 to 348](part_v1_26.md)
-- [Lessons 349 to 362](part_v1_27.md)
-- [Lessons 363 to 373](part_v1_28.md)
+- [Lessons 28 to 42](part_v1_03.md)
+- [Lessons 43 to 57](part_v1_04.md)
+- [Lessons 58 to 73](part_v1_05.md)
+- [Lessons 74 to 86](part_v1_06.md)
+- [Lessons 87 to 99](part_v1_07.md)
+- [Lessons 100 to 112](part_v1_08.md)
+- [Lessons 113 to 124](part_v1_09.md)
+- [Lessons 125 to 138](part_v1_10.md)
+- [Lessons 139 to 153](part_v1_11.md)
+- [Lessons 154 to 166](part_v1_12.md)
+- [Lessons 167 to 181](part_v1_13.md)
+- [Lessons 182 to 194](part_v1_14.md)
+- [Lessons 195 to 209](part_v1_15.md)
+- [Lessons 210 to 222](part_v1_16.md)
+- [Lessons 223 to 236](part_v1_17.md)
+- [Lessons 237 to 249](part_v1_18.md)
+- [Lessons 250 to 262](part_v1_19.md)
+- [Lessons 263 to 276](part_v1_20.md)
+- [Lessons 277 to 290](part_v1_21.md)
+- [Lessons 291 to 303](part_v1_22.md)
+- [Lessons 304 to 318](part_v1_23.md)
+- [Lessons 319 to 330](part_v1_24.md)
+- [Lessons 331 to 343](part_v1_25.md)
+- [Lessons 344 to 357](part_v1_26.md)
+- [Lessons 358 to 371](part_v1_27.md)
+- [Lessons 372 to 386](part_v1_28.md)
+- [Lessons 387 to 387](part_v1_29.md)
 
 ## The giant workshop: lists of layouts, and drawings
 
@@ -297,28 +346,32 @@ All 9,630 lessons, as pages that fit a phone. Where a map or script is long, its
 
 132 lessons.
 
-- [Lessons 1 to 24](giant_v2_01.md)
-- [Lessons 25 to 48](giant_v2_02.md)
+- [Lessons 1 to 25](giant_v2_01.md)
+- [Lessons 26 to 48](giant_v2_02.md)
 - [Lessons 49 to 73](giant_v2_03.md)
-- [Lessons 74 to 97](giant_v2_04.md)
-- [Lessons 98 to 120](giant_v2_05.md)
+- [Lessons 74 to 96](giant_v2_04.md)
+- [Lessons 97 to 120](giant_v2_05.md)
 - [Lessons 121 to 132](giant_v2_06.md)
 
 ## More parts of real maps
 
-156 lessons.
+211 lessons.
 
 - [Lessons 1 to 14](part_v3_01.md)
 - [Lessons 15 to 29](part_v3_02.md)
 - [Lessons 30 to 44](part_v3_03.md)
-- [Lessons 45 to 58](part_v3_04.md)
-- [Lessons 59 to 73](part_v3_05.md)
-- [Lessons 74 to 87](part_v3_06.md)
-- [Lessons 88 to 102](part_v3_07.md)
-- [Lessons 103 to 118](part_v3_08.md)
-- [Lessons 119 to 134](part_v3_09.md)
-- [Lessons 135 to 151](part_v3_10.md)
-- [Lessons 152 to 156](part_v3_11.md)
+- [Lessons 45 to 60](part_v3_04.md)
+- [Lessons 61 to 77](part_v3_05.md)
+- [Lessons 78 to 93](part_v3_06.md)
+- [Lessons 94 to 107](part_v3_07.md)
+- [Lessons 108 to 121](part_v3_08.md)
+- [Lessons 122 to 136](part_v3_09.md)
+- [Lessons 137 to 151](part_v3_10.md)
+- [Lessons 152 to 166](part_v3_11.md)
+- [Lessons 167 to 181](part_v3_12.md)
+- [Lessons 182 to 196](part_v3_13.md)
+- [Lessons 197 to 210](part_v3_14.md)
+- [Lessons 211 to 211](part_v3_15.md)
 
 ## Whole maps of his own, complete and signed
 
@@ -329,32 +382,37 @@ All 9,630 lessons, as pages that fit a phone. Where a map or script is long, its
 
 ## The map doctor: mended, explained, counted, and given a new look
 
-376 lessons.
+440 lessons.
 
-- [Lessons 1 to 27](doctor_v1_01.md)
-- [Lessons 28 to 54](doctor_v1_02.md)
-- [Lessons 55 to 80](doctor_v1_03.md)
-- [Lessons 81 to 104](doctor_v1_04.md)
-- [Lessons 105 to 130](doctor_v1_05.md)
-- [Lessons 131 to 153](doctor_v1_06.md)
-- [Lessons 154 to 177](doctor_v1_07.md)
-- [Lessons 178 to 203](doctor_v1_08.md)
-- [Lessons 204 to 227](doctor_v1_09.md)
-- [Lessons 228 to 256](doctor_v1_10.md)
-- [Lessons 257 to 284](doctor_v1_11.md)
-- [Lessons 285 to 311](doctor_v1_12.md)
-- [Lessons 312 to 333](doctor_v1_13.md)
-- [Lessons 334 to 359](doctor_v1_14.md)
-- [Lessons 360 to 376](doctor_v1_15.md)
+- [Lessons 1 to 22](doctor_v1_01.md)
+- [Lessons 23 to 45](doctor_v1_02.md)
+- [Lessons 46 to 65](doctor_v1_03.md)
+- [Lessons 66 to 89](doctor_v1_04.md)
+- [Lessons 90 to 110](doctor_v1_05.md)
+- [Lessons 111 to 132](doctor_v1_06.md)
+- [Lessons 133 to 159](doctor_v1_07.md)
+- [Lessons 160 to 184](doctor_v1_08.md)
+- [Lessons 185 to 211](doctor_v1_09.md)
+- [Lessons 212 to 235](doctor_v1_10.md)
+- [Lessons 236 to 255](doctor_v1_11.md)
+- [Lessons 256 to 281](doctor_v1_12.md)
+- [Lessons 282 to 306](doctor_v1_13.md)
+- [Lessons 307 to 329](doctor_v1_14.md)
+- [Lessons 330 to 354](doctor_v1_15.md)
+- [Lessons 355 to 377](doctor_v1_16.md)
+- [Lessons 378 to 403](doctor_v1_17.md)
+- [Lessons 404 to 425](doctor_v1_18.md)
+- [Lessons 426 to 440](doctor_v1_19.md)
 
 ## The workshop: a part that breaks the plan, and the mended part
 
-42 lessons.
+54 lessons.
 
-- [Lessons 1 to 12](mending_v3_01.md)
-- [Lessons 13 to 24](mending_v3_02.md)
-- [Lessons 25 to 36](mending_v3_03.md)
-- [Lessons 37 to 42](mending_v3_04.md)
+- [Lessons 1 to 11](mending_v3_01.md)
+- [Lessons 12 to 22](mending_v3_02.md)
+- [Lessons 23 to 33](mending_v3_03.md)
+- [Lessons 34 to 44](mending_v3_04.md)
+- [Lessons 45 to 54](mending_v3_05.md)
 
 ## Good sense and advice
 

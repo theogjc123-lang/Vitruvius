@@ -1,5 +1,13 @@
 # Facts: units, technologies, terrain, commands, page 4 of 7
 
+### 682
+
+> **They ask:** fe-break-point?
+
+**Vitruvius:** DE only. Add a break point to force the AI debugger interface to display. Parameters, in order: `Value`, `compareOp`, `Value`, `OptionGoalId`. Type: Action. Introduced in: DE.
+
+---
+
 ### 683
 
 > **They ask:** Can you explain `fe-cc-effect-amount` to me? Writing my first AI.
@@ -1989,14 +1997,6 @@
 > **They ask:** Quick one: Frankish Paladin, object ID, DE?
 
 **Vitruvius:** In Definitive Edition, Frankish Paladin is object ID 632. Building: Heroes. IDs differ between game versions, so check again for older ones.
-
----
-
-### 932
-
-> **They ask:** hey can u tell me the number for sieur de metz (object, DE)
-
-**Vitruvius:** In Definitive Edition, Sieur de Metz is object ID 634. Building: Heroes. IDs differ between game versions, so check again for older ones.
 
 ---
 

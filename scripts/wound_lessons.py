@@ -1,4 +1,4 @@
-"""Bug and cure: 1,000 lessons made from real maps. Writes next_class/wounds_v1.jsonl, wounds_v1_sources.csv and exam/wounds.jsonl.
+"""Bug and cure: 1,000 lessons made from real maps. Writes training/wounds_v1.jsonl, wounds_v1_sources.csv and exam/wounds.jsonl.
 
     python3 scripts/wound_lessons.py                     # build
     python3 scripts/wound_lessons.py mark answers.jsonl  # mark the exam
@@ -352,9 +352,9 @@ if __name__ == '__main__':
         for i, v in got.items(): print(i, *('+' if x else '-' for x in v))
         print(f'{sum(sum(v) for v in got.values())} of {2 * len(got)}'); sys.exit()
     made, tasks, kinds, forms = build(); asked = [r[0] for r in made]
-    old = {json.loads(l)['contents'][0]['parts'][0]['text'] for p in [*(ROOT / 'training').glob('*.jsonl'), *(ROOT / 'next_class').glob('*.jsonl')] if p.name != 'wounds_v1.jsonl' for l in p.read_text(encoding='utf-8').splitlines()}
+    old = {json.loads(l)['contents'][0]['parts'][0]['text'] for p in (ROOT / 'training').glob('*.jsonl') if p.name != 'wounds_v1.jsonl' for l in p.read_text(encoding='utf-8').splitlines()}
     assert len(made) == WANTED and len(set(asked)) == WANTED and not set(asked) & (old | {t['question'] for t in tasks}), (len(made), len(set(asked)))
-    (ROOT / 'next_class/wounds_v1.jsonl').write_text(''.join(json.dumps({'contents': [{'role': 'user', 'parts': [{'text': q}]}, {'role': 'model', 'parts': [{'text': a}]}]}, ensure_ascii=False) + '\n' for q, a, *_ in made), encoding='utf-8')
-    with (ROOT / 'next_class/wounds_v1_sources.csv').open('w', newline='', encoding='utf-8') as f: w = csv.writer(f, lineterminator='\n'); w.writerow(['line', 'form', 'faults', 'map']); w.writerows([i, form, '; '.join(k), name] for i, (_, _, form, k, name, *_) in enumerate(made, 1))
+    (ROOT / 'training/wounds_v1.jsonl').write_text(''.join(json.dumps({'contents': [{'role': 'user', 'parts': [{'text': q}]}, {'role': 'model', 'parts': [{'text': a}]}]}, ensure_ascii=False) + '\n' for q, a, *_ in made), encoding='utf-8')
+    with (ROOT / 'training/wounds_v1_sources.csv').open('w', newline='', encoding='utf-8') as f: w = csv.writer(f, lineterminator='\n'); w.writerow(['line', 'form', 'faults', 'map']); w.writerows([i, form, '; '.join(k), name] for i, (_, _, form, k, name, *_) in enumerate(made, 1))
     (ROOT / 'exam/wounds.jsonl').write_text(''.join(json.dumps(t, ensure_ascii=False) + '\n' for t in tasks), encoding='utf-8')
     print(len(made), 'lessons from', len({r[4] for r in made}), 'maps;', dict(forms)); print(dict(kinds.most_common())); print(len(tasks), 'exam tasks'); print('characters a lesson, on average:', sum(len(r[0]) + len(r[1]) for r in made) // len(made))

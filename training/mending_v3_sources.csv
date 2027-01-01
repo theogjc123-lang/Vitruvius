@@ -1,43 +1,55 @@
 line,kind,map
-1,town,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Team_Continental_v3.rms
-2,heights,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_JDGrossrox.rms
-3,near,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Zero.rms
-4,town,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG_Map_Pack_v2.rms
-5,near,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Raft.rms
-6,town,rms/aoc-rms-master/data/CoT/Anatolia_v4.rms
-7,heights,rms/aoc-rms-master/data/ES/ES@Moats_v2.rms
-8,town,rms/aoc-rms-master/data/SYNC2017/SYNC_Arena.rms
-9,near,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Anniversary Pack v2.1 Single Maps/AP_Trade_Route.rms
-10,heights,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Arabia.rms
-11,far,rms/Zetnus/ZN@PerfectForest.rms
-12,heights,rms/aoc-rms-master/data/ES/ES@Team_Glaciers_v2.rms
-13,heights,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Migration.rms
-14,lands,rms/aoc-rms-master/data/CoT/Pizza_v4.rms
-15,town,rms/aoc-rms-master/data/EGC/EGC_Desert.rms
-16,town,rms/aoc-rms-master/data/SYNC2017/SYNC_Scandinavia.rms
-17,town,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_MFOFourseas.rms
-18,town,rms/aoc-rms-master/data/BOP/BOP_Loch_Ness.rms
-19,heights,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Black Forest.rms
-20,town,rms/aoc-rms-master/data/ES/ES@Capricious_v2.rms
+1,far,single_maps/WSVG_Single_Maps_v2/WSVG_Chaos Pit.rms
+2,town,rms/Zetnus/ZN@CircleArena.rms
+3,town,rms/aoc-rms-master/data/ES/ES@Moats_v2.rms
+4,town,rms/aoc-rms-master/data/SYNC2017/SYNC_Arabia.rms
+5,near,rms/aoc-rms-master/data/Fortress.rms
+6,heights,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Burning Plains_v2.rms
+7,town,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_MFOFourseas.rms
+8,heights,single_maps/CoT/Anatolia_v4.rms
+9,far,rms/aoc-rms-master/data/ES/ES@Dingos_v2.rms
+10,town,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Raft.rms
+11,near,single_maps/GigaRandom_Standard/AOFE_LOMBARDIA.rms
+12,heights,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Regicide_Fortress.rms
+13,heights,rms/Zetnus/ZN@SnowArabia.rms
+14,town,single_maps/GigaRandom_Standard/TEAM_MIGRATION.rms
+15,town,single_maps/GigaRandom_Standard/NC_XMAS_TREE.rms
+16,near,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Wet Web.rms
+17,near,single_maps/Mad_Random_Cup_Mappack/JUNGLE_SWAMP.rms
+18,heights,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Team Islands_v3(MR).rms
+19,far,single_maps/GigaRandom_Standard/DARKBRIDGE.rms
+20,lands,single_maps/CM_Individual_Maps/CM_Continental.rms
 21,heights,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Team Islands.rms
-22,town,rms/Zetnus/ZN@Rivulet_3TC.rms
-23,heights,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Water Map Pack.rms
-24,far,rms/aoc-rms-master/data/BOP/BOP_Drought.rms
-25,near,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Desert.rms
-26,lands,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Continental.rms
-27,lands,rms/aoc-rms-master/data/Team Islands.rms
-28,lands,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Yucatan_v2(MR).rms
-29,heights,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Regicide_Fortress_v2.rms
-30,heights,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Gold Rush.rms
-31,heights,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Duopoly.rms
-32,heights,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Anniversary Pack v2.1 Single Maps/AP_Arzachel(MR).rms
-33,town,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Sealed_Islands.rms
-34,lands,rms/aoc-rms-master/data/SYNC2017/SYNC_Team_Islands.rms
-35,town,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/Anniversary Pack v2.1 Single Maps/AP_Barren_Land(MR).rms
-36,heights,rms/aoc-rms-master/data/BOP/BOP_Loch_Ness.rms
-37,near,rms/aoc-rms-master/data/Fortress.rms
-38,near,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_AP_Two_Rivers.rms
-39,lands,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Coastal.rms
-40,town,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Hideout.rms
-41,heights,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/CM Individual Maps/CM_Burning Plains_v2.rms
-42,town,rms/aoc-rms-master/data/SYNC2017/SYNC_Seize_the_Hump.rms
+22,lands,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Yucatan_v2(MR).rms
+23,town,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Crater.rms
+24,near,single_maps/SY_Map_Pack_v5/SY_ATOLL.rms
+25,far,single_maps/Turk_Map_Pack/TURK_DESERTFOX.rms
+26,lands,single_maps/GigaRandom_Standard/STARDOM.rms
+27,town,rms/aoc-rms-master/data/BOP/BOP_Loch_Ness.rms
+28,near,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Raft.rms
+29,lands,single_maps/WiC_Map_Pack_v4/TEAM_CONTINENTS.rms
+30,town,single_maps/WiC_Map_Pack_v4/SAND_MAZE.rms
+31,heights,rms/aoc-rms-master/data/BOP/BOP_Loch_Ness.rms
+32,lands,single_maps/GigaRandom_Standard/TEAM_MIGRATION.rms
+33,heights,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Mediterranean.rms
+34,town,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Reservoir_v4.rms
+35,town,rms/aoc-rms-master/data/SYNC2017/SYNC_Valley.rms
+36,near,single_maps/CM_Map_Pack_v2/CM_RIPPLES.rms
+37,heights,rms/aoc-rms-master/data/ES/ES@Dingos_v2.rms
+38,heights,rms/aoc-rms-master/data/ES/ES@Team_Glaciers_v2.rms
+39,heights,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Black Forest.rms
+40,heights,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Yucatan_v2(MR).rms
+41,town,single_maps/GigaRandom_Standard/LAVA_LAKES.rms
+42,heights,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Ancient Lake_v4.rms
+43,near,single_maps/Mad_Random_Cup_Mappack/BOG.rms
+44,town,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Team Migration_v2.rms
+45,near,single_maps/GigaRandom_Standard/LOSTINBOGS.rms
+46,heights,rms/Zetnus/ZN@DryGraveyards.rms
+47,near,single_maps/SLU_Map_Pack_v2/COT_FORTRESS.rms
+48,near,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Desert.rms
+49,far,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Mediterranean.rms
+50,lands,single_maps/CM_Individual_Maps/CM_Houseboat.rms
+51,near,single_maps/CM_Individual_Maps/CM_Atoll.rms
+52,near,single_maps/Mad_Random_Cup_Mappack/KINGLESS_HILL.rms
+53,near,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Continental_v2.rms
+54,far,rms/aoc-rms-master/data/BOP/BOP_Loch_Ness.rms

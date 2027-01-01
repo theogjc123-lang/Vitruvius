@@ -9,7 +9,7 @@ import doctor, guide_lessons as G
 class Guide(unittest.TestCase):
     def test_built(self):
         """lessons() stops by itself at any fault of a checker, at a question asked before, and at a source that is not in the guide."""
-        made = {q: a for q, a in G.lessons()}; rows = [json.loads(l)['contents'] for l in (ROOT / 'next_class/guide_v1.jsonl').read_text(encoding='utf-8').splitlines()]
+        made = {q: a for q, a in G.lessons()}; rows = [json.loads(l)['contents'] for l in (ROOT / 'training/guide_v1.jsonl').read_text(encoding='utf-8').splitlines()]
         self.assertEqual({m[0]['parts'][0]['text']: m[1]['parts'][0]['text'] for m in rows}, made); self.assertGreaterEqual(len(made), 780)
         self.assertFalse(made.keys() & {json.loads(l)['question'] for l in (ROOT / 'exam/guide.jsonl').read_text(encoding='utf-8').splitlines()})
 

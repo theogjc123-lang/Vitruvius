@@ -9,7 +9,7 @@ code = lambda t: re.findall(r'```rms\n(.*?)\n```', t, re.S)
 
 class Pieces(unittest.TestCase):
     def test_lessons(self):
-        rows = [[t['parts'][0]['text'] for t in json.loads(l)['contents']] for l in (ROOT / 'next_class/pieces_v1.jsonl').read_text(encoding='utf-8').splitlines()]; src = list(csv.DictReader((ROOT / 'next_class/pieces_v1_sources.csv').read_text(encoding='utf-8').splitlines()))
+        rows = [[t['parts'][0]['text'] for t in json.loads(l)['contents']] for l in (ROOT / 'training/pieces_v1.jsonl').read_text(encoding='utf-8').splitlines()]; src = list(csv.DictReader((ROOT / 'training/pieces_v1_sources.csv').read_text(encoding='utf-8').splitlines()))
         self.assertEqual(len(rows), len(src)); raw = {n: W.squeeze(re.sub(r'/\*.*?\*/', ' ', W.tidy((ROOT / n).read_text(encoding='utf-8', errors='replace')), flags=re.S)) for n in {r['piece_from'] for r in src}}
         for i, ((q, a), r) in enumerate(zip(rows, src), 1):
             got = code(a)[0]; self.assertEqual(len(code(a)), 1, i); self.assertEqual(W.found(got if got.lstrip().startswith(('<', '/*', '#')) and r['form'] != 'piece' else f'<{P.KINDS[r["kind"]][1]}_GENERATION>\n{got}'), [], i)

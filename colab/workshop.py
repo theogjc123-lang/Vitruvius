@@ -100,8 +100,9 @@ def section_words(section):
 def real_sections(section):
     """Whole sections of real maps that our checker passes, short enough to show."""
     out = {}
-    for f in sorted((ROOT / 'rms').rglob('*.rms')):
-        text = f.read_text(encoding='utf-8', errors='replace').replace('\r', '')
+    import split_packs                       # single maps only, each under its own name, and none of an exam
+    for name, text in split_packs.halls()[0]:
+        f = Path(name); text = text.replace('\r', '')
         own = set(re.findall(r'#(?:const|define)\s+(\w+)', text))
         for part in re.split(r'(?=^<[A-Z_]+>)', text, flags=re.M):
             if not part.startswith(f'<{section}>') or not 150 < len(part) < 1700 or not part.isascii() or own & set(re.findall(r'\w+', part)) or '#include' in part or 'if ' in part or re.search(r'\d{4,}|LAYER_', part): continue

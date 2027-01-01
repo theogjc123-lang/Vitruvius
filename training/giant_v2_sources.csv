@@ -1,133 +1,133 @@
 line,kind,map
-1,plan,The Granite Domes
-2,change,The Snail
-3,change,The Hourglass
-4,plan,The Autumn Ring
-5,change,The Sandbar
-6,plan,The Watering Place
-7,change,The Autumn Ring
-8,change,Dead Man's Rocks
-9,plan,Market Day
-10,plan,Deep Winter
-11,change,The High Lake
-12,change,High Summer
-13,change,The Burnt Valley
-14,change,Claudius
-15,plan,The Chambers
-16,change,The Atoll
-17,plan,The Bamboo Gate
-18,plan,The Terraces
-19,change,The Long Stair
-20,plan,The Khan's Road
-21,change,The Isthmus
-22,plan,The Olive Hills
-23,change,The Cyclades
-24,plan,The Salt Caravans
-25,plan,The Dust Bowl
-26,plan,The Blue Lake
-27,plan,The Burial Mounds
-28,change,The Dwarf Halls
-29,plan,The Frozen Ford
-30,plan,The Sea of Grass
-31,plan,Claudius
-32,change,The Thicket
-33,change,The Hot Gates
-34,plan,The Lost City
-35,change,The Sea of Grass
-36,plan,Spring Flood
-37,change,The Watering Place
-38,change,Market Day
-39,plan,The Elven Wood
-40,plan,The Flat Green
-41,change,The Horns
-42,change,The Two Horns
-43,change,The Granite Domes
-44,plan,Marcus Aurelius
-45,change,The White Waste
-46,plan,The Dry Cistern
-47,plan,The Vale of Sparta
-48,change,Trajan
-49,change,The Gulf
-50,plan,The Four Provinces
-51,plan,The Dark Gate
-52,plan,The Windward Chain
-53,change,The Terraces
-54,change,The Acacia Belt
-55,plan,The Oracle
-56,plan,The Acacia Belt
-57,change,The Hidden Bay
-58,plan,The Dead Marsh
-59,change,The Flat Green
-60,plan,The Three Gates
-61,plan,The Last Bridge
-62,plan,The Hourglass
-63,plan,The Burnt Valley
-64,change,The Inland Strait
+1,plan,The Dark Gate
+2,plan,The Dwarf Halls
+3,plan,The Cyclades
+4,plan,The Burial Mounds
+5,plan,The Acacia Belt
+6,plan,The Long Stair
+7,change,The Watering Place
+8,plan,The Snail
+9,change,Trajan
+10,change,The Blue Lake
+11,change,The Khan's Road
+12,plan,The Terraces
+13,plan,The Flat Green
+14,plan,Dead Man's Rocks
+15,change,The Dark Gate
+16,plan,The Jordan
+17,change,The Autumn Ring
+18,plan,The Hourglass
+19,change,Dead Man's Rocks
+20,change,Claudius
+21,plan,The Mirror Pond
+22,change,The Four Provinces
+23,plan,Augustus
+24,change,The Frozen Ford
+25,plan,The Burnt Valley
+26,plan,The White Waste
+27,change,The Elven Wood
+28,plan,The Four Provinces
+29,plan,High Summer
+30,plan,The Hidden Bay
+31,change,Deep Winter
+32,change,The Mirror Pond
+33,change,Spring Flood
+34,plan,The Dead Marsh
+35,change,The Chambers
+36,change,The Two Horns
+37,change,The Granite Domes
+38,plan,The Granite Domes
+39,plan,The Harbour of Acre
+40,change,The Cyclades
+41,plan,The Elven Wood
+42,plan,The Edge of the Desert
+43,change,The Rope Bridge
+44,change,The Flat Green
+45,change,The Acacia Belt
+46,change,The Dry Cistern
+47,change,The Dust Bowl
+48,change,The Snail
+49,change,The Inland Strait
+50,plan,Deep Winter
+51,change,Hadrian
+52,plan,The Dry Cistern
+53,plan,The Pilgrim Road
+54,change,High Summer
+55,change,The Bend of the Niger
+56,change,The Thicket
+57,plan,The Bamboo Gate
+58,plan,The Green Bar
+59,plan,Market Day
+60,change,The White Waste
+61,plan,The Oracle
+62,change,The Harbour of Acre
+63,plan,The Watering Place
+64,plan,The Thicket
 65,plan,The Two Horns
-66,plan,The Harbour of Acre
-67,plan,The Cyclades
-68,change,Deep Winter
-69,plan,High Summer
-70,plan,Dead Man's Rocks
-71,change,Tiberius
-72,plan,The Pilgrim Road
-73,change,The Bamboo Gate
-74,change,The Khan's Road
-75,plan,The Isthmus
-76,change,The Vale of Sparta
-77,change,The Olive Hills
-78,plan,Hadrian
-79,plan,The Dwarf Halls
-80,plan,The Jordan
-81,plan,Tiberius
-82,plan,The Rope Bridge
-83,change,The Jordan
-84,plan,The Edge of the Desert
-85,change,The Oracle
-86,change,The Green Bar
-87,change,The Narrow Pass
-88,change,The Dead Marsh
-89,change,Hadrian
-90,plan,The White Waste
-91,change,The Dust Bowl
-92,plan,Trajan
-93,plan,The Hot Gates
-94,plan,The High Lake
-95,plan,The Mirror Pond
-96,change,The Lost City
+66,change,The Dead Marsh
+67,plan,The Hot Gates
+68,change,The High Lake
+69,plan,The Atoll
+70,plan,The Vale of Sparta
+71,plan,Hadrian
+72,plan,The Three Gates
+73,change,The Last Bridge
+74,change,Marcus Aurelius
+75,change,The Burial Mounds
+76,plan,The Frozen Ford
+77,plan,The Chambers
+78,change,The Hidden Bay
+79,plan,The Sandbar
+80,plan,The Autumn Ring
+81,change,The Long Stair
+82,change,The Terraces
+83,plan,The Olive Hills
+84,plan,The Salt Caravans
+85,plan,The Dust Bowl
+86,change,The Olive Hills
+87,change,The Pilgrim Road
+88,plan,The Last Bridge
+89,change,The Bamboo Gate
+90,change,The Vale of Sparta
+91,plan,Trajan
+92,change,The Hourglass
+93,plan,The Bend of the Niger
+94,change,The Gulf
+95,change,The Windward Chain
+96,change,The Three Gates
 97,change,The Edge of the Desert
-98,plan,The Bend of the Niger
-99,change,The Three Gates
-100,change,The Elven Wood
-101,change,The Mirror Pond
-102,change,The Rope Bridge
-103,change,The Dark Gate
-104,plan,The Long Stair
-105,change,The Last Bridge
-106,change,The Chambers
-107,plan,The Horns
-108,change,Late Autumn
-109,plan,The Snail
-110,change,The Salt Caravans
-111,plan,The Hidden Bay
-112,change,Spring Flood
-113,change,The Frozen Ford
-114,change,The Blue Lake
-115,plan,Augustus
-116,change,The Harbour of Acre
-117,plan,The Sandbar
-118,change,The Bend of the Niger
-119,plan,The Narrow Pass
-120,change,Augustus
-121,change,The Windward Chain
-122,change,The Pilgrim Road
-123,change,The Dry Cistern
-124,plan,The Green Bar
-125,plan,The Inland Strait
-126,change,The Four Provinces
-127,plan,The Gulf
-128,plan,The Atoll
-129,change,The Burial Mounds
-130,plan,The Thicket
-131,plan,Late Autumn
-132,change,Marcus Aurelius
+98,change,The Lost City
+99,change,The Atoll
+100,plan,The Windward Chain
+101,change,The Narrow Pass
+102,plan,The Inland Strait
+103,change,The Sandbar
+104,plan,Marcus Aurelius
+105,plan,The Narrow Pass
+106,plan,Spring Flood
+107,change,Tiberius
+108,change,Augustus
+109,change,The Horns
+110,plan,The Lost City
+111,plan,Late Autumn
+112,plan,The Gulf
+113,change,The Salt Caravans
+114,change,The Hot Gates
+115,change,The Jordan
+116,plan,The High Lake
+117,plan,Tiberius
+118,change,The Dwarf Halls
+119,change,The Isthmus
+120,plan,The Rope Bridge
+121,change,The Green Bar
+122,change,The Burnt Valley
+123,plan,The Blue Lake
+124,change,The Oracle
+125,plan,The Sea of Grass
+126,plan,The Isthmus
+127,change,Late Autumn
+128,change,The Sea of Grass
+129,plan,The Horns
+130,plan,Claudius
+131,change,Market Day
+132,plan,The Khan's Road

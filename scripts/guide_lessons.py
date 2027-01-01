@@ -1,4 +1,4 @@
-"""Build next_class/guide_v1.jsonl and exam/guide.jsonl from Zetnus's Definitive Random Map Scripting Guide, read from the first page to the last.
+"""Build training/guide_v1.jsonl and exam/guide.jsonl from Zetnus's Definitive Random Map Scripting Guide, read from the first page to the last.
 
     python3 scripts/guide_lessons.py                       build both
     python3 scripts/guide_lessons.py mark answers.jsonl    one {"id": ..., "answer": ...} on each line
@@ -207,7 +207,7 @@ def wishes():
 
 def lessons():
     guide = Path(os.environ['GUIDE']).read_text(encoding='utf-8') if os.environ.get('GUIDE') else None
-    known = {json.loads(l)['contents'][-2]['parts'][0]['text'] for p in (ROOT / 'training').glob('*.jsonl') for l in p.read_text(encoding='utf-8').splitlines()}
+    known = {json.loads(l)['contents'][-2]['parts'][0]['text'] for p in (ROOT / 'training').glob('*.jsonl') if p.name != 'guide_v1.jsonl' for l in p.read_text(encoding='utf-8').splitlines()}
     f = facts(); made = [(q, a) for _, q, a in f] + sums() + wounds() + wishes(); wrong = []
     if guide: wrong += [('not in the guide', a) for a in dict.fromkeys(a for a, *_ in f) if flat(a) not in flat(guide)]
     for q, a in made:
@@ -268,6 +268,6 @@ if __name__ == '__main__':
         print(f'{sum(ok for ok, _ in every)} of {len(every)}'); sys.exit()
     made = lessons(); dump = lambda name, rows: (ROOT / name).write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in rows), encoding='utf-8')
     asked = {q for _, q, _ in ASK}; assert not asked & {q for q, _ in made}
-    dump('next_class/guide_v1.jsonl', [{'contents': [{'role': 'user', 'parts': [{'text': q}]}, {'role': 'model', 'parts': [{'text': a}]}]} for q, a in made])
+    dump('training/guide_v1.jsonl', [{'contents': [{'role': 'user', 'parts': [{'text': q}]}, {'role': 'model', 'parts': [{'text': a}]}]} for q, a in made])
     dump('exam/guide.jsonl', [{'id': i, 'question': q} for i, q, _ in ASK])
     print(len(facts()), 'facts,', len(sums()), 'sums,', len(wounds()), 'mendings,', len(wishes()), 'wishes:', len(made), 'lessons;', len(ASK), 'questions worth', sum(len(c) for *_, c in ASK))

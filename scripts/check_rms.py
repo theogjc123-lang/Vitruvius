@@ -79,7 +79,7 @@ def check(text, commands=None, names=None):
     found = []
     say = lambda level, line, msg: found.append((level, line, msg))
     if unclosed: say('error', unclosed, 'comment opened here is never closed')
-    local = {toks[i + 1].text.lower() for i, t in enumerate(toks[:-1]) if t.text.lower() == '#const'}
+    local = {toks[i + 1].text.lower() for i, t in enumerate(toks[:-1]) if t.text.lower() in ('#const', 'create_object_group')}          # a group of objects gets a name too
     stack, section, command, block, i = [], None, None, None, 0
     while i < len(toks):
         w, line = toks[i]; i += 1

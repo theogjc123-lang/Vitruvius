@@ -1621,7 +1621,7 @@ rule castleAgeWatch
 The function is `xsPlayerAttribute`. There is no `xsGetPlayerAttribute`, natural as the name sounds.
 
 > **They ask:** Our checker read this and found:
-> - `xsPlayerAttributes` is not in XS; real names like it: xsPlayerAttribute, xsSetPlayerAttribute, xsGetPlayerType
+> - `xsPlayerAttributes` is not in XS; real names like it: xsPlayerAttribute, xsSetPlayerAttribute, xsGetPlayerAttributeName
 >
 > Write the whole answer again with these faults mended. Do not mention the checker or the first attempt.
 
@@ -2007,7 +2007,7 @@ rule minuteBell
 There is no need for a rule that wakes every second and counts to sixty.
 
 > **They ask:** Our checker read this and found:
-> - `xsChat` is not in XS; real names like it: xsChatData, xsGetTechState, xsCreateUnit
+> - `xsChat` is not in XS; real names like it: xsSendChat, xsChatData, xsSetChatToPlayer
 >
 > Write the whole answer again with these faults mended. Do not mention the checker or the first attempt.
 

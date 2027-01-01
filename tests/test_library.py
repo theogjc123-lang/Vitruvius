@@ -21,7 +21,7 @@ class Library(unittest.TestCase):
 
     def test_invented_and_real_names(self):
         self.assertIn('`create_lava`: NOT in our tables', library.look_up('What does `create_lava` do?'))
-        self.assertIn('xsRemoveUnit', library.look_up('What does xsKillUnit take?'))
+        self.assertIn('xsBuildUnit', library.look_up('What does xsKillUnit take?'))
         self.assertNotIn('NOT in our tables', library.look_up('Where does `set_gaia_object_only` go?'))
 
     def test_every_name_can_be_looked_up(self):

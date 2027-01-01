@@ -1,4 +1,4 @@
-"""Blocks that must work together: guarded relics, prizes, islands, camps, and whole maps made of them. Writes next_class/joined_v1.jsonl, its _sources.csv and exam/joined.jsonl.
+"""Blocks that must work together: guarded relics, prizes, islands, camps, and whole maps made of them. Writes training/joined_v1.jsonl, its _sources.csv and exam/joined.jsonl.
 
     python3 scripts/join_lessons.py
     python3 scripts/join_lessons.py mark answers.jsonl
@@ -378,8 +378,8 @@ if __name__ == '__main__':
         for i, v in got.items(): print(i, *('+' if x else '-' for x in v))
         print(f'{sum(map(sum, got.values()))} of {3 * len(got)}'); sys.exit()
     out, asked, _, kinds = build(); tasks = paper(asked); random.Random(4).shuffle(out)
-    old = {json.loads(l)['contents'][0]['parts'][0]['text'] for p in [*(ROOT / 'training').glob('*.jsonl'), *(ROOT / 'next_class').glob('*.jsonl')] if p.name != 'joined_v1.jsonl' for l in p.read_text(encoding='utf-8').splitlines()}; assert not old & (asked | {t['question'] for t in tasks})
-    (ROOT / 'next_class/joined_v1.jsonl').write_text(''.join(json.dumps({'contents': [{'role': 'user', 'parts': [{'text': o[0]}]}, {'role': 'model', 'parts': [{'text': o[1]}]}]}, ensure_ascii=False) + '\n' for o in out), encoding='utf-8')
-    with (ROOT / 'next_class/joined_v1_sources.csv').open('w', newline='', encoding='utf-8') as f: w = csv.writer(f, lineterminator='\n'); w.writerow(['line', 'form', 'kind', 'map', 'pieces_from']); w.writerows([i, *o[2:]] for i, o in enumerate(out, 1))
+    old = {json.loads(l)['contents'][0]['parts'][0]['text'] for p in (ROOT / 'training').glob('*.jsonl') if p.name != 'joined_v1.jsonl' for l in p.read_text(encoding='utf-8').splitlines()}; assert not old & (asked | {t['question'] for t in tasks})
+    (ROOT / 'training/joined_v1.jsonl').write_text(''.join(json.dumps({'contents': [{'role': 'user', 'parts': [{'text': o[0]}]}, {'role': 'model', 'parts': [{'text': o[1]}]}]}, ensure_ascii=False) + '\n' for o in out), encoding='utf-8')
+    with (ROOT / 'training/joined_v1_sources.csv').open('w', newline='', encoding='utf-8') as f: w = csv.writer(f, lineterminator='\n'); w.writerow(['line', 'form', 'kind', 'map', 'pieces_from']); w.writerows([i, *o[2:]] for i, o in enumerate(out, 1))
     (ROOT / 'exam/joined.jsonl').write_text(''.join(json.dumps(t, ensure_ascii=False) + '\n' for t in tasks), encoding='utf-8')
     print(len(out), 'lessons', dict(collections.Counter(o[2] for o in out))); print(dict(kinds)); print(len(tasks), 'tasks')

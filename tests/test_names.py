@@ -9,7 +9,7 @@ LAND = '<LAND_GENERATION>\nbase_terrain GRASS\n'; HERD = '<OBJECTS_GENERATION>\n
 
 class Names(unittest.TestCase):
     def test_lessons(self):
-        rows = [json.loads(l)['contents'] for l in (ROOT / 'next_class/names_v1.jsonl').read_text(encoding='utf-8').splitlines()]; self.assertGreaterEqual(len(rows), 55)
+        rows = [json.loads(l)['contents'] for l in (ROOT / 'training/names_v1.jsonl').read_text(encoding='utf-8').splitlines()]; self.assertGreaterEqual(len(rows), 55)
         asked = {json.loads(l)['question'] for l in (ROOT / 'exam/names.jsonl').read_text(encoding='utf-8').splitlines()}
         for q, a in ((m[0]['parts'][0]['text'], m[1]['parts'][0]['text']) for m in rows):
             self.assertNotIn(q, asked); self.assertEqual(library.faults(a, q), [], q)

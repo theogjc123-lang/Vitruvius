@@ -26,9 +26,9 @@ class Split(unittest.TestCase):
 
     def test_wall(self):
         """No exam map of the new papers, nor its kin, teaches; and their own code stands in no lesson"""
-        teach, old, fresh, family = S.halls(); names = {n for n, _ in fresh}; away = {family[n] for n, _ in old + fresh}; held = collections.Counter(b for _, t in teach + old + fresh for b in S.shapes(t)); shown = S.taught('training', 'next_class')
+        teach, old, fresh, family = S.halls(); names = {n for n, _ in fresh}; away = {family[n] for n, _ in old + fresh}; held = collections.Counter(b for _, t in teach + old + fresh for b in S.shapes(t)); shown = S.taught('training')
         for f in ('wounds_v1', 'pieces_v1', 'joined_v1', 'variants_v1'):
-            for r in csv.DictReader((ROOT / f'next_class/{f}_sources.csv').read_text(encoding='utf-8').splitlines()):
+            for r in csv.DictReader((ROOT / f'training/{f}_sources.csv').read_text(encoding='utf-8').splitlines()):
                 for k in ('map', 'piece_from', 'pieces_from'):
                     for n in filter(None, (r.get(k) or '').split('; ')): self.assertIn(n, family, f); self.assertNotIn(family[n], away, (f, n))
         for f, key in (('wounds', 'sound'), ('workshop_3', 'model_answer'), ('variants', 'question')):

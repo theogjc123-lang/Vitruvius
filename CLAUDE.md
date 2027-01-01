@@ -27,4 +27,10 @@ The owner asks for this each time, so that nothing is invented. Do not rely on m
 
 - Hundreds of files in `rms/` hold many maps and throw dice to choose one, even when the file has the name of a single map (AP_, CM_, CoT). Never take such a file for one map. Use `split_packs.all_maps()` or `split_packs.halls()`; the single maps stand in `single_maps/`.
 - An exam map is held back with its whole family, not by its file name. `tests/test_split.py` guards this.
-- Build in this order: `split_packs.py`, `wound_lessons.py`, then `piece_shelf.py` and `join_lessons.py`, then `clean_exam.py`.
+- Build in this order: `split_packs.py`, `wound_lessons.py`, then `piece_shelf.py` and `join_lessons.py`, then `variant_lessons.py`, `great_lessons.py`, and `clean_exam.py` last.
+- Which map teaches and which is kept for an exam is settled in `single_maps/halls.csv`. Do not delete it.
+
+## Giant maps
+
+- This is the heart of Vitruvius: scripts of 100,000 to 300,000 characters. `colab/great.py` writes them chapter by chapter and never hands out a map that lacks one. `great_lessons.py` must ask in the very words of `great.py`.
+- Maps of other authors must stand in `class_notes.REAL`, or the notebook signs them as his. New lesson files on real maps belong there.

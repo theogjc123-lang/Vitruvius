@@ -68,14 +68,14 @@ xsGetMapSize|There are two halves of it: `xsGetMapWidth` and `xsGetMapHeight`.
 xsArrayPush|An array does not grow by itself. Enlarge it with `xsArrayResizeInt`, then fill the last place with `xsArraySetInt`.
 xsArrayLength|The name is `xsArrayGetSize`.
 xsArrayCreate|Each kind has its own: `xsArrayCreateInt`, `xsArrayCreateFloat`, `xsArrayCreateString` and so on.
-xsSendChat|`xsChatData` sends the message.
+xsMessagePlayer|`xsSendChat` writes to one player or to all.
 xsGetUnitHP|It is spelled out: `xsGetUnitHitpoints`.
 xsFireTrigger|XS cannot fire a trigger by name. In a scenario, set a variable with `xsSetTriggerVariable` and let the trigger wait for it.
 xsEndGame|I know of no function that ends the game. In a scenario, let a trigger declare the victory.
 xsGetPopulation|I would count what you need with `xsGetObjectCount`.
 xsDistance|Make the difference of the two positions, then take its `xsVectorLength`.
-xsPlaySound|I know of no function in XS that plays a sound. In a scenario, a trigger can.
-xsSetUnitOwner|I know of none that hands a unit to another player. `xsGetUnitOwner` only reads the owner.
+xsPlayMusic|`xsPlaySound` plays a sound.
+xsGiveUnit|`xsSetUnitOwner` hands a unit to another player, and `xsGetUnitOwner` reads the owner.
 xsGetSeconds|`xsGetGameTime` gives the time in the game.
 xsStartRule|`xsEnableRule` wakes a rule by its name.
 xsStopRule|`xsDisableRule` stops one by name, and `xsDisableSelf` stops the rule that calls it.

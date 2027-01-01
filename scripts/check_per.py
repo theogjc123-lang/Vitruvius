@@ -2,8 +2,8 @@
 
     python3 scripts/check_per.py file.per [more.per ...]
 
-What it knows: every command, how many things it takes and of which kind, and where it may stand (next_class/ai_commands.csv);
-every word the game's AI engine knows (next_class/ai_names.csv, knowledge/ai/strategic_numbers.csv). Both come from AI Reference, https://airef.github.io.
+What it knows: every command, how many things it takes and of which kind, and where it may stand (knowledge/ai/command_forms.csv);
+every word the game's AI engine knows (knowledge/ai/known_names.csv, knowledge/ai/strategic_numbers.csv). Both come from AI Reference, https://airef.github.io.
 What it does not know: whether the plan is good. It never runs the game.
 faults(code) gives a list of sentences. loose=True forgives what other files may supply: unknown names and timers that nobody starts."""
 import csv, functools, re, sys
@@ -29,11 +29,11 @@ OWN = {'my-unique-unit', 'my-elite-unique-unit', 'my-unique-unit-line', 'my-uniq
 
 def table(path): return list(csv.DictReader((ROOT / path).read_text(encoding='utf-8').splitlines()))
 @functools.cache
-def commands(): return {r['command']: (r['use'], [(re.sub(r':.*|>', '', p), (re.search(r':(\w+)', p) or ['', ''])[1], p.endswith('>')) for p in r['takes'].split()], r['version']) for r in table('next_class/ai_commands.csv')}
+def commands(): return {r['command']: (r['use'], [(re.sub(r':.*|>', '', p), (re.search(r':(\w+)', p) or ['', ''])[1], p.endswith('>')) for p in r['takes'].split()], r['version']) for r in table('knowledge/ai/command_forms.csv')}
 @functools.cache
 def words():
     out = {}
-    for r in table('next_class/ai_names.csv'): out.setdefault(r['name'], {})[r['kind']] = (r['id'], r['note'])
+    for r in table('knowledge/ai/known_names.csv'): out.setdefault(r['name'], {})[r['kind']] = (r['id'], r['note'])
     return out
 @functools.cache
 def numbers(): return {r['name']: r for r in table('knowledge/ai/strategic_numbers.csv')}

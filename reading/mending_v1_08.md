@@ -668,7 +668,7 @@ void greetTheNorth() {
 Call `greetTheNorth()` once, from `main()` or from a trigger.
 
 > **They ask:** Our checker read this and found:
-> - `xsPlayerInGame` is not in XS; real names like it: xsGetPlayerInGame, xsGetPlayerName, xsPlayerAttribute
+> - `xsPlayerInGame` is not in XS; real names like it: xsGetPlayerInGame, xsSetPlayerName, xsGetPlayerName
 >
 > Write the whole answer again with these faults mended. Do not mention the checker or the first attempt.
 

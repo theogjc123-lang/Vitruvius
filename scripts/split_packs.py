@@ -269,6 +269,10 @@ def halls():
     Old: families that the two workshop exams touch. Fresh: 60 families of which no lesson in training/ has shown a block of their own."""
     global _halls
     if _halls: return _halls
+    fixed = ROOT / 'single_maps/halls.csv'          # settled once, so that new lessons cannot move a map from one hall to another. Delete it only to settle anew.
+    if fixed.exists():
+        rows = list(csv.DictReader(fixed.open(encoding='utf-8'))); read = lambda h: [(r['file'], (ROOT / r['file']).read_text(encoding='utf-8', errors='replace')) for r in rows if r['hall'] == h]
+        _halls = read('teach'), read('old exams'), read('new exams'), {r['file']: r['family'] for r in rows}; return _halls
     import json
     M = all_maps(); S = [shapes(t) for _, t, _ in M]; held = collections.Counter(b for s in S for b in s); own = [{b for b in s if held[b] <= 12} for s in S]
     tasks = [json.loads(l) for f in ('workshop', 'workshop_2') for l in (ROOT / f'exam/{f}.jsonl').read_text(encoding='utf-8').splitlines()]; old = {k for (n, _, k) in M if n in {t.get('map') for t in tasks}}

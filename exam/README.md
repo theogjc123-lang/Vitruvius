@@ -21,9 +21,9 @@ Save his answers as `{"id": "A1", "answer": "..."}`, one on each line, then run 
 
 ## The second paper: the workshop
 
-`workshop.jsonl` holds 38 tasks: 6 wishes that must become plans, and 32 parts of maps to write from a plan. The parts come from real maps that no workshop lesson uses. `python scripts/workshop_exam.py mark answers.jsonl` marks the first answers, without any mending: one mark if the work is sound, one more if it keeps to its plan (or, for a plan, if it is not copied from the sample). The real maps' own answers earn full marks. **Never teach these tasks either.**
+`workshop.jsonl` held 38 tasks and holds 23 now: 6 wishes that must become plans, and 17 parts of maps to write from a plan. The parts come from real maps that no workshop lesson uses. `python scripts/workshop_exam.py mark answers.jsonl` marks the first answers, without any mending: one mark if the work is sound, one more if it keeps to its plan (or, for a plan, if it is not copied from the sample). The real maps' own answers earn full marks. **Never teach these tasks either.**
 
-`workshop_2.jsonl` holds 33 more tasks for the workshop (6 wishes, 27 parts), from real maps that no lesson of any kind uses; `scripts/longer_exam.py` made it. The third paper, twelve wishes that each need a whole map, is in `scripts/whole_exam.py`: a program looks whether the map is finished, signed, without faults, and holds the three things that were asked for. None of these may ever be taught.
+`workshop_2.jsonl` holds 30 more tasks for the workshop (6 wishes, 24 parts), from real maps that no lesson of any kind uses; `scripts/longer_exam.py` made it. The third paper, twelve wishes that each need a whole map, is in `scripts/whole_exam.py`: a program looks whether the map is finished, signed, without faults, and holds the three things that were asked for. None of these may ever be taught.
 
 `names.jsonl`: 8 questions worth 18 marks on `#const`, `#define` and `resource_delta`, for the run after the sixth. Marked by `python3 scripts/names_lessons.py mark answers.jsonl`.
 
@@ -37,4 +37,10 @@ Save his answers as `{"id": "A1", "answer": "..."}`, one on each line, then run 
 
 `joined.jsonl`: 18 tasks worth 54 marks on guards, islands and whole maps made of pieces. Marked by `python3 scripts/join_lessons.py mark answers.jsonl`.
 
-`workshop_3.jsonl`: 27 clean tasks for the workshop (6 wishes, 21 parts), for the run after Sextus; made by `scripts/clean_exam.py`, marked like the other two. **The first paper, `workshop.jsonl`, is spoilt:** many files in `rms/` are whole packs under the name of one map, so the same code reached the lessons under other names, and 17 of its 32 parts share at least half of their blocks with them. Judge Sextus by `workshop_2.jsonl`, where it is 3 of 27.
+`workshop_3.jsonl`: 28 clean tasks for the workshop (6 wishes, 22 parts); made by `scripts/clean_exam.py`, marked like the other two. **The first two papers were leaking:** many files in `rms/` were whole packs under the name of one map, so the same code reached the lessons under other names. 15 tasks were struck from `workshop.jsonl` and 3 from `workshop_2.jsonl`. Their marks can no longer be compared with the marks of the runs before. Septimus sits the second and the third paper.
+
+`variants.jsonl`: 12 maps to turn into another game, 36 marks. `python3 scripts/variant_lessons.py mark answers.jsonl`.
+
+`great.jsonl`: 12 tasks on giant maps, 36 marks: 4 tables of contents, 4 chapters, 4 broken chapters to mend. `python3 scripts/great_lessons.py mark answers.jsonl`.
+
+`scripts/new_exams.py` asks and marks the eight newer papers together (134 tasks, 369 marks). The maps in them belong to families that no lesson uses; the furniture that all maps of GigaRandom share may be known to him.

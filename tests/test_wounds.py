@@ -5,8 +5,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / 'colab'), str(ROOT / 'scripts')]
 import wound_lessons as W
 code = lambda t: re.findall(r'```rms\n(.*?)\n```', t, re.S)
-ROWS = [[t['parts'][0]['text'] for t in json.loads(l)['contents']] for l in (ROOT / 'next_class/wounds_v1.jsonl').read_text(encoding='utf-8').splitlines()]
-FROM = list(csv.DictReader((ROOT / 'next_class/wounds_v1_sources.csv').open(encoding='utf-8'))); TASKS = [json.loads(l) for l in (ROOT / 'exam/wounds.jsonl').read_text(encoding='utf-8').splitlines()]
+ROWS = [[t['parts'][0]['text'] for t in json.loads(l)['contents']] for l in (ROOT / 'training/wounds_v1.jsonl').read_text(encoding='utf-8').splitlines()]
+FROM = list(csv.DictReader((ROOT / 'training/wounds_v1_sources.csv').open(encoding='utf-8'))); TASKS = [json.loads(l) for l in (ROOT / 'exam/wounds.jsonl').read_text(encoding='utf-8').splitlines()]
 
 
 class Wounds(unittest.TestCase):

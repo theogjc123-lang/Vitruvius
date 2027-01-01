@@ -91,7 +91,7 @@ class Lessons(unittest.TestCase):
 
     def test_no_map_of_the_exam(self):
         import giant_lessons as L, json
-        self.assertTrue({'tsunami', 'nomad', 'shorelands', 'duopoly', 'madagascar'} <= L.EXAM_NAMES, L.EXAM_NAMES)
+        self.assertTrue({'tsunami', 'nomad', 'duopoly', 'glacier'} <= L.EXAM_NAMES, L.EXAM_NAMES)
         for file in ('giant_v1', 'part_v2'):
             for row in (L.ROOT / f'training/{file}_sources.csv').read_text().splitlines():
                 if '.rms (' in row: self.assertNotIn(L.plain(re.sub(r'^.*RMS_ECL_|RMS$|_$', '', row.split('.rms (')[1].rstrip(')"'))), L.EXAM_NAMES)

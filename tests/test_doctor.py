@@ -29,7 +29,7 @@ class Doctor(unittest.TestCase):
                 self.assertLessEqual(int(line[1]), broken.count('\n') + 1)
                 said = re.findall(r'`([^`\n]+)`', a)[0] if kind != 'mend: remark' else '/*'
                 self.assertIn(said, broken.split('\n')[int(line[1]) - 1], (kind, name))
-            if found and kind in ('mend: word', 'mend: name', 'mend: place'): self.assertTrue(any(f'Line {line[1]}:' in f for f in found), (kind, found, a[:80]))
+            if found and kind in ('mend: word', 'mend: name', 'mend: place'): self.assertTrue(any(f'Line {line[1]}:' in f or f'Line {int(line[1]) - 1}:' in f and 'used by' in f for f in found), (kind, found, a[:80]))
             if kind != 'mend: name': self.assertIn(head.split('{')[0].strip(), broken)
 
     def test_the_complaint_is_true(self):

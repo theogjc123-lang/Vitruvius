@@ -1,5 +1,13 @@
 # Facts: units, technologies, terrain, commands, page 5 of 7
 
+### 932
+
+> **They ask:** hey can u tell me the number for sieur de metz (object, DE)
+
+**Vitruvius:** In Definitive Edition, Sieur de Metz is object ID 634. Building: Heroes. IDs differ between game versions, so check again for older ones.
+
+---
+
 ### 933
 
 > **They ask:** What number do I type for Sieur Bertrand in DE? The object one, please.

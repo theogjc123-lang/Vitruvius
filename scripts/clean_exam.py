@@ -12,7 +12,7 @@ WISHES = ['A river that splits in two around a hill, with gold on the hill.', 'd
 
 
 def build(each=4):
-    fresh = S.halls()[2]; known = S.taught('training', 'next_class')
+    fresh = S.halls()[2]; known = S.taught('training')
     with ProcessPoolExecutor(4) as pool: maps = {n: p for n, p in pool.map(longer_exam.read, fresh, chunksize=4) if p}
     rng = random.Random(33); rows = [{'id': f'C{i}', 'kind': 'plan', 'wish': w} for i, w in enumerate(WISHES, 1)]; seen, used = {}, set()
     for n, job in enumerate(W.JOBS, 1):

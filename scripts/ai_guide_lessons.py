@@ -1,4 +1,4 @@
-"""The AI lessons: writes next_class/ai_guide_v1.jsonl and exam/ai.jsonl from scripts/ai_*.txt.
+"""The AI lessons: writes training/ai_guide_v1.jsonl and exam/ai.jsonl from scripts/ai_*.txt.
 
     python3 scripts/ai_guide_lessons.py
 
@@ -270,7 +270,7 @@ def lessons():
         add(f'{q}\n\n{per(bad)}', a, good)
         if not P.faults(bad): wrong.append((q, 'the checker finds nothing in the broken script', bad))
     wrong += [('command without a lesson, or unknown', c) for c in {h for h, *_ in books['commands']} ^ set(P.commands())]
-    old = {json.loads(l)['contents'][0]['parts'][0]['text'] for p in [*(ROOT / 'training').glob('*.jsonl'), *(ROOT / 'next_class').glob('*.jsonl')] if p.name != 'ai_guide_v1.jsonl' for l in p.read_text(encoding='utf-8').splitlines()}
+    old = {json.loads(l)['contents'][0]['parts'][0]['text'] for p in (ROOT / 'training').glob('*.jsonl') if p.name != 'ai_guide_v1.jsonl' for l in p.read_text(encoding='utf-8').splitlines()}
     asked = {q for _, q, _ in ASK}; seen = set()
     wrong += [('asked before', q) for q, _ in made if q in old] + [('in the exam', q) for q, _ in made if q in asked] + [('twice', q) for q, _ in made if q in seen or seen.add(q)]
     if wrong: sys.exit('\n'.join(map(str, wrong)) + f'\n{len(wrong)} faults')
@@ -346,6 +346,6 @@ if __name__ == '__main__':
         for i, v in got.items(): print(i, *(('+ ' if ok else '- ') + why for ok, why in v), sep='  ')
         print(f'{sum(bool(ok) for ok, _ in every)} of {len(every)}'); sys.exit()
     made = lessons(); dump = lambda name, rs: (ROOT / name).write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in rs), encoding='utf-8')
-    dump('next_class/ai_guide_v1.jsonl', [{'contents': [{'role': 'user', 'parts': [{'text': q}]}, {'role': 'model', 'parts': [{'text': a}]}]} for q, a in made])
+    dump('training/ai_guide_v1.jsonl', [{'contents': [{'role': 'user', 'parts': [{'text': q}]}, {'role': 'model', 'parts': [{'text': a}]}]} for q, a in made])
     dump('exam/ai.jsonl', [{'id': i, 'question': q} for i, q, _ in ASK])
     print(len(made), 'lessons;', len(ASK), 'questions worth', sum(len(c) for *_, c in ASK))

@@ -1,272 +1,200 @@
-# The workshop: from the plan to a part of the map, page 9 of 28
+# The workshop: from the plan to a part of the map, page 9 of 29
 
-### 108
+### 113
 
-> **They ask:** We build a map script together, part by part. The wish: Early spring: grass with snow still lying on it, and a barracks for everybody at the start.
->
-> The plan:
-> Theme: Snow lingering on the grass, soldiers already housed
-> Players: in a circle
-> Lands: grass 2 everywhere; one grass land of 85 percent for every player
-> Heights: 5 hills of up to 5 steps, more on larger maps; 10 hills of up to 3 steps, more on larger maps
-> Forests: snow forest of 9 percent in 10 clumps on grass, pine forest of 1 percent in 3 clumps on grass
-> Ground: snow of 12 percent in 20 clumps on grass, grass snow of 2 percent in 24 clumps on grass, dirt snow of 2 percent in 30 clumps on grass
-> Roads and fords: all players can reach each other
-> Town: one Town Center; the usual villagers; one scout, 7 to 9 tiles from the town
-> Near resources: 6 berries for each player, 10 to 12 tiles from the town; 7 gold for each player, 11 to 15 tiles from the town; 5 stone for each player, 11 to 15 tiles from the town; 2 boars for each player, 16 to 22 tiles from the town
-> Far resources: 5 relics, at least 25 tiles from the towns; 4 gold for each player, 25 to 35 tiles from the town; 3 gold in each of 3 groups, at least 40 tiles from the towns; 4 stone in each of 2 groups, at least 40 tiles from the towns
-> Wild things: 1 barracks for each player; 3 snowpine trees for each player; 30 snowpine trees, more on larger maps; 2 wolves for each player; 6 hawks, more on larger maps; 2 dorado, more on larger maps
->
-> Already on the map: the ground is GRASS2, GRASS, SNOW_FOREST, SNOW, PINE_FOREST, GRASS_SNOW, DIRT_SNOW.
->
-> The words of `<OBJECTS_GENERATION>`:
-> - `create_object` may hold: number_of_objects N; number_of_groups N; group_variance N; group_placement_radius N; set_tight_grouping; set_loose_grouping; set_scaling_to_map_size; set_scaling_to_player_number; set_place_for_every_player; place_on_specific_land_id N; set_gaia_object_only; min_distance_to_players N; max_distance_to_players N; terrain_to_place_on TYPE; max_distance_to_other_zones N; min_distance_group_placement N; temp_min_distance_group_placement N; find_closest
->
-> Examples from real maps. Learn the form; the choice must fit the plan:
-> ```rms
-> create_object DEER {
-> 	number_of_objects 3
-> 	number_of_groups 3
-> 	group_placement_radius 3
-> 	set_loose_grouping
-> 	set_gaia_object_only
-> 	set_place_for_every_player
-> 	min_distance_to_players 10
-> 	max_distance_to_players 13
-> 	set_circular_placement
-> 	min_distance_group_placement 1
-> 	avoid_forest_zone 1
-> 	max_distance_to_other_zones 2
-> 	temp_min_distance_group_placement 6
-> 	terrain_to_place_on GRASS2
-> }
-> ```
-> ```rms
-> create_object BOAR {
->   number_of_objects 2
->   set_place_for_every_player
->   set_gaia_object_only
->   min_distance_to_players 9
->   max_distance_to_players 12
-> }
-> ```
-> ```rms
-> create_object FORAGE {
->   number_of_objects 6
->   set_tight_grouping
->   set_place_for_every_player
->   set_gaia_object_only
->   min_distance_to_players 10
->   max_distance_to_players 12
-> }
-> ```
-> ```rms
-> create_object STONE {
-> 	number_of_objects 5
-> 	group_placement_radius 2
-> 	set_tight_grouping
-> 	set_gaia_object_only
-> 	set_place_for_every_player
-> 	min_distance_to_players 13
-> 	max_distance_to_players 18
-> 	set_circular_placement
-> 	min_distance_group_placement 4
-> 	max_distance_to_other_zones 4
-> 	avoid_forest_zone 3
-> 	terrain_to_place_on GRASS
-> }
-> ```
-> ```rms
-> create_object GOLD {
-> 	number_of_objects 4
-> 	group_placement_radius 3
-> 	set_tight_grouping
-> 	set_gaia_object_only
-> 	set_place_for_every_player
-> 	min_distance_to_players 12
-> 	max_distance_to_players 16
-> 	set_circular_placement
-> 	min_distance_group_placement 4
-> 	max_distance_to_other_zones 4
-> 	avoid_forest_zone 2
-> 	terrain_to_place_on GRASS
-> }
-> ```
->
-> Now write part 8 of 10 and nothing else: what lies close to every town: FORAGE, GOLD, STONE, BOAR and DEER, each with `set_place_for_every_player` and `set_gaia_object_only`. The plan says: 6 berries for each player, 10 to 12 tiles from the town; 7 gold for each player, 11 to 15 tiles from the town; 5 stone for each player, 11 to 15 tiles from the town; 2 boars for each player, 16 to 22 tiles from the town
->
-> Give one ```rms block that begins with `<OBJECTS_GENERATION>`, with a short remark above each command that says what it is for, such as `/* berries by the town */`. No words outside the block.
-
-**Vitruvius:** ```rms
-<OBJECTS_GENERATION>
-/* 6 berries for each player, 10 to 12 tiles from the town */
-create_object FORAGE {
-  number_of_objects 6
-  group_placement_radius 3
-  set_tight_grouping
-  set_gaia_object_only
-  set_place_for_every_player
-  min_distance_to_players 10
-  max_distance_to_players 12
-  min_distance_group_placement 3
-}
-
-/* 7 gold for each player, 11 to 15 tiles from the town */
-create_object GOLD {
-  number_of_objects 7
-  group_placement_radius 3
-  set_tight_grouping
-  set_gaia_object_only
-  set_place_for_every_player
-  min_distance_to_players 11
-  max_distance_to_players 15
-  min_distance_group_placement 7
-}
-
-/* 5 stone for each player, 11 to 15 tiles from the town */
-create_object STONE {
-  number_of_objects 5
-  group_placement_radius 2
-  set_tight_grouping
-  set_gaia_object_only
-  set_place_for_every_player
-  min_distance_to_players 11
-  max_distance_to_players 15
-  min_distance_group_placement 7
-}
-
-/* 2 boars for each player, 16 to 22 tiles from the town */
-create_object BOAR {
-  number_of_objects 2
-  set_loose_grouping
-  set_gaia_object_only
-  set_place_for_every_player
-  min_distance_to_players 16
-  max_distance_to_players 22
-  min_distance_group_placement 3
-}
-```
-
----
-
-### 109
-
-> **They ask:** We build a map script together, part by part. The wish: something with 14 hills of up to 5 steps on grass and grass everywhere
+> **They ask:** We build a map script together, part by part. The wish: I would like drygrass everywhere and 2 dead trees for each player.
 >
 > The plan:
 > Theme: As the wish says
 > Players: in a circle
-> Lands: grass everywhere; a dirt land of 85 percent; a dirt land of 5 percent as land 22; one grass land of 50 percent for each player
-> Heights: 14 hills of up to 5 steps on grass, more on larger maps; 14 hills of up to 7 steps on dirt, more on larger maps
-> Forests: forest of 12 percent in 10 clumps on grass, forest of 5 percent in 20 clumps on grass
-> Ground: water of 1 percent in 4 clumps on grass, med water of 1 percent in 4 clumps on water, desert of 8 percent in 24 clumps on dirt, grass 3 of 2 percent in 24 clumps on grass
+> Lands: drygrass everywhere; one snow land of 24 percent for every player
+> Heights: a few gentle hills
+> Forests: forestdead of 1 percent in 48 clumps on snow
+> Ground: water of 6 percent in 24 clumps on snow, grass snow of 1 percent in 48 clumps on snow
 > Roads and fords: all players can reach each other
-> Town: one Town Center; one scout, 7 to 9 tiles from the town; the usual villagers; 4 sheep for each player, 2 to 12 tiles from the town
-> Near resources: 2 sheep for each player, 4 deer for each player, 1 boar for each player, 10 berries for each player, 4 gold for each player, 1 stone mine for each player
-> Far resources: 4 stone in each of 2 groups; 6 groups of 12 gold on land 22 on dirt; 3 relics, each apart
-> Wild things: 1 archery range for each player, 8 to 14 tiles from the town; 4 wolves in each of 4 groups on dirt, at least 25 tiles from the towns; 2 wolves for each player, 30 to 40 tiles from the town; 2 wolves, each apart, more on larger maps, 40 to 120 tiles from the town; 30 oak trees, more on larger maps, at least 8 tiles from the towns; 2 oak trees for each player, 4 to 5 tiles from the town
+> Town: one Town Center; 200 villagers, 1 to 6 tiles from the town; 100 scout, 5 to 9 tiles from the town; 100 pigs for each player, 5 to 11 tiles from the town; 100 goose for each player, 5 to 14 tiles from the town
+> Near resources: berries, gold, stone, boars and deer
+> Far resources: more gold and stone, and five relics
+> Wild things: 2 dead trees for each player; 3 dead trees for each player; 4 hawks, more on larger maps
 >
-> Already on the map: the ground is GRASS, DIRT, FOREST, WATER, MED_WATER, DESERT, GRASS3. Lands with numbers: 22.
+> Already on the map: the ground is SNOW, WATER, GRASS_SNOW, MED_WATER.
 >
-> The words of `<OBJECTS_GENERATION>`:
-> - `create_object` may hold: number_of_objects N; number_of_groups N; group_variance N; group_placement_radius N; set_tight_grouping; set_loose_grouping; set_scaling_to_map_size; set_scaling_to_player_number; set_place_for_every_player; place_on_specific_land_id N; set_gaia_object_only; min_distance_to_players N; max_distance_to_players N; terrain_to_place_on TYPE; max_distance_to_other_zones N; min_distance_group_placement N; temp_min_distance_group_placement N; find_closest
+> The words of `<TERRAIN_GENERATION>`:
+> - `create_terrain` may hold: base_terrain TYPE; beach_terrain TYPE; spacing_to_other_terrain_types N; spacing_to_specific_terrain TYPE N; set_flat_terrain_only; land_percent %; number_of_clumps N; clumping_factor N; set_scale_by_size; set_scale_by_groups; set_avoid_player_start_areas N; height_limits N N
 >
 > Examples from real maps. Learn the form; the choice must fit the plan:
 > ```rms
-> create_object TOWN_CENTER {
->   set_place_for_every_player
->   max_distance_to_players 0
+> create_terrain DLC_FORESTDEAD {
+> 	base_terrain SNOW
+> 	land_percent 10
+> 	number_of_clumps 20
+> 	terrain_mask 2
+> 	set_scale_by_groups
+> 	spacing_to_other_terrain_types 0
 > }
 > ```
 > ```rms
-> create_object SCYTHIAN_SCOUT {
-> 	set_place_for_every_player
-> 	max_distance_to_players 1
+> create_terrain SNOW_FOREST {
+> 	base_terrain SNOW
+> 	land_percent 10
+> 	number_of_clumps 5
+> 	terrain_mask 2
+> 	set_scale_by_groups
+> 	spacing_to_other_terrain_types 2
 > }
 > ```
 > ```rms
-> create_object SCOUT {
->   set_place_for_every_player
->   min_distance_to_players 8
->   max_distance_to_players 9
-> }
-> ```
-> ```rms
-> create_object SHEEP {
-> 	number_of_objects 3
-> 	set_place_for_every_player
-> 	temp_min_distance_group_placement 5
-> 	find_closest
-> 	terrain_to_place_on GRASS2
-> }
-> ```
-> ```rms
-> create_object VILLAGER {
->   set_place_for_every_player
->   min_distance_to_players 6
->   max_distance_to_players 7
+> create_terrain FOREST {
+> 	base_terrain GRASS
+> 	land_percent 7
+> 	number_of_clumps 14
+> 	set_scale_by_groups
+> 	spacing_to_other_terrain_types 2
 > }
 > ```
 >
-> Now write part 7 of 10 and nothing else: what every player begins with: TOWN_CENTER, VILLAGER, SCOUT, then SHEEP near the town. The plan says: one Town Center; one scout, 7 to 9 tiles from the town; the usual villagers; 4 sheep for each player, 2 to 12 tiles from the town
+> Now write part 4 of 10 and nothing else: the forests, with two or three `create_terrain` of forest: great woods first, then small groves. The plan says: forestdead of 1 percent in 48 clumps on snow
 >
-> Give one ```rms block that begins with `<OBJECTS_GENERATION>`, with a short remark above each command that says what it is for, such as `/* the Town Center */`. No words outside the block.
+> Give one ```rms block that begins with `<TERRAIN_GENERATION>`, with a short remark above each command that says what it is for, such as `/* the great wood */`. No words outside the block.
 
 **Vitruvius:** ```rms
-<OBJECTS_GENERATION>
-/* one Town Center */
-create_object TOWN_CENTER {
-  set_place_for_every_player
-  group_placement_radius 18
-  min_distance_to_players 0
-  max_distance_to_players 0
-}
-
-/* one scout, 7 to 9 tiles from the town */
-create_object SCOUT {
-  number_of_objects 1
-  set_place_for_every_player
-  min_distance_to_players 7
-  max_distance_to_players 9
-}
-
-/* the usual villagers */
-create_object VILLAGER {
-  set_place_for_every_player
-  min_distance_to_players 6
-  max_distance_to_players 6
-}
-
-/* 4 sheep for each player, 2 to 12 tiles from the town */
-create_object SHEEP {
-  number_of_objects 4
-  number_of_groups 1
-  set_loose_grouping
-  set_gaia_object_only
-  set_place_for_every_player
-  min_distance_to_players 2
-  max_distance_to_players 12
+<TERRAIN_GENERATION>
+/* forestdead of 1 percent in 48 clumps on snow */
+create_terrain DLC_FORESTDEAD {
+  base_terrain SNOW
+  land_percent 1
+  number_of_clumps 48
+  spacing_to_other_terrain_types 1
+  set_avoid_player_start_areas
 }
 ```
 
 ---
 
-### 110
+### 114
 
-> **They ask:** We build a map script together, part by part. The wish: Hot, flat-ish desert. Palms. Gold far from home.
+> **They ask:** We build a map script together, part by part. The wish: Grass and bamboo, water in the way but shallow enough to cross, small rich islands.
 >
 > The plan:
-> Theme: A burning plain with its gold far away
+> Theme: Bamboo country cut by shallow seas
 > Players: in a circle
-> Lands: desert everywhere; one desert land of 10 percent for each player
-> Heights: 15 hills of up to 4 steps on desert, more on larger maps
-> Forests: palm desert of 10 percent in 10 clumps on desert, forest of 1 percent in 3 clumps on dirt
-> Ground: dirt of 10 percent in 16 clumps on desert
+> Lands: grass everywhere; one grass land of 25 percent for each player; a water land of 10 percent; another a water land of 10 percent; a water land of 22 percent
+> Heights: 14 hills of up to 7 steps on grass, more on larger maps
+> Forests: pine forest of 7 percent in 7 clumps
+> Ground: med water of 30 percent in 15 clumps on water, med water of 1 percent in 30 clumps on water, deep water of 25 percent in 10 clumps on med water, deep water of 1 percent in 30 clumps on med water, med water of 1 percent in 30 clumps on deep water
+> Roads and fords: a way that joins the members of each team; on it water becomes shallow, med water becomes shallow, deep water becomes shallow
+> Town: one Town Center, the usual villagers, one scout, 4 sheep for each player
+> Near resources: 7 gold for each player, 12 to 16 tiles from the town; 5 stone for each player, 14 to 18 tiles from the town; 6 berries for each player, 10 to 12 tiles from the town; 2 sheep in each of 2 groups for each player, 14 to 30 tiles from the town; 4 deer for each player, 14 to 30 tiles from the town; 2 boars for each player, 16 to 22 tiles from the town
+> Far resources: 4 gold for each player, 5 relics
+> Wild things: 2 wolves for each player, 30 to 40 tiles from the town; 3 pine trees for each player, 4 to 6 tiles from the town; 20 pine trees on grass, more on larger maps, at least 10 tiles from the towns; 6 hawks, more on larger maps; 25 shore fish, more on larger maps; 16 snapper, each apart on med water, more on larger maps
+>
+> Already on the map: the ground is GRASS, WATER, PINE_FOREST.
+>
+> The words of `<CONNECTION_GENERATION>`:
+> - `create_connect_all_players_land` may hold: default_terrain_replacement TYPE; replace_terrain TYPE TYPE; terrain_cost TYPE F; terrain_size TYPE N N
+> - `create_connect_teams_lands` may hold: default_terrain_replacement TYPE; replace_terrain TYPE TYPE; terrain_cost TYPE F; terrain_size TYPE N N
+> - `create_connect_all_lands` may hold: default_terrain_replacement TYPE; replace_terrain TYPE TYPE; terrain_cost TYPE F; terrain_size TYPE N N
+>
+> Examples from real maps. Learn the form; the choice must fit the plan:
+> From the map REVERSE_ARENA:
+> ```rms
+> <CONNECTION_GENERATION>
+> /* this might fix trapped players */
+> create_connect_teams_lands {
+> 	replace_terrain BAMBOO GRASS3
+> 	replace_terrain GRASS3 GRASS3
+> 	terrain_cost BAMBOO 100
+> 	terrain_cost GRASS3 1
+> 	terrain_size GRASS3 3 0
+> }
+> ```
+> From the map WSVG_Arena:
+> ```rms
+> <CONNECTION_GENERATION>
+> create_connect_all_players_land
+> {
+>   replace_terrain WATER         	SHALLOW
+>   replace_terrain MED_WATER         SHALLOW
+>   replace_terrain DEEP_WATER        SHALLOW
+>   replace_terrain FOREST            GRASS
+>   replace_terrain PINE_FOREST       GRASS
+>   replace_terrain BAMBOO            GRASS
+>   terrain_cost    WATER         7
+>   terrain_cost    MED_WATER     9
+>   terrain_cost    DEEP_WATER    15
+>   terrain_cost    FOREST        7
+>   terrain_cost    BAMBOO        7
+>   terrain_cost    PALM_DESERT   7
+>   terrain_cost    PINE_FOREST   7
+>   terrain_cost    SHALLOW       3
+>   terrain_cost    DESERT        1
+>   terrain_cost    DIRT2         2
+>   terrain_cost    DIRT3         3
+>   terrain_cost    GRASS         2
+>   terrain_cost    GRASS2        2
+>   terrain_cost    GRASS3        2
+>   terrain_cost    BEACH         7
+>   terrain_size    WATER         3       1
+>   terrain_size    MED_WATER     3       1
+>   terrain_size    DEEP_WATER    3       1
+>   terrain_size    GRASS2        0       0
+>   terrain_size    GRASS3        0       0
+>   terrain_size    GRASS         0       0
+>   terrain_size    FOREST        6       1
+>   terrain_size    BAMBOO        6       1
+>   terrain_size    PINE_FOREST   6       1
+>   terrain_size    PALM_DESERT   0       0
+>   terrain_size    DESERT        0       0
+>   terrain_size    DIRT2         0       0
+>   terrain_size    DIRT3         0       0
+> }
+> ```
+>
+> Now write part 6 of 10 and nothing else: one connection command that lets the players reach each other, with `replace_terrain` for the water or the forest in its way. The plan says: a way that joins the members of each team; on it water becomes shallow, med water becomes shallow, deep water becomes shallow
+>
+> Give one ```rms block that begins with `<CONNECTION_GENERATION>`, with a short remark above each command that says what it is for, such as `/* the way between the towns */`. No words outside the block.
+
+**Vitruvius:** ```rms
+<CONNECTION_GENERATION>
+/* a way that joins the members of each team; on it water becomes shallow, med water becomes shallow, deep water becomes shallow */
+create_connect_teams_lands {
+  replace_terrain WATER SHALLOW
+  replace_terrain MED_WATER SHALLOW
+  replace_terrain DEEP_WATER SHALLOW
+  terrain_cost WATER 7
+  terrain_cost MED_WATER 9
+  terrain_cost DEEP_WATER 15
+  terrain_cost GRASS 2
+  terrain_cost FOREST 7
+  terrain_cost PINE_FOREST 7
+  terrain_cost BEACH 7
+  terrain_size WATER 6 1
+  terrain_size MED_WATER 6 1
+  terrain_size DEEP_WATER 6 1
+  terrain_size GRASS 0 0
+  terrain_size FOREST 0 0
+  terrain_size PINE_FOREST 0 0
+}
+```
+
+---
+
+### 115
+
+> **They ask:** We build a map script together, part by part. The wish: I always play monks and everyone laughs at me. Can I have a map where healing actually matters? Like special healer units and holy groves to fight over
+>
+> The plan:
+> Theme: As the wish says
+> Players: in a circle
+> Lands: grass everywhere; one dirt mud land of 1300 tiles for every player; a dirt 3 land of 700 tiles as land 11; another a dirt 3 land of 700 tiles as land 11; another a dirt 3 land of 700 tiles as land 11
+> Heights: a few gentle hills
+> Forests: junglegrass of 10 percent in 15 clumps on grass
+> Ground: grass 3 of 2 percent in 1 clump on grass, underbrush of 10 percent in 15 clumps on grass, leaves of 10 percent in 15 clumps on grass, grass 2 of 10 percent in 15 clumps on grass
 > Roads and fords: all players can reach each other
-> Town: one Town Center; the usual villagers; one scout, 7 to 9 tiles from the town; 4 sheep for each player, 9 to 11 tiles from the town
-> Near resources: 2 sheep for each player, 12 to 27 tiles from the town; 4 deer for each player, 14 to 30 tiles from the town; 1 boar for each player, 16 to 22 tiles from the town; 7 gold for each player, 12 to 16 tiles from the town; 5 stone for each player, 14 to 18 tiles from the town; 6 berries for each player, 10 to 12 tiles from the town
-> Far resources: 4 gold for each player, 25 to 35 tiles from the town; 3 gold in each of 3 groups, at least 40 tiles from the towns; 4 stone in each of 2 groups, at least 40 tiles from the towns; 5 relics, at least 25 tiles from the towns
-> Wild things: 2 palm forest trees for each player, 4 to 5 tiles from the town; 3 palm forest trees for each player, 6 to 8 tiles from the town; 2 wolves for each player, 30 to 40 tiles from the town; 2 wolves, each apart, more on larger maps, 40 to 120 tiles from the town; 50 palm trees, more on larger maps, at least 8 tiles from the towns; 8 shore fish, more on larger maps
+> Town: one Town Center, the usual villagers
+> Near resources: 4 sheep for each player, at least 4 tiles from the towns; 2 boars, each apart for each player, at least 10 tiles from the towns; 2 sheep in each of 2 groups for each player, at least 13 tiles from the towns; 2 groups of 2 deer for each player, at least 13 tiles from the towns
+> Far resources: 1 relic on land 11; 1 relic for each player on dirt 3, at least 30 tiles from the towns; 6 stone on land 11, at least 6 tiles from the towns; 6 gold on land 11, at least 6 tiles from the towns
+> Wild things: 27 birch trees for each player, at least 13 tiles from the towns; 5 birch trees for each player, at least 3 tiles from the towns; 23 birch trees on land 11, at least 11 tiles from the towns; 5 birch trees on land 11, at least 2 tiles from the towns; 6 orangebush for each player, at least 8 tiles from the towns; 6 orangebush on land 11, at least 6 tiles from the towns
 >
 > Already on the map: the ground is not yet laid.
 >
@@ -276,217 +204,142 @@ create_object SHEEP {
 > - `create_land` may hold: terrain_type TYPE; land_percent %; base_size N; set_circular_base; land_position % %; circle_radius % %; left_border %; right_border %; top_border %; bottom_border %; border_fuzziness %; clumping_factor N; base_elevation N; zone N; set_zone_by_team; set_zone_randomly; other_zone_avoidance_distance N; min_placement_distance N; land_id N
 >
 > Examples from real maps. Learn the form; the choice must fit the plan:
-> From the map GigaRandom(Standard):
+> From the map ZN@BR_ForestNothing:
 > ```rms
 > <LAND_GENERATION>
-> base_terrain PALM_DESERT
+> base_terrain GRASS
 >
 > create_player_lands
 > {
->   terrain_type GRASS2
->   land_percent 8
->   base_size 14
+>     terrain_type GRASS
+>     number_of_tiles 100
+> 	base_size 22
+> 	circle_radius 40 0
 > }
 >
 > create_land
 > {
->   terrain_type GRASS
->   land_percent 90
->   left_border 8
->   top_border 8
->   right_border 8
->   bottom_border 8
+> 	terrain_type SNOW_FOREST
+> 	number_of_tiles 0
+> 	base_size 3
+> 	land_position 50 50
+> 	land_id 1
 > }
 >
-> /* ****************************************************** */
+> /* =================================================================================================== */
 > ```
-> From the map GigaRandom(Standard):
+> From the map ZN@Meteor:
 > ```rms
 > <LAND_GENERATION>
 >
-> base_terrain PALM_DESERT
+> base_terrain DESERT
 >
-> create_player_lands
-> {
->      terrain_type GRASS
->      land_percent 100
->      base_size 9
->      border_fuzziness 100
->      clumping_factor 20
->      set_zone_by_team
-> right_border 20
-> bottom_border 20
-> left_border 20
-> top_border 20
->      other_zone_avoidance_distance 4
+> create_player_lands {
+> 	terrain_type DESERT
+> 	number_of_tiles 0
+> 	base_size 14
+> 	base_elevation 7
+> 	circle_radius 38 0
+> 	zone 1
 > }
 >
-> /* **************************************** */
+> /* center */
+> create_land {
+> 	terrain_type DIRT
+> 	land_percent 100
+> 	base_size 1
+> 	top_border 40
+> 	right_border 40
+> 	left_border 40
+> 	bottom_border 40
+> 	border_fuzziness 100
+> 	land_position 50 50
+> 	land_id 2
+> }
+>
+> /* =================================================================================================== */
 > ```
 >
-> Now write part 2 of 10 and nothing else: first `base_terrain`, then the land of the players with `create_player_lands`, then every other land of the plan with `create_land`, each with its own `land_id` from 11 upwards. The plan says: desert everywhere; one desert land of 10 percent for each player
+> Now write part 2 of 10 and nothing else: first `base_terrain`, then the land of the players with `create_player_lands`, then every other land of the plan with `create_land`, each with its own `land_id` from 11 upwards. The plan says: grass everywhere; one dirt mud land of 1300 tiles for every player; a dirt 3 land of 700 tiles as land 11; another a dirt 3 land of 700 tiles as land 11; another a dirt 3 land of 700 tiles as land 11
 >
 > Give one ```rms block that begins with `<LAND_GENERATION>`, with a short remark above each command that says what it is for, such as `/* one land for every player */`. No words outside the block.
 
 **Vitruvius:** ```rms
 <LAND_GENERATION>
-/* desert everywhere */
-base_terrain DESERT
+/* grass everywhere */
+base_terrain GRASS
 
-/* one desert land of 10 percent for each player */
+/* one dirt mud land of 1300 tiles for every player */
 create_player_lands {
-  terrain_type DESERT
-  land_percent 10
-  left_border 15
-  right_border 10
-  top_border 15
-  bottom_border 10
-  base_size 9
-  border_fuzziness 15
+  terrain_type DIRT_MUD
+  base_size 18
+  number_of_tiles 1300
+  clumping_factor 25
+  other_zone_avoidance_distance 5
+}
+
+/* a dirt 3 land of 700 tiles as land 11 */
+create_land {
+  terrain_type DIRT3
+  base_size 10
+  number_of_tiles 700
+  clumping_factor 25
+  min_placement_distance 30
+  land_id 11
+  zone 1
+  other_zone_avoidance_distance 5
+}
+
+/* another a dirt 3 land of 700 tiles as land 11 */
+create_land {
+  terrain_type DIRT3
+  base_size 10
+  number_of_tiles 700
+  clumping_factor 25
+  min_placement_distance 30
+  land_id 11
+  zone 2
+  other_zone_avoidance_distance 5
+}
+
+/* another a dirt 3 land of 700 tiles as land 11 */
+create_land {
+  terrain_type DIRT3
+  base_size 10
+  number_of_tiles 700
+  clumping_factor 25
+  min_placement_distance 30
+  land_id 11
+  zone 3
+  other_zone_avoidance_distance 5
 }
 ```
 
 ---
 
-### 111
+### 116
 
-> **They ask:** We build a map script together, part by part. The wish: like oasis but make it winter
->
-> The plan:
-> Theme: A frozen pool inside a ring of snowy wood
-> Players: in a circle
-> Lands: snow everywhere; a snow forest land of 60 percent; a ice land of 5 percent; one snow land of 30 percent for each player
-> Heights: 14 hills of up to 7 steps on snow, more on larger maps
-> Forests: snow forest of 3 percent in 12 clumps on snow
-> Ground: deep water of 1 percent in 6 clumps on med water, dirt snow of 4 percent in 8 clumps on snow, grass snow of 5 percent in 24 clumps on snow
-> Roads and fords: all players can reach each other
-> Town: one Town Center, the usual villagers, one scout, 4 sheep for each player
-> Near resources: 2 groups of 3 sheep for each player, at least 35 tiles from the towns; 2 groups of 2 sheep for each player, 12 to 30 tiles from the town; 4 deer for each player, 14 to 30 tiles from the town; 1 boar for each player, 16 to 22 tiles from the town; 7 gold for each player, 12 to 16 tiles from the town; 5 stone for each player, 14 to 18 tiles from the town
-> Far resources: 4 gold for each player, 3 groups of 3 gold, 4 stone in each of 2 groups, 5 relics
-> Wild things: 40 snowpine trees, more on larger maps; 4 dorado, more on larger maps; 3 snapper, more on larger maps; 5 shore fish, more on larger maps; 2 wolves for each player; 2 wolves, each apart, more on larger maps
->
-> Already on the map: the ground is SNOW, SNOW_FOREST, ICE, MED_WATER, DEEP_WATER, DIRT_SNOW, GRASS_SNOW, DIRT.
->
-> The words of `<OBJECTS_GENERATION>`:
-> - `create_object` may hold: number_of_objects N; number_of_groups N; group_variance N; group_placement_radius N; set_tight_grouping; set_loose_grouping; set_scaling_to_map_size; set_scaling_to_player_number; set_place_for_every_player; place_on_specific_land_id N; set_gaia_object_only; min_distance_to_players N; max_distance_to_players N; terrain_to_place_on TYPE; max_distance_to_other_zones N; min_distance_group_placement N; temp_min_distance_group_placement N; find_closest
->
-> Examples from real maps. Learn the form; the choice must fit the plan:
-> ```rms
-> create_object RELIC {
-> 	number_of_objects 2
-> 	min_distance_group_placement 1
-> 	temp_min_distance_group_placement 30
-> 	terrain_to_place_on ICE
-> }
-> ```
-> ```rms
-> create_object STONE {
->   number_of_objects 5
->   set_tight_grouping
->   set_place_for_every_player
->   set_gaia_object_only
->   min_distance_to_players 13
->   max_distance_to_players 17
-> }
-> ```
-> ```rms
-> create_object GOLD {
->   number_of_objects 7
->   set_tight_grouping
->   set_place_for_every_player
->   set_gaia_object_only
->   min_distance_to_players 11
->   max_distance_to_players 14
-> }
-> ```
->
-> Now write part 9 of 10 and nothing else: what lies far from the towns and must be fought for: more GOLD and STONE with `number_of_groups` and `min_distance_to_players`, and RELIC. The plan says: 4 gold for each player, 3 groups of 3 gold, 4 stone in each of 2 groups, 5 relics
->
-> Give one ```rms block that begins with `<OBJECTS_GENERATION>`, with a short remark above each command that says what it is for, such as `/* gold worth fighting for */`. No words outside the block.
-
-**Vitruvius:** ```rms
-<OBJECTS_GENERATION>
-/* 4 gold for each player */
-create_object GOLD {
-  number_of_objects 4
-  group_placement_radius 3
-  set_tight_grouping
-  set_gaia_object_only
-  set_place_for_every_player
-  min_distance_to_players 25
-  max_distance_to_players 35
-  min_distance_group_placement 7
-  max_distance_to_other_zones 7
-}
-
-/* 3 groups of 3 gold */
-create_object GOLD {
-  number_of_groups 3
-  number_of_objects 3
-  group_variance 1
-  group_placement_radius 2
-  set_tight_grouping
-  set_gaia_object_only
-  min_distance_to_players 40
-  min_distance_group_placement 9
-}
-
-/* 4 stone in each of 2 groups */
-create_object STONE {
-  number_of_groups 2
-  number_of_objects 4
-  group_variance 1
-  group_placement_radius 2
-  set_tight_grouping
-  set_gaia_object_only
-  min_distance_to_players 40
-  min_distance_group_placement 9
-}
-
-/* 5 relics */
-create_object RELIC {
-  number_of_objects 5
-  min_distance_to_players 25
-  temp_min_distance_group_placement 20
-}
-```
-
----
-
-### 112
-
-> **They ask:** We build a map script together, part by part. The wish: Make me a map with 12 hills of up to 5 steps on leaves and 2 transport ships for each player on shallow, please.
+> **They ask:** We build a map script together, part by part. The wish: East Africa, real world style, savannah and heat.
 >
 > The plan:
 > Theme: As the wish says
 > Players: in a circle
-> Lands: water everywhere; a shallow land of 181 tiles; a grass 3 land of 600 tiles; another a grass 3 land of 600 tiles; another a grass 3 land of 600 tiles
-> Heights: 12 hills of up to 5 steps on leaves, more on larger maps; 4 hills of up to 5 steps on desert, more on larger maps
-> Forests: woods in clumps, away from the towns
-> Ground: dirt of 5 percent in 3 clumps on leaves, dirt of 1 percent in 1 clump on desert, grass of 40 percent in 80 clumps on leaves, dirt 2 of 5 percent in 10 clumps on desert, grass 2 of 6 percent in 9 clumps on grass
-> Roads and fords: a way that joins all lands; on it water becomes shallow, med water becomes shallow, deep water becomes shallow
+> Lands: grass everywhere, one land for each player
+> Heights: 7 hills of up to 3 steps, more on larger maps; another 7 hills of up to 3 steps, more on larger maps; 7 hills of up to 1 steps, more on larger maps
+> Forests: jungle of 3 percent in 7 clumps on grass 2, junglegrass of 6 percent in 19 clumps on grass 2, jungle of 3 percent in 6 clumps on grass, forest of 2 percent in 8 clumps on grass 3
+> Ground: dirt 3 of 2 percent in 6 clumps on grass, desert of 4 percent in 12 clumps on dirt
+> Roads and fords: all players can reach each other
 > Town: one Town Center, villagers, a scout and sheep
 > Near resources: berries, gold, stone, boars and deer
-> Far resources: 8 relics, at least 30 tiles from the towns
-> Wild things: 2 transport ships for each player on shallow; 1 lumber camp for each player on grass 3; 12 oak forest trees in each of 5 groups for each player on grass 3; 1 mill for each player on grass 3; 1 yurt 3 for each player on grass 3; 250 groups of 6 wolves on dirt, more on larger maps
+> Far resources: more gold and stone, and five relics
+> Wild things: 25 shore fish, more on larger maps
 >
-> Already on the map: the ground is WATER, SHALLOW, GRASS3, LEAVES, DESERT. Lands with numbers: 1, 2, 3, 5, 11, 21, 31, 41, 51.
+> Already on the map: the ground is GRASS2, GRASS, GRASS3, DIRT3, ROAD, DIRT, DESERT, JUNGLE, FOREST, PALM_DESERT.
 >
 > The words of `<ELEVATION_GENERATION>`:
 > - `create_elevation` may hold: base_terrain TYPE; number_of_clumps N; set_scale_by_size; set_scale_by_groups; spacing N; enable_balanced_elevation
 >
 > Examples from real maps. Learn the form; the choice must fit the plan:
-> From the map ES@Sherwood_Forest_v2:
-> ```rms
-> <ELEVATION_GENERATION>
-> create_elevation        3
-> {
->   base_terrain 			LEAVES
->   number_of_clumps 		10
->   number_of_tiles 		600
->   set_scale_by_groups
-> }
-> ```
 > From the map real_world_world:
 > ```rms
 > <ELEVATION_GENERATION>
@@ -500,35 +353,75 @@ create_object RELIC {
 >   set_scale_by_size
 > }
 > ```
+> From the map real_world_eastafrica:
+> ```rms
+> <ELEVATION_GENERATION>
 >
-> Now write part 3 of 10 and nothing else: the hills, with `create_elevation`. The plan says: 12 hills of up to 5 steps on leaves, more on larger maps; 4 hills of up to 5 steps on desert, more on larger maps
+> create_elevation        3
+> {
+>   base_terrain                DESERT
+>   number_of_clumps 		7
+>   number_of_tiles 		800
+>   set_scale_by_groups
+>   set_scale_by_size
+> }
+>
+> create_elevation        3
+> {
+>   base_terrain                DIRT
+>   number_of_clumps 		7
+>   number_of_tiles 		800
+>   set_scale_by_groups
+>   set_scale_by_size
+> }
+>
+> create_elevation        1
+> {
+>   base_terrain                GRASS
+>   number_of_clumps 		7
+>   number_of_tiles 		800
+>   set_scale_by_groups
+>   set_scale_by_size
+> }
+> ```
+>
+> Now write part 3 of 10 and nothing else: the hills, with `create_elevation`. The plan says: 7 hills of up to 3 steps, more on larger maps; another 7 hills of up to 3 steps, more on larger maps; 7 hills of up to 1 steps, more on larger maps
 >
 > Give one ```rms block that begins with `<ELEVATION_GENERATION>`, with a short remark above each command that says what it is for, such as `/* hills behind the towns */`. No words outside the block.
 
 **Vitruvius:** ```rms
 <ELEVATION_GENERATION>
-/* 12 hills of up to 5 steps on leaves, more on larger maps */
-create_elevation 5 {
-  base_terrain LEAVES
-  number_of_tiles 1500
-  number_of_clumps 12
+/* 7 hills of up to 3 steps, more on larger maps */
+create_elevation 3 {
+  base_terrain DESERT
+  number_of_clumps 7
+  number_of_tiles 800
+  set_scale_by_groups
   set_scale_by_size
-  enable_balanced_elevation
 }
 
-/* 4 hills of up to 5 steps on desert, more on larger maps */
-create_elevation 5 {
-  base_terrain DESERT
-  number_of_tiles 600
-  number_of_clumps 4
+/* another 7 hills of up to 3 steps, more on larger maps */
+create_elevation 3 {
+  base_terrain DIRT
+  number_of_clumps 7
+  number_of_tiles 800
+  set_scale_by_groups
   set_scale_by_size
-  enable_balanced_elevation
+}
+
+/* 7 hills of up to 1 steps, more on larger maps */
+create_elevation 1 {
+  base_terrain GRASS
+  number_of_clumps 7
+  number_of_tiles 800
+  set_scale_by_groups
+  set_scale_by_size
 }
 ```
 
 ---
 
-### 113
+### 117
 
 > **They ask:** We build a map script together, part by part. The wish: I want the wild to be dangerous. Lots of wolves, but otherwise a normal map with some water.
 >
@@ -553,43 +446,6 @@ create_elevation 5 {
 > - `create_land` may hold: terrain_type TYPE; land_percent %; base_size N; set_circular_base; land_position % %; circle_radius % %; left_border %; right_border %; top_border %; bottom_border %; border_fuzziness %; clumping_factor N; base_elevation N; zone N; set_zone_by_team; set_zone_randomly; other_zone_avoidance_distance N; min_placement_distance N; land_id N
 >
 > Examples from real maps. Learn the form; the choice must fit the plan:
-> From the map CM_Acropolis:
-> ```rms
-> <LAND_GENERATION>
->
-> /* The map is first covered with the base terrain before other lands are placed */
-> base_terrain GRASS
->
->
-> /* The lands that the players will start on */
-> create_player_lands
-> {
->      terrain_type GRASS
->
->      /* The percentage of lands taken by ALL the players.
->         Each player will get an equal portion of the percentage. */
->      land_percent 50
->
->      /* The base size will create a minimum land area for each player. */
->      base_size 15
->
->      /* The fuzziness, or raggedness of the edges. 20 is normal. */
->      border_fuzziness 20
->
->      /* The clumping factor determines how round or stringy the land will be. 20 is normal.
->         Low numbers will be stringy, high numbers will make more round-square shapes. */
->      clumping_factor 25
->
->      /* The players can be in their own zones or they can share zones. */
->      /* no zone given, each player in seperate zone */
->
->      /* The distance to separate player zones from each other. */
->      other_zone_avoidance_distance 5
-> }
->
->
-> /* **************************************** */
-> ```
 > From the map ES@Graveyards_v2:
 > ```rms
 > <LAND_GENERATION>
@@ -623,6 +479,86 @@ create_elevation 5 {
 > terrain_type		WATER
 > land_percent		1
 > }
+> ```
+> From the map ATLANTIC:
+> ```rms
+> <LAND_GENERATION>
+> base_terrain GRASS
+>
+> create_player_lands
+> {
+>   terrain_type GRASS
+>   land_percent 25
+>   right_border 0
+>   left_border 0
+>   top_border 0
+>   bottom_border 0
+>   base_size 12
+>   border_fuzziness 15
+>   clumping_factor 15
+> }
+> start_random
+> percent_chance 50
+>     create_land
+>     {
+>       terrain_type WATER
+>       land_percent 10
+>       right_border 55
+>       top_border 55
+>       base_size 5
+>       border_fuzziness 15
+>       clumping_factor 3
+>     }
+>
+>     create_land
+>     {
+>       terrain_type WATER
+>       land_percent 10
+>       left_border 55
+>       bottom_border 55
+>       base_size 5
+>       border_fuzziness 15
+>       clumping_factor 3
+>     }
+> percent_chance 50
+>     create_land
+>     {
+>       terrain_type WATER
+>       land_percent 10
+>       left_border 55
+>       top_border 55
+>       base_size 5
+>       border_fuzziness 15
+>       clumping_factor 3
+>     }
+>
+>     create_land
+>     {
+>       terrain_type WATER
+>       land_percent 10
+>       right_border 55
+>       bottom_border 55
+>       base_size 5
+>       border_fuzziness 15
+>       clumping_factor 3
+>     }
+> end_random
+>
+> /* WATER IN MIDDLE */
+>     create_land
+>     {
+>       terrain_type WATER
+>       land_percent 22
+>       right_border 20
+>       left_border 20
+>       top_border 20
+>       bottom_border 20
+>       base_size 10
+>       border_fuzziness 15
+>       clumping_factor 5
+>     }
+>
+> /* ****************************************************** */
 > ```
 >
 > Now write part 2 of 10 and nothing else: first `base_terrain`, then the land of the players with `create_player_lands`, then every other land of the plan with `create_land`, each with its own `land_id` from 11 upwards. The plan says: water everywhere; a grass 2 land of 10 percent as land 4; one grass 2 land of 50 percent for each player
@@ -663,29 +599,184 @@ create_player_lands {
 
 ---
 
-### 114
+### 118
 
-> **They ask:** We build a map script together, part by part. The wish: Dry country with palms. I want to fight early, so give us barracks already built.
+> **They ask:** We build a map script together, part by part. The wish: arabia but snow
 >
 > The plan:
-> Theme: Dry ground, and barracks standing from the first day
+> Theme: Open snowfields among forty hills
 > Players: in a circle
-> Lands: grass 2 everywhere; one dirt land of 85 percent for each player
-> Heights: 5 hills of up to 5 steps, more on larger maps; 10 hills of up to 3 steps, more on larger maps
-> Forests: palm desert of 9 percent in 10 clumps on dirt, forest of 1 percent in 3 clumps on grass
-> Ground: desert of 8 percent in 14 clumps on dirt, dirt 3 of 2 percent in 24 clumps on dirt, grass 3 of 2 percent in 30 clumps on dirt
+> Lands: snow everywhere; one ice land of 1781 tiles for every player
+> Heights: 39 hills of up to 7 steps, more on larger maps; 8 hills of up to 2 steps, more on larger maps
+> Forests: snow forest of 7 percent in 9 clumps on snow
+> Ground: underbrush snow of 15 percent in 12 clumps on snow, leaves of 10 percent in 12 clumps on snow, icyshore of 10 percent in 20 clumps on snow
 > Roads and fords: all players can reach each other
-> Town: one Town Center; the usual villagers; one scout, 7 to 9 tiles from the town
-> Near resources: 6 berries for each player, 7 gold for each player, 5 stone for each player, 2 boars for each player
-> Far resources: 5 relics, 4 gold for each player, 3 gold in each of 3 groups, 2 groups of 4 stone
-> Wild things: 1 barracks for each player, 8 to 14 tiles from the town; 3 palm trees for each player, 8 to 10 tiles from the town; 30 palm trees, more on larger maps; 2 wolves for each player, 30 to 40 tiles from the town; 6 hawks, more on larger maps; 5 dorado, more on larger maps
+> Town: one Town Center; the usual villagers, 6 to 7 tiles from the town; one scout, 7 to 9 tiles from the town
+> Near resources: 6 berries for each player, at least 10 tiles from the towns; 4 sheep for each player, at least 7 tiles from the towns; 2 sheep in each of 2 groups for each player, at least 14 tiles from the towns; 4 deer for each player, at least 14 tiles from the towns; 2 boars, each apart for each player, at least 16 tiles from the towns
+> Far resources: 5 relics, at least 25 tiles from the towns; 3 groups of 3 gold, at least 40 tiles from the towns; 3 stone in each of 3 groups, at least 40 tiles from the towns
+> Wild things: 1 wolf for each player, 37 to 40 tiles from the town; 2 snow pine trees for each player, 4 to 5 tiles from the town; 3 snow pine trees for each player, 6 to 8 tiles from the town; 2 snowleopard, each apart, more on larger maps, at least 40 tiles from the towns; 30 snow pine trees, more on larger maps, at least 8 tiles from the towns; 4 hawks, more on larger maps
 >
-> Already on the map: the ground is GRASS2, DIRT, PALM_DESERT.
+> Already on the map: the ground is SNOW, ICE, SNOW_FOREST, UNDERBRUSH_SNOW, LEAVES, ICYSHORE.
+>
+> The words of `<OBJECTS_GENERATION>`:
+> - `create_object` may hold: number_of_objects N; number_of_groups N; group_variance N; group_placement_radius N; set_tight_grouping; set_loose_grouping; set_scaling_to_map_size; set_scaling_to_player_number; set_place_for_every_player; place_on_specific_land_id N; set_gaia_object_only; min_distance_to_players N; max_distance_to_players N; terrain_to_place_on TYPE; max_distance_to_other_zones N; min_distance_group_placement N; temp_min_distance_group_placement N; find_closest
+>
+> Examples from real maps. Learn the form; the choice must fit the plan:
+> ```rms
+> create_object FISH {
+> 	second_object SEA_ROCKS_2
+> 	place_on_specific_land_id 1
+> 	max_distance_to_players 0
+> 	resource_delta 29800
+> }
+> ```
+> ```rms
+> create_object HAWK {
+>    number_of_objects 1
+>    set_scaling_to_map_size
+> }
+> ```
+> ```rms
+> create_object PLANT {
+> 	set_place_for_every_player
+> 	terrain_to_place_on DLC_WATER5
+> 	find_closest
+> 	set_gaia_object_only
+> 	second_object DORADO
+> }
+> ```
+> ```rms
+> create_object FISHING_SHIP {
+> 	terrain_to_place_on SHALLOW
+> 	set_place_for_every_player
+> 	min_distance_to_players 6
+> 	max_distance_to_players 6
+> 	set_circular_placement
+> 	force_placement
+> }
+> ```
+> ```rms
+> create_object SHORE_FISH {
+> 	number_of_objects 19
+> 	temp_min_distance_group_placement 3
+> 	set_gaia_object_only
+> 	set_scaling_to_map_size
+> }
+> ```
+>
+> Now write part 10 of 10 and nothing else: beasts, fish if there is water, and what is only for the eye: WOLF, birds, plants, rocks. The plan says: 1 wolf for each player, 37 to 40 tiles from the town; 2 snow pine trees for each player, 4 to 5 tiles from the town; 3 snow pine trees for each player, 6 to 8 tiles from the town; 2 snowleopard, each apart, more on larger maps, at least 40 tiles from the towns; 30 snow pine trees, more on larger maps, at least 8 tiles from the towns; 4 hawks, more on larger maps
+>
+> Give one ```rms block that begins with `<OBJECTS_GENERATION>`, with a short remark above each command that says what it is for, such as `/* wolves */`. No words outside the block.
+
+**Vitruvius:** ```rms
+<OBJECTS_GENERATION>
+/* 1 wolf for each player, 37 to 40 tiles from the town */
+create_object WOLF {
+  number_of_objects 1
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_group_placement 12
+  min_distance_to_players 37
+  max_distance_to_players 40
+  avoid_forest_zone 2
+  avoid_cliff_zone 3
+}
+
+/* 2 snow pine trees for each player, 4 to 5 tiles from the town */
+create_object SNOW_PINE_TREE {
+  number_of_objects 2
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 4
+  max_distance_to_players 5
+  set_circular_placement
+  min_distance_group_placement 2
+  avoid_actor_area 14
+}
+
+/* 3 snow pine trees for each player, 6 to 8 tiles from the town */
+create_object SNOW_PINE_TREE {
+  number_of_objects 3
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 6
+  max_distance_to_players 8
+  set_circular_placement
+  min_distance_group_placement 2
+  avoid_actor_area 14
+}
+
+/* 2 snowleopard, each apart, more on larger maps, at least 40 tiles from the towns */
+create_object DLC_SNOWLEOPARD {
+  number_of_groups 2
+  set_loose_grouping
+  number_of_objects 1
+  set_scaling_to_map_size
+  set_gaia_object_only
+  temp_min_distance_group_placement 12
+  min_distance_to_players 40
+  set_circular_placement
+}
+
+/* 30 snow pine trees, more on larger maps, at least 8 tiles from the towns */
+create_object SNOW_PINE_TREE {
+  number_of_objects 30
+  min_distance_to_players 8
+  set_circular_placement
+  set_gaia_object_only
+  set_scaling_to_map_size
+  avoid_actor_area 12
+  avoid_actor_area 14
+  avoid_actor_area 61
+  avoid_actor_area 62
+  avoid_actor_area 63
+  avoid_actor_area 65
+  avoid_actor_area 66
+  avoid_actor_area 67
+  avoid_forest_zone 2
+}
+
+/* 4 hawks, more on larger maps */
+create_object HAWK {
+  number_of_objects 4
+  set_scaling_to_map_size
+}
+```
+
+---
+
+### 119
+
+> **They ask:** We build a map script together, part by part. The wish: We start on poor little islands and have to sail to the rich mainland.
+>
+> The plan:
+> Theme: Poor islands, and a rich land across the sea
+> Players: in a circle
+> Lands: water everywhere; one dirt land of 15 percent for every player; a dirt land of 40 percent as land 21
+> Heights: 14 hills of up to 7 steps on dirt, more on larger maps
+> Forests: palm desert of 6 percent in 14 clumps on dirt, forest of 1 percent in 3 clumps on grass
+> Ground: med water of 60 percent in 10 clumps on water, deep water of 10 percent in 6 clumps on med water, desert of 8 percent in 8 clumps on dirt, dirt 3 of 2 percent in 24 clumps on dirt, grass 3 of 2 percent in 30 clumps on dirt
+> Roads and fords: all players can reach each other
+> Town: one Town Center, the usual villagers, one scout
+> Near resources: 7 berries for each player, 2 sheep for each player, 4 sheep for each player, 4 deer for each player
+> Far resources: 5 relics on land 21, at least 25 tiles from the towns; 6 gold on land 21, more with more players, at least 25 tiles from the towns; 6 stone on land 21, more with more players, at least 25 tiles from the towns
+> Wild things: 2 palm trees for each player; 3 palm trees for each player; 6 hawks, more on larger maps; 30 palm trees, more on larger maps; 15 dorado, more on larger maps; 15 snapper, more on larger maps
+>
+> Already on the map: the ground is WATER, DIRT. Lands with numbers: 21.
 >
 > The words of `<TERRAIN_GENERATION>`:
 > - `create_terrain` may hold: base_terrain TYPE; beach_terrain TYPE; spacing_to_other_terrain_types N; spacing_to_specific_terrain TYPE N; set_flat_terrain_only; land_percent %; number_of_clumps N; clumping_factor N; set_scale_by_size; set_scale_by_groups; set_avoid_player_start_areas N; height_limits N N
 >
 > Examples from real maps. Learn the form; the choice must fit the plan:
+> ```rms
+> create_terrain MED_WATER {
+> 	base_terrain WATER
+> 	number_of_clumps 10
+> 	spacing_to_other_terrain_types 2
+> 	land_percent 25
+> 	terrain_mask 2
+> }
+> ```
 > ```rms
 > create_terrain SHALLOW {
 > 	base_terrain GRASS
@@ -705,25 +796,33 @@ create_player_lands {
 > 	terrain_mask 1
 > }
 > ```
-> ```rms
-> create_terrain DIRT2 {
-> 	base_terrain GRASS
-> 	land_percent 8
-> 	number_of_clumps 30
-> 	terrain_mask 1
-> }
-> ```
 >
-> Now write part 5 of 10 and nothing else: the ground that gives the map its look: three to five `create_terrain` that lay patches of other soil, and ponds if the plan has them. No forests. The plan says: desert of 8 percent in 14 clumps on dirt, dirt 3 of 2 percent in 24 clumps on dirt, grass 3 of 2 percent in 30 clumps on dirt
+> Now write part 5 of 10 and nothing else: the ground that gives the map its look: three to five `create_terrain` that lay patches of other soil, and ponds if the plan has them. No forests. The plan says: med water of 60 percent in 10 clumps on water, deep water of 10 percent in 6 clumps on med water, desert of 8 percent in 8 clumps on dirt, dirt 3 of 2 percent in 24 clumps on dirt, grass 3 of 2 percent in 30 clumps on dirt
 >
 > Give one ```rms block that begins with `<TERRAIN_GENERATION>`, with a short remark above each command that says what it is for, such as `/* bare earth */`. No words outside the block.
 
 **Vitruvius:** ```rms
 <TERRAIN_GENERATION>
-/* desert of 8 percent in 14 clumps on dirt */
+/* med water of 60 percent in 10 clumps on water */
+create_terrain MED_WATER {
+  base_terrain WATER
+  number_of_clumps 10
+  spacing_to_other_terrain_types 2
+  land_percent 60
+}
+
+/* deep water of 10 percent in 6 clumps on med water */
+create_terrain DEEP_WATER {
+  base_terrain MED_WATER
+  number_of_clumps 6
+  spacing_to_other_terrain_types 5
+  land_percent 10
+}
+
+/* desert of 8 percent in 8 clumps on dirt */
 create_terrain DESERT {
   base_terrain DIRT
-  number_of_clumps 14
+  number_of_clumps 8
   spacing_to_other_terrain_types 0
   land_percent 8
   set_scale_by_size
@@ -750,115 +849,24 @@ create_terrain GRASS3 {
 
 ---
 
-### 115
+### 120
 
-> **They ask:** We build a map script together, part by part. The wish: Italy, please. The actual boot.
+> **They ask:** We build a map script together, part by part. The wish: Desert oasis in a palm wood, only two relics, and give everyone a stable so it's all about horses
 >
 > The plan:
-> Theme: As the wish says
+> Theme: Horsemen around a wooded oasis
 > Players: in a circle
-> Lands: grass everywhere, one land for each player
-> Heights: 7 hills of up to 7 steps on grass, more on larger maps; 7 hills of up to 7 steps on dirt 3, more on larger maps
-> Forests: woods in clumps, away from the towns
-> Ground: grass of 18 percent in 28 clumps on dirt 3, leaves of 2 percent in 74 clumps on dirt 3, grass 3 of 3 percent in 24 clumps on grass, leaves of 4 percent in 46 clumps on grass
+> Lands: dirt everywhere; a palm desert land of 60 percent; a water land of 5 percent; one dirt land of 30 percent for each player
+> Heights: 14 hills of up to 7 steps, more on larger maps
+> Forests: palm desert of 3 percent in 12 clumps on dirt
+> Ground: med water of 2 percent in 3 clumps on water, deep water of 1 percent in 6 clumps on med water, grass of 4 percent in 8 clumps on dirt, desert of 5 percent in 24 clumps on dirt, grass 3 of 2 percent in 30 clumps on dirt
 > Roads and fords: all players can reach each other
-> Town: one Town Center, villagers, a scout and sheep
-> Near resources: berries, gold, stone, boars and deer
-> Far resources: more gold and stone, and five relics
-> Wild things: 2 italian pine trees for each player, 4 to 5 tiles from the town; 3 italian pine trees for each player, 6 to 8 tiles from the town; 30 olive trees, more on larger maps, at least 8 tiles from the towns; 15 salmon, more on larger maps; 10 snapper, more on larger maps; 25 shore fish, more on larger maps
+> Town: one Town Center; one scout, 7 to 9 tiles from the town; the usual villagers; 7 sheep for each player, 2 to 12 tiles from the town
+> Near resources: 2 sheep for each player, 5 deer for each player, 1 boar for each player, 2 berries for each player, 5 gold for each player, 3 stone for each player
+> Far resources: 2 relics, each apart
+> Wild things: 6 hawks; 6 macaw; 1 stable for each player; 13 dorado, more on larger maps; 13 tuna, more on larger maps; 13 snapper, more on larger maps
 >
-> Already on the map: the ground is PALM_DESERT, DIRT3, GRASS, LEAVES, DESERT, GRASS3, PINE_FOREST.
->
-> The words of `<ELEVATION_GENERATION>`:
-> - `create_elevation` may hold: base_terrain TYPE; number_of_clumps N; set_scale_by_size; set_scale_by_groups; spacing N; enable_balanced_elevation
->
-> Examples from real maps. Learn the form; the choice must fit the plan:
-> From the map GigaRandom(Standard):
-> ```rms
-> <ELEVATION_GENERATION>
-> create_elevation 2
-> {
-> 	base_terrain DIRT3
-> 	number_of_tiles 625
-> 	number_of_clumps 24
-> 	set_scale_by_groups
-> }
-> create_elevation 1
-> {
-> 	base_terrain GRASS3
-> 	number_of_tiles 625
-> 	number_of_clumps 24
-> 	set_scale_by_groups
-> }
-> ```
-> From the map real_world_madagascar:
-> ```rms
-> <ELEVATION_GENERATION>
->
-> create_elevation        5
-> {
->   base_terrain                DIRT3
->   number_of_clumps 		7
->   number_of_tiles 		800
->   set_scale_by_groups
->   set_scale_by_size
-> }
->
-> create_elevation        1
-> {
->   base_terrain                GRASS2
->   number_of_clumps 		7
->   number_of_tiles 		800
->   set_scale_by_groups
->   set_scale_by_size
-> }
-> ```
->
-> Now write part 3 of 10 and nothing else: the hills, with `create_elevation`. The plan says: 7 hills of up to 7 steps on grass, more on larger maps; 7 hills of up to 7 steps on dirt 3, more on larger maps
->
-> Give one ```rms block that begins with `<ELEVATION_GENERATION>`, with a short remark above each command that says what it is for, such as `/* hills behind the towns */`. No words outside the block.
-
-**Vitruvius:** ```rms
-<ELEVATION_GENERATION>
-/* 7 hills of up to 7 steps on grass, more on larger maps */
-create_elevation 7 {
-  base_terrain GRASS
-  number_of_clumps 7
-  number_of_tiles 1000
-  set_scale_by_groups
-  set_scale_by_size
-}
-
-/* 7 hills of up to 7 steps on dirt 3, more on larger maps */
-create_elevation 7 {
-  base_terrain DIRT3
-  number_of_clumps 7
-  number_of_tiles 1000
-  set_scale_by_groups
-  set_scale_by_size
-}
-```
-
----
-
-### 116
-
-> **They ask:** We build a map script together, part by part. The wish: A map with two big lakes and ten relics, so monks matter.
->
-> The plan:
-> Theme: Two lakes and ten relics
-> Players: in a circle
-> Lands: grass everywhere; one grass 2 land of 10 percent for every player; a water land of 20 percent; another a water land of 20 percent
-> Heights: a few gentle hills
-> Forests: pine forest of 2 percent in 6 clumps on grass 2, forest of 10 percent in 27 clumps on grass
-> Ground: med water of 2 percent in 10 clumps on water
-> Roads and fords: a way that joins all lands; on it water becomes shallow, med water becomes shallow, deep water becomes shallow, beach becomes shallow
-> Town: one Town Center, the usual villagers, one scout, 4 sheep for each player
-> Near resources: 2 sheep for each player, 4 deer for each player, 1 boar for each player, 7 gold for each player, 5 stone for each player, 6 berries for each player
-> Far resources: 10 relics, each apart, at least 25 tiles from the towns; 4 gold for each player, 25 to 35 tiles from the town
-> Wild things: 13 dorado, more on larger maps; 13 tuna, more on larger maps; 13 snapper, more on larger maps; 5 marlin 2, more on larger maps; 25 shore fish, more on larger maps; 2 oak trees for each player
->
-> Already on the map: the ground is GRASS, GRASS2, WATER, PINE_FOREST, FOREST, MED_WATER.
+> Already on the map: the ground is DIRT, PALM_DESERT, WATER, MED_WATER, DEEP_WATER, GRASS, DESERT, GRASS3.
 >
 > The words of `<OBJECTS_GENERATION>`:
 > - `create_object` may hold: number_of_objects N; number_of_groups N; group_variance N; group_placement_radius N; set_tight_grouping; set_loose_grouping; set_scaling_to_map_size; set_scaling_to_player_number; set_place_for_every_player; place_on_specific_land_id N; set_gaia_object_only; min_distance_to_players N; max_distance_to_players N; terrain_to_place_on TYPE; max_distance_to_other_zones N; min_distance_group_placement N; temp_min_distance_group_placement N; find_closest
@@ -914,7 +922,7 @@ create_elevation 7 {
 > }
 > ```
 >
-> Now write part 8 of 10 and nothing else: what lies close to every town: FORAGE, GOLD, STONE, BOAR and DEER, each with `set_place_for_every_player` and `set_gaia_object_only`. The plan says: 2 sheep for each player, 4 deer for each player, 1 boar for each player, 7 gold for each player, 5 stone for each player, 6 berries for each player
+> Now write part 8 of 10 and nothing else: what lies close to every town: FORAGE, GOLD, STONE, BOAR and DEER, each with `set_place_for_every_player` and `set_gaia_object_only`. The plan says: 2 sheep for each player, 5 deer for each player, 1 boar for each player, 2 berries for each player, 5 gold for each player, 3 stone for each player
 >
 > Give one ```rms block that begins with `<OBJECTS_GENERATION>`, with a short remark above each command that says what it is for, such as `/* berries by the town */`. No words outside the block.
 
@@ -931,31 +939,42 @@ create_object SHEEP {
   max_distance_to_players 30
 }
 
-/* 4 deer for each player */
+/* 5 deer for each player */
 create_object DEER {
-  number_of_objects 4
+  number_of_objects 5
   number_of_groups 1
   set_loose_grouping
   set_gaia_object_only
   set_place_for_every_player
-  min_distance_to_players 14
-  max_distance_to_players 30
+  min_distance_to_players 10
+  max_distance_to_players 22
 }
 
 /* 1 boar for each player */
 create_object BOAR {
-  number_of_objects 1
-  number_of_groups 1
   set_loose_grouping
   set_gaia_object_only
   set_place_for_every_player
-  min_distance_to_players 16
+  min_distance_to_players 12
   max_distance_to_players 22
 }
 
-/* 7 gold for each player */
+/* 2 berries for each player */
+create_object FORAGE {
+  number_of_objects 2
+  number_of_groups 1
+  group_placement_radius 3
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 8
+  max_distance_to_players 18
+  min_distance_group_placement 6
+}
+
+/* 5 gold for each player */
 create_object GOLD {
-  number_of_objects 7
+  number_of_objects 5
   group_placement_radius 3
   set_tight_grouping
   set_gaia_object_only
@@ -966,9 +985,467 @@ create_object GOLD {
   max_distance_to_other_zones 7
 }
 
-/* 5 stone for each player */
+/* 3 stone for each player */
 create_object STONE {
-  number_of_objects 5
+  number_of_objects 3
+  group_placement_radius 2
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 14
+  max_distance_to_players 18
+  min_distance_group_placement 7
+  max_distance_to_other_zones 7
+}
+```
+
+---
+
+### 121
+
+> **They ask:** We build a map script together, part by part. The wish: Make me a map with water everywhere and 4 hawks, please.
+>
+> The plan:
+> Theme: As the wish says
+> Players: in a circle
+> Lands: water everywhere; one grass 2 land of 65 percent for each player; a grass 2 land of 1 percent as land 20; a grass 2 land of 1 percent as land 25; a grass 3 land of 1 percent as land 25
+> Heights: a few gentle hills
+> Forests: pine forest of 9 percent in 10 clumps on grass 2, bamboo of 1 percent in 3 clumps on grass 2
+> Ground: med water of 15 percent in 20 clumps on water, deep water of 5 percent in 10 clumps on med water, grass 3 of 6 percent in 8 clumps on grass 2, dirt 3 of 2 percent in 24 clumps on grass 2, grass of 2 percent in 30 clumps on grass 2
+> Roads and fords: all players can reach each other
+> Town: one Town Center, villagers, a scout and sheep
+> Near resources: berries, gold, stone, boars and deer
+> Far resources: 5 relics, at least 25 tiles from the towns
+> Wild things: 4 hawks, 6 macaw
+>
+> Already on the map: the ground is WATER, GRASS2, GRASS3, MED_WATER, DEEP_WATER. Lands with numbers: 20, 25.
+>
+> The words of `<TERRAIN_GENERATION>`:
+> - `create_terrain` may hold: base_terrain TYPE; beach_terrain TYPE; spacing_to_other_terrain_types N; spacing_to_specific_terrain TYPE N; set_flat_terrain_only; land_percent %; number_of_clumps N; clumping_factor N; set_scale_by_size; set_scale_by_groups; set_avoid_player_start_areas N; height_limits N N
+>
+> Examples from real maps. Learn the form; the choice must fit the plan:
+> ```rms
+> create_terrain PINE_FOREST {
+>   base_terrain GRASS
+>   land_percent 3
+>   number_of_clumps 8
+>   set_scale_by_groups
+>   spacing_to_other_terrain_types 5
+>   set_avoid_player_start_areas 12
+> }
+> ```
+> ```rms
+> create_terrain FOREST {
+> 	base_terrain GRASS
+> 	land_percent 7
+> 	number_of_clumps 14
+> 	set_scale_by_groups
+> 	spacing_to_other_terrain_types 2
+> }
+> ```
+> ```rms
+> create_terrain MEDITERRANEAN_FOREST {
+> 	base_terrain GRASS2
+> 	land_percent 1
+> 	number_of_clumps 6
+> 	set_scale_by_groups
+> 	set_avoid_player_start_areas 15
+> 	spacing_to_other_terrain_types 0
+> 	terrain_mask 2
+> }
+> ```
+>
+> Now write part 4 of 10 and nothing else: the forests, with two or three `create_terrain` of forest: great woods first, then small groves. The plan says: pine forest of 9 percent in 10 clumps on grass 2, bamboo of 1 percent in 3 clumps on grass 2
+>
+> Give one ```rms block that begins with `<TERRAIN_GENERATION>`, with a short remark above each command that says what it is for, such as `/* the great wood */`. No words outside the block.
+
+**Vitruvius:** ```rms
+<TERRAIN_GENERATION>
+/* pine forest of 9 percent in 10 clumps on grass 2 */
+create_terrain PINE_FOREST {
+  base_terrain GRASS2
+  spacing_to_other_terrain_types 5
+  land_percent 9
+  number_of_clumps 10
+  set_avoid_player_start_areas
+  set_scale_by_groups
+}
+
+/* bamboo of 1 percent in 3 clumps on grass 2 */
+create_terrain BAMBOO {
+  base_terrain GRASS2
+  spacing_to_other_terrain_types 3
+  land_percent 1
+  number_of_clumps 3
+  set_avoid_player_start_areas
+  set_scale_by_groups
+}
+```
+
+---
+
+### 122
+
+> **They ask:** We build a map script together, part by part. The wish: A dry coast around one big inland sea, palms, plenty of fish.
+>
+> The plan:
+> Theme: Dry shores around an inland sea
+> Players: in a circle
+> Lands: dirt everywhere; a water land of 80 percent; one dirt land of 30 percent for each player
+> Heights: 14 hills of up to 7 steps on dirt, more on larger maps
+> Forests: palm desert of 9 percent in 12 clumps on dirt, forest of 1 percent in 3 clumps on grass
+> Ground: med water of 40 percent in 3 clumps on water, deep water of 5 percent in 6 clumps on med water, deep water of 1 percent in 30 clumps on med water, med water of 1 percent in 30 clumps on deep water, water of 1 percent in 30 clumps on med water
+> Roads and fords: all players can reach each other
+> Town: one Town Center; the usual villagers; one scout, 7 to 9 tiles from the town; 4 sheep for each player, 9 to 11 tiles from the town
+> Near resources: 2 groups of 2 sheep for each player, 12 to 30 tiles from the town; 3 sheep in each of 2 groups for each player, at least 35 tiles from the towns; 4 deer for each player, 14 to 30 tiles from the town; 1 boar for each player, 16 to 22 tiles from the town; 7 gold for each player, 12 to 16 tiles from the town; 5 stone for each player, 14 to 18 tiles from the town
+> Far resources: 4 gold for each player, 25 to 35 tiles from the town; 3 groups of 3 gold, at least 40 tiles from the towns; 2 groups of 4 stone, at least 40 tiles from the towns; 5 relics, at least 25 tiles from the towns
+> Wild things: 2 wolves for each player, 30 to 40 tiles from the town; 2 wolves, each apart, more on larger maps, 40 to 120 tiles from the town; 30 palm trees, more on larger maps, at least 8 tiles from the towns; 15 dorado, more on larger maps; 10 snapper, more on larger maps; 25 shore fish, more on larger maps
+>
+> Already on the map: the ground is not yet laid.
+>
+> The words of `<LAND_GENERATION>`:
+> - `base_terrain`
+> - `create_player_lands` may hold: terrain_type TYPE; land_percent %; base_size N; set_circular_base; land_position % %; circle_radius % %; left_border %; right_border %; top_border %; bottom_border %; border_fuzziness %; clumping_factor N; base_elevation N; zone N; set_zone_by_team; set_zone_randomly; other_zone_avoidance_distance N; min_placement_distance N; land_id N
+> - `create_land` may hold: terrain_type TYPE; land_percent %; base_size N; set_circular_base; land_position % %; circle_radius % %; left_border %; right_border %; top_border %; bottom_border %; border_fuzziness %; clumping_factor N; base_elevation N; zone N; set_zone_by_team; set_zone_randomly; other_zone_avoidance_distance N; min_placement_distance N; land_id N
+>
+> Examples from real maps. Learn the form; the choice must fit the plan:
+> From the map Oasis_v4:
+> ```rms
+> <LAND_GENERATION>
+> base_terrain DIRT
+>
+> create_player_lands
+> {
+>   terrain_type                     DIRT
+>   land_percent                     30
+>   base_size                        14
+>   border_fuzziness                 15
+>   clumping_factor                  15
+>   other_zone_avoidance_distance    10
+> }
+>
+> /* POND */
+> create_land
+> {
+>   terrain_type                   WATER
+>   land_percent                   10
+>   right_border                   40
+>   left_border                    40
+>   top_border                     40
+>   bottom_border                  40
+>   border_fuzziness               15
+>   other_zone_avoidance_distance  9
+>   clumping_factor                15
+> }
+>
+> /* TREES AROUND POND */
+> create_land
+> {
+>   terrain_type                   PALM_DESERT
+>   land_percent                   30
+>   right_border                   20
+>   left_border                    20
+>   top_border                     20
+>   bottom_border                  20
+>   border_fuzziness               15
+>   other_zone_avoidance_distance  0
+>   clumping_factor                15
+> }
+>
+> /* ****************************************************** */
+> ```
+> From the map LOCKEDTREASURES:
+> ```rms
+> <LAND_GENERATION>
+> base_terrain WATER
+>
+> create_player_lands
+> {
+>      terrain_type GRASS
+>      land_percent 100
+>      border_fuzziness 100
+>      clumping_factor 20
+> base_size 12
+>      other_zone_avoidance_distance 18
+> set_zone_by_team
+> }
+>
+> create_land
+> {
+>      terrain_type PALM_DESERT
+>      land_percent 100
+>      border_fuzziness 100
+>      clumping_factor 20
+> bottom_border 25
+> top_border 25
+> left_border 25
+> right_border 25
+> }
+>
+> /* **************************************** */
+> ```
+>
+> Now write part 2 of 10 and nothing else: first `base_terrain`, then the land of the players with `create_player_lands`, then every other land of the plan with `create_land`, each with its own `land_id` from 11 upwards. The plan says: dirt everywhere; a water land of 80 percent; one dirt land of 30 percent for each player
+>
+> Give one ```rms block that begins with `<LAND_GENERATION>`, with a short remark above each command that says what it is for, such as `/* one land for every player */`. No words outside the block.
+
+**Vitruvius:** ```rms
+<LAND_GENERATION>
+/* dirt everywhere */
+base_terrain DIRT
+
+/* a water land of 80 percent */
+create_land {
+  terrain_type WATER
+  land_percent 80
+  left_border 15
+  right_border 20
+  top_border 15
+  bottom_border 20
+  border_fuzziness 40
+  other_zone_avoidance_distance 2
+  zone 16
+}
+
+/* one dirt land of 30 percent for each player */
+create_player_lands {
+  terrain_type DIRT
+  land_percent 30
+  base_size 7
+  zone 1
+  other_zone_avoidance_distance 5
+  border_fuzziness 10
+}
+```
+
+---
+
+### 123
+
+> **They ask:** We build a map script together, part by part. The wish: something with 10 relics on dirt 3 and 4 hawks
+>
+> The plan:
+> Theme: As the wish says
+> Players: in a circle
+> Lands: grass everywhere, one land for each player
+> Heights: a few gentle hills
+> Forests: pine forest of 10 percent in 100 clumps on dirt 3, forest of 6 percent in 350 clumps on grass 3
+> Ground: shallow of 5 percent in 100 clumps on water
+> Roads and fords: all players can reach each other
+> Town: one Town Center; the usual villagers; one scout, 7 to 9 tiles from the town; 5 sheep for each player, 6 to 8 tiles from the town
+> Near resources: 3 stone for each player; 1 gold mine for each player on grass 3; 5 sheep, each apart for each player; 7 berries for each player; 4 deer for each player; 1 boar for each player
+> Far resources: 10 relics on dirt 3, at least 10 tiles from the towns
+> Wild things: 4 hawks; 27 grave on leaves, more on larger maps; 3 oak trees for each player, 4 to 5 tiles from the town
+>
+> Already on the map: the ground is WATER, DIRT3, GRASS3, SHALLOW, LEAVES.
+>
+> The words of `<TERRAIN_GENERATION>`:
+> - `create_terrain` may hold: base_terrain TYPE; beach_terrain TYPE; spacing_to_other_terrain_types N; spacing_to_specific_terrain TYPE N; set_flat_terrain_only; land_percent %; number_of_clumps N; clumping_factor N; set_scale_by_size; set_scale_by_groups; set_avoid_player_start_areas N; height_limits N N
+>
+> Examples from real maps. Learn the form; the choice must fit the plan:
+> ```rms
+> create_terrain PINE_FOREST {
+> 	base_terrain DIRT3
+> 	land_percent 4
+> 	number_of_clumps 8
+> 	set_scale_by_groups
+> 	set_avoid_player_start_areas 15
+> 	spacing_to_other_terrain_types 5
+> }
+> ```
+> ```rms
+> create_terrain FOREST {
+> 	base_terrain GRASS
+> 	land_percent 7
+> 	number_of_clumps 14
+> 	set_scale_by_groups
+> 	spacing_to_other_terrain_types 2
+> }
+> ```
+> ```rms
+> create_terrain MEDITERRANEAN_FOREST {
+> 	base_terrain GRASS2
+> 	land_percent 1
+> 	number_of_clumps 6
+> 	set_scale_by_groups
+> 	set_avoid_player_start_areas 15
+> 	spacing_to_other_terrain_types 0
+> 	terrain_mask 2
+> }
+> ```
+>
+> Now write part 4 of 10 and nothing else: the forests, with two or three `create_terrain` of forest: great woods first, then small groves. The plan says: pine forest of 10 percent in 100 clumps on dirt 3, forest of 6 percent in 350 clumps on grass 3
+>
+> Give one ```rms block that begins with `<TERRAIN_GENERATION>`, with a short remark above each command that says what it is for, such as `/* the great wood */`. No words outside the block.
+
+**Vitruvius:** ```rms
+<TERRAIN_GENERATION>
+/* pine forest of 10 percent in 100 clumps on dirt 3 */
+create_terrain PINE_FOREST {
+  base_terrain DIRT3
+  land_percent 10
+  number_of_clumps 100
+  set_scale_by_groups
+  set_avoid_player_start_areas
+}
+
+/* forest of 6 percent in 350 clumps on grass 3 */
+create_terrain FOREST {
+  base_terrain GRASS3
+  land_percent 6
+  number_of_clumps 350
+  set_scale_by_groups
+  spacing_to_other_terrain_types 1
+  set_avoid_player_start_areas
+}
+```
+
+---
+
+### 124
+
+> **They ask:** We build a map script together, part by part. The wish: Make me a map with forest of 10 percent in 25 clumps on grass and 2 oak trees for each player, please.
+>
+> The plan:
+> Theme: As the wish says
+> Players: in a circle
+> Lands: grass everywhere, one land for each player
+> Heights: 15 hills of up to 3 steps on grass, more on larger maps
+> Forests: forest of 10 percent in 25 clumps on grass
+> Ground: patches of dirt in the grass
+> Roads and fords: all players can reach each other
+> Town: one Town Center; the usual villagers; one scout, 7 to 9 tiles from the town; 4 sheep for each player, 9 to 11 tiles from the town
+> Near resources: 1 boar for each player, 12 to 22 tiles from the town; 6 berries for each player, 8 to 18 tiles from the town; 6 gold for each player, 12 to 16 tiles from the town; 6 stone for each player, 14 to 18 tiles from the town; 2 sheep for each player, 12 to 30 tiles from the town; 4 deer for each player, 14 to 25 tiles from the town
+> Far resources: 5 relics, each apart, at least 25 tiles from the towns; 3 gold in each of 3 groups, at least 40 tiles from the towns; 4 stone in each of 2 groups, at least 40 tiles from the towns
+> Wild things: 2 oak trees for each player, 4 to 5 tiles from the town; 3 oak trees for each player, 6 to 8 tiles from the town; 2 wolves for each player, 30 to 40 tiles from the town; 2 wolves, each apart, more on larger maps, 40 to 120 tiles from the town; 25 shore fish, more on larger maps; 4 dorado, more on larger maps
+>
+> Already on the map: the ground is LEAVES, WATER, GRASS, FOREST.
+>
+> The words of `<OBJECTS_GENERATION>`:
+> - `create_object` may hold: number_of_objects N; number_of_groups N; group_variance N; group_placement_radius N; set_tight_grouping; set_loose_grouping; set_scaling_to_map_size; set_scaling_to_player_number; set_place_for_every_player; place_on_specific_land_id N; set_gaia_object_only; min_distance_to_players N; max_distance_to_players N; terrain_to_place_on TYPE; max_distance_to_other_zones N; min_distance_group_placement N; temp_min_distance_group_placement N; find_closest
+>
+> Examples from real maps. Learn the form; the choice must fit the plan:
+> ```rms
+> create_object DEER {
+> 	number_of_objects 3
+> 	number_of_groups 3
+> 	group_placement_radius 3
+> 	set_loose_grouping
+> 	set_gaia_object_only
+> 	set_place_for_every_player
+> 	min_distance_to_players 10
+> 	max_distance_to_players 13
+> 	set_circular_placement
+> 	min_distance_group_placement 1
+> 	avoid_forest_zone 1
+> 	max_distance_to_other_zones 2
+> 	temp_min_distance_group_placement 6
+> 	terrain_to_place_on GRASS2
+> }
+> ```
+> ```rms
+> create_object BOAR {
+> 	number_of_groups 2
+> 	set_gaia_object_only
+> 	set_place_for_every_player
+> 	avoid_forest_zone 1
+> 	min_distance_to_players 12
+> 	max_distance_to_players 16
+> 	set_circular_placement
+> }
+> ```
+> ```rms
+> create_object STONE {
+> 	number_of_objects 5
+> 	group_placement_radius 2
+> 	set_tight_grouping
+> 	set_gaia_object_only
+> 	set_place_for_every_player
+> 	min_distance_to_players 13
+> 	max_distance_to_players 18
+> 	set_circular_placement
+> 	min_distance_group_placement 4
+> 	max_distance_to_other_zones 4
+> 	avoid_forest_zone 3
+> 	terrain_to_place_on GRASS
+> }
+> ```
+> ```rms
+> create_object GOLD {
+> 	number_of_objects 4
+> 	group_placement_radius 3
+> 	set_tight_grouping
+> 	set_gaia_object_only
+> 	set_place_for_every_player
+> 	min_distance_to_players 12
+> 	max_distance_to_players 16
+> 	set_circular_placement
+> 	min_distance_group_placement 4
+> 	max_distance_to_other_zones 4
+> 	avoid_forest_zone 2
+> 	terrain_to_place_on GRASS
+> }
+> ```
+> ```rms
+> create_object FORAGE {
+> 	number_of_objects 6
+> 	group_placement_radius 3
+> 	set_tight_grouping
+> 	set_gaia_object_only
+> 	set_place_for_every_player
+> 	min_distance_to_players 9
+> 	max_distance_to_players 13
+> 	set_circular_placement
+> 	min_distance_group_placement 4
+> 	avoid_forest_zone 3
+> }
+> ```
+>
+> Now write part 8 of 10 and nothing else: what lies close to every town: FORAGE, GOLD, STONE, BOAR and DEER, each with `set_place_for_every_player` and `set_gaia_object_only`. The plan says: 1 boar for each player, 12 to 22 tiles from the town; 6 berries for each player, 8 to 18 tiles from the town; 6 gold for each player, 12 to 16 tiles from the town; 6 stone for each player, 14 to 18 tiles from the town; 2 sheep for each player, 12 to 30 tiles from the town; 4 deer for each player, 14 to 25 tiles from the town
+>
+> Give one ```rms block that begins with `<OBJECTS_GENERATION>`, with a short remark above each command that says what it is for, such as `/* berries by the town */`. No words outside the block.
+
+**Vitruvius:** ```rms
+<OBJECTS_GENERATION>
+/* 1 boar for each player, 12 to 22 tiles from the town */
+create_object BOAR {
+  set_loose_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 12
+  max_distance_to_players 22
+}
+
+/* 6 berries for each player, 8 to 18 tiles from the town */
+create_object FORAGE {
+  number_of_objects 6
+  number_of_groups 1
+  group_placement_radius 3
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 8
+  max_distance_to_players 18
+  min_distance_group_placement 6
+  max_distance_to_other_zones 7
+}
+
+/* 6 gold for each player, 12 to 16 tiles from the town */
+create_object GOLD {
+  number_of_objects 6
+  group_placement_radius 3
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 12
+  max_distance_to_players 16
+  min_distance_group_placement 7
+  max_distance_to_other_zones 7
+}
+
+/* 6 stone for each player, 14 to 18 tiles from the town */
+create_object STONE {
+  number_of_objects 6
   group_placement_radius 2
   set_tight_grouping
   set_gaia_object_only
@@ -979,547 +1456,26 @@ create_object STONE {
   max_distance_to_other_zones 7
 }
 
-/* 6 berries for each player */
-create_object FORAGE {
-  number_of_objects 6
-  group_placement_radius 3
-  set_tight_grouping
+/* 2 sheep for each player, 12 to 30 tiles from the town */
+create_object SHEEP {
+  number_of_objects 2
+  number_of_groups 1
+  set_loose_grouping
   set_gaia_object_only
   set_place_for_every_player
-  min_distance_to_players 10
-  max_distance_to_players 12
-  min_distance_group_placement 6
-}
-```
-
----
-
-### 117
-
-> **They ask:** We build a map script together, part by part. The wish: When I was a kid there was a lake in the woods behind our house that nobody else seemed to know about. Could you make a map with something like that?
->
-> The plan:
-> Theme: As the wish says
-> Players: in a circle
-> Lands: grass everywhere, one land for each player
-> Heights: a few gentle hills
-> Forests: woods in clumps, away from the towns
-> Ground: patches of dirt in the grass
-> Roads and fords: a way that joins players and the other lands; on it grass 3 becomes water, drygrass becomes shallow, mediterranean forest becomes shallow, palm desert becomes newshallow, beach becomes newshallow, desertgravel becomes med water
-> Town: one Town Center; the usual villagers, 5 to 7 tiles from the town; one scout, 6 to 8 tiles from the town; 3 pigs for each player, 7 to 8 tiles from the town
-> Near resources: 7 gold for each player, 12 to 16 tiles from the town; 5 stone for each player, 13 to 18 tiles from the town; 2 sheep in each of 2 groups for each player, 24 to 27 tiles from the town; 4 gazelles for each player, 21 to 24 tiles from the town; 2 boars, each apart for each player, 16 to 19 tiles from the town
-> Far resources: 5 relics, at least 25 tiles from the towns; 4 gold for each player, 27 to 32 tiles from the town
-> Wild things: 1 plant for each player on water; 2 plant for each player on med water; 5 orangebush for each player, 9 to 13 tiles from the town; 2 dragon trees for each player, 4 to 5 tiles from the town; 3 dragon trees for each player, 6 to 8 tiles from the town; 2 wolves for each player, 37 to 40 tiles from the town
->
-> Already on the map: the ground is GRASS, PALM_DESERT, GRASS3, MEDITERRANEAN_FOREST, DIRT2, WATER, MED_WATER, DEEP_WATER. Lands with numbers: 2.
->
-> The words of `<CONNECTION_GENERATION>`:
-> - `create_connect_all_players_land` may hold: default_terrain_replacement TYPE; replace_terrain TYPE TYPE; terrain_cost TYPE F; terrain_size TYPE N N
-> - `create_connect_teams_lands` may hold: default_terrain_replacement TYPE; replace_terrain TYPE TYPE; terrain_cost TYPE F; terrain_size TYPE N N
-> - `create_connect_all_lands` may hold: default_terrain_replacement TYPE; replace_terrain TYPE TYPE; terrain_cost TYPE F; terrain_size TYPE N N
->
-> Examples from real maps. Learn the form; the choice must fit the plan:
-> From the map WSVG_Arena:
-> ```rms
-> <CONNECTION_GENERATION>
-> create_connect_all_players_land
-> {
->   replace_terrain WATER         	SHALLOW
->   replace_terrain MED_WATER         SHALLOW
->   replace_terrain DEEP_WATER        SHALLOW
->   replace_terrain FOREST            GRASS
->   replace_terrain PINE_FOREST       GRASS
->   replace_terrain BAMBOO            GRASS
->   terrain_cost    WATER         7
->   terrain_cost    MED_WATER     9
->   terrain_cost    DEEP_WATER    15
->   terrain_cost    FOREST        7
->   terrain_cost    BAMBOO        7
->   terrain_cost    PALM_DESERT   7
->   terrain_cost    PINE_FOREST   7
->   terrain_cost    SHALLOW       3
->   terrain_cost    DESERT        1
->   terrain_cost    DIRT2         2
->   terrain_cost    DIRT3         3
->   terrain_cost    GRASS         2
->   terrain_cost    GRASS2        2
->   terrain_cost    GRASS3        2
->   terrain_cost    BEACH         7
->   terrain_size    WATER         3       1
->   terrain_size    MED_WATER     3       1
->   terrain_size    DEEP_WATER    3       1
->   terrain_size    GRASS2        0       0
->   terrain_size    GRASS3        0       0
->   terrain_size    GRASS         0       0
->   terrain_size    FOREST        6       1
->   terrain_size    BAMBOO        6       1
->   terrain_size    PINE_FOREST   6       1
->   terrain_size    PALM_DESERT   0       0
->   terrain_size    DESERT        0       0
->   terrain_size    DIRT2         0       0
->   terrain_size    DIRT3         0       0
-> }
-> ```
->
-> Now write part 6 of 10 and nothing else: one connection command that lets the players reach each other, with `replace_terrain` for the water or the forest in its way. The plan says: a way that joins players and the other lands; on it grass 3 becomes water, drygrass becomes shallow, mediterranean forest becomes shallow, palm desert becomes newshallow, beach becomes newshallow, desertgravel becomes med water
->
-> Give one ```rms block that begins with `<CONNECTION_GENERATION>`, with a short remark above each command that says what it is for, such as `/* the way between the towns */`. No words outside the block.
-
-**Vitruvius:** ```rms
-<CONNECTION_GENERATION>
-/* a way that joins players and the other lands; on it grass 3 becomes water, drygrass becomes shallow, mediterranean forest becomes shallow, palm desert becomes newshallow, beach becomes newshallow, desertgravel becomes med water */
-create_connect_to_nonplayer_land {
-  replace_terrain GRASS3 WATER
-  terrain_cost GRASS3 5
-  terrain_size GRASS3 3 0
-  replace_terrain DLC_DRYGRASS SHALLOW
-  terrain_cost DLC_DRYGRASS 5
-  terrain_size DLC_DRYGRASS 1 0
-  replace_terrain MEDITERRANEAN_FOREST SHALLOW
-  terrain_cost MEDITERRANEAN_FOREST 5
-  terrain_size MEDITERRANEAN_FOREST 1 0
-  replace_terrain PALM_DESERT DLC_NEWSHALLOW
-  terrain_cost PALM_DESERT 5
-  terrain_size PALM_DESERT 1 0
-  replace_terrain BEACH DLC_NEWSHALLOW
-  terrain_cost BEACH 5
-  terrain_size BEACH 1 0
-  replace_terrain DLC_DESERTGRAVEL MED_WATER
-  terrain_cost DLC_DESERTGRAVEL 5
-  terrain_size DLC_DESERTGRAVEL 1 0
-  replace_terrain DLC_ROCK MED_WATER
-  terrain_cost DLC_ROCK 5
-  terrain_size DLC_ROCK 1 0
-}
-```
-
----
-
-### 118
-
-> **They ask:** We build a map script together, part by part. The wish: A map with 7 hills of up to 2 steps on dirt and palm desert of 10 percent in 30 clumps on desert.
->
-> The plan:
-> Theme: As the wish says
-> Players: in a circle
-> Lands: grass everywhere, one land for each player
-> Heights: 7 hills of up to 2 steps on dirt, more on larger maps; 7 hills of up to 3 steps on desert, more on larger maps
-> Forests: palm desert of 10 percent in 30 clumps on desert, palm desert of 4 percent in 10 clumps on dirt
-> Ground: desert of 30 percent in 30 clumps on water, grass 3 of 2 percent in 27 clumps on dirt, med water of 40 percent in 6 clumps on water, deep water of 5 percent in 6 clumps on med water, deep water of 1 percent in 20 clumps on med water
-> Roads and fords: all players can reach each other
-> Town: one Town Center, the usual villagers, one scout, 4 sheep for each player
-> Near resources: 2 sheep for each player, 4 deer for each player, 1 boar for each player, 7 gold for each player, 5 gold for each player, 5 stone for each player
-> Far resources: 1 relic for each player, 20 to 30 tiles from the town; 5 relics, at least 25 tiles from the towns
-> Wild things: 2 pine trees for each player; 3 pine trees for each player; 190 dorado, more on larger maps; 25 shore fish, more on larger maps; 4 hawks
->
-> Already on the map: the ground is WATER, DIRT, DESERT, PALM_DESERT, GRASS3, MED_WATER, DEEP_WATER.
->
-> The words of `<ELEVATION_GENERATION>`:
-> - `create_elevation` may hold: base_terrain TYPE; number_of_clumps N; set_scale_by_size; set_scale_by_groups; spacing N; enable_balanced_elevation
->
-> Examples from real maps. Learn the form; the choice must fit the plan:
-> From the map WiC_Merry_Go_Round:
-> ```rms
-> <ELEVATION_GENERATION>
->   create_elevation        2
->   {
->     base_terrain                DIRT
->     number_of_clumps 		7
->     number_of_tiles 		600
->     set_scale_by_groups
->     set_scale_by_size
->   }
->
->   create_elevation        3
->   {
->     base_terrain                DESERT
->     number_of_clumps 		7
->     number_of_tiles 		600
->     set_scale_by_groups
->     set_scale_by_size
->   }
-> ```
-> From the map real_world_eastafrica:
-> ```rms
-> <ELEVATION_GENERATION>
->
-> create_elevation        3
-> {
->   base_terrain                DESERT
->   number_of_clumps 		7
->   number_of_tiles 		800
->   set_scale_by_groups
->   set_scale_by_size
-> }
->
-> create_elevation        3
-> {
->   base_terrain                DIRT
->   number_of_clumps 		7
->   number_of_tiles 		800
->   set_scale_by_groups
->   set_scale_by_size
-> }
->
-> create_elevation        1
-> {
->   base_terrain                GRASS
->   number_of_clumps 		7
->   number_of_tiles 		800
->   set_scale_by_groups
->   set_scale_by_size
-> }
-> ```
->
-> Now write part 3 of 10 and nothing else: the hills, with `create_elevation`. The plan says: 7 hills of up to 2 steps on dirt, more on larger maps; 7 hills of up to 3 steps on desert, more on larger maps
->
-> Give one ```rms block that begins with `<ELEVATION_GENERATION>`, with a short remark above each command that says what it is for, such as `/* hills behind the towns */`. No words outside the block.
-
-**Vitruvius:** ```rms
-<ELEVATION_GENERATION>
-/* 7 hills of up to 2 steps on dirt, more on larger maps */
-create_elevation 2 {
-  base_terrain DIRT
-  number_of_clumps 7
-  number_of_tiles 600
-  set_scale_by_groups
-  set_scale_by_size
+  min_distance_to_players 12
+  max_distance_to_players 30
 }
 
-/* 7 hills of up to 3 steps on desert, more on larger maps */
-create_elevation 3 {
-  base_terrain DESERT
-  number_of_clumps 7
-  number_of_tiles 600
-  set_scale_by_groups
-  set_scale_by_size
-}
-```
-
----
-
-### 119
-
-> **They ask:** We build a map script together, part by part. The wish: India please, with jungle and predators.
->
-> The plan:
-> Theme: As the wish says
-> Players: in a circle
-> Lands: grass everywhere, one land for each player
-> Heights: 7 hills of up to 3 steps on dirt, more on larger maps; 7 hills of up to 1 steps on grass, more on larger maps
-> Forests: jungle of 3 percent in 6 clumps on grass
-> Ground: dirt 3 of 6 percent in 18 clumps on grass
-> Roads and fords: all players can reach each other
-> Town: one Town Center, villagers, a scout and sheep
-> Near resources: berries, gold, stone, boars and deer
-> Far resources: 150 relics, each apart
-> Wild things: 2 jungle trees for each player, 4 to 5 tiles from the town; 3 jungle trees for each player, 6 to 8 tiles from the town; 25 shore fish, more on larger maps; 4 hawks, more on larger maps
->
-> Already on the map: the ground is JUNGLE, FOREST, PINE_FOREST, DIRT3, ROAD, DIRT2, DIRT.
->
-> The words of `<ELEVATION_GENERATION>`:
-> - `create_elevation` may hold: base_terrain TYPE; number_of_clumps N; set_scale_by_size; set_scale_by_groups; spacing N; enable_balanced_elevation
->
-> Examples from real maps. Learn the form; the choice must fit the plan:
-> From the map GigaRandom(Standard):
-> ```rms
-> <ELEVATION_GENERATION>
-> create_elevation 2
-> {
-> 	base_terrain DIRT3
-> 	number_of_tiles 625
-> 	number_of_clumps 24
-> 	set_scale_by_groups
-> }
-> create_elevation 1
-> {
-> 	base_terrain GRASS3
-> 	number_of_tiles 625
-> 	number_of_clumps 24
-> 	set_scale_by_groups
-> }
-> ```
-> From the map real_world_madagascar:
-> ```rms
-> <ELEVATION_GENERATION>
->
-> create_elevation        5
-> {
->   base_terrain                DIRT3
->   number_of_clumps 		7
->   number_of_tiles 		800
->   set_scale_by_groups
->   set_scale_by_size
-> }
->
-> create_elevation        1
-> {
->   base_terrain                GRASS2
->   number_of_clumps 		7
->   number_of_tiles 		800
->   set_scale_by_groups
->   set_scale_by_size
-> }
-> ```
->
-> Now write part 3 of 10 and nothing else: the hills, with `create_elevation`. The plan says: 7 hills of up to 3 steps on dirt, more on larger maps; 7 hills of up to 1 steps on grass, more on larger maps
->
-> Give one ```rms block that begins with `<ELEVATION_GENERATION>`, with a short remark above each command that says what it is for, such as `/* hills behind the towns */`. No words outside the block.
-
-**Vitruvius:** ```rms
-<ELEVATION_GENERATION>
-/* 7 hills of up to 3 steps on dirt, more on larger maps */
-create_elevation 3 {
-  base_terrain DIRT
-  number_of_clumps 7
-  number_of_tiles 800
-  set_scale_by_groups
-  set_scale_by_size
-}
-
-/* 7 hills of up to 1 steps on grass, more on larger maps */
-create_elevation 1 {
-  base_terrain GRASS
-  number_of_clumps 7
-  number_of_tiles 800
-  set_scale_by_groups
-  set_scale_by_size
-}
-```
-
----
-
-### 120
-
-> **They ask:** We build a map script together, part by part. The wish: something with 19 dorado and desert everywhere
->
-> The plan:
-> Theme: As the wish says
-> Players: grouped by team
-> Lands: desert everywhere; one dirt land of 25 percent for every player
-> Heights: 15 hills of up to 6 steps, more on larger maps
-> Forests: woods in clumps, away from the towns
-> Ground: dirt of 5 percent in 16 clumps on desert, dirt 3 of 25 percent in 16 clumps on desert
-> Roads and fords: all players can reach each other
-> Town: one Town Center; the usual villagers; one scout, 7 to 9 tiles from the town; 4 sheep for each player, 9 to 11 tiles from the town
-> Near resources: 2 sheep for each player, 4 deer for each player, 1 boar for each player, 7 gold for each player, 5 stone for each player, 6 berries for each player
-> Far resources: 7 relics, each apart on shallow; 4 gold for each player
-> Wild things: 19 dorado, more on larger maps; 19 tuna, more on larger maps; 19 snapper, more on larger maps; 7 marlin 2, more on larger maps; 25 shore fish, more on larger maps; 2 palm trees for each player, 4 to 5 tiles from the town
->
-> Already on the map: the ground is not yet laid.
->
-> The words of `<PLAYER_SETUP>`:
-> - `random_placement`
-> - `grouped_by_team`
->
-> Now write part 1 of 10 and nothing else: how the players are placed: `random_placement` for a circle, or `grouped_by_team`. One or two lines, no more. The plan says: grouped by team
->
-> Give one ```rms block that begins with `<PLAYER_SETUP>`, with a short remark above each command that says what it is for, such as `/* the teams stand together */`. No words outside the block.
-
-**Vitruvius:** ```rms
-<PLAYER_SETUP>
-/* grouped by team */
-grouped_by_team
-```
-
----
-
-### 121
-
-> **They ask:** We build a map script together, part by part. The wish: An island in the middle of a big lake, wolves living on it, and everyone else round the shore
->
-> The plan:
-> Theme: An island of wolves in a wide lake
-> Players: in a circle
-> Lands: grass everywhere; a water land of 85 percent; a grass 2 land of 5 percent; one grass land of 50 percent for each player
-> Heights: 14 hills of up to 5 steps on grass, more on larger maps; 14 hills of up to 7 steps on grass 2, more on larger maps
-> Forests: pine forest of 10 percent in 10 clumps on grass, forest of 4 percent in 20 clumps on grass
-> Ground: med water of 40 percent in 3 clumps on water, deep water of 25 percent in 6 clumps on med water, med water of 1 percent in 5 clumps on deep water, grass 3 of 2 percent in 24 clumps on grass
-> Roads and fords: all players can reach each other
-> Town: one Town Center; the usual villagers; one scout, 7 to 9 tiles from the town; 4 sheep for each player, 10 to 12 tiles from the town
-> Near resources: 2 groups of 2 sheep for each player, 6 berries for each player, 2 sheep in each of 2 groups for each player, 4 deer for each player, 1 boar for each player, another 1 boar for each player
-> Far resources: 5 relics, at least 25 tiles from the towns
-> Wild things: 1 macaw; 4 wolves in each of 2 groups on grass 2; 19 dorado, more on larger maps; 19 tuna, more on larger maps; 19 snapper, more on larger maps; 25 shore fish, more on larger maps
->
-> Already on the map: the ground is GRASS, WATER, GRASS2.
->
-> The words of `<TERRAIN_GENERATION>`:
-> - `create_terrain` may hold: base_terrain TYPE; beach_terrain TYPE; spacing_to_other_terrain_types N; spacing_to_specific_terrain TYPE N; set_flat_terrain_only; land_percent %; number_of_clumps N; clumping_factor N; set_scale_by_size; set_scale_by_groups; set_avoid_player_start_areas N; height_limits N N
->
-> Examples from real maps. Learn the form; the choice must fit the plan:
-> ```rms
-> create_terrain MED_WATER {
-> 	base_terrain WATER
-> 	number_of_clumps 10
-> 	spacing_to_other_terrain_types 2
-> 	land_percent 25
-> 	terrain_mask 2
-> }
-> ```
-> ```rms
-> create_terrain SHALLOW {
-> 	base_terrain GRASS
-> 	land_percent 2
-> 	number_of_clumps 5
-> 	terrain_mask 1
-> 	spacing_to_other_terrain_types 2
-> 	set_scale_by_groups
-> }
-> ```
-> ```rms
-> create_terrain DIRT {
-> 	base_terrain DESERT
-> 	land_percent 30
-> 	number_of_clumps 30
-> 	set_scale_by_groups
-> 	terrain_mask 1
-> }
-> ```
->
-> Now write part 5 of 10 and nothing else: the ground that gives the map its look: three to five `create_terrain` that lay patches of other soil, and ponds if the plan has them. No forests. The plan says: med water of 40 percent in 3 clumps on water, deep water of 25 percent in 6 clumps on med water, med water of 1 percent in 5 clumps on deep water, grass 3 of 2 percent in 24 clumps on grass
->
-> Give one ```rms block that begins with `<TERRAIN_GENERATION>`, with a short remark above each command that says what it is for, such as `/* bare earth */`. No words outside the block.
-
-**Vitruvius:** ```rms
-<TERRAIN_GENERATION>
-/* med water of 40 percent in 3 clumps on water */
-create_terrain MED_WATER {
-  base_terrain WATER
-  number_of_clumps 3
-  spacing_to_other_terrain_types 1
-  land_percent 40
-}
-
-/* deep water of 25 percent in 6 clumps on med water */
-create_terrain DEEP_WATER {
-  base_terrain MED_WATER
-  number_of_clumps 6
-  spacing_to_other_terrain_types 2
-  land_percent 25
-}
-
-/* med water of 1 percent in 5 clumps on deep water */
-create_terrain MED_WATER {
-  base_terrain DEEP_WATER
-  number_of_clumps 5
-  spacing_to_other_terrain_types 1
-  land_percent 1
-}
-
-/* grass 3 of 2 percent in 24 clumps on grass */
-create_terrain GRASS3 {
-  base_terrain GRASS
-  number_of_clumps 24
-  spacing_to_other_terrain_types 1
-  land_percent 2
-  set_scale_by_size
-}
-```
-
----
-
-### 122
-
-> **They ask:** We build a map script together, part by part. The wish: I would like 5 groups of 5 gold and pine forest of 12 percent in 30 clumps on grass.
->
-> The plan:
-> Theme: As the wish says
-> Players: in a circle
-> Lands: grass everywhere, one land for each player
-> Heights: a few gentle hills
-> Forests: pine forest of 12 percent in 30 clumps on grass
-> Ground: med water of 70 percent in 10 clumps on water, med water of 1 percent in 30 clumps on water, deep water of 40 percent in 8 clumps on med water, deep water of 1 percent in 30 clumps on med water, med water of 1 percent in 30 clumps on deep water
-> Roads and fords: a way that joins all players; on it water becomes grass 2, med water becomes grass 2, deep water becomes grass 2, beach becomes grass 2
-> Town: one Town Center; the usual villagers; one scout, 7 to 9 tiles from the town; 4 sheep for each player, 2 to 12 tiles from the town
-> Near resources: 2 sheep for each player, 5 deer for each player, 1 boar for each player, 2 groups of 6 gold for each player, 2 groups of 4 stone for each player, 6 berries for each player
-> Far resources: 5 groups of 5 gold, at least 30 tiles from the towns; 5 stone in each of 4 groups, at least 30 tiles from the towns; 5 relics, each apart, at least 25 tiles from the towns
-> Wild things: 2 oak trees for each player; 3 oak trees for each player; 22 dorado, more on larger maps; 1 tuna; 1 snapper; 6 marlin 2, more on larger maps
->
-> Already on the map: the ground is WATER, GRASS, PINE_FOREST, MED_WATER, DEEP_WATER.
->
-> The words of `<OBJECTS_GENERATION>`:
-> - `create_object` may hold: number_of_objects N; number_of_groups N; group_variance N; group_placement_radius N; set_tight_grouping; set_loose_grouping; set_scaling_to_map_size; set_scaling_to_player_number; set_place_for_every_player; place_on_specific_land_id N; set_gaia_object_only; min_distance_to_players N; max_distance_to_players N; terrain_to_place_on TYPE; max_distance_to_other_zones N; min_distance_group_placement N; temp_min_distance_group_placement N; find_closest
->
-> Examples from real maps. Learn the form; the choice must fit the plan:
-> ```rms
-> create_object TOWN_CENTER {
->   set_place_for_every_player
->   max_distance_to_players 0
-> }
-> ```
-> ```rms
-> create_object SCYTHIAN_SCOUT {
-> 	set_place_for_every_player
-> 	max_distance_to_players 1
-> }
-> ```
-> ```rms
-> create_object SCOUT {
->   set_place_for_every_player
->   min_distance_to_players 8
->   max_distance_to_players 9
-> }
-> ```
-> ```rms
-> create_object SHEEP {
-> 	number_of_objects 3
-> 	set_place_for_every_player
-> 	temp_min_distance_group_placement 5
-> 	find_closest
-> 	terrain_to_place_on GRASS2
-> }
-> ```
-> ```rms
-> create_object VILLAGER {
-> 	set_place_for_every_player
-> 	min_distance_to_players 30
-> 	set_circular_placement
-> 	find_closest
-> 	min_distance_group_placement 2
-> 	temp_min_distance_group_placement 15
-> 	avoid_forest_zone 3
-> 	max_distance_to_other_zones 2
-> }
-> ```
->
-> Now write part 7 of 10 and nothing else: what every player begins with: TOWN_CENTER, VILLAGER, SCOUT, then SHEEP near the town. The plan says: one Town Center; the usual villagers; one scout, 7 to 9 tiles from the town; 4 sheep for each player, 2 to 12 tiles from the town
->
-> Give one ```rms block that begins with `<OBJECTS_GENERATION>`, with a short remark above each command that says what it is for, such as `/* the Town Center */`. No words outside the block.
-
-**Vitruvius:** ```rms
-<OBJECTS_GENERATION>
-/* one Town Center */
-create_object TOWN_CENTER {
-  set_place_for_every_player
-  group_placement_radius 18
-  min_distance_to_players 0
-  max_distance_to_players 0
-}
-
-/* the usual villagers */
-create_object VILLAGER {
-  set_place_for_every_player
-  min_distance_to_players 6
-  max_distance_to_players 6
-}
-
-/* one scout, 7 to 9 tiles from the town */
-create_object SCOUT {
-  number_of_objects 1
-  set_place_for_every_player
-  min_distance_to_players 7
-  max_distance_to_players 9
-}
-
-/* 4 sheep for each player, 2 to 12 tiles from the town */
-create_object SHEEP {
+/* 4 deer for each player, 14 to 25 tiles from the town */
+create_object DEER {
   number_of_objects 4
   number_of_groups 1
   set_loose_grouping
   set_gaia_object_only
   set_place_for_every_player
-  min_distance_to_players 2
-  max_distance_to_players 12
+  min_distance_to_players 14
+  max_distance_to_players 25
 }
 ```
 

@@ -2091,7 +2091,7 @@ void greetTheNorth() {
 Call `greetTheNorth()` once, from `main()` or from a trigger.
 
 > **They ask:** Our checker read this and found:
-> - `xsChat` is not in XS; real names like it: xsChatData, xsGetTechState, xsCreateUnit
+> - `xsChat` is not in XS; real names like it: xsSendChat, xsChatData, xsSetChatToPlayer
 >
 > Write the whole answer again with these faults mended. Do not mention the checker or the first attempt.
 

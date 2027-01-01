@@ -9,7 +9,7 @@ import xs_guide_lessons as G
 class Xs(unittest.TestCase):
     def test_built(self):
         """lessons() stops by itself if the checker refuses a good script or accepts a broken one, and if a function has no lesson."""
-        made = dict(G.lessons()); rows = [json.loads(l)['contents'] for l in (ROOT / 'next_class/xs_guide_v1.jsonl').read_text(encoding='utf-8').splitlines()]
+        made = dict(G.lessons()); rows = [json.loads(l)['contents'] for l in (ROOT / 'training/xs_guide_v1.jsonl').read_text(encoding='utf-8').splitlines()]
         self.assertTrue({m[0]['parts'][0]['text']: m[1]['parts'][0]['text'] for m in rows} == made, 'build the lessons again'); self.assertGreaterEqual(len(made), 950)
         self.assertFalse(made.keys() & {json.loads(l)['question'] for l in (ROOT / 'exam/xs.jsonl').read_text(encoding='utf-8').splitlines()})
 

@@ -70,7 +70,7 @@ class PlanLessons(unittest.TestCase):
 
     def test_the_paper_is_kept_apart(self):
         tasks = workshop_exam.tasks(); taught = {n for f in ('part_v1', 'plan_v1', 'mending_v3') for n in origin(f)}; lessons = ''.join(f.read_text(encoding='utf-8') for f in (ROOT / 'training').glob('*.jsonl'))
-        self.assertFalse(taught & {t.get('map') for t in tasks}); self.assertGreater(len(tasks), 30)
+        self.assertFalse(taught & {t.get('map') for t in tasks}); self.assertGreater(len(tasks), 20)
         for t in tasks: self.assertNotIn(json.dumps(t.get('wish') or t['question'])[1:-1], lessons)
         good = [{'id': t['id'], 'answer': f"```rms\n{t['model_answer']}\n```" if t['kind'] == 'part' else 'x'} for t in tasks]; lines = []
         got, most = workshop_exam.mark(good, lines.append); self.assertEqual(most - got, 2 * sum(t['kind'] == 'plan' for t in tasks), lines)

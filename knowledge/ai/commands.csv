@@ -144,9 +144,9 @@ research-completed,Fact,AoC,TechId,Checks that the given research is completed.
 resign,Action,AoC,,Causes the computer player to resign.
 resource-found,Fact,AoC,Resource,Checks whether the computer player has found the given resource.
 sell-commodity,Action,AoC,Commodity,Sells one lot of a given commodity.
-set-author-email,Action,AoC,,The game does not use it for anything.
-set-author-name,Action,AoC,,The game does not use it for anything.
-set-author-version,Action,AoC,,The game does not use it for anything.
+set-author-email,Action,AoC,String,The game does not use it for anything.
+set-author-name,Action,AoC,String,The game does not use it for anything.
+set-author-version,Action,AoC,String,The game does not use it for anything.
 set-difficulty-parameter,Action,AoC,DiffParameterId Value,Sets a given difficulty parameter to a given value.
 set-doctrine,Action,AoC,Value,Sets the doctrine to the given value.
 set-escrow-percentage,Action,AoC,Resource Value,Sets the computer player's escrow percentage for a given resource type.
@@ -384,4 +384,6 @@ fe-reset-attack-group-exclusion-list,Action,DE,,DE only. Clears the list of unit
 fe-set-signal,Action,DE,typeOp SignalId typeOp Value,DE only. Set the value of a multiplayer scenario trigger signal.
 fe-sub-game-type,Fact,DE,compareOp SubGameType,DE only. Checks if game matches the specified sub-game type.
 include,Other,UP,String,DE only. Loads an XS file.
+skybox-clear-signal,Action,DE,SignalId,Should clear the given signal; nobody has tested it in DE.
+skybox-set-name-mode,Action,DE,Option,Lets the game give the AI a name of its civilization (1) or keep the name of the file (0).
 xs-script-call,Fact/Action,DE,String,DE only. Call an XS script function from an .xs file.

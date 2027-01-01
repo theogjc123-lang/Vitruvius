@@ -204,7 +204,7 @@
 
 > **They ask:** Can you explain `set-author-email` to me? Writing my first AI.
 
-**Vitruvius:** The game does not use it for anything. It takes no parameters. Type: Action. Introduced in: AoC.
+**Vitruvius:** The game does not use it for anything. It takes one text in quotation marks: `(set-author-email "...")`. Type: Action. Introduced in: AoC.
 
 ---
 
@@ -212,7 +212,7 @@
 
 > **They ask:** whats the order of the things after set-author-name
 
-**Vitruvius:** The game does not use it for anything. It takes no parameters. Type: Action. Introduced in: AoC.
+**Vitruvius:** The game does not use it for anything. It takes one text in quotation marks: `(set-author-name "...")`. Type: Action. Introduced in: AoC.
 
 ---
 
@@ -220,7 +220,7 @@
 
 > **They ask:** What does `set-author-version` do in a .per file?
 
-**Vitruvius:** The game does not use it for anything. It takes no parameters. Type: Action. Introduced in: AoC.
+**Vitruvius:** The game does not use it for anything. It takes one text in quotation marks: `(set-author-version "...")`. Type: Action. Introduced in: AoC.
 
 ---
 
@@ -2037,14 +2037,6 @@
 > **They ask:** how do i use up-villager-type-in-town in my ai
 
 **Vitruvius:** Check the number of a specific enemy villager type in town. Parameters, in order: `typeOp`, `UnitId`, `compareOp`, `Value`. Type: Fact. Introduced in: UP.
-
----
-
-### 682
-
-> **They ask:** fe-break-point?
-
-**Vitruvius:** DE only. Add a break point to force the AI debugger interface to display. Parameters, in order: `Value`, `compareOp`, `Value`, `OptionGoalId`. Type: Action. Introduced in: DE.
 
 ---
 

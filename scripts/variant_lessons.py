@@ -1,4 +1,4 @@
-"""One real map, another game: Nomad, Regicide, Death Match, a duel, a team game, and the way back. Writes next_class/variants_v1.jsonl, its _sources.csv and exam/variants.jsonl.
+"""One real map, another game: Nomad, Regicide, Death Match, a duel, a team game, and the way back. Writes training/variants_v1.jsonl, its _sources.csv and exam/variants.jsonl.
 
     python3 scripts/variant_lessons.py
     python3 scripts/variant_lessons.py mark answers.jsonl
@@ -58,9 +58,9 @@ def nomad(text, rng, cond=False):
     tc = [b for b in bs if b[1] == 'TOWN_CENTER' and has(b[2], E)]; men = [b for b in bs if b[1] == 'VILLAGER' and has(b[2], E)]; main = [b for b in men if not any(a[0] == 'REGICIDE' for a in b[5])]
     if not tc or len(main) != 1 or any(a == ('REGICIDE', 'else') for b in men for a in b[5]) or any(has(b[2], 'actor_area') or has(b[2], 'second_object') for b in tc + main): return
     treaty = rng.random() < .5; lines = ['nomad_resources'] + ['force_nomad_treaty'] * treaty; edits = []; info = re.search(r'^[ \t]*ai_info_map_type\s+(\w+)\s+(\d)\s+(\d)\s+(\d)', text, re.M)
-    if not info: lines.append('ai_info_map_type CUSTOM 1 0 0')
-    elif info[2] != '1': edits.append((info.start(2), info.end(2), '1', 'The second word after the map type tells the computer players that this is a Nomad map. It must be 1.'))
-    edits.append((at, at, '\n' + '\n'.join(lines), '`nomad_resources` gives each player the price of a Town Center.' + (' `force_nomad_treaty` forbids fighting until all have built one, five minutes at most.' if treaty else '') + (' `ai_info_map_type CUSTOM 1 0 0` tells the computer players that it is a Nomad map.' if not info else '')))
+    if not info: lines.append('ai_info_map_type NOMAD 1 0 0')
+    elif info[1] == 'CUSTOM' or info[2] != '1': edits.append((info.start(1), info.end(2), f'{"NOMAD" if info[1] == "CUSTOM" else info[1]} 1', 'The first number tells the computer players that this is a Nomad map. It must be 1.' + (' And `CUSTOM` was taken out of the game in September 2026, so the line names a type that exists.' if info[1] == 'CUSTOM' else '')))
+    edits.append((at, at, '\n' + '\n'.join(lines), '`nomad_resources` gives each player the price of a Town Center.' + (' `force_nomad_treaty` forbids fighting until all have built one, five minutes at most.' if treaty else '') + (' `ai_info_map_type NOMAD 1 0 0` tells the computer players that it is a Nomad map.' if not info else '')))
     for b in tc: edits.append((b[3], b[4], '', 'No Town Center: each player builds his own.'))
     edits.append((main[0][3], main[0][4], f'create_object VILLAGER {{\n  {E}\n  min_distance_to_players 4\n  max_distance_to_players 30\n  temp_min_distance_group_placement 12\n  avoid_forest_zone 2\n}}', 'The villagers start scattered, 12 tiles or more from each other. No number is written, so each civilization gets its own.'))
     for b in bs:
@@ -202,7 +202,7 @@ def told(text, edits):
         line = text.count('\n', 0, a) + 1; old = text[a:b]
         if a == b: nextline = text[b:].lstrip().split('\n')[0].strip(); part = f'{why}\n\nLine {line}, ' + (f'before `{nextline}`' if new.startswith('if DEATH') else where(text, a)) + f', add:\n\n{fence(new)}'
         elif not new: part = f'{why}\n\nTake out, from line {line}:\n\n{fence(old)}'
-        elif '\n' not in old: whole = text[text.rfind('\n', 0, a) + 1:(text + '\n').index('\n', b)].strip(); part = f'{why}\n\nLine {line}, `{whole}`, becomes:\n\n{fence(whole.replace(old, new, 1) if len(old) > 1 else re.sub(r"(ai_info_map_type\s+\w+\s+)\d", r"\g<1>1", whole))}'
+        elif '\n' not in old: whole = text[text.rfind('\n', 0, a) + 1:(text + '\n').index('\n', b)].strip(); part = f'{why}\n\nLine {line}, `{whole}`, becomes:\n\n{fence(whole.replace(old, new, 1))}'
         else: part = f'{why}\n\nFrom line {line}, this goes out:\n\n{fence(old)}\n\nand this comes in:\n\n{fence(new)}'
         out.append(part)
     return 'The line numbers are those of your file as it is now, so begin at the bottom and go up.\n\n' + '\n\n'.join(f'**{i}.** {p}' for i, p in enumerate(out, 1)) if len(out) > 1 else out[0]
@@ -231,7 +231,7 @@ def make(kind, name, t, seed, cond=False, full=None):
 
 
 WHY = [
- ('What does a Nomad map need, besides taking the Town Center away?', 'Five things:\n\n1. `nomad_resources` in `<PLAYER_SETUP>`. It gives each player the price of a Town Center. Without it, they must first cut the wood for it.\n2. `ai_info_map_type CUSTOM 1 0 0`. The first 1 tells the computer players that it is a Nomad map.\n3. **No scout and no wolves.** They would kill lonely villagers in the first minutes.\n4. Villagers scattered, not in a heap. Leave `number_of_objects` out, so that each civilization gets its right number.\n5. If you like, `force_nomad_treaty`: no fighting until all have a Town Center, five minutes at most. Tournaments often leave it out, because its borders betray where the others build.'),
+ ('What does a Nomad map need, besides taking the Town Center away?', 'Five things:\n\n1. `nomad_resources` in `<PLAYER_SETUP>`. It gives each player the price of a Town Center. Without it, they must first cut the wood for it.\n2. `ai_info_map_type NOMAD 1 0 0`. The first 1 tells the computer players that it is a Nomad map.\n3. **No scout and no wolves.** They would kill lonely villagers in the first minutes.\n4. Villagers scattered, not in a heap. Leave `number_of_objects` out, so that each civilization gets its right number.\n5. If you like, `force_nomad_treaty`: no fighting until all have a Town Center, five minutes at most. Tournaments often leave it out, because its borders betray where the others build.'),
  ('I started my map in Regicide and lost at once. Why?', 'Your map gives no king. In Regicide a player without a king has lost, at the first moment of the game. Every map should have this, even if you never play Regicide yourself:\n\n```rms\nif REGICIDE\ncreate_object KING {\n  set_place_for_every_player\n  min_distance_to_players 6\n  max_distance_to_players 6\n}\nendif\n```\n\nSeven more villagers and a castle are the custom too, but only the king is needed.'),
  ('Is Nomad a game mode? Can I write `if NOMAD`?', 'No. Nomad is not a mode that is chosen in the lobby, it is a kind of map: one where nobody starts with a Town Center. So there is nothing to ask for with `if`. Make a Nomad version as a file of its own.'),
  ('How do I write `if KING_OF_THE_HILL` correctly?', 'Write `if KING_OT_HILL`. It looks like a slip of the pen, but that is the name of the mode. `KING_OF_THE_HILL` is the name of a kind of map and is always true, so your block would count in every game. You need not place the monument yourself: in that mode it appears in the middle by itself.'),
@@ -272,7 +272,7 @@ def build():
 
 def paper(exam):
     """12 tasks on maps that no lesson uses"""
-    teach, old, fresh, _ = S.halls(); held = collections.Counter(b for _, t in teach + old + fresh for b in S.shapes(t)); shown = S.taught('training', 'next_class'); share = lambda t: len(S.shapes(t) & shown) / len(S.shapes(t))
+    teach, old, fresh, _ = S.halls(); held = collections.Counter(b for _, t in teach + old + fresh for b in S.shapes(t)); shown = S.taught('training'); share = lambda t: len(S.shapes(t) & shown) / len(S.shapes(t))
     exam = [h for h in exam if not [b for b in S.shapes(h[1]) & shown if held[b] <= 2]]          # nothing of the map's own was ever shown; the common furniture of GigaRandom was
     out = []; rng = random.Random(12); exam = sorted(exam, key=lambda h: share(h[1]))[:14]; kinds = ['nomad', 'king', 'death', 'duel', 'team']
     for i in range(60):
@@ -299,7 +299,7 @@ if __name__ == '__main__':
         for i, v in got.items(): print(i, *('+' if x else '-' for x in v))
         print(f'{sum(map(sum, got.values()))} of {3 * len(got)}'); sys.exit()
     out, exam, used, n = build(); random.Random(4).shuffle(out)
-    (ROOT / 'next_class/variants_v1.jsonl').write_text(''.join(json.dumps({'contents': [{'role': 'user', 'parts': [{'text': o[0]}]}, {'role': 'model', 'parts': [{'text': o[1]}]}]}, ensure_ascii=False) + '\n' for o in out), encoding='utf-8')
-    with (ROOT / 'next_class/variants_v1_sources.csv').open('w', newline='', encoding='utf-8') as f: w = csv.writer(f, lineterminator='\n'); w.writerow(['line', 'form', 'kind', 'map']); w.writerows([i, *o[2:]] for i, o in enumerate(out, 1))
+    (ROOT / 'training/variants_v1.jsonl').write_text(''.join(json.dumps({'contents': [{'role': 'user', 'parts': [{'text': o[0]}]}, {'role': 'model', 'parts': [{'text': o[1]}]}]}, ensure_ascii=False) + '\n' for o in out), encoding='utf-8')
+    with (ROOT / 'training/variants_v1_sources.csv').open('w', newline='', encoding='utf-8') as f: w = csv.writer(f, lineterminator='\n'); w.writerow(['line', 'form', 'kind', 'map']); w.writerows([i, *o[2:]] for i, o in enumerate(out, 1))
     tasks = paper(exam); (ROOT / 'exam/variants.jsonl').write_text(''.join(json.dumps(t, ensure_ascii=False) + '\n' for t in tasks), encoding='utf-8')
     print(n, 'hosts;', len(exam), 'exam hosts;', len(out), 'lessons', dict(used), collections.Counter(o[2] for o in out)); print(len({o[4] for o in out}), 'maps;', sum(len(o[0]) + len(o[1]) for o in out) // len(out), 'characters each;', len(tasks), 'tasks', [(t['kind']) for t in tasks])
