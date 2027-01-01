@@ -3,7 +3,7 @@
   keep      what DE reads otherwise than the old game did is rewritten, so that the map plays as it was made
   improve   what Zetnus's guide advises for DE: even hills, round distances, gold that is not stuck in a wood
 
-Every rule comes from the chapter "Updating an Old Map for DE" of the guide; the distances are those that most DE maps in rms/ use.
+Every rule comes from the chapter "Updating an Old Map for DE" of the guide; 2 tiles is the distance the game's own DE maps in rms/misc use most.
 What needs a person's judgement is only told. `convert(text, level)` changes nothing else."""
 import collections, functools, re
 import doctor, library, survey
@@ -113,7 +113,7 @@ def changes(text, level=IMPROVE, made_for=''):
             if not k: continue
             if mine and not walls and far is not None and far - (near or 0) >= 2 and not has(b, 'set_circular_placement'): new.append('set_circular_placement'); why.append('the distance from the town is now a circle, so nobody\'s lies far off in a corner')
             if k <= RES and not wooded and not has(b, 'avoid_forest_zone', 'place_on_forest_zone'): new.append('avoid_forest_zone 2'); why.append('it stays 2 tiles from trees')
-            if k <= RES and cliffs and not has(b, 'avoid_cliff_zone'): new.append('avoid_cliff_zone 3'); why.append('it stays 3 tiles from cliffs')
+            if k <= RES and cliffs and not has(b, 'avoid_cliff_zone'): new.append('avoid_cliff_zone 2'); why.append('it stays 2 tiles from cliffs')
             if new: names = ', '.join(c for n, _, c, _ in survey.KINDS if n in k); out.append(Change(IMPROVE, b.line, f"{names.capitalize()}: {'; '.join(why)}.", (add(text, b, *new),)))
         if towns and 'KING' not in text_words and 'REGICIDE' not in text_words and not included:
             i = max(i for i, w in enumerate(words) if w.text == '<OBJECTS_GENERATION>') if '<OBJECTS_GENERATION>' in text_words else None; depth, at = 0, None

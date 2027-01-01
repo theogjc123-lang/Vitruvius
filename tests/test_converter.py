@@ -64,7 +64,7 @@ class Converter(unittest.TestCase):
 
     def test_improved(self):
         text = C.convert(OLD)['text']; by = {b.things[0]: [w.text for w in b.inside] for b in C.blocks(text) if b.name == 'create_object'}
-        self.assertEqual(by['GOLD'][-5:], ['set_circular_placement', 'avoid_forest_zone', '2', 'avoid_cliff_zone', '3']); self.assertNotIn('set_circular_placement', by['TOWN_CENTER'] + by['VILLAGER']); self.assertIn('KING', by); self.assertIn('enable_balanced_elevation', text); self.assertEqual(doctor.examine(text), [])
+        self.assertEqual(by['GOLD'][-5:], ['set_circular_placement', 'avoid_forest_zone', '2', 'avoid_cliff_zone', '2']); self.assertNotIn('set_circular_placement', by['TOWN_CENTER'] + by['VILLAGER']); self.assertIn('KING', by); self.assertIn('enable_balanced_elevation', text); self.assertEqual(doctor.examine(text), [])
         self.assertNotIn('set_circular_placement', C.convert(OLD + 'create_object PALISADE_WALL {\n  set_place_for_every_player\n}\n')['text'])          # walls are square
 
     def test_a_map_made_for_DE_keeps_its_hills(self):
