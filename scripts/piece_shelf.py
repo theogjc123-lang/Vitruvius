@@ -105,7 +105,7 @@ def tell(kind, code):
         head = re.match(r'create_object (\w+)', b); num = lambda key: (re.search(rf'\b{key} (\d+)', b) or [0, ''])[1]
         if not head: continue
         who = NAME.get(head[1], f'`{head[1]}`'); n, g, lo, hi = num('number_of_objects'), num('number_of_groups'), num('min_distance_to_players'), num('max_distance_to_players')
-        t = f'{who[0].upper() + who[1:]}: ' + (f'{g} groups of {n}' if g and n and g != '1' else n or ('as many as the civilization should have, for no number is written' if head[1] == 'VILLAGER' else 'one')) + (' for each player' if E in b else ' before scaling, and the number grows with the size of the map' if 'set_scaling_to_map_size' in b else ' for every player in the game' if 'set_scaling_to_player_number' in b else '')
+        t = f'{who[0].upper() + who[1:]}: ' + (f'{g} groups of {n}' if g and n and g != '1' else n or ('as many as the civilization should have (no number is written),' if head[1] == 'VILLAGER' else 'one')) + (' for each player' if E in b else ' before scaling, and the number grows with the size of the map' if 'set_scaling_to_map_size' in b else ' for every player in the game' if 'set_scaling_to_player_number' in b else '')
         if hi == '0': t += ', on the very spot where the player begins'
         elif lo and hi: t += f', {lo} to {hi} tiles away' if lo != hi else f', {lo} tiles away'
         elif lo: t += f', at least {lo} tiles from the players'

@@ -5,7 +5,7 @@ Section `<OBJECTS_GENERATION>`. The players need a land of their own, `create_pl
 ## 1. From WiC Contest Map Pack v1.0
 
 - Town Center: one for each player, on the very spot where the player begins.
-- Villagers: as many as the civilization should have, for no number is written for each player, 6 tiles away.
+- Villagers: as many as the civilization should have (no number is written), for each player, 6 tiles away.
 - The scout: 2 for each player, 7 to 9 tiles away.
 
 ```rms
@@ -33,7 +33,7 @@ create_object SCOUT {
 ## 2. From New Forest Maze 256x
 
 - Town Center: one for each player, on the very spot where the player begins.
-- Villagers: as many as the civilization should have, for no number is written for each player, 6 tiles away.
+- Villagers: as many as the civilization should have (no number is written), for each player, 6 tiles away.
 - The scout: 1 for each player, 7 to 9 tiles away.
 
 ```rms
@@ -61,7 +61,7 @@ create_object SCOUT {
 ## 3. From WiC Contest Map Pack v1.0
 
 - Town Center: one for each player, on the very spot where the player begins.
-- Villagers: as many as the civilization should have, for no number is written for each player, 6 tiles away.
+- Villagers: as many as the civilization should have (no number is written), for each player, 6 tiles away.
 - The scout: 1 for each player, 7 to 9 tiles away.
 
 ```rms
@@ -89,7 +89,7 @@ create_object SCOUT {
 ## 4. From ES@ParadiseIsland_v2
 
 - Town Center: one for each player, on the very spot where the player begins.
-- Villagers: as many as the civilization should have, for no number is written for each player, 5 tiles away.
+- Villagers: as many as the civilization should have (no number is written), for each player, 5 tiles away.
 - The scout: 1 for each player, 7 to 9 tiles away.
 
 ```rms
@@ -117,7 +117,7 @@ create_object SCOUT {
 ## 5. From SYNC_Chaos_Pit
 
 - Town Center: one for each player, on the very spot where the player begins.
-- Villagers: as many as the civilization should have, for no number is written for each player, 6 to 7 tiles away.
+- Villagers: as many as the civilization should have (no number is written), for each player, 6 to 7 tiles away.
 - The scout: 1 for each player, 8 to 9 tiles away.
 
 ```rms
@@ -144,7 +144,7 @@ create_object SCOUT {
 ## 6. From SY_Ripples
 
 - Town Center: one for each player, on the very spot where the player begins.
-- Villagers: as many as the civilization should have, for no number is written for each player, 6 tiles away.
+- Villagers: as many as the civilization should have (no number is written), for each player, 6 tiles away.
 - The scout: one for each player, 7 to 9 tiles away.
 
 ```rms
@@ -170,7 +170,7 @@ create_object SCOUT {
 ## 7. From WSVG_Migration
 
 - Town Center: one for each player, on the very spot where the player begins.
-- Villagers: as many as the civilization should have, for no number is written for each player, 6 tiles away.
+- Villagers: as many as the civilization should have (no number is written), for each player, 6 tiles away.
 - The scout: 1 for each player, 7 to 9 tiles away.
 
 ```rms
@@ -198,7 +198,7 @@ create_object SCOUT {
 ## 8. From ES@Shipwreck_v2
 
 - Town Center: one for each player, on the very spot where the player begins.
-- Villagers: as many as the civilization should have, for no number is written for each player, 5 tiles away.
+- Villagers: as many as the civilization should have (no number is written), for each player, 5 tiles away.
 - The scout: 1 for each player, 6 to 8 tiles away.
 
 ```rms
@@ -226,7 +226,7 @@ create_object SCOUT {
 ## 9. From SYNC_Black_Forest
 
 - Town Center: one for each player, on the very spot where the player begins.
-- Villagers: as many as the civilization should have, for no number is written for each player, 6 to 7 tiles away.
+- Villagers: as many as the civilization should have (no number is written), for each player, 6 to 7 tiles away.
 - The scout: 1 for each player, 8 to 9 tiles away.
 
 ```rms
@@ -254,7 +254,7 @@ create_object SCOUT {
 ## 10. From SYNC_Migration
 
 - Town Center: one for each player, on the very spot where the player begins.
-- Villagers: as many as the civilization should have, for no number is written for each player, 6 to 7 tiles away.
+- Villagers: as many as the civilization should have (no number is written), for each player, 6 to 7 tiles away.
 - The scout: 1 for each player, 8 to 9 tiles away.
 
 ```rms
@@ -285,7 +285,7 @@ create_object SCOUT {
 
 - Town Center: one for each player, on the very spot where the player begins.
 - The scout: one for each player, 7 to 9 tiles away.
-- Villagers: as many as the civilization should have, for no number is written for each player, 6 tiles away.
+- Villagers: as many as the civilization should have (no number is written), for each player, 6 tiles away.
 
 ```rms
 create_object TOWN_CENTER {
@@ -310,7 +310,7 @@ create_object VILLAGER {
 ## 12. From CM_Houseboat_v2
 
 - Town Center: one for each player, on the very spot where the player begins.
-- Villagers: as many as the civilization should have, for no number is written for each player, 3 to 5 tiles away.
+- Villagers: as many as the civilization should have (no number is written), for each player, 3 to 5 tiles away.
 - The scout: 1 for each player, 3 to 5 tiles away.
 
 ```rms

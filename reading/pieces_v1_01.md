@@ -564,7 +564,7 @@ The section stands between the hills and the terrains. This piece comes from the
 **Vitruvius:** It goes to the end of `<OBJECTS_GENERATION>`, before `<ELEVATION_GENERATION>`.
 
 - Town Center: one for each player, on the very spot where the player begins.
-- Villagers: as many as the civilization should have, for no number is written for each player, 3 to 5 tiles away.
+- Villagers: as many as the civilization should have (no number is written), for each player, 3 to 5 tiles away.
 - The scout: 1 for each player, 3 to 5 tiles away.
 
 ```rms
@@ -1235,7 +1235,7 @@ create_object SCOUT {
 ```
 
 - Town Center: one for each player, on the very spot where the player begins.
-- Villagers: as many as the civilization should have, for no number is written for each player, 6 tiles away.
+- Villagers: as many as the civilization should have (no number is written), for each player, 6 tiles away.
 - The scout: 2 for each player, 7 to 9 tiles away.
 
 The players need a land of their own, `create_player_lands`, or nobody is placed. This piece comes from the real map WiC Contest Map Pack v1.0.
@@ -1652,7 +1652,7 @@ create_object SCOUT {
 ```
 
 - Town Center: one for each player, on the very spot where the player begins.
-- Villagers: as many as the civilization should have, for no number is written for each player, 6 tiles away.
+- Villagers: as many as the civilization should have (no number is written), for each player, 6 tiles away.
 - The scout: one for each player, 7 to 9 tiles away.
 
 The players need a land of their own, `create_player_lands`, or nobody is placed. This piece comes from the real map SY_Ripples.
@@ -1730,7 +1730,7 @@ create_object SCOUT {
 ```
 
 - Town Center: one for each player, on the very spot where the player begins.
-- Villagers: as many as the civilization should have, for no number is written for each player, 5 tiles away.
+- Villagers: as many as the civilization should have (no number is written), for each player, 5 tiles away.
 - The scout: 1 for each player, 6 to 8 tiles away.
 
 The players need a land of their own, `create_player_lands`, or nobody is placed. This piece comes from the real map ES@Shipwreck_v2.
@@ -2039,7 +2039,7 @@ create_object SCOUT {
 ```
 
 - Town Center: one for each player, on the very spot where the player begins.
-- Villagers: as many as the civilization should have, for no number is written for each player, 6 to 7 tiles away.
+- Villagers: as many as the civilization should have (no number is written), for each player, 6 to 7 tiles away.
 - The scout: 1 for each player, 8 to 9 tiles away.
 
 The players need a land of their own, `create_player_lands`, or nobody is placed. This piece comes from the real map SYNC_Chaos_Pit.
@@ -2075,7 +2075,7 @@ create_object SCOUT {
 ```
 
 - Town Center: one for each player, on the very spot where the player begins.
-- Villagers: as many as the civilization should have, for no number is written for each player, 5 tiles away.
+- Villagers: as many as the civilization should have (no number is written), for each player, 5 tiles away.
 - The scout: 1 for each player, 7 to 9 tiles away.
 
 The players need a land of their own, `create_player_lands`, or nobody is placed. This piece comes from the real map ES@ParadiseIsland_v2.

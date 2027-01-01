@@ -138,7 +138,7 @@ Write a `replace_terrain` for every kind of water the way may meet: a kind that 
 **Vitruvius:** It goes to the end of `<OBJECTS_GENERATION>`, before `<CONNECTION_GENERATION>`.
 
 - Town Center: one for each player, on the very spot where the player begins.
-- Villagers: as many as the civilization should have, for no number is written for each player, 6 to 7 tiles away.
+- Villagers: as many as the civilization should have (no number is written), for each player, 6 to 7 tiles away.
 - The scout: 1 for each player, 8 to 9 tiles away.
 
 ```rms
@@ -806,7 +806,7 @@ It needs water on the map, or nothing is placed. This piece comes from the real 
 **Vitruvius:** It goes to the end of `<OBJECTS_GENERATION>`, before `<ELEVATION_GENERATION>`.
 
 - Town Center: one for each player, on the very spot where the player begins.
-- Villagers: as many as the civilization should have, for no number is written for each player, 5 tiles away.
+- Villagers: as many as the civilization should have (no number is written), for each player, 5 tiles away.
 - The scout: 1 for each player, 7 to 9 tiles away.
 
 ```rms

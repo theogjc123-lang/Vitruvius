@@ -292,7 +292,7 @@ create_object SCOUT {
 ```
 
 - Town Center: one for each player, on the very spot where the player begins.
-- Villagers: as many as the civilization should have, for no number is written for each player, 6 tiles away.
+- Villagers: as many as the civilization should have (no number is written), for each player, 6 tiles away.
 - The scout: 1 for each player, 7 to 9 tiles away.
 
 The players need a land of their own, `create_player_lands`, or nobody is placed. This piece comes from the real map New Forest Maze 256x.
@@ -388,7 +388,7 @@ The land of the players must leave room for it in the middle. This piece comes f
 **Vitruvius:** It goes to the end of `<OBJECTS_GENERATION>`, before `<ELEVATION_GENERATION>`.
 
 - Town Center: one for each player, on the very spot where the player begins.
-- Villagers: as many as the civilization should have, for no number is written for each player, 6 tiles away.
+- Villagers: as many as the civilization should have (no number is written), for each player, 6 tiles away.
 - The scout: 1 for each player, 7 to 9 tiles away.
 
 ```rms
@@ -951,7 +951,7 @@ The distance keeps them off the first villagers. I have read it, not played it: 
 **Vitruvius:** It goes to the end of `<OBJECTS_GENERATION>`, before `<ELEVATION_GENERATION>`.
 
 - Town Center: one for each player, on the very spot where the player begins.
-- Villagers: as many as the civilization should have, for no number is written for each player, 6 to 7 tiles away.
+- Villagers: as many as the civilization should have (no number is written), for each player, 6 to 7 tiles away.
 - The scout: 1 for each player, 8 to 9 tiles away.
 
 ```rms
@@ -1088,7 +1088,7 @@ The least distance to the players keeps this gold out of the towns, so it must b
 **Vitruvius:** It goes to the end of `<OBJECTS_GENERATION>`, before `<ELEVATION_GENERATION>`.
 
 - Town Center: one for each player, on the very spot where the player begins.
-- Villagers: as many as the civilization should have, for no number is written for each player, 6 to 7 tiles away.
+- Villagers: as many as the civilization should have (no number is written), for each player, 6 to 7 tiles away.
 - The scout: 1 for each player, 8 to 9 tiles away.
 
 The whole map, from its first line to its last:
@@ -1544,7 +1544,7 @@ The distance keeps them off the first villagers. I have read it, not played it: 
 **Vitruvius:** It goes to the end of `<OBJECTS_GENERATION>`, at the end of the file.
 
 - Town Center: one for each player, on the very spot where the player begins.
-- Villagers: as many as the civilization should have, for no number is written for each player, 6 tiles away.
+- Villagers: as many as the civilization should have (no number is written), for each player, 6 tiles away.
 - The scout: 1 for each player, 7 to 9 tiles away.
 
 ```rms
@@ -2192,7 +2192,7 @@ create_object SCOUT {
 ```
 
 - Town Center: one for each player, on the very spot where the player begins.
-- Villagers: as many as the civilization should have, for no number is written for each player, 3 to 5 tiles away.
+- Villagers: as many as the civilization should have (no number is written), for each player, 3 to 5 tiles away.
 - The scout: 1 for each player, 3 to 5 tiles away.
 
 The players need a land of their own, `create_player_lands`, or nobody is placed. This piece comes from the real map CM_Houseboat_v2.
