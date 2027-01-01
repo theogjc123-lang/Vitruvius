@@ -1,6 +1,6 @@
 # The lessons of Vitruvius, for reading
 
-All 9,184 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
+All 9,616 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
 
 ## Facts: units, technologies, terrain, commands
 
@@ -76,6 +76,19 @@ All 9,184 lessons, as pages that fit a phone. Where a map or script is long, its
 24 lessons.
 
 - [Lessons 1 to 24](erudition_v1_01.md)
+
+## Pieces that work together: guards, islands, prizes, whole maps
+
+432 lessons.
+
+- [Lessons 1 to 55](joined_v1_01.md)
+- [Lessons 56 to 106](joined_v1_02.md)
+- [Lessons 107 to 165](joined_v1_03.md)
+- [Lessons 166 to 218](joined_v1_04.md)
+- [Lessons 219 to 275](joined_v1_05.md)
+- [Lessons 276 to 327](joined_v1_06.md)
+- [Lessons 328 to 382](joined_v1_07.md)
+- [Lessons 383 to 432](joined_v1_08.md)
 
 ## Map pieces, and how to fit them into a map
 

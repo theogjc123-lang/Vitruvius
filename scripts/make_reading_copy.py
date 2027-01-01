@@ -13,6 +13,7 @@ TITLES = {"vitruvius_v1": "Facts: units, technologies, terrain, commands", "mann
           "talk_v1": "Conversation, with nothing built", "denials_v1": "What does not exist, and what does", "costs_v1": "Prices, hit points and sums",
           "restored_v1": "Old lessons, mended", "files_v1": "File types and converters", "projects_v1": "Projects of several files",
           "techniques_v1": "Techniques", "sieges_v1": "Sieges and fortification", "erudition_v1": "Erudition: the ancients on war",
+          "joined_v1": "Pieces that work together: guards, islands, prizes, whole maps",
           "pieces_v1": "Map pieces, and how to fit them into a map",
           "wounds_v1": "Bug and cure: real maps, broken and mended",
           "ai_guide_v1": "AI scripts: every command, the laws, mendings, and whole AIs",
