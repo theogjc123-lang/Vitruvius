@@ -46,11 +46,13 @@ if not Path("Vitruvius").exists():
 sys.path.insert(0, "Vitruvius/colab")
 import helpers
 
+WITHOUT_DRIVE = False   # True: work all the same, and lose everything when this page closes
 try:
     from google.colab import drive
     drive.mount("/content/drive")
     PLACE = Path("/content/drive/MyDrive/Vitruvius/second_run")
 except Exception as problem:
+    if not WITHOUT_DRIVE: raise SystemExit(f"Google Drive did not open ({problem}), so nothing would be kept. Run this box again and allow everything that Google asks for.")
     PLACE = Path("/content/second_run")
     print("Without Google Drive. The results are lost when this page closes.", problem)
 PLACE.mkdir(parents=True, exist_ok=True)

@@ -3,7 +3,7 @@
 A phone is enough. There are eight notebooks:
 
 - **[The giant workshop](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/giant.ipynb)**: one wish becomes a map with up to 30 layouts, drawn point by point, with a picture of each. Nothing is trained.
-- **[The fifth training run](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/fifth_run.ipynb)**: the workshop. This is the next one to run.
+- **[The fifth training run](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/fifth_run.ipynb)**: the workshop. He has run: 66 of 76 in the workshop (untrained 38), but 56 of 93 in the old exam (to beat: 67), so he was not crowned. His files were lost, because Google Drive had not opened and the notebook went on without it. Now every training notebook stops at box 2 if Drive does not open. Full strength, by part: plans 10 of 12, lands 6, heights 8, forests 8, ground 6, roads 8, town 8, far resources 8, wild things 4, each of 8.
 - **[The fourth training run](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/fourth_run.ipynb)**: good sense. He came out worse than the third (54 of 93), so the other notebooks pass him over.
 - [The third training run](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/third_run.ipynb): done on 30 December 2026. 64 of 93.
 - **[Talk with Vitruvius, his library open](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/vitruvius.ipynb)**: uses the best trained Vitruvius in your Drive. Nothing is trained.

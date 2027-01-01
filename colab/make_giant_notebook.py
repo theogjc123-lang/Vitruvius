@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import make_notebook, make_library_notebook as talk
+from make_workshop_notebook import for_building
 
 CELLS = [
 ("text", """# The giant workshop: one wish, many layouts, one great map
@@ -15,7 +16,7 @@ The great tournament maps are long for two reasons: they hold many layouts, of w
 
 **It takes a while:** every layout is a map of its own, written in nine parts. Each finished part is kept in your Drive, in `Vitruvius/giants`. If Google stops the page, choose *Run all* again and it goes on.
 
-When you are done, choose **Runtime, then Disconnect and delete runtime**.""")] + [c for c in talk.CELLS[1:4]] + [
+When you are done, choose **Runtime, then Disconnect and delete runtime**.""")] + for_building(talk.CELLS[1:4]) + [
 ("code", """#@title 4. Your wish, and his list of layouts
 wish = "The wars of Caesar in Gaul: great rivers, dark forests and besieged hill towns." #@param {type:"string"}
 layouts = 3 #@param {type:"slider", min:1, max:30, step:1}

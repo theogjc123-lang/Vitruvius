@@ -3,6 +3,15 @@ import json
 from pathlib import Path
 import make_notebook, make_library_notebook as talk
 
+def for_building(cells):
+    """Quintus was not crowned, for he talks worse than Tertius, but he builds far better: 66 of 76 in the workshop. So here he comes first."""
+    (kind, code), old = cells[1], 'TRAINED = DRIVE / RUN / "vitruvius_lora"\n'
+    assert code.count(old) == 1 and code.count('if RUN == "the best":\n') == 1
+    code = code.replace('if RUN == "the best":\n', 'if RUN == "the best" and (DRIVE / "fifth_run/full_strength/adapter_model.safetensors").exists(): RUN = "fifth_run"     # the best builder, though not the best talker\nif RUN == "the best":\n')
+    code = code.replace(old, old + 'if RUN == "fifth_run" and (DRIVE / RUN / "full_strength/adapter_model.safetensors").exists(): TRAINED = DRIVE / RUN / "full_strength"\n')
+    return [cells[0], (kind, code), cells[2]]
+
+
 CELLS = [
 ("text", """# The workshop: Vitruvius builds a long map
 
@@ -15,7 +24,7 @@ He does not write it in one breath. He makes a plan, builds the map in ten parts
 
 Every map gets its own folder in your Drive, in `Vitruvius/workshop`, with the script and a report of what happened. If Google stops the page, choose *Run all* again: finished parts are kept.
 
-When you are done, choose **Runtime, then Disconnect and delete runtime**.""")] + [c for c in talk.CELLS[1:4]] + [
+When you are done, choose **Runtime, then Disconnect and delete runtime**.""")] + for_building(talk.CELLS[1:4]) + [
 ("code", """#@title 4. Your wish, and his plan
 wish = "Two great islands with a shallow ford between them, and rich gold in the middle. Make it feel like the crossing of the Rubicon." #@param {type:"string"}
 change = "" #@param {type:"string"}
