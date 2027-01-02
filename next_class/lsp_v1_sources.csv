@@ -1,0 +1,7 @@
+lesson,source,note
+1,aoe-rms-lsp include-drs-resolution.md,"#include_drs is live; id is ignored"
+2,aoe-rms-lsp include-drs-resolution.md,"relative paths work (Oasis.rms)"
+3,aoe-rms-lsp include-drs-resolution.md,"std_resources.inc contents"
+4,aoe-rms-lsp include-drs-resolution.md,"drs folder is unpacked text"
+5,aoe-rms-lsp README,"LSP covers RMS + XS"
+6,aoe-rms-lsp README,"resolves #includeXS as well"
