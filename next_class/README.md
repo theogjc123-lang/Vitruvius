@@ -32,7 +32,7 @@ Septimus reads only `training/`, so nothing here can disturb him. When he is don
 - `pierg_v3.jsonl`: 16 lessons from functions.md and testing-and-publishing.md. Covers key script functions, multiplayer messaging, testing pitfalls, and publishing practice. Sources in `pierg_v3_sources.csv`.
 - `pierg_v4.jsonl`: 12 lessons from art.md. Covers making pictures, readability from far above, putting looks into a data mod, shots, icons, effects, building sizes, and walls. Sources in `pierg_v4_sources.csv`.
 - `pierg_v5.jsonl`: 14 lessons from further sections of facts.md. Covers the last pass after a Town Center death, script-led seats, unit classes, side changes in combat, Unique Units, arrow behaviour, area radii, XS short-circuit absence, highFrequency rates, and lobby seats. Sources in `pierg_v5_sources.csv`.
-- `pierg_v6.jsonl`: 12 lessons from recipes.md. Covers powers, places and income, digging tunnels, real and custom ages, what the game does not give, new units and abilities in a data mod, and rounds. Sources in `pierg_v6_sources.csv`. Not yet turned into a reading page.
+- `pierg_v6.jsonl`: 15 lessons from recipes.md. Covers what the game does not give, real and custom ages, places and income, digging tunnels, new units and abilities in a data mod, upgrade pricing, balance, carts, powers, rounds, and wakeable auras. Sources in `pierg_v6_sources.csv`. Not yet turned into a reading page.
 
 `STATUS.csv` says what was checked about each file (made by `scripts/lesson_status.py`); nothing has been played in the game yet. `FROZEN.csv` holds the fingerprints of the folders Septimus uses. `tests/test_house.py` watches both, and all the numbers.
 
