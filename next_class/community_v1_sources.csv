@@ -1,0 +1,7 @@
+lesson,source,note
+1,napkingcole/aoe2-empire-forge README.md,"Data mod must be selected in lobby; UI mod alone is not enough"
+2,napkingcole/aoe2-empire-forge README.md,"Exotic bonuses are skipped, not fatal"
+3,napkingcole/aoe2-empire-forge docs/EXTENDING.md,"Post-build Python edits with genieutils-py"
+4,napkingcole/aoe2-empire-forge README.md,"Reads live DAT so DLC changes are picked up"
+5,librematch/genie README.md,"Headless replay and shared rules engine (roadmap)"
+6,napkingcole/aoe2-empire-forge README.md,"Convert KM Civ import path"
