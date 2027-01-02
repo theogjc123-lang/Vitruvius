@@ -1,0 +1,6 @@
+lesson,source,note
+1,pierg123/aoe2-mod-maker skills/aoe2-mod-maker/references/facts.md,"xsSetUnitName cuts a unit off from later type changes [game]"
+2,pierg123/aoe2-mod-maker skills/aoe2-mod-maker/references/maps.md,"The game skips unknown lines in .rms and still builds a map"
+3,pierg123/aoe2-mod-maker skills/aoe2-mod-maker/references/maps.md,"Common start counts from the game's own maps; shared includes"
+4,pierg123/aoe2-mod-maker skills/aoe2-mod-maker/references/facts.md,"Town Center + Siege Workshop keep a player alive [game]"
+5,pierg123/aoe2-mod-maker skills/aoe2-mod-maker/references/facts.md,"Button menu built from unit types [game]"
