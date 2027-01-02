@@ -1,0 +1,288 @@
+line,kind,map
+1,unfair,single_maps/GigaRandom_Standard/VALLEY_OF_KINGS.rms
+2,ask: hungry,single_maps/GigaRandom_Standard/VALLEY_OF_KINGS.rms
+3,ask: calm,rms/aoc-rms-master/data/SYNC2017/SYNC_Team_Acropolis.rms
+4,mood: calm,single_maps/WSVG_Single_Maps_v2/WSVG_El Dorado.rms
+5,ask: room,single_maps/GigaRandom_Standard/MAELSTROM.rms
+6,ask: wild,rms/aoc-rms-master/data/SYNC2017/SYNC_Mongolia.rms
+7,mood: slow,single_maps/GigaRandom_Standard/GREAT_LAKE.rms
+8,mood: fight,single_maps/GigaRandom_Standard/TEAM_CONTINENTS.rms
+9,ask: hungry,single_maps/GigaRandom_Standard/GOLDEN_ATOLL.rms
+10,mood: room,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Houseboat.rms
+11,mood: fight,single_maps/GigaRandom_Standard/RESERVOIR.rms
+12,unfair,single_maps/Turk_Map_Pack/TURK_DESERTFOX.rms
+13,unfair,single_maps/GigaRandom_Standard/CIVIL_WAR.rms
+14,mood: wild,single_maps/GigaRandom_Standard/MFO_TRIPLEARABIA.rms
+15,mood: wild,single_maps/GigaRandom_Standard/BATTLEFIELD.rms
+16,ask: fight,single_maps/GigaRandom_Standard/RESERVOIR.rms
+17,mood: room,rms/Zetnus/ZN@Starfish.rms
+18,mood: slow,single_maps/GigaRandom_Standard/MFO_DOUBLEMEDI.rms
+19,mood: room,rms/aoc-rms-master/data/ES/ES@Team_Glaciers_v2.rms
+20,a whole map,Vitruvius
+21,unfair,rms/aoc-rms-master/data/SYNC2017/SYNC_Hideout.rms
+22,ask: calm,single_maps/Turk_Map_Pack/TURK_OASIS.rms
+23,unfair,single_maps/2015_Map_Pack/TEAM_MIGRATION.rms
+24,unfair,single_maps/GigaRandom_Standard/LAVA_LAKES.rms
+25,a whole map,Vitruvius
+26,mood: wild,single_maps/GigaRandom_Standard/FOREST_ROAD.rms
+27,mood: hungry,single_maps/GigaRandom_Standard/AOFE_CENOTES.rms
+28,mood: wild,single_maps/Turk_Map_Pack/TURK_SAND_MAZE.rms
+29,mood: hungry,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Islands.rms
+30,by hand,Vitruvius
+31,mood: hungry,rms/aoc-rms-master/data/Salt Marsh.rms
+32,mood: calm,rms/aoc-rms-master/data/SYNC2017/SYNC_Team_Acropolis.rms
+33,mood: wild,single_maps/GigaRandom_Standard/COASTAL_GOLDRUSH.rms
+34,mood: room,single_maps/GigaRandom_Standard/REVERSE_ARENA.rms
+35,mood: room,single_maps/GigaRandom_Standard/MAELSTROM.rms
+36,unfair,single_maps/GigaRandom_Standard/AGGRESSION.rms
+37,mood: calm,rms/aoc-rms-master/data/SYNC2017/SYNC_Migration.rms
+38,mood: hungry,single_maps/GigaRandom_Standard/VALLEY_OF_GOLD.rms
+39,mood: slow,single_maps/Mad_Random_Cup_Mappack/MOUNTAINSIDE.rms
+40,ask: fight,single_maps/GigaRandom_Standard/DESERT__.rms
+41,ask: calm,rms/aoc-rms-master/data/SYNC2017/SYNC_Migration.rms
+42,unfair,single_maps/GigaRandom_Standard/NC_GOLDEN_ISLAND.rms
+43,unfair,rms/misc/Alpine Lakes.rms
+44,unfair,single_maps/SY_Map_Pack_v5/SY_RIPPLES.rms
+45,unfair,single_maps/WSVG_Single_Maps_v2/WSVG_El Dorado.rms
+46,mood: fight,single_maps/GigaRandom_Standard/MIGRATION_PLUS.rms
+47,mood: wild,single_maps/GigaRandom_Standard/GOLDEN_ATOLL.rms
+48,unfair,single_maps/GigaRandom_Standard/JUNGLE_DIVE.rms
+49,unfair,single_maps/GigaRandom_Standard/ACCESSIBLE_FOREST.rms
+50,mood: room,single_maps/GigaRandom_Standard/CROP_CIRCLES.rms
+51,mood: slow,single_maps/GigaRandom_Standard/BULTROMAP.rms
+52,by hand,Vitruvius
+53,mood: wild,single_maps/GigaRandom_Standard/SERPENTINE.rms
+54,ask: slow,rms/aoc-rms-master/data/SYNC2017/SYNC_Arabia.rms
+55,unfair,single_maps/GigaRandom_Standard/CHAOS.rms
+56,unfair,single_maps/GigaRandom_Standard/WOODLAND.rms
+57,mood: wild,single_maps/WiC_Map_Pack_v4/TREASUREISLANDS.rms
+58,by hand,Vitruvius
+59,unfair,single_maps/GigaRandom_Standard/SAVANNA.rms
+60,unfair,rms/Zetnus/ZN@DesertOases.rms
+61,unfair,single_maps/GigaRandom_Standard/POND_ARENA.rms
+62,unfair,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Arena.rms
+63,unfair,single_maps/GigaRandom_Standard/AMBUSH.rms
+64,mood: slow,single_maps/GigaRandom_Standard/AGGRESSION.rms
+65,ask: calm,rms/aoc-rms-master/data/SYNC2017/SYNC_Oasis.rms
+66,mood: slow,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Arena.rms
+67,mood: calm,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Black Forest.rms
+68,mood: room,single_maps/GigaRandom_Standard/WOODLAND.rms
+69,by hand,Vitruvius
+70,by hand,Vitruvius
+71,unfair,single_maps/GigaRandom_Standard/GOLDEN_ATOLL.rms
+72,ask: calm,single_maps/2015_Map_Pack/DEVASTATION.rms
+73,unfair,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_DM_GA.rms
+74,unfair,single_maps/Turk_Map_Pack/TURK_PLAINS.rms
+75,by hand,Vitruvius
+76,ask: room,single_maps/GigaRandom_Standard/AMBUSH.rms
+77,by hand,Vitruvius
+78,mood: hungry,rms/Zetnus/ZN@DesertOases.rms
+79,mood: slow,single_maps/GigaRandom_Standard/LAGOON.rms
+80,unfair,rms/aoc-rms-master/data/ES/ES@Canals_v2.rms
+81,ask: fight,single_maps/GigaRandom_Standard/CIVIL_WAR.rms
+82,ask: room,single_maps/GigaRandom_Standard/WOODLAND.rms
+83,unfair,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Hill.rms
+84,mood: hungry,rms/aoc-rms-master/data/SYNC2017/SYNC_Twin_Puddles.rms
+85,unfair,single_maps/GigaRandom_Standard/ICY_FOREST.rms
+86,mood: calm,single_maps/SY_Map_Pack_v5/SY_RIPPLES.rms
+87,mood: calm,rms/aoc-rms-master/data/SYNC2017/SYNC_Hideout.rms
+88,unfair,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Houseboat.rms
+89,unfair,single_maps/GigaRandom_Standard/MFO_DOUBLEYUCATAN.rms
+90,ask: calm,rms/Zetnus/ZN@SacredGlades.rms
+91,by hand,Vitruvius
+92,ask: wild,single_maps/Turk_Map_Pack/TURK_DESERTFOX.rms
+93,mood: slow,single_maps/GigaRandom_Standard/MERRY_GO_ROUND.rms
+94,unfair,single_maps/GigaRandom_Standard/AOFE_LOMBARDIA.rms
+95,ask: hungry,single_maps/GigaRandom_Standard/SERPENTINE.rms
+96,mood: fight,single_maps/GigaRandom_Standard/CIVIL_NOMAD.rms
+97,unfair,single_maps/GigaRandom_Standard/PACIFIC_BEACH.rms
+98,ask: slow,single_maps/WSVG_Single_Maps_v2/WSVG_El Dorado.rms
+99,mood: room,rms/aoc-rms-master/data/SYNC2017/SYNC_Two_Rivers.rms
+100,unfair,rms/Zetnus/ZN@Kraken.rms
+101,mood: slow,single_maps/GigaRandom_Standard/SWALLET.rms
+102,mood: fight,single_maps/GigaRandom_Standard/POPPYFIELD.rms
+103,unfair,rms/aoc-rms-master/data/SYNC2017/SYNC_Migration.rms
+104,unfair,single_maps/GigaRandom_Standard/DISC.rms
+105,unfair,single_maps/GigaRandom_Standard/MOATS.rms
+106,mood: hungry,single_maps/WiC_Map_Pack_v4/CARRIBBEAN.rms
+107,by hand,Vitruvius
+108,mood: calm,rms/aoc-rms-master/data/SYNC2017/SYNC_Oasis.rms
+109,unfair,single_maps/WSVG_Single_Maps_v2/WSVG_Meatballs_v2.rms
+110,ask: room,single_maps/GigaRandom_Standard/LOCH_NESS.rms
+111,mood: room,single_maps/GigaRandom_Standard/LOCH_NESS.rms
+112,mood: slow,single_maps/GigaRandom_Standard/FLOODED_BEACHES.rms
+113,unfair,single_maps/GigaRandom_Standard/ONTARIO.rms
+114,mood: wild,rms/aoc-rms-master/data/SYNC2017/SYNC_Mongolia.rms
+115,unfair,rms/Zetnus/ZN@RingNothing1.rms
+116,mood: slow,single_maps/GigaRandom_Standard/VOLCANO.rms
+117,ask: room,rms/aoc-rms-master/data/ES/ES@Moats_v2.rms
+118,mood: room,single_maps/GigaRandom_Standard/VALLEY_OF_KINGS.rms
+119,mood: calm,single_maps/Turk_Map_Pack/TURK_OASIS.rms
+120,mood: calm,rms/Zetnus/ZN@SacredGlades.rms
+121,ask: fight,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Migration.rms
+122,unfair,rms/aoc-rms-master/data/SYNC2017/SYNC_Seize_the_Hump.rms
+123,unfair,single_maps/WiC_Map_Pack_v4/CARRIBBEAN.rms
+124,unfair,single_maps/GigaRandom_Standard/COASTAL_GOLDRUSH.rms
+125,mood: room,rms/aoc-rms-master/data/ES/ES@ParadiseIsland_v2.rms
+126,unfair,single_maps/GigaRandom_Standard/RESERVOIR.rms
+127,unfair,single_maps/GigaRandom_Standard/BULTROMAP.rms
+128,unfair,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Reservoir_v4.rms
+129,unfair,single_maps/GigaRandom_Standard/CROP_CIRCLES.rms
+130,unfair,single_maps/GigaRandom_Standard/ARCTIC_CIRCLE.rms
+131,ask: room,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_DM_GA.rms
+132,unfair,single_maps/Turk_Map_Pack/TURK_MONGOLIA.rms
+133,mood: hungry,single_maps/GigaRandom_Standard/RESERVOIR2.rms
+134,ask: room,single_maps/GigaRandom_Standard/FOREST_ROAD.rms
+135,a whole map,Vitruvius
+136,unfair,rms/aoc-rms-master/data/ES/ES@Sherwood_Forest_v2.rms
+137,unfair,rms/aoc-rms-master/data/SYNC2017/SYNC_JDGrossrox.rms
+138,mood: slow,single_maps/GigaRandom_Standard/CANYONS.rms
+139,mood: calm,rms/aoc-rms-master/data/SYNC2017/SYNC_Baltic.rms
+140,mood: fight,rms/aoc-rms-master/data/Migration.rms
+141,mood: calm,single_maps/2015_Map_Pack/GHOST_FOREST.rms
+142,unfair,single_maps/GigaRandom_Standard/TEAM_CONTINENTS.rms
+143,unfair,single_maps/GigaRandom_Standard/VITAL_RIVER.rms
+144,ask: wild,single_maps/GigaRandom_Standard/BATTLEFIELD.rms
+145,ask: wild,single_maps/GigaRandom_Standard/LAGOON.rms
+146,mood: hungry,single_maps/GigaRandom_Standard/MFOPLATEAU.rms
+147,unfair,rms/aoc-rms-master/data/SYNC2017/SYNC_Ghost_Lake.rms
+148,ask: calm,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Black Forest.rms
+149,mood: hungry,single_maps/GigaRandom_Standard/ICY_FOREST.rms
+150,ask: hungry,single_maps/GigaRandom_Standard/ARCTIC_CIRCLE.rms
+151,unfair,single_maps/Mad_Random_Cup_Mappack/MOUNTAINSIDE.rms
+152,mood: wild,single_maps/GigaRandom_Standard/EPICENTER.rms
+153,unfair,single_maps/GigaRandom_Standard/MFOPLATEAU.rms
+154,ask: calm,rms/aoc-rms-master/data/ES/ES@Graveyards_v2.rms
+155,mood: wild,single_maps/2015_Map_Pack/TEAM_MIGRATION.rms
+156,ask: fight,single_maps/GigaRandom_Standard/TEAM_CONTINENTS.rms
+157,mood: wild,single_maps/Turk_Map_Pack/TURK_ATACAMA.rms
+158,unfair,rms/aoc-rms-master/data/ES/ES@ParadiseIsland_v2.rms
+159,unfair,single_maps/WiC_Map_Pack_v4/TWO_RIVERS.rms
+160,unfair,rms/aoc-rms-master/data/SYNC2017/SYNC_Windmill.rms
+161,ask: fight,single_maps/GigaRandom_Standard/MIGRATION_PLUS.rms
+162,mood: wild,single_maps/Turk_Map_Pack/TURK_DESERTFOX.rms
+163,by hand,Vitruvius
+164,mood: calm,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_Reservoir_v4.rms
+165,unfair,single_maps/GigaRandom_Standard/SAHARA.rms
+166,mood: calm,single_maps/GigaRandom_Standard/VITAL_RIVER.rms
+167,ask: calm,single_maps/GigaRandom_Standard/VITAL_RIVER.rms
+168,ask: calm,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_MFO@Double Arabia.rms
+169,unfair,single_maps/GigaRandom_Standard/RESERVOIR2.rms
+170,unfair,single_maps/Turk_Map_Pack/TURK_SAND_MAZE.rms
+171,unfair,single_maps/GigaRandom_Standard/AOFE_BUDAPEST.rms
+172,by hand,Vitruvius
+173,unfair,single_maps/GigaRandom_Standard/EPICENTER.rms
+174,unfair,single_maps/GigaRandom_Standard/MFO_TRIPLEARABIA.rms
+175,unfair,single_maps/2015_Map_Pack/GHOST_FOREST.rms
+176,mood: room,rms/aoc-rms-master/data/SYNC2017/SYNC_Windmill.rms
+177,unfair,single_maps/GigaRandom_Standard/ZERO.rms
+178,unfair,single_maps/GigaRandom_Standard/PRECUT_MICHI.rms
+179,unfair,single_maps/GigaRandom_Standard/CANYONS.rms
+180,mood: hungry,single_maps/GigaRandom_Standard/SAVANNA.rms
+181,unfair,single_maps/GigaRandom_Standard/ATACAMA.rms
+182,unfair,single_maps/GigaRandom_Standard/VOLCANO.rms
+183,unfair,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Black Forest.rms
+184,unfair,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Crater.rms
+185,mood: calm,rms/aoc-rms-master/data/ES/ES@Graveyards_v2.rms
+186,unfair,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Oasis.rms
+187,unfair,single_maps/GigaRandom_Standard/CLIFFY_ARENA.rms
+188,unfair,rms/aoc-rms-master/data/CoT/CoT_DoubleArabia.rms
+189,unfair,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Islands.rms
+190,unfair,rms/aoc-rms-master/data/ES/ES@Team_Glaciers_v2.rms
+191,unfair,rms/aoc-rms-master/data/SYNC2017/SYNC_Arabia.rms
+192,mood: wild,rms/aoc-rms-master/data/ES/ES@Sherwood_Heroes_v2.rms
+193,mood: hungry,single_maps/GigaRandom_Standard/ACCESSIBLE_FOREST.rms
+194,ask: wild,rms/aoc-rms-master/data/ES/ES@Sherwood_Forest_v2.rms
+195,unfair,rms/Zetnus/ZN@MountGambier.rms
+196,ask: room,single_maps/WSVG_Single_Maps_v2/WSVG_Meatballs_v2.rms
+197,ask: wild,single_maps/GigaRandom_Standard/EPICENTER.rms
+198,unfair,rms/aoc-rms-master/data/SYNC2017/SYNC_Two_Rivers.rms
+199,ask: wild,single_maps/GigaRandom_Standard/COASTAL_GOLDRUSH.rms
+200,mood: room,single_maps/GigaRandom_Standard/MELTING_FJORDS.rms
+201,unfair,single_maps/GigaRandom_Standard/MINERAL_RING.rms
+202,unfair,rms/aoc-rms-master/data/SYNC2017/SYNC_Mongolia.rms
+203,unfair,single_maps/GigaRandom_Standard/GREAT_LAKE.rms
+204,ask: room,rms/aoc-rms-master/data/SYNC2017/SYNC_Two_Rivers.rms
+205,ask: wild,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/SY II Nations Cup v5 SIngle Maps/SY_Houseboat.rms
+206,by hand,Vitruvius
+207,ask: room,single_maps/GigaRandom_Standard/GANDALF_CANYONLANDS.rms
+208,mood: room,single_maps/GigaRandom_Standard/RIPPLE.rms
+209,mood: slow,single_maps/GigaRandom_Standard/CANYON.rms
+210,unfair,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Continental.rms
+211,mood: slow,single_maps/GigaRandom_Standard/HIPPOS_BELLY.rms
+212,mood: hungry,single_maps/GigaRandom_Standard/PRECUT_MICHI.rms
+213,unfair,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_El_Dorado_v4.rms
+214,mood: wild,single_maps/Turk_Map_Pack/TURK_MONGOLIA.rms
+215,mood: calm,single_maps/2015_Map_Pack/DEVASTATION.rms
+216,unfair,rms/Zetnus/ZN@Mesas.rms
+217,unfair,rms/aoc-rms-master/data/Migration.rms
+218,unfair,single_maps/GigaRandom_Standard/REVERSE_ARENA.rms
+219,unfair,rms/aoc-rms-master/data/ES/ES@Graveyards_v2.rms
+220,mood: wild,single_maps/WiC_Map_Pack_v4/TWO_RIVERS.rms
+221,unfair,single_maps/GigaRandom_Standard/MFO_DOUBLEARABIA.rms
+222,ask: fight,single_maps/GigaRandom_Standard/MINERAL_RING.rms
+223,mood: wild,single_maps/GigaRandom_Standard/AOFE_LOMBARDIA.rms
+224,ask: slow,single_maps/GigaRandom_Standard/MFO_TRIPLEARABIA.rms
+225,by hand,Vitruvius
+226,mood: slow,single_maps/GigaRandom_Standard/ONTARIO.rms
+227,mood: room,single_maps/GigaRandom_Standard/GANDALF_CANYONLANDS.rms
+228,unfair,single_maps/GigaRandom_Standard/BATTLEFIELD.rms
+229,mood: hungry,single_maps/WiC_Map_Pack_v4/TWINPUDDLES.rms
+230,ask: calm,rms/aoc-rms-master/data/SYNC2017/SYNC_Hideout.rms
+231,mood: fight,single_maps/GigaRandom_Standard/DESERT__.rms
+232,unfair,rms/aoc-rms-master/data/SYNC2017/SYNC_Twin_Puddles.rms
+233,ask: wild,single_maps/2015_Map_Pack/TEAM_MIGRATION.rms
+234,unfair,single_maps/GigaRandom_Standard/LAGOON.rms
+235,mood: wild,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Crater.rms
+236,unfair,single_maps/GigaRandom_Standard/VALLEY_OF_GOLD.rms
+237,mood: hungry,single_maps/GigaRandom_Standard/PONTOON.rms
+238,mood: wild,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_Continental.rms
+239,unfair,single_maps/GigaRandom_Standard/WATER_HORSE.rms
+240,mood: slow,single_maps/GigaRandom_Standard/PACIFIC_BEACH.rms
+241,mood: hungry,single_maps/GigaRandom_Standard/ARCTIC_CIRCLE.rms
+242,ask: room,single_maps/GigaRandom_Standard/MELTING_FJORDS.rms
+243,mood: slow,single_maps/GigaRandom_Standard/CHAOS.rms
+244,ask: wild,single_maps/WiC_Map_Pack_v4/SAND_MAZE.rms
+245,by hand,Vitruvius
+246,ask: calm,rms/aoc-rms-master/data/SYNC2017/SYNC_Baltic.rms
+247,unfair,single_maps/GigaRandom_Standard/HIPPOS_BELLY.rms
+248,unfair,rms/aoc-rms-master/data/SYNC2017/SYNC_Team_Acropolis.rms
+249,unfair,single_maps/GigaRandom_Standard/WET_WEB.rms
+250,ask: room,single_maps/GigaRandom_Standard/ATACAMA.rms
+251,unfair,single_maps/GigaRandom_Standard/FLOODED_BEACHES.rms
+252,unfair,single_maps/WiC_Map_Pack_v4/TREASUREISLANDS.rms
+253,mood: room,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WiC - War is Coming Single Maps v4/WiC_DM_GA.rms
+254,mood: wild,rms/aoc-rms-master/data/SYNC2017/SYNC_Seize_the_Hump.rms
+255,a whole map,Vitruvius
+256,unfair,single_maps/GigaRandom_Standard/MIGRATION_PLUS.rms
+257,unfair,single_maps/GigaRandom_Standard/FOREST_ROAD.rms
+258,ask: wild,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Crater.rms
+259,unfair,single_maps/GigaRandom_Standard/MELTING_FJORDS.rms
+260,mood: calm,rms/Rms_Examples/Age-of-Empires-II-RMS-Maps-Archive-master/WSVG Single Maps v2/WSVG_MFO@Double Arabia.rms
+261,mood: slow,rms/aoc-rms-master/data/SYNC2017/SYNC_Golden_Hill.rms
+262,mood: room,rms/aoc-rms-master/data/ES/ES@Moats_v2.rms
+263,ask: wild,single_maps/GigaRandom_Standard/AOFE_LOMBARDIA.rms
+264,unfair,rms/aoc-rms-master/data/ES/ES@Shipwreck_v2.rms
+265,mood: fight,single_maps/GigaRandom_Standard/MINERAL_RING.rms
+266,mood: hungry,single_maps/GigaRandom_Standard/POND_ARENA.rms
+267,unfair,rms/aoc-rms-master/data/Salt Marsh.rms
+268,ask: hungry,single_maps/WiC_Map_Pack_v4/TWO_RIVERS.rms
+269,by hand,Vitruvius
+270,mood: hungry,single_maps/GigaRandom_Standard/CLIFFY_ARENA.rms
+271,mood: calm,rms/aoc-rms-master/data/ES/ES@Shipwreck_v2.rms
+272,mood: slow,single_maps/GigaRandom_Standard/DISC.rms
+273,mood: hungry,single_maps/GigaRandom_Standard/ZERO.rms
+274,mood: slow,single_maps/GigaRandom_Standard/WET_WEB.rms
+275,unfair,single_maps/GigaRandom_Standard/POPPYFIELD.rms
+276,mood: room,single_maps/GigaRandom_Standard/AOFE_STEPPE.rms
+277,unfair,single_maps/WiC_Map_Pack_v4/TWINPUDDLES.rms
+278,mood: hungry,single_maps/GigaRandom_Standard/AOFE_BUDAPEST.rms
+279,mood: fight,rms/Zetnus/ZN@Kraken.rms
+280,unfair,single_maps/GigaRandom_Standard/ICE_MOUND.rms
+281,unfair,single_maps/Turk_Map_Pack/TURK_YUCATAN.rms
+282,unfair,single_maps/2015_Map_Pack/SEIZE_THE_HUMP.rms
+283,unfair,single_maps/GigaRandom_Standard/MAELSTROM.rms
+284,unfair,single_maps/GigaRandom_Standard/MERRY_GO_ROUND.rms
+285,ask: slow,single_maps/GigaRandom_Standard/CHAOS.rms
+286,mood: calm,single_maps/WSVG_Single_Maps_v2/WSVG_Meatballs_v2.rms
+287,ask: fight,rms/Zetnus/ZN@Kraken.rms

@@ -1,6 +1,6 @@
 # The lessons of Vitruvius, for reading
 
-All 13,957 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
+All 14,244 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
 
 ## Facts: units, technologies, terrain, commands
 
@@ -195,6 +195,20 @@ All 13,957 lessons, as pages that fit a phone. Where a map or script is long, it
 - [Lessons 54 to 71](wishes_v1_04.md)
 - [Lessons 72 to 87](wishes_v1_05.md)
 - [Lessons 88 to 105](wishes_v1_06.md)
+
+## Wishes that do not say what they want: decide, or ask one question
+
+287 lessons.
+
+- [Lessons 1 to 34](vague_v1_01.md)
+- [Lessons 35 to 65](vague_v1_02.md)
+- [Lessons 66 to 100](vague_v1_03.md)
+- [Lessons 101 to 131](vague_v1_04.md)
+- [Lessons 132 to 160](vague_v1_05.md)
+- [Lessons 161 to 190](vague_v1_06.md)
+- [Lessons 191 to 226](vague_v1_07.md)
+- [Lessons 227 to 256](vague_v1_08.md)
+- [Lessons 257 to 287](vague_v1_09.md)
 
 ## How the files of a mod take hold of each other: map, XS and computer opponent
 

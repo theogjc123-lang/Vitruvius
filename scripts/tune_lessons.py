@@ -83,11 +83,11 @@ def cliffs(text, its, rng):
     return ('cliffs', new, f'I want {m} to {k} cliffs.', f'{"More" if m > lo else "Fewer"} cliffs, please.', f'Now there are {m} to {k}. The second number is {k + 1} on purpose: **the greatest number is never reached**, so one writes one more than one wants. Cliffs do not grow with the map.', ('max_number_of_cliffs', k + 1)), first, last, old, a[0]
 
 
-def tunings(task):
+def tunings(task, seed=''):
     """All small changes that this map allows: [(kind, map, [(first, last, new, exact, vague, what, check, item)], name)]"""
     got = L.unpacked(V.host(task) if len(task[1]) < 24000 else L.host_large(task))
     if not got: return []
-    nm, t = got; rng = random.Random('tune' + nm); its = W.items(t); lines = t.split('\n'); out = []; here = collections.defaultdict(list)
+    nm, t = got; rng = random.Random('tune' + seed + nm); its = W.items(t); lines = t.split('\n'); out = []; here = collections.defaultdict(list)
     for x in its:
         if x['kind'] in ('block', 'if') and x['names'] and x['section'] in ('OBJECTS_GENERATION', 'TERRAIN_GENERATION', 'ELEVATION_GENERATION', 'LAND_GENERATION'):
             for o in set(x['names']): here[x['section'], o if x['section'] != 'ELEVATION_GENERATION' else 'hill', EACH in x['text']].append(x)
