@@ -21,6 +21,7 @@ The owner asks for this each time, so that nothing is invented. Do not rely on m
 
 - In DE a connection sees the ground as it was before all connections. If one builds on another (beach, then water inside it), write `accumulate_connections` first.
 - Every AI runs its XS apart from the map: `xsSetGoal` in a map's script never reaches it. In a `.per`, `include` comes after every `load`.
+- The official support page "Random Map Scripting Commands" (`rmSetMapSize`, `rmCreateArea`, ...) is for Age of Empires III. Never teach from it.
 - Water cannot be raised in DE: a river falls only by its banks. The game works through the sections in its own order, whatever the order in the file.
 
 ## Always
