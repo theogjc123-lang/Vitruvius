@@ -27,4 +27,6 @@ Septimus reads only `training/`, so nothing here can disturb him. When he is don
 - `painted_v1.jsonl`: letters, arcs and skeletons painted upright on the screen, with two tools ([to read](../reading/painted_v1_01.md), [picture](../reading/painted.png)). From three maps the owner brought, in `given_maps/`. Made by `scripts/painted_lessons.py`.
 - `blast_v1.jsonl`: exploding kings, and attack numbers before and after January 2022 ([to read](../reading/blast_v1_01.md)). Made by `scripts/blast_lessons.py`.
 
+`STATUS.csv` says what was checked about each file (made by `scripts/lesson_status.py`); nothing has been played in the game yet. `FROZEN.csv` holds the fingerprints of the folders Septimus uses. `tests/test_house.py` watches both, and all the numbers.
+
 Made by `scripts/rule_lessons.py` (a few seconds; it needs the two repositories), `scripts/brief_lessons.py` (half a minute), `scripts/grow_lessons.py` (about three minutes), `scripts/tune_lessons.py` and `scripts/great_lessons_2.py` (about one minute each).

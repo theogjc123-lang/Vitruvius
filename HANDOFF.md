@@ -75,7 +75,7 @@ Each new file has a `_sources.csv` beside it that names the map or AI behind eve
 
 - Maps: `python3 scripts/check_rms.py file.rms`. Computer opponents: `python3 scripts/check_per.py file.per`.
 - Tests: each `tests/test_*.py` runs on its own with `python3`. Some need extra packages or files that are not in the repository.
-- On 2 January 2027 all 67 test files passed in our working copy, with the extra packages and files at hand.
+- On 2 January 2027 all 68 test files passed in our working copy, with the extra packages and files at hand.
 
 A checker finds wrong words and broken structure. It cannot tell whether a lesson is true or an answer good, so read samples from every batch with your own eyes. That is where most mistakes were found.
 

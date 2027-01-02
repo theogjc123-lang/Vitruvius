@@ -1,0 +1,22 @@
+file,lessons,source list,written by,checker,tests,played in the game
+blast_v1.jsonl,11,blast_v1_sources.csv,blast_lessons.py,yes,test_blast.py,no
+bonus_v1.jsonl,68,bonus_v1_sources.csv,bonus_lessons.py,no,test_bonus.py,no
+brief_v1.jsonl,135,brief_v1_sources.csv,brief_lessons.py,no,test_brief.py,no
+buildings_v1.jsonl,46,buildings_v1_sources.csv,building_lessons.py,no,test_buildings.py,no
+fair_v1.jsonl,13,fair_v1_sources.csv,fair_lessons.py,yes,test_fair.py,no
+great_v2.jsonl,7,great_v2_sources.csv,great_lessons_2.py,no,test_tune.py,no
+grow_v1.jsonl,697,grow_v1_sources.csv,grow_lessons.py,yes,test_grow.py,no
+hooks_v1.jsonl,13,hooks_v1_sources.csv,hook_lessons.py,yes,test_hooks.py,no
+modern_v1.jsonl,3,modern_v1_sources.csv,stamp_lessons.py,yes,test_stamps.py,no
+painted_v1.jsonl,25,painted_v1_sources.csv,painted_lessons.py,yes,test_painted.py,no
+rebuilt_v1.jsonl,48,rebuilt_v1_sources.csv,rebuilt_lessons.py,no,test_rebuilt.py,no
+rules_v1.jsonl,1756,rules_v1_sources.csv,rule_lessons.py,yes,test_rules.py,no
+scenario_practice_v1.jsonl,331,scenario_practice_v1_sources.csv,scenario_practice.py,no,none,no
+scenario_v1.jsonl,428,scenario_v1_sources.csv,scenario_lessons.py,no,none,no
+stamps_v1.jsonl,27,stamps_v1_sources.csv,stamp_lessons.py,yes,test_stamps.py,no
+tech_v1.jsonl,171,tech_v1_sources.csv,tech_lessons.py,no,test_tech.py,no
+tune_v1.jsonl,645,tune_v1_sources.csv,tune_lessons.py,no,test_tune.py,no
+units_v1.jsonl,130,units_v1_sources.csv,unit_lessons.py,no,test_units.py,no
+vague_v1.jsonl,287,vague_v1_sources.csv,vague_lessons.py,yes,test_vague.py,no
+wholegame_v1.jsonl,77,wholegame_v1_sources.csv,whole_game_lessons.py,no,test_wholegame.py,no
+wishes_v1.jsonl,105,wishes_v1_sources.csv,wish_lessons.py,yes,test_wishes.py,no
