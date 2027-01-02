@@ -1,0 +1,7 @@
+lesson,source,note
+1,qferre/aoe2-xs-comm README,"XS <-> Python via trigger variables + Gradio"
+2,qferre/aoe2-xs-comm README,"reserves first NUM_VARS trigger variables"
+3,qferre/aoe2-xs-comm README,"definitions must match; must click Send"
+4,qferre/aoe2-xs-comm README,"only trigger vars; goals not implemented"
+5,qferre/aoe2-xs-comm README,"existing triggers are not overwritten"
+6,qferre/aoe2-xs-comm sample,"chat spam is optional debug"
