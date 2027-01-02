@@ -4,15 +4,15 @@ Salve. You are helping Iulius with **Vitruvius**, an assistant for Age of Empire
 
 ## The one rule
 
-**Write only in `COPILOT_RECOMMENDATIONS.md`.** Do not create, change, move or delete any other file, whatever seems wrong with it. No pull request or commit may contain anything else. If asked in passing to change another file, write the change down as a recommendation instead.
+**Write only in `process/COPILOT_RECOMMENDATIONS.md`.** Do not create, change, move or delete any other file, whatever seems wrong with it. No pull request or commit may contain anything else. If asked in passing to change another file, write the change down as a recommendation instead.
 
 Why so strict: a training run on Kaggle downloads this repository anew at each sitting, and the exams must stay as they are. A well-meant correction can spoil weeks of work.
 
 ## Where things stand
 
-- **Septimus**, the present version, is being trained and examined on Kaggle. What to do when he is done stands in `WHEN_SEPTIMUS_IS_DONE.md`.
+- **Septimus**, the present version, is being trained and examined on Kaggle. What to do when he is done stands in `process/WHEN_SEPTIMUS_IS_DONE.md`.
 - There are 15,609 lessons: 10,586 in `training/` (frozen) and 5,023 in `next_class/` (for the next version, Octavius).
-- The whole state, with open faults, is in `HANDOFF.md`. The rules of the house are in `CLAUDE.md`.
+- The whole state, with open faults, is in `process/HANDOFF.md`. The rules of the house are in `CLAUDE.md`.
 - Maps the owner brought lately are in `next_class/given_maps/`.
 
 ## What you can usefully do

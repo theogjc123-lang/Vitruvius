@@ -39,6 +39,6 @@ The old exam has 93 marks, and the best so far is 67.
 
 ## 5. Send it to Claude
 
-Attach `report.md` to the conversation and write: "Septimus is done". If this conversation is gone, begin a new one with this repository and add: "Read HANDOFF.md first."
+Attach `report.md` to the conversation and write: "Septimus is done". If this conversation is gone, begin a new one with this repository and add: "Read process/HANDOFF.md first."
 
 Then Claude may mend what had to wait, put the new lessons with the old ones and prepare the notebook for Octavius. **Do not start Octavius before the marks are read.**

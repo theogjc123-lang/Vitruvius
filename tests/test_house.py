@@ -11,11 +11,11 @@ OLD = sum(S.count(p) for p in (ROOT / 'training').glob('*.jsonl')); NEW = sum(S.
 
 class House(unittest.TestCase):
     def test_the_papers_tell_the_real_numbers(self):
-        h = read('HANDOFF.md')
+        h = read('process/HANDOFF.md')
         for what, n in (('| `training/` | {} |', OLD), ('| `next_class/` | {} |', NEW), ('| **Together** | **{}** |', OLD + NEW)): self.assertIn(what.format(f'{n:,}'), h)
         self.assertIn(f'All {OLD + NEW:,} lessons', read('reading/README.md'), 'run scripts/make_reading_copy.py')
         self.assertIn(f"all {len(list((ROOT / 'tests').glob('test_*.py'))) - (ROOT / 'tests/test_italy.py').exists()} test files", h)
-        self.assertIn(f'There are {OLD + NEW:,} lessons: {OLD:,} in `training/` (frozen) and {NEW:,} in `next_class/`', read('COPILOT_HANDOFF.md'))
+        self.assertIn(f'There are {OLD + NEW:,} lessons: {OLD:,} in `training/` (frozen) and {NEW:,} in `next_class/`', read('process/COPILOT_HANDOFF.md'))
 
     def test_every_file_of_new_lessons_has_its_sources_line_by_line(self):
         for p in S.teaching():

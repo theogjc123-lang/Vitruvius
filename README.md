@@ -17,6 +17,7 @@ The long-term aim is independence: a system that can generate, verify, and revis
 - `material/`: checked pieces of real maps, waiting to become more lessons.
 - `exam/`: the questions that measure how far he has come.
 - `colab/`: how he is trained on free GPUs.
+- `process/`: the hand-off notes: where the work stands and what comes next.
 
 The present version (Septimus) is in training and examination. The next one (Octavius) will inherit everything in `next_class/` plus whatever the marks show is still weak.
 

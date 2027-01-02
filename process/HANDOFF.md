@@ -47,9 +47,9 @@ Each new file has a `_sources.csv` beside it that names the map or AI behind eve
    - `scripts/whole_ai.py`: turns a plan into a whole `.per` file.
    - `scripts/ai_stage.py`: a practice stage with the real costs and times. It is not the game: no map, no real fighting.
    - All 23 pass `scripts/check_per.py`. On the stage all reach their ages, and those meant to attack do march.
-   - The 20 opponents themselves are in [`examples/opponents/`](examples/opponents/README.md), to read or to try in the game.
+   - The 20 opponents themselves are in [`examples/opponents/`](../examples/opponents/README.md), to read or to try in the game.
    - There is no `course_v1.jsonl` yet.
-2. **More growing lessons for maps.** `grow_v1.jsonl` has 697. The checked examples behind them, 4,399 in all, are in [`material/`](material/README.md); 1,421 of them are unused and free of exam blocks.
+2. **More growing lessons for maps.** `grow_v1.jsonl` has 697. The checked examples behind them, 4,399 in all, are in [`material/`](../material/README.md); 1,421 of them are unused and free of exam blocks.
 3. **Several wishes in a row about one map:** plan, build, change, mend. Not begun.
 4. **The old HD AI** by Archon and Promiskuitiv ([gist](https://gist.github.com/mayerwin/ac4a5ec62f51e94a3fa9)): 1,874 rules, 878 of them sound in DE by our checker. Only looked at. No licence was seen, so quote single rules at most, with credit.
 

@@ -1,7 +1,7 @@
 # Rules for whoever works on Vitruvius
 
 ## First of all
-- Read `HANDOFF.md`: it says what is running and what is unfinished.
+- Read `process/HANDOFF.md`: it says what is running and what is unfinished.
 - **Until Septimus has finished his exams**, change nothing in `training/`, `exam/`, `knowledge/`, `single_maps/`, nor `colab/seventh_run*.ipynb` and the modules they load. Every sitting downloads the repository again. New lessons are new files in `next_class/`.
 
 ## Before every batch of map lessons: study the dictionary again
