@@ -1,6 +1,6 @@
 # The lessons of Vitruvius, for reading
 
-All 14,244 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
+All 15,174 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
 
 ## Facts: units, technologies, terrain, commands
 
@@ -209,6 +209,17 @@ All 14,244 lessons, as pages that fit a phone. Where a map or script is long, it
 - [Lessons 191 to 226](vague_v1_07.md)
 - [Lessons 227 to 256](vague_v1_08.md)
 - [Lessons 257 to 287](vague_v1_09.md)
+
+## New technologies: data mods
+
+171 lessons.
+
+- [Lessons 1 to 27](tech_v1_01.md)
+- [Lessons 28 to 55](tech_v1_02.md)
+- [Lessons 56 to 85](tech_v1_03.md)
+- [Lessons 86 to 119](tech_v1_04.md)
+- [Lessons 120 to 158](tech_v1_05.md)
+- [Lessons 159 to 171](tech_v1_06.md)
 
 ## How the files of a mod take hold of each other: map, XS and computer opponent
 
@@ -629,3 +640,23 @@ All 14,244 lessons, as pages that fit a phone. Where a map or script is long, it
 14 lessons.
 
 - [Lessons 1 to 14](companion_v1_01.md)
+
+## scenario_practice_v1
+
+331 lessons.
+
+- [Lessons 1 to 71](scenario_practice_v1_01.md)
+- [Lessons 72 to 138](scenario_practice_v1_02.md)
+- [Lessons 139 to 204](scenario_practice_v1_03.md)
+- [Lessons 205 to 273](scenario_practice_v1_04.md)
+- [Lessons 274 to 331](scenario_practice_v1_05.md)
+
+## scenario_v1
+
+428 lessons.
+
+- [Lessons 1 to 86](scenario_v1_01.md)
+- [Lessons 87 to 174](scenario_v1_02.md)
+- [Lessons 175 to 261](scenario_v1_03.md)
+- [Lessons 262 to 345](scenario_v1_04.md)
+- [Lessons 346 to 428](scenario_v1_05.md)

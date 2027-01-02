@@ -1,0 +1,746 @@
+# New technologies: data mods, page 6 of 6
+
+### 159
+
+> **They ask:** New tech for the Mayans please, called "Quetzal Feathers": Plumed Archers and Eagles that are a bit better.
+
+**Vitruvius:** **Quetzal Feathers**, light as their crest. A new technology needs two things in the data file: an **effect**, which says what changes, and the **technology** itself, which says who, where, when and for how much.
+
+- Plumed Archer, Elite Plumed Archer: speed +5 percent
+- Eagle Scout, Eagle Warrior, Elite Eagle Warrior: +5 hit points
+- Castle, Castle Age, 300 food and 300 gold, 40 seconds
+
+```python
+import copy
+from genieutils.datfile import DatFile
+from genieutils.effect import Effect, EffectCommand
+from genieutils.tech import ResearchLocation, ResearchResourceCost
+
+dat = DatFile.parse('empires2_x2_p1.dat')
+PATTERN = 485                 # Hul'che Javelineers, which only the Mayans have
+CASTLE_AGE, CASTLE = 102, 82
+FOOD, WOOD, STONE, GOLD = range(4)
+TEXT = 7900                    # check that this number is free, see below
+
+# 1. What it does
+dat.effects.append(Effect('Quetzal Feathers', [
+    EffectCommand(5, 763, -1, 5, 1.05),             # Plumed Archer: speed +5 percent
+    EffectCommand(5, 765, -1, 5, 1.05),             # Elite Plumed Archer: speed +5 percent
+    EffectCommand(4, 751, -1, 0, 5.0),              # Eagle Scout: +5 hit points
+    EffectCommand(4, 753, -1, 0, 5.0),              # Eagle Warrior: +5 hit points
+    EffectCommand(4, 752, -1, 0, 5.0),              # Elite Eagle Warrior: +5 hit points
+]))
+
+# 2. The technology: a copy of one that belongs to this civilization
+tech = copy.deepcopy(dat.techs[PATTERN])
+tech.name = 'Quetzal Feathers'
+tech.effect_id = len(dat.effects) - 1
+tech.required_techs = (CASTLE_AGE, -1, -1, -1, -1, -1)
+tech.required_tech_count = 1
+tech.resource_costs = (
+    ResearchResourceCost(FOOD, 300, 1),
+    ResearchResourceCost(GOLD, 300, 1),
+    ResearchResourceCost(-1, -1, 0),
+)
+tech.language_dll_name, tech.language_dll_description = TEXT, TEXT + 1000
+tech.language_dll_help, tech.language_dll_tech_tree = TEXT + 100000, TEXT + 150000
+
+# 3. A button that nobody uses in this building
+civ = dat.civs[tech.civ]
+taken = {p.button_id for t in dat.techs if t.civ in (-1, tech.civ) for p in t.research_locations if p.location_id == CASTLE}
+taken |= {p.button_id for u in civ.units if u and u.creatable for p in u.creatable.train_locations if p.unit_id == CASTLE}
+free = [b for b in range(1, 16) if b not in taken]
+print(civ.name, 'has these free buttons:', free)
+tech.research_locations = [ResearchLocation(location_id=CASTLE, research_time=40, button_id=free[0], hot_key_id=0)]
+
+dat.techs.append(tech)
+dat.save('changed.dat')
+print('Quetzal Feathers is technology', len(dat.techs) - 1)
+```
+
+**Where things go.** Make a mod folder of your own in `mods/local` and put into it:
+
+- `resources/_common/dat/empires2_x2_p1.dat`: your `changed.dat`, with this name
+- `resources/en/strings/key-value/key-value-modded-strings-utf8.txt`: the words
+
+```text
+7900 "Quetzal Feathers"
+8900 "Research Quetzal Feathers"
+28900 "Research <b>Quetzal Feathers</b> (‹cost›)<br>\nPlumed Archer, Elite Plumed Archer: speed +5 percent; Eagle Scout, Eagle Warrior, Elite Eagle Warrior: +5 hit points"
+17900 "Quetzal Feathers: Plumed Archer, Elite Plumed Archer: speed +5 percent; Eagle Scout, Eagle Warrior, Elite Eagle Warrior: +5 hit points"
+```
+
+**Before you trust it**
+1. Look in `key-value-strings-utf8.txt` of the game whether 7900, 8900, 17900 and 28900 are free. If not, choose another `TEXT`.
+2. Work on a **copy** of the data file, and start a game against the computer as the Mayans.
+3. Everyone in a multiplayer game needs the same mod.
+
+The technology works without standing in the technology tree. That picture comes from another file, `civTechTrees.json`, which I have left alone. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
+
+---
+
+### 160
+
+> **They ask:** I want -1 melee attack in an effect command. What number goes into d?
+
+**Vitruvius:** -1025.
+
+The class times 256, plus the amount: 4 x 256 + 1 = 1025. For a loss the whole number is negative, not the amount alone. In Python I would write it so that one can read it later: `-(4 * 256 + 1)`.
+
+---
+
+### 161
+
+> **They ask:** I want to make a new technology for the Goths civ
+
+**Vitruvius:** With pleasure. You have not said what it should do, so I propose one, and we can change it: **Spoils of Rome**, they know where the gold lies.
+
+- Huskarl, Elite Huskarl: +4 attack against buildings
+- Militia, Man-at-Arms, Long Swordsman, Two-Handed Swordsman, Champion: +2 attack against buildings
+- Barracks, Imperial Age, 500 food and 300 gold, 40 seconds
+
+```python
+import copy
+from genieutils.datfile import DatFile
+from genieutils.effect import Effect, EffectCommand
+from genieutils.tech import ResearchLocation, ResearchResourceCost
+
+dat = DatFile.parse('empires2_x2_p1.dat')
+PATTERN = 16                 # Anarchy, which only the Goths have
+IMPERIAL_AGE, BARRACKS = 103, 12
+FOOD, WOOD, STONE, GOLD = range(4)
+TEXT = 7900                    # check that this number is free, see below
+
+# 1. What it does
+dat.effects.append(Effect('Spoils of Rome', [
+    EffectCommand(4, 41, -1, 9, (11 * 256 + 4)),    # Huskarl: +4 attack against buildings
+    EffectCommand(4, 555, -1, 9, (11 * 256 + 4)),   # Elite Huskarl: +4 attack against buildings
+    EffectCommand(4, 74, -1, 9, (11 * 256 + 2)),    # Militia: +2 attack against buildings
+    EffectCommand(4, 75, -1, 9, (11 * 256 + 2)),    # Man-at-Arms: +2 attack against buildings
+    EffectCommand(4, 77, -1, 9, (11 * 256 + 2)),    # Long Swordsman: +2 attack against buildings
+    EffectCommand(4, 473, -1, 9, (11 * 256 + 2)),   # Two-Handed Swordsman: +2 attack against buildings
+    EffectCommand(4, 567, -1, 9, (11 * 256 + 2)),   # Champion: +2 attack against buildings
+]))
+
+# 2. The technology: a copy of one that belongs to this civilization
+tech = copy.deepcopy(dat.techs[PATTERN])
+tech.name = 'Spoils of Rome'
+tech.effect_id = len(dat.effects) - 1
+tech.required_techs = (IMPERIAL_AGE, -1, -1, -1, -1, -1)
+tech.required_tech_count = 1
+tech.resource_costs = (
+    ResearchResourceCost(FOOD, 500, 1),
+    ResearchResourceCost(GOLD, 300, 1),
+    ResearchResourceCost(-1, -1, 0),
+)
+tech.language_dll_name, tech.language_dll_description = TEXT, TEXT + 1000
+tech.language_dll_help, tech.language_dll_tech_tree = TEXT + 100000, TEXT + 150000
+
+# 3. A button that nobody uses in this building
+civ = dat.civs[tech.civ]
+taken = {p.button_id for t in dat.techs if t.civ in (-1, tech.civ) for p in t.research_locations if p.location_id == BARRACKS}
+taken |= {p.button_id for u in civ.units if u and u.creatable for p in u.creatable.train_locations if p.unit_id == BARRACKS}
+free = [b for b in range(1, 16) if b not in taken]
+print(civ.name, 'has these free buttons:', free)
+tech.research_locations = [ResearchLocation(location_id=BARRACKS, research_time=40, button_id=free[0], hot_key_id=0)]
+
+dat.techs.append(tech)
+dat.save('changed.dat')
+print('Spoils of Rome is technology', len(dat.techs) - 1)
+```
+
+**Where things go.** Make a mod folder of your own in `mods/local` and put into it:
+
+- `resources/_common/dat/empires2_x2_p1.dat`: your `changed.dat`, with this name
+- `resources/en/strings/key-value/key-value-modded-strings-utf8.txt`: the words
+
+```text
+7900 "Spoils of Rome"
+8900 "Research Spoils of Rome"
+28900 "Research <b>Spoils of Rome</b> (‹cost›)<br>\nHuskarl, Elite Huskarl: +4 attack against buildings; Militia, Man-at-Arms, Long Swordsman, Two-Handed Swordsman, Champion: +2 attack against buildings"
+17900 "Spoils of Rome: Huskarl, Elite Huskarl: +4 attack against buildings; Militia, Man-at-Arms, Long Swordsman, Two-Handed Swordsman, Champion: +2 attack against buildings"
+```
+
+**Before you trust it**
+1. Look in `key-value-strings-utf8.txt` of the game whether 7900, 8900, 17900 and 28900 are free. If not, choose another `TEXT`.
+2. Work on a **copy** of the data file, and start a game against the computer as the Goths.
+3. Everyone in a multiplayer game needs the same mod.
+
+The technology works without standing in the technology tree. That picture comes from another file, `civTechTrees.json`, which I have left alone. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
+
+---
+
+### 162
+
+> **They ask:** My new technology has no name in the game, the button is there but the text is empty or wrong.
+
+**Vitruvius:** The name in `tech.name` is only for us modders. The player sees the text whose **number** stands in `language_dll_name`, and that text belongs into your mod, in `resources/en/strings/key-value/key-value-modded-strings-utf8.txt`:
+
+```text
+7900 "Furusiyya"
+8900 "Research Furusiyya"
+28900 "Research <b>Furusiyya</b> (‹cost›)<br>\nMamelukes have 15 more hit points."
+```
+
+Take care with the help text: in the data file stands 107900, in the text file 28900. It is always 79000 less. The technology tree text is 157900 in the data file and 17900 in the text file.
+
+Anyone who plays in another language sees the text only if the same file also lies in his language's folder.
+
+---
+
+### 163
+
+> **They ask:** I want a new technology for the Teutons, "Rule of the Order": faster Teutonic Knights.
+
+**Vitruvius:** **Rule of the Order**, the slow march, a little less slow. First the effect, then the technology.
+
+- Teutonic Knight, Elite Teutonic Knight: speed +10 percent
+- Castle, Imperial Age, 500 food and 600 gold, 60 seconds
+
+```python
+import copy
+from genieutils.datfile import DatFile
+from genieutils.effect import Effect, EffectCommand
+from genieutils.tech import ResearchLocation, ResearchResourceCost
+
+dat = DatFile.parse('empires2_x2_p1.dat')
+PATTERN = 489                 # Ironclad, which only the Teutons have
+IMPERIAL_AGE, CASTLE = 103, 82
+FOOD, WOOD, STONE, GOLD = range(4)
+TEXT = 7900                    # check that this number is free, see below
+
+# 1. What it does
+dat.effects.append(Effect('Rule of the Order', [
+    EffectCommand(5, 25, -1, 5, 1.1),               # Teutonic Knight: speed +10 percent
+    EffectCommand(5, 554, -1, 5, 1.1),              # Elite Teutonic Knight: speed +10 percent
+]))
+
+# 2. The technology: a copy of one that belongs to this civilization
+tech = copy.deepcopy(dat.techs[PATTERN])
+tech.name = 'Rule of the Order'
+tech.effect_id = len(dat.effects) - 1
+tech.required_techs = (IMPERIAL_AGE, -1, -1, -1, -1, -1)
+tech.required_tech_count = 1
+tech.resource_costs = (
+    ResearchResourceCost(FOOD, 500, 1),
+    ResearchResourceCost(GOLD, 600, 1),
+    ResearchResourceCost(-1, -1, 0),
+)
+tech.language_dll_name, tech.language_dll_description = TEXT, TEXT + 1000
+tech.language_dll_help, tech.language_dll_tech_tree = TEXT + 100000, TEXT + 150000
+
+# 3. A button that nobody uses in this building
+civ = dat.civs[tech.civ]
+taken = {p.button_id for t in dat.techs if t.civ in (-1, tech.civ) for p in t.research_locations if p.location_id == CASTLE}
+taken |= {p.button_id for u in civ.units if u and u.creatable for p in u.creatable.train_locations if p.unit_id == CASTLE}
+free = [b for b in range(1, 16) if b not in taken]
+print(civ.name, 'has these free buttons:', free)
+tech.research_locations = [ResearchLocation(location_id=CASTLE, research_time=60, button_id=free[0], hot_key_id=0)]
+
+dat.techs.append(tech)
+dat.save('changed.dat')
+print('Rule of the Order is technology', len(dat.techs) - 1)
+```
+
+**Where things go.** Make a mod folder of your own in `mods/local` and put into it:
+
+- `resources/_common/dat/empires2_x2_p1.dat`: your `changed.dat`, with this name
+- `resources/en/strings/key-value/key-value-modded-strings-utf8.txt`: the words
+
+```text
+7900 "Rule of the Order"
+8900 "Research Rule of the Order"
+28900 "Research <b>Rule of the Order</b> (‹cost›)<br>\nTeutonic Knight, Elite Teutonic Knight: speed +10 percent"
+17900 "Rule of the Order: Teutonic Knight, Elite Teutonic Knight: speed +10 percent"
+```
+
+**Before you trust it**
+1. Look in `key-value-strings-utf8.txt` of the game whether 7900, 8900, 17900 and 28900 are free. If not, choose another `TEXT`.
+2. Work on a **copy** of the data file, and start a game against the computer as the Teutons.
+3. Everyone in a multiplayer game needs the same mod.
+
+The technology works without standing in the technology tree. That picture comes from another file, `civTechTrees.json`, which I have left alone. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
+
+> **They ask:** Let it also give Monks 10 more hit points.
+
+**Vitruvius:** One more line in the list of effects:
+
+```python
+    EffectCommand(4, 125, -1, 0, 10.0),             # Monk: +10 hit points
+```
+
+An effect may hold as many commands as you like, for units that have nothing to do with each other. Add it to the description in the text file as well, or the player will never learn of it.
+
+---
+
+### 164
+
+> **They ask:** Only the normal Mameluke gets the 15 HP. As soon as I upgrade to Elite the bonus is gone.
+>
+> ```python
+> EffectCommand(4, 282, -1, 0, 15.0)
+> ```
+
+**Vitruvius:** The Elite Mameluke is a unit of its own, number 556. An effect reaches only the units it names, so name both:
+
+```python
+EffectCommand(4, 282, -1, 0, 15.0),    # Mameluke
+EffectCommand(4, 556, -1, 0, 15.0),    # Elite Mameluke
+```
+
+---
+
+### 165
+
+> **They ask:** I want a new technology for the Spanish, "Tercio": Conquistadors with 2 more melee armour.
+
+**Vitruvius:** **Tercio**, pike and shot together. First the effect, then the technology.
+
+- Conquistador, Elite Conquistador: +2 melee armour
+- Castle, Imperial Age, 500 food and 500 gold, 50 seconds
+
+```python
+import copy
+from genieutils.datfile import DatFile
+from genieutils.effect import Effect, EffectCommand
+from genieutils.tech import ResearchLocation, ResearchResourceCost
+
+dat = DatFile.parse('empires2_x2_p1.dat')
+PATTERN = 492                 # Inquisition, which only the Spanish have
+IMPERIAL_AGE, CASTLE = 103, 82
+FOOD, WOOD, STONE, GOLD = range(4)
+TEXT = 7900                    # check that this number is free, see below
+
+# 1. What it does
+dat.effects.append(Effect('Tercio', [
+    EffectCommand(4, 771, -1, 8, (4 * 256 + 2)),    # Conquistador: +2 melee armour
+    EffectCommand(4, 773, -1, 8, (4 * 256 + 2)),    # Elite Conquistador: +2 melee armour
+]))
+
+# 2. The technology: a copy of one that belongs to this civilization
+tech = copy.deepcopy(dat.techs[PATTERN])
+tech.name = 'Tercio'
+tech.effect_id = len(dat.effects) - 1
+tech.required_techs = (IMPERIAL_AGE, -1, -1, -1, -1, -1)
+tech.required_tech_count = 1
+tech.resource_costs = (
+    ResearchResourceCost(FOOD, 500, 1),
+    ResearchResourceCost(GOLD, 500, 1),
+    ResearchResourceCost(-1, -1, 0),
+)
+tech.language_dll_name, tech.language_dll_description = TEXT, TEXT + 1000
+tech.language_dll_help, tech.language_dll_tech_tree = TEXT + 100000, TEXT + 150000
+
+# 3. A button that nobody uses in this building
+civ = dat.civs[tech.civ]
+taken = {p.button_id for t in dat.techs if t.civ in (-1, tech.civ) for p in t.research_locations if p.location_id == CASTLE}
+taken |= {p.button_id for u in civ.units if u and u.creatable for p in u.creatable.train_locations if p.unit_id == CASTLE}
+free = [b for b in range(1, 16) if b not in taken]
+print(civ.name, 'has these free buttons:', free)
+tech.research_locations = [ResearchLocation(location_id=CASTLE, research_time=50, button_id=free[0], hot_key_id=0)]
+
+dat.techs.append(tech)
+dat.save('changed.dat')
+print('Tercio is technology', len(dat.techs) - 1)
+```
+
+**Where things go.** Make a mod folder of your own in `mods/local` and put into it:
+
+- `resources/_common/dat/empires2_x2_p1.dat`: your `changed.dat`, with this name
+- `resources/en/strings/key-value/key-value-modded-strings-utf8.txt`: the words
+
+```text
+7900 "Tercio"
+8900 "Research Tercio"
+28900 "Research <b>Tercio</b> (‹cost›)<br>\nConquistador, Elite Conquistador: +2 melee armour"
+17900 "Tercio: Conquistador, Elite Conquistador: +2 melee armour"
+```
+
+**Before you trust it**
+1. Look in `key-value-strings-utf8.txt` of the game whether 7900, 8900, 17900 and 28900 are free. If not, choose another `TEXT`.
+2. Work on a **copy** of the data file, and start a game against the computer as the Spanish.
+3. Everyone in a multiplayer game needs the same mod.
+
+The technology works without standing in the technology tree. That picture comes from another file, `civTechTrees.json`, which I have left alone. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
+
+> **They ask:** Let it also give Monks 10 more hit points.
+
+**Vitruvius:** One more line in the list of effects:
+
+```python
+    EffectCommand(4, 125, -1, 0, 10.0),             # Monk: +10 hit points
+```
+
+An effect may hold as many commands as you like, for units that have nothing to do with each other. Add it to the description in the text file as well, or the player will never learn of it.
+
+---
+
+### 166
+
+> **They ask:** In my data mod Counterweights should cost 50 food and 100 gold and take 25 seconds.
+
+**Vitruvius:** Counterweights is technology 454, and its number is its place in the list.
+
+```python
+from genieutils.datfile import DatFile
+from genieutils.tech import ResearchResourceCost
+
+dat = DatFile.parse('empires2_x2_p1.dat')
+FOOD, GOLD = 0, 3
+
+tech = dat.techs[454]          # Counterweights
+tech.resource_costs = (
+    ResearchResourceCost(FOOD, 50, 1),
+    ResearchResourceCost(GOLD, 100, 1),
+    ResearchResourceCost(-1, -1, 0),
+)
+for place in tech.research_locations:
+    place.research_time = 25
+
+dat.save('changed.dat')
+```
+
+A technology is there only once, for all civilizations; you need no loop over them, as you do with units. Only this one entry changes. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
+
+---
+
+### 167
+
+> **They ask:** I want Italians to have a third unique technology.
+
+**Vitruvius:** Gladly. Since the choice is mine, I give them **Banco di San Giorgio**: merchants who can pay for guards. If you had something else in mind, say so, and I change it.
+
+- Trade Cart (Empty), Trade Cart (Full): speed +10 percent, +50 hit points
+- Market, Castle Age, 200 food and 200 wood, 40 seconds
+
+```python
+import copy
+from genieutils.datfile import DatFile
+from genieutils.effect import Effect, EffectCommand
+from genieutils.tech import ResearchLocation, ResearchResourceCost
+
+dat = DatFile.parse('empires2_x2_p1.dat')
+PATTERN = 499                 # Silk Road, which only the Italians have
+CASTLE_AGE, MARKET = 102, 84
+FOOD, WOOD, STONE, GOLD = range(4)
+TEXT = 7900                    # check that this number is free, see below
+
+# 1. What it does
+dat.effects.append(Effect('Banco di San Giorgio', [
+    EffectCommand(5, 128, -1, 5, 1.1),              # Trade Cart (Empty): speed +10 percent
+    EffectCommand(5, 204, -1, 5, 1.1),              # Trade Cart (Full): speed +10 percent
+    EffectCommand(4, 128, -1, 0, 50.0),             # Trade Cart (Empty): +50 hit points
+    EffectCommand(4, 204, -1, 0, 50.0),             # Trade Cart (Full): +50 hit points
+]))
+
+# 2. The technology: a copy of one that belongs to this civilization
+tech = copy.deepcopy(dat.techs[PATTERN])
+tech.name = 'Banco di San Giorgio'
+tech.effect_id = len(dat.effects) - 1
+tech.required_techs = (CASTLE_AGE, -1, -1, -1, -1, -1)
+tech.required_tech_count = 1
+tech.resource_costs = (
+    ResearchResourceCost(FOOD, 200, 1),
+    ResearchResourceCost(WOOD, 200, 1),
+    ResearchResourceCost(-1, -1, 0),
+)
+tech.language_dll_name, tech.language_dll_description = TEXT, TEXT + 1000
+tech.language_dll_help, tech.language_dll_tech_tree = TEXT + 100000, TEXT + 150000
+
+# 3. A button that nobody uses in this building
+civ = dat.civs[tech.civ]
+taken = {p.button_id for t in dat.techs if t.civ in (-1, tech.civ) for p in t.research_locations if p.location_id == MARKET}
+taken |= {p.button_id for u in civ.units if u and u.creatable for p in u.creatable.train_locations if p.unit_id == MARKET}
+free = [b for b in range(1, 16) if b not in taken]
+print(civ.name, 'has these free buttons:', free)
+tech.research_locations = [ResearchLocation(location_id=MARKET, research_time=40, button_id=free[0], hot_key_id=0)]
+
+dat.techs.append(tech)
+dat.save('changed.dat')
+print('Banco di San Giorgio is technology', len(dat.techs) - 1)
+```
+
+**Where things go.** Make a mod folder of your own in `mods/local` and put into it:
+
+- `resources/_common/dat/empires2_x2_p1.dat`: your `changed.dat`, with this name
+- `resources/en/strings/key-value/key-value-modded-strings-utf8.txt`: the words
+
+```text
+7900 "Banco di San Giorgio"
+8900 "Research Banco di San Giorgio"
+28900 "Research <b>Banco di San Giorgio</b> (‹cost›)<br>\nTrade Cart (Empty), Trade Cart (Full): speed +10 percent, +50 hit points"
+17900 "Banco di San Giorgio: Trade Cart (Empty), Trade Cart (Full): speed +10 percent, +50 hit points"
+```
+
+**Before you trust it**
+1. Look in `key-value-strings-utf8.txt` of the game whether 7900, 8900, 17900 and 28900 are free. If not, choose another `TEXT`.
+2. Work on a **copy** of the data file, and start a game against the computer as the Italians.
+3. Everyone in a multiplayer game needs the same mod.
+
+The technology works without standing in the technology tree. That picture comes from another file, `civTechTrees.json`, which I have left alone. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
+
+---
+
+### 168
+
+> **They ask:** In my data mod Town Watch should cost 250 food and 75 gold and take 30 seconds.
+
+**Vitruvius:** Town Watch is technology 8, and its number is its place in the list.
+
+```python
+from genieutils.datfile import DatFile
+from genieutils.tech import ResearchResourceCost
+
+dat = DatFile.parse('empires2_x2_p1.dat')
+FOOD, GOLD = 0, 3
+
+tech = dat.techs[8]          # Town Watch
+tech.resource_costs = (
+    ResearchResourceCost(FOOD, 250, 1),
+    ResearchResourceCost(GOLD, 75, 1),
+    ResearchResourceCost(-1, -1, 0),
+)
+for place in tech.research_locations:
+    place.research_time = 30
+
+dat.save('changed.dat')
+```
+
+A technology is there only once, for all civilizations; you need no loop over them, as you do with units. Only this one entry changes. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
+
+---
+
+### 169
+
+> **They ask:** New tech for the Vikings please, called "Shield Wall": infantry that stands arrows better.
+
+**Vitruvius:** **Shield Wall**, shoulder to shoulder. A new technology needs two things in the data file: an **effect**, which says what changes, and the **technology** itself, which says who, where, when and for how much.
+
+- Berserk, Elite Berserk: +1 pierce armour
+- Militia, Man-at-Arms, Long Swordsman, Two-Handed Swordsman, Champion: +1 pierce armour
+- Barracks, Castle Age, 300 food and 200 gold, 40 seconds
+
+```python
+import copy
+from genieutils.datfile import DatFile
+from genieutils.effect import Effect, EffectCommand
+from genieutils.tech import ResearchLocation, ResearchResourceCost
+
+dat = DatFile.parse('empires2_x2_p1.dat')
+PATTERN = 463                 # Chieftains, which only the Vikings have
+CASTLE_AGE, BARRACKS = 102, 12
+FOOD, WOOD, STONE, GOLD = range(4)
+TEXT = 7900                    # check that this number is free, see below
+
+# 1. What it does
+dat.effects.append(Effect('Shield Wall', [
+    EffectCommand(4, 692, -1, 8, (3 * 256 + 1)),    # Berserk: +1 pierce armour
+    EffectCommand(4, 694, -1, 8, (3 * 256 + 1)),    # Elite Berserk: +1 pierce armour
+    EffectCommand(4, 74, -1, 8, (3 * 256 + 1)),     # Militia: +1 pierce armour
+    EffectCommand(4, 75, -1, 8, (3 * 256 + 1)),     # Man-at-Arms: +1 pierce armour
+    EffectCommand(4, 77, -1, 8, (3 * 256 + 1)),     # Long Swordsman: +1 pierce armour
+    EffectCommand(4, 473, -1, 8, (3 * 256 + 1)),    # Two-Handed Swordsman: +1 pierce armour
+    EffectCommand(4, 567, -1, 8, (3 * 256 + 1)),    # Champion: +1 pierce armour
+]))
+
+# 2. The technology: a copy of one that belongs to this civilization
+tech = copy.deepcopy(dat.techs[PATTERN])
+tech.name = 'Shield Wall'
+tech.effect_id = len(dat.effects) - 1
+tech.required_techs = (CASTLE_AGE, -1, -1, -1, -1, -1)
+tech.required_tech_count = 1
+tech.resource_costs = (
+    ResearchResourceCost(FOOD, 300, 1),
+    ResearchResourceCost(GOLD, 200, 1),
+    ResearchResourceCost(-1, -1, 0),
+)
+tech.language_dll_name, tech.language_dll_description = TEXT, TEXT + 1000
+tech.language_dll_help, tech.language_dll_tech_tree = TEXT + 100000, TEXT + 150000
+
+# 3. A button that nobody uses in this building
+civ = dat.civs[tech.civ]
+taken = {p.button_id for t in dat.techs if t.civ in (-1, tech.civ) for p in t.research_locations if p.location_id == BARRACKS}
+taken |= {p.button_id for u in civ.units if u and u.creatable for p in u.creatable.train_locations if p.unit_id == BARRACKS}
+free = [b for b in range(1, 16) if b not in taken]
+print(civ.name, 'has these free buttons:', free)
+tech.research_locations = [ResearchLocation(location_id=BARRACKS, research_time=40, button_id=free[0], hot_key_id=0)]
+
+dat.techs.append(tech)
+dat.save('changed.dat')
+print('Shield Wall is technology', len(dat.techs) - 1)
+```
+
+**Where things go.** Make a mod folder of your own in `mods/local` and put into it:
+
+- `resources/_common/dat/empires2_x2_p1.dat`: your `changed.dat`, with this name
+- `resources/en/strings/key-value/key-value-modded-strings-utf8.txt`: the words
+
+```text
+7900 "Shield Wall"
+8900 "Research Shield Wall"
+28900 "Research <b>Shield Wall</b> (‹cost›)<br>\nBerserk, Elite Berserk: +1 pierce armour; Militia, Man-at-Arms, Long Swordsman, Two-Handed Swordsman, Champion: +1 pierce armour"
+17900 "Shield Wall: Berserk, Elite Berserk: +1 pierce armour; Militia, Man-at-Arms, Long Swordsman, Two-Handed Swordsman, Champion: +1 pierce armour"
+```
+
+**Before you trust it**
+1. Look in `key-value-strings-utf8.txt` of the game whether 7900, 8900, 17900 and 28900 are free. If not, choose another `TEXT`.
+2. Work on a **copy** of the data file, and start a game against the computer as the Vikings.
+3. Everyone in a multiplayer game needs the same mod.
+
+The technology works without standing in the technology tree. That picture comes from another file, `civTechTrees.json`, which I have left alone. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
+
+---
+
+### 170
+
+> **They ask:** New tech for the Mongols please, called "The Great Hunt": Mangudai with +2 against siege units and more sight.
+
+**Vitruvius:** **The Great Hunt**, the hunt is a school of war. A new technology needs two things in the data file: an **effect**, which says what changes, and the **technology** itself, which says who, where, when and for how much.
+
+- Mangudai, Elite Mangudai: +2 line of sight, +2 attack against siege units
+- Castle, Imperial Age, 500 food and 500 gold, 50 seconds
+
+```python
+import copy
+from genieutils.datfile import DatFile
+from genieutils.effect import Effect, EffectCommand
+from genieutils.tech import ResearchLocation, ResearchResourceCost
+
+dat = DatFile.parse('empires2_x2_p1.dat')
+PATTERN = 487                 # Nomads, which only the Mongols have
+IMPERIAL_AGE, CASTLE = 103, 82
+FOOD, WOOD, STONE, GOLD = range(4)
+TEXT = 7900                    # check that this number is free, see below
+
+# 1. What it does
+dat.effects.append(Effect('The Great Hunt', [
+    EffectCommand(4, 11, -1, 1, 2.0),               # Mangudai: +2 line of sight
+    EffectCommand(4, 561, -1, 1, 2.0),              # Elite Mangudai: +2 line of sight
+    EffectCommand(4, 11, -1, 9, (20 * 256 + 2)),    # Mangudai: +2 attack against siege units
+    EffectCommand(4, 561, -1, 9, (20 * 256 + 2)),   # Elite Mangudai: +2 attack against siege units
+]))
+
+# 2. The technology: a copy of one that belongs to this civilization
+tech = copy.deepcopy(dat.techs[PATTERN])
+tech.name = 'The Great Hunt'
+tech.effect_id = len(dat.effects) - 1
+tech.required_techs = (IMPERIAL_AGE, -1, -1, -1, -1, -1)
+tech.required_tech_count = 1
+tech.resource_costs = (
+    ResearchResourceCost(FOOD, 500, 1),
+    ResearchResourceCost(GOLD, 500, 1),
+    ResearchResourceCost(-1, -1, 0),
+)
+tech.language_dll_name, tech.language_dll_description = TEXT, TEXT + 1000
+tech.language_dll_help, tech.language_dll_tech_tree = TEXT + 100000, TEXT + 150000
+
+# 3. A button that nobody uses in this building
+civ = dat.civs[tech.civ]
+taken = {p.button_id for t in dat.techs if t.civ in (-1, tech.civ) for p in t.research_locations if p.location_id == CASTLE}
+taken |= {p.button_id for u in civ.units if u and u.creatable for p in u.creatable.train_locations if p.unit_id == CASTLE}
+free = [b for b in range(1, 16) if b not in taken]
+print(civ.name, 'has these free buttons:', free)
+tech.research_locations = [ResearchLocation(location_id=CASTLE, research_time=50, button_id=free[0], hot_key_id=0)]
+
+dat.techs.append(tech)
+dat.save('changed.dat')
+print('The Great Hunt is technology', len(dat.techs) - 1)
+```
+
+**Where things go.** Make a mod folder of your own in `mods/local` and put into it:
+
+- `resources/_common/dat/empires2_x2_p1.dat`: your `changed.dat`, with this name
+- `resources/en/strings/key-value/key-value-modded-strings-utf8.txt`: the words
+
+```text
+7900 "The Great Hunt"
+8900 "Research The Great Hunt"
+28900 "Research <b>The Great Hunt</b> (‹cost›)<br>\nMangudai, Elite Mangudai: +2 line of sight, +2 attack against siege units"
+17900 "The Great Hunt: Mangudai, Elite Mangudai: +2 line of sight, +2 attack against siege units"
+```
+
+**Before you trust it**
+1. Look in `key-value-strings-utf8.txt` of the game whether 7900, 8900, 17900 and 28900 are free. If not, choose another `TEXT`.
+2. Work on a **copy** of the data file, and start a game against the computer as the Mongols.
+3. Everyone in a multiplayer game needs the same mod.
+
+The technology works without standing in the technology tree. That picture comes from another file, `civTechTrees.json`, which I have left alone. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
+
+---
+
+### 171
+
+> **They ask:** I want to make a new technology for the Chinese civ
+
+**Vitruvius:** Here is a proposal: **Repeating Mechanism**, a smoother lever. Name, price and effect are easy to change afterwards.
+
+- Chu Ko Nu, Elite Chu Ko Nu: time between two attacks -15 percent
+- Castle, Imperial Age, 500 wood and 500 gold, 50 seconds
+
+```python
+import copy
+from genieutils.datfile import DatFile
+from genieutils.effect import Effect, EffectCommand
+from genieutils.tech import ResearchLocation, ResearchResourceCost
+
+dat = DatFile.parse('empires2_x2_p1.dat')
+PATTERN = 462                 # Great Wall, which only the Chinese have
+IMPERIAL_AGE, CASTLE = 103, 82
+FOOD, WOOD, STONE, GOLD = range(4)
+TEXT = 7900                    # check that this number is free, see below
+
+# 1. What it does
+dat.effects.append(Effect('Repeating Mechanism', [
+    EffectCommand(5, 73, -1, 10, 0.85),             # Chu Ko Nu: time between two attacks -15 percent
+    EffectCommand(5, 559, -1, 10, 0.85),            # Elite Chu Ko Nu: time between two attacks -15 percent
+]))
+
+# 2. The technology: a copy of one that belongs to this civilization
+tech = copy.deepcopy(dat.techs[PATTERN])
+tech.name = 'Repeating Mechanism'
+tech.effect_id = len(dat.effects) - 1
+tech.required_techs = (IMPERIAL_AGE, -1, -1, -1, -1, -1)
+tech.required_tech_count = 1
+tech.resource_costs = (
+    ResearchResourceCost(WOOD, 500, 1),
+    ResearchResourceCost(GOLD, 500, 1),
+    ResearchResourceCost(-1, -1, 0),
+)
+tech.language_dll_name, tech.language_dll_description = TEXT, TEXT + 1000
+tech.language_dll_help, tech.language_dll_tech_tree = TEXT + 100000, TEXT + 150000
+
+# 3. A button that nobody uses in this building
+civ = dat.civs[tech.civ]
+taken = {p.button_id for t in dat.techs if t.civ in (-1, tech.civ) for p in t.research_locations if p.location_id == CASTLE}
+taken |= {p.button_id for u in civ.units if u and u.creatable for p in u.creatable.train_locations if p.unit_id == CASTLE}
+free = [b for b in range(1, 16) if b not in taken]
+print(civ.name, 'has these free buttons:', free)
+tech.research_locations = [ResearchLocation(location_id=CASTLE, research_time=50, button_id=free[0], hot_key_id=0)]
+
+dat.techs.append(tech)
+dat.save('changed.dat')
+print('Repeating Mechanism is technology', len(dat.techs) - 1)
+```
+
+**Where things go.** Make a mod folder of your own in `mods/local` and put into it:
+
+- `resources/_common/dat/empires2_x2_p1.dat`: your `changed.dat`, with this name
+- `resources/en/strings/key-value/key-value-modded-strings-utf8.txt`: the words
+
+```text
+7900 "Repeating Mechanism"
+8900 "Research Repeating Mechanism"
+28900 "Research <b>Repeating Mechanism</b> (‹cost›)<br>\nChu Ko Nu, Elite Chu Ko Nu: time between two attacks -15 percent"
+17900 "Repeating Mechanism: Chu Ko Nu, Elite Chu Ko Nu: time between two attacks -15 percent"
+```
+
+**Before you trust it**
+1. Look in `key-value-strings-utf8.txt` of the game whether 7900, 8900, 17900 and 28900 are free. If not, choose another `TEXT`.
+2. Work on a **copy** of the data file, and start a game against the computer as the Chinese.
+3. Everyone in a multiplayer game needs the same mod.
+
+The technology works without standing in the technology tree. That picture comes from another file, `civTechTrees.json`, which I have left alone. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
+
+---
+
+[Back to the list](README.md)
