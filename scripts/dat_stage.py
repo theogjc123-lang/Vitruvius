@@ -9,6 +9,7 @@ from genieutils.versions import Version
 ROOT = Path(__file__).resolve().parent.parent
 UNITS = {int(r['id']): r for r in csv.DictReader((ROOT / 'knowledge/units/halfon_de_units.csv').open(encoding='utf-8'))}
 TECHS = {int(r['id']): r for r in csv.DictReader((ROOT / 'knowledge/units/halfon_de_techs.csv').open(encoding='utf-8'))}
+REAL = {int(k): v for k, v in json.loads((ROOT / 'knowledge/game/data.json').read_text(encoding='utf-8'))['data']['units'].items()}
 GOODS = {'food': 0, 'wood': 1, 'stone': 2, 'gold': 3}
 # the first own technology of each civilization, from the tech tree project (data.json)
 OWN = {'Armenians': 922, 'Aztecs': 460, 'Bengalis': 833, 'Berbers': 578, 'Bohemians': 784, 'Britons': 3, 'Bulgarians': 685, 'Burgundians': 754, 'Burmese': 627, 'Byzantines': 464, 'Celts': 482, 'Chinese': 462, 'Cumans': 689, 'Dravidians': 831, 'Ethiopians': 574, 'Franks': 83, 'Georgians': 923, 'Goths': 16, 'Gurjaras': 835, 'Hindustanis': 506, 'Huns': 483, 'Incas': 516, 'Italians': 499, 'Japanese': 484, 'Khmer': 622, 'Koreans': 486, 'Lithuanians': 691, 'Magyars': 514, 'Malay': 624, 'Malians': 576, 'Mayans': 485, 'Mongols': 487, 'Persians': 488, 'Poles': 782, 'Portuguese': 572, 'Romans': 883, 'Saracens': 28, 'Sicilians': 756, 'Slavs': 455, 'Spanish': 492, 'Tatars': 687, 'Teutons': 489, 'Turks': 491, 'Vietnamese': 628, 'Vikings': 463}
@@ -32,6 +33,9 @@ def stand_in(civs=('Saracens', 'Franks'), ids=()):
             r = UNITS[i]; u = make(unit.Unit); u.id, u.name, u.class_, u.type, u.hit_points, u.line_of_sight, u.speed = i, r['internal_name'], int(r['class']), int(r['type']), int(r['hit_points']), float(r['line_of_sight']), 1.0; u.enabled = 1
             u.type_50.attacks = [unit.AttackOrArmor(4, int(r['attack'] or 0))]; u.type_50.armours = [unit.AttackOrArmor(4, int(r['melee_armor'] or 0)), unit.AttackOrArmor(3, int(r['pierce_armor'] or 0))]; u.type_50.max_range, u.type_50.reload_time = 4.0, 2.0
             u.creatable.resource_costs = tuple((unit.ResourceCost(GOODS[k], int(float(r[k] or 0)), 1) if float(r[k] or 0) else unit.ResourceCost(-1, 0, 0)) for k in sorted(GOODS, key=lambda k: -float(r[k] or 0))[:3]); u.creatable.train_locations = [unit.TrainLocation(30, 82, 1, 0)]; u.bird.work_rate = 1.0
+            u.creatable.resource_costs = tuple(c if c.type >= 0 else unit.ResourceCost(4, 1, 0) for c in u.creatable.resource_costs); u.copy_id = u.base_id = i; u.icon_id = i; u.standing_graphic = (10 * i, -1); u.dying_graphic = 10 * i + 1; u.dead_fish.walking_graphic = 10 * i + 2; u.type_50.attack_graphic = 10 * i + 3; u.dead_unit_id = -1
+            if (x := REAL.get(i)):
+                u.type_50.attacks = [unit.AttackOrArmor(a['Class'], a['Amount']) for a in x['Attacks']]; u.type_50.armours = [unit.AttackOrArmor(a['Class'], a['Amount']) for a in x['Armours']]; u.speed, u.type_50.max_range, u.type_50.reload_time = float(x['Speed']), float(x['Range']), float(x['ReloadTime']); u.creatable.train_locations[0].train_time = x['TrainTime']
             out[i] = u
         return out
     dat.civs = [civ.Civ(1, n, 0, 0, [0.0] * 500, 0, row()) for n in names]; dat.unit_headers = [unitheaders.UnitHeaders(1, []) for _ in range(size)]; empty = tech.ResearchResourceCost(-1, -1, 0)

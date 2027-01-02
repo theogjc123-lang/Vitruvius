@@ -27,8 +27,8 @@ The owner is a beginner and works **only on an Android phone**. Give one step at
 | Where | Lessons | |
 |---|---|---|
 | `training/` | 10,586 | Septimus draws his 3,420 from these |
-| `next_class/` | 4,588 | wait for his successor, whom the owner calls Octavius |
-| **Together** | **15,174** | the wish of 15,000 is fulfilled |
+| `next_class/` | 4,718 | wait for his successor, whom the owner calls Octavius |
+| **Together** | **15,304** | the wish of 15,000 is fulfilled |
 
 One lesson is one line of JSON:
 
@@ -52,6 +52,7 @@ Each new file has a `_sources.csv` beside it that names the map or AI behind eve
 4. **The old HD AI** by Archon and Promiskuitiv ([gist](https://gist.github.com/mayerwin/ac4a5ec62f51e94a3fa9)): 1,874 rules, 878 of them sound in DE by our checker. Only looked at. No licence was seen, so quote single rules at most, with credit.
 
 5. **Mend the Nile when Septimus is done.** `projects/gift_of_the_nile` paints its river in three layers without `accumulate_connections`, so in DE the water is probably missing. The same map is lesson 5 of `training/projects_v1.jsonl`. Add the line before the first connection, rebuild, and run `scripts/project_lessons.py`. Until then nothing in `projects/` may change, because his library reads it. Then also move `next_class/projects/rubicon` to `projects/`.
+6. **Mend the cloning lesson when Septimus is done.** The lesson "How do I clone the Knight into a new unit" in `training/restored_v1.jsonl` takes the new number from `dat.unit_headers` and lengthens that list. The published DE mods and Advanced Genie Editor (for DE) leave it alone and count `civ.units`. Do it as `scripts/unit_lessons.py` does.
 
 **Why the first two stopped:** the previous assistant, Claude, was repeatedly interrupted by an automatic safety filter during this work, mostly while writing lesson programs. The filter gave no reason.
 
@@ -72,7 +73,7 @@ Each new file has a `_sources.csv` beside it that names the map or AI behind eve
 
 - Maps: `python3 scripts/check_rms.py file.rms`. Computer opponents: `python3 scripts/check_per.py file.per`.
 - Tests: each `tests/test_*.py` runs on its own with `python3`. Some need extra packages or files that are not in the repository.
-- On 2 January 2027 all 59 test files passed in our working copy, with the extra packages and files at hand.
+- On 2 January 2027 all 60 test files passed in our working copy, with the extra packages and files at hand.
 
 A checker finds wrong words and broken structure. It cannot tell whether a lesson is true or an answer good, so read samples from every batch with your own eyes. That is where most mistakes were found.
 

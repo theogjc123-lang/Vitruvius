@@ -1,5 +1,123 @@
 # New technologies: data mods, page 5 of 6
 
+### 113
+
+> **They ask:** I want a new technology for the Britons, "Village Butts": Longbowmen who shoot faster.
+
+**Vitruvius:** **Village Butts**, practice every Sunday, by order of the king. First the effect, then the technology.
+
+- Longbowman, Elite Longbowman: time between two attacks -10 percent
+- Castle, Imperial Age, 600 wood and 400 gold, 50 seconds
+
+```python
+import copy
+from genieutils.datfile import DatFile
+from genieutils.effect import Effect, EffectCommand
+from genieutils.tech import ResearchLocation, ResearchResourceCost
+
+dat = DatFile.parse('empires2_x2_p1.dat')
+PATTERN = 3                 # Yeomen, which only the Britons have
+IMPERIAL_AGE, CASTLE = 103, 82
+FOOD, WOOD, STONE, GOLD = range(4)
+TEXT = 7900                    # check that this number is free, see below
+
+# 1. What it does
+dat.effects.append(Effect('Village Butts', [
+    EffectCommand(5, 8, -1, 10, 0.9),               # Longbowman: time between two attacks -10 percent
+    EffectCommand(5, 530, -1, 10, 0.9),             # Elite Longbowman: time between two attacks -10 percent
+]))
+
+# 2. The technology: a copy of one that belongs to this civilization
+tech = copy.deepcopy(dat.techs[PATTERN])
+tech.name = 'Village Butts'
+tech.effect_id = len(dat.effects) - 1
+tech.required_techs = (IMPERIAL_AGE, -1, -1, -1, -1, -1)
+tech.required_tech_count = 1
+tech.resource_costs = (
+    ResearchResourceCost(WOOD, 600, 1),
+    ResearchResourceCost(GOLD, 400, 1),
+    ResearchResourceCost(-1, -1, 0),
+)
+tech.language_dll_name, tech.language_dll_description = TEXT, TEXT + 1000
+tech.language_dll_help, tech.language_dll_tech_tree = TEXT + 100000, TEXT + 150000
+
+# 3. A button that nobody uses in this building
+civ = dat.civs[tech.civ]
+taken = {p.button_id for t in dat.techs if t.civ in (-1, tech.civ) for p in t.research_locations if p.location_id == CASTLE}
+taken |= {p.button_id for u in civ.units if u and u.creatable for p in u.creatable.train_locations if p.unit_id == CASTLE}
+free = [b for b in range(1, 16) if b not in taken]
+print(civ.name, 'has these free buttons:', free)
+tech.research_locations = [ResearchLocation(location_id=CASTLE, research_time=50, button_id=free[0], hot_key_id=0)]
+
+dat.techs.append(tech)
+dat.save('changed.dat')
+print('Village Butts is technology', len(dat.techs) - 1)
+```
+
+**Where things go.** Make **two** mod folders in `mods/local`, one for the data and one for the words. The modders' guide warns that a data mod and another kind of mod in one folder seem not to work together.
+
+- first folder, `resources/_common/dat/empires2_x2_p1.dat`: your `changed.dat`, with this name
+- second folder, `resources/en/strings/key-value/key-value-modded-strings-utf8.txt`: the words
+
+```text
+7900 "Village Butts"
+8900 "Research Village Butts"
+28900 "Research <b>Village Butts</b> (<cost>)<br>\nLongbowman, Elite Longbowman: time between two attacks -10 percent"
+17900 "Village Butts: Longbowman, Elite Longbowman: time between two attacks -10 percent"
+```
+
+**Before you trust it**
+1. Look in `key-value-strings-utf8.txt` of the game whether 7900, 8900, 17900 and 28900 are free. If not, choose another `TEXT`.
+2. Work on a **copy** of the data file, and start a game against the computer as the Britons.
+3. Everyone in a multiplayer game needs both mods.
+
+The technology works without standing in the technology tree. That picture comes from another file, `civTechTrees.json`, which I have left alone. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
+
+> **They ask:** Good, but make it half the price.
+
+**Vitruvius:** Gladly. Replace the block with the costs:
+
+```python
+tech.resource_costs = (
+    ResearchResourceCost(WOOD, 300, 1),
+    ResearchResourceCost(GOLD, 200, 1),
+    ResearchResourceCost(-1, -1, 0),
+)
+```
+
+It always has three places; an empty one is `(-1, -1, 0)`.
+
+---
+
+### 114
+
+> **They ask:** In my data mod Guard Tower should cost 100 food and 75 gold and take 25 seconds.
+
+**Vitruvius:** Guard Tower is technology 140, and its number is its place in the list.
+
+```python
+from genieutils.datfile import DatFile
+from genieutils.tech import ResearchResourceCost
+
+dat = DatFile.parse('empires2_x2_p1.dat')
+FOOD, GOLD = 0, 3
+
+tech = dat.techs[140]          # Guard Tower
+tech.resource_costs = (
+    ResearchResourceCost(FOOD, 100, 1),
+    ResearchResourceCost(GOLD, 75, 1),
+    ResearchResourceCost(-1, -1, 0),
+)
+for place in tech.research_locations:
+    place.research_time = 25
+
+dat.save('changed.dat')
+```
+
+A technology is there only once, for all civilizations; you need no loop over them, as you do with units. Only this one entry changes. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
+
+---
+
 ### 115
 
 > **They ask:** I want to make a new technology for the Vikings civ
@@ -309,9 +427,12 @@ dat = DatFile.parse('empires2_x2_p1.dat')
 
 for place in dat.techs[48].research_locations:     # Caravan
     place.location_id = -1                     # no building offers it any more
+dat.techs[48].effect_id = -1                     # and it does nothing, whatever happens
 
 dat.save('changed.dat')
 ```
+
+The second step matters: the game has technologies without a building that it applies by itself, such as civilization bonuses. Without an effect nothing can happen either way.
 
 Never delete it from `dat.techs`. All technologies behind it would move up by one place, and every number in the game that points to them would then mean something else. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
 
@@ -781,9 +902,12 @@ dat = DatFile.parse('empires2_x2_p1.dat')
 
 for place in dat.techs[22].research_locations:     # Loom
     place.location_id = -1                     # no building offers it any more
+dat.techs[22].effect_id = -1                     # and it does nothing, whatever happens
 
 dat.save('changed.dat')
 ```
+
+The second step matters: the game has technologies without a building that it applies by itself, such as civilization bonuses. Without an effect nothing can happen either way.
 
 Never delete it from `dat.techs`. All technologies behind it would move up by one place, and every number in the game that points to them would then mean something else. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
 
@@ -1227,79 +1351,6 @@ The technology works without standing in the technology tree. That picture comes
 > `EffectCommand(4, -1, 6, 0, 10.0)`
 
 **Vitruvius:** It gives all units of class 6, the infantry, 10 more hit points. Here the second number is -1, so no single unit is meant, and the third names a class.
-
----
-
-### 145
-
-> **They ask:** How do I remove Guard Tower from the game with a data mod?
-
-**Vitruvius:** Take it out of its building, but leave the technology itself where it is:
-
-```python
-from genieutils.datfile import DatFile
-
-dat = DatFile.parse('empires2_x2_p1.dat')
-
-for place in dat.techs[140].research_locations:     # Guard Tower
-    place.location_id = -1                     # no building offers it any more
-
-dat.save('changed.dat')
-```
-
-Never delete it from `dat.techs`. All technologies behind it would move up by one place, and every number in the game that points to them would then mean something else. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
-
----
-
-### 146
-
-> **They ask:** How do I remove Husbandry from the game with a data mod?
-
-**Vitruvius:** Take it out of its building, but leave the technology itself where it is:
-
-```python
-from genieutils.datfile import DatFile
-
-dat = DatFile.parse('empires2_x2_p1.dat')
-
-for place in dat.techs[39].research_locations:     # Husbandry
-    place.location_id = -1                     # no building offers it any more
-
-dat.save('changed.dat')
-```
-
-Never delete it from `dat.techs`. All technologies behind it would move up by one place, and every number in the game that points to them would then mean something else. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
-
----
-
-### 147
-
-> **They ask:** What does this line in a technology's effect do?
->
-> `EffectCommand(4, 869, -1, 0, 20.0)`
-
-**Vitruvius:** It gives the Magyar Huszar 20 more hit points. 4 means "add", 869 is the unit, 0 the hit points.
-
----
-
-### 148
-
-> **They ask:** Nobody should be able to research Town Watch in my mod.
-
-**Vitruvius:** Take it out of its building, but leave the technology itself where it is:
-
-```python
-from genieutils.datfile import DatFile
-
-dat = DatFile.parse('empires2_x2_p1.dat')
-
-for place in dat.techs[8].research_locations:     # Town Watch
-    place.location_id = -1                     # no building offers it any more
-
-dat.save('changed.dat')
-```
-
-Never delete it from `dat.techs`. All technologies behind it would move up by one place, and every number in the game that points to them would then mean something else. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
 
 ---
 

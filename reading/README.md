@@ -1,6 +1,6 @@
 # The lessons of Vitruvius, for reading
 
-All 15,174 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
+All 15,304 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
 
 ## Facts: units, technologies, terrain, commands
 
@@ -215,11 +215,22 @@ All 15,174 lessons, as pages that fit a phone. Where a map or script is long, it
 171 lessons.
 
 - [Lessons 1 to 26](tech_v1_01.md)
-- [Lessons 27 to 53](tech_v1_02.md)
-- [Lessons 54 to 82](tech_v1_03.md)
-- [Lessons 83 to 114](tech_v1_04.md)
-- [Lessons 115 to 148](tech_v1_05.md)
-- [Lessons 149 to 171](tech_v1_06.md)
+- [Lessons 27 to 52](tech_v1_02.md)
+- [Lessons 53 to 81](tech_v1_03.md)
+- [Lessons 82 to 112](tech_v1_04.md)
+- [Lessons 113 to 144](tech_v1_05.md)
+- [Lessons 145 to 171](tech_v1_06.md)
+
+## New units: data mods
+
+130 lessons.
+
+- [Lessons 1 to 19](units_v1_01.md)
+- [Lessons 20 to 43](units_v1_02.md)
+- [Lessons 44 to 65](units_v1_03.md)
+- [Lessons 66 to 92](units_v1_04.md)
+- [Lessons 93 to 108](units_v1_05.md)
+- [Lessons 109 to 130](units_v1_06.md)
 
 ## How the files of a mod take hold of each other: map, XS and computer opponent
 

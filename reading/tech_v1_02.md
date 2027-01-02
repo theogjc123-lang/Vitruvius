@@ -259,6 +259,7 @@ Take a fresh copy of the data file and only hide the one you do not want:
 ```python
 for place in dat.techs[28].research_locations:
     place.location_id = -1
+dat.techs[28].effect_id = -1
 ```
 
 New ones always go to the end, with `append`.
@@ -278,9 +279,12 @@ dat = DatFile.parse('empires2_x2_p1.dat')
 
 for place in dat.techs[435].research_locations:     # Bloodlines
     place.location_id = -1                     # no building offers it any more
+dat.techs[435].effect_id = -1                     # and it does nothing, whatever happens
 
 dat.save('changed.dat')
 ```
+
+The second step matters: the game has technologies without a building that it applies by itself, such as civilization bonuses. Without an effect nothing can happen either way.
 
 Never delete it from `dat.techs`. All technologies behind it would move up by one place, and every number in the game that points to them would then mean something else. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
 
@@ -586,9 +590,12 @@ dat = DatFile.parse('empires2_x2_p1.dat')
 
 for place in dat.techs[47].research_locations:     # Chemistry
     place.location_id = -1                     # no building offers it any more
+dat.techs[47].effect_id = -1                     # and it does nothing, whatever happens
 
 dat.save('changed.dat')
 ```
+
+The second step matters: the game has technologies without a building that it applies by itself, such as civilization bonuses. Without an effect nothing can happen either way.
 
 Never delete it from `dat.techs`. All technologies behind it would move up by one place, and every number in the game that points to them would then mean something else. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
 
@@ -683,9 +690,12 @@ dat = DatFile.parse('empires2_x2_p1.dat')
 
 for place in dat.techs[28].research_locations:     # Bimaristan
     place.location_id = -1                     # no building offers it any more
+dat.techs[28].effect_id = -1                     # and it does nothing, whatever happens
 
 dat.save('changed.dat')
 ```
+
+The second step matters: the game has technologies without a building that it applies by itself, such as civilization bonuses. Without an effect nothing can happen either way.
 
 Never delete it from `dat.techs`. All technologies behind it would move up by one place, and every number in the game that points to them would then mean something else. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
 
@@ -1253,90 +1263,14 @@ dat = DatFile.parse('empires2_x2_p1.dat')
 
 for place in dat.techs[454].research_locations:     # Counterweights
     place.location_id = -1                     # no building offers it any more
+dat.techs[454].effect_id = -1                     # and it does nothing, whatever happens
 
 dat.save('changed.dat')
 ```
+
+The second step matters: the game has technologies without a building that it applies by itself, such as civilization bonuses. Without an effect nothing can happen either way.
 
 Never delete it from `dat.techs`. All technologies behind it would move up by one place, and every number in the game that points to them would then mean something else. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
-
----
-
-### 53
-
-> **They ask:** I want to make a new technology for the Byzantines civ
-
-**Vitruvius:** With pleasure. You have not said what it should do, so I propose one, and we can change it: **Strategikon**, the old book on how to win.
-
-- Cataphract, Elite Cataphract: +6 attack against infantry
-- Spearman, Pikeman, Halberdier: +5 hit points
-- Castle, Imperial Age, 600 food and 600 gold, 60 seconds
-
-```python
-import copy
-from genieutils.datfile import DatFile
-from genieutils.effect import Effect, EffectCommand
-from genieutils.tech import ResearchLocation, ResearchResourceCost
-
-dat = DatFile.parse('empires2_x2_p1.dat')
-PATTERN = 464                 # Greek Fire, which only the Byzantines have
-IMPERIAL_AGE, CASTLE = 103, 82
-FOOD, WOOD, STONE, GOLD = range(4)
-TEXT = 7900                    # check that this number is free, see below
-
-# 1. What it does
-dat.effects.append(Effect('Strategikon', [
-    EffectCommand(4, 40, -1, 9, (1 * 256 + 6)),     # Cataphract: +6 attack against infantry
-    EffectCommand(4, 553, -1, 9, (1 * 256 + 6)),    # Elite Cataphract: +6 attack against infantry
-    EffectCommand(4, 93, -1, 0, 5.0),               # Spearman: +5 hit points
-    EffectCommand(4, 358, -1, 0, 5.0),              # Pikeman: +5 hit points
-    EffectCommand(4, 359, -1, 0, 5.0),              # Halberdier: +5 hit points
-]))
-
-# 2. The technology: a copy of one that belongs to this civilization
-tech = copy.deepcopy(dat.techs[PATTERN])
-tech.name = 'Strategikon'
-tech.effect_id = len(dat.effects) - 1
-tech.required_techs = (IMPERIAL_AGE, -1, -1, -1, -1, -1)
-tech.required_tech_count = 1
-tech.resource_costs = (
-    ResearchResourceCost(FOOD, 600, 1),
-    ResearchResourceCost(GOLD, 600, 1),
-    ResearchResourceCost(-1, -1, 0),
-)
-tech.language_dll_name, tech.language_dll_description = TEXT, TEXT + 1000
-tech.language_dll_help, tech.language_dll_tech_tree = TEXT + 100000, TEXT + 150000
-
-# 3. A button that nobody uses in this building
-civ = dat.civs[tech.civ]
-taken = {p.button_id for t in dat.techs if t.civ in (-1, tech.civ) for p in t.research_locations if p.location_id == CASTLE}
-taken |= {p.button_id for u in civ.units if u and u.creatable for p in u.creatable.train_locations if p.unit_id == CASTLE}
-free = [b for b in range(1, 16) if b not in taken]
-print(civ.name, 'has these free buttons:', free)
-tech.research_locations = [ResearchLocation(location_id=CASTLE, research_time=60, button_id=free[0], hot_key_id=0)]
-
-dat.techs.append(tech)
-dat.save('changed.dat')
-print('Strategikon is technology', len(dat.techs) - 1)
-```
-
-**Where things go.** Make **two** mod folders in `mods/local`, one for the data and one for the words. The modders' guide warns that a data mod and another kind of mod in one folder seem not to work together.
-
-- first folder, `resources/_common/dat/empires2_x2_p1.dat`: your `changed.dat`, with this name
-- second folder, `resources/en/strings/key-value/key-value-modded-strings-utf8.txt`: the words
-
-```text
-7900 "Strategikon"
-8900 "Research Strategikon"
-28900 "Research <b>Strategikon</b> (<cost>)<br>\nCataphract, Elite Cataphract: +6 attack against infantry; Spearman, Pikeman, Halberdier: +5 hit points"
-17900 "Strategikon: Cataphract, Elite Cataphract: +6 attack against infantry; Spearman, Pikeman, Halberdier: +5 hit points"
-```
-
-**Before you trust it**
-1. Look in `key-value-strings-utf8.txt` of the game whether 7900, 8900, 17900 and 28900 are free. If not, choose another `TEXT`.
-2. Work on a **copy** of the data file, and start a game against the computer as the Byzantines.
-3. Everyone in a multiplayer game needs both mods.
-
-The technology works without standing in the technology tree. That picture comes from another file, `civTechTrees.json`, which I have left alone. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
 
 ---
 

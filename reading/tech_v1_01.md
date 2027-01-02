@@ -201,9 +201,12 @@ dat = DatFile.parse('empires2_x2_p1.dat')
 
 for place in dat.techs[93].research_locations:     # Ballistics
     place.location_id = -1                     # no building offers it any more
+dat.techs[93].effect_id = -1                     # and it does nothing, whatever happens
 
 dat.save('changed.dat')
 ```
+
+The second step matters: the game has technologies without a building that it applies by itself, such as civilization bonuses. Without an effect nothing can happen either way.
 
 Never delete it from `dat.techs`. All technologies behind it would move up by one place, and every number in the game that points to them would then mean something else. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
 

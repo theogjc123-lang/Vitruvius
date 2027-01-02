@@ -1,5 +1,87 @@
 # New technologies: data mods, page 6 of 6
 
+### 145
+
+> **They ask:** How do I remove Guard Tower from the game with a data mod?
+
+**Vitruvius:** Take it out of its building, but leave the technology itself where it is:
+
+```python
+from genieutils.datfile import DatFile
+
+dat = DatFile.parse('empires2_x2_p1.dat')
+
+for place in dat.techs[140].research_locations:     # Guard Tower
+    place.location_id = -1                     # no building offers it any more
+dat.techs[140].effect_id = -1                     # and it does nothing, whatever happens
+
+dat.save('changed.dat')
+```
+
+The second step matters: the game has technologies without a building that it applies by itself, such as civilization bonuses. Without an effect nothing can happen either way.
+
+Never delete it from `dat.techs`. All technologies behind it would move up by one place, and every number in the game that points to them would then mean something else. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
+
+---
+
+### 146
+
+> **They ask:** How do I remove Husbandry from the game with a data mod?
+
+**Vitruvius:** Take it out of its building, but leave the technology itself where it is:
+
+```python
+from genieutils.datfile import DatFile
+
+dat = DatFile.parse('empires2_x2_p1.dat')
+
+for place in dat.techs[39].research_locations:     # Husbandry
+    place.location_id = -1                     # no building offers it any more
+dat.techs[39].effect_id = -1                     # and it does nothing, whatever happens
+
+dat.save('changed.dat')
+```
+
+The second step matters: the game has technologies without a building that it applies by itself, such as civilization bonuses. Without an effect nothing can happen either way.
+
+Never delete it from `dat.techs`. All technologies behind it would move up by one place, and every number in the game that points to them would then mean something else. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
+
+---
+
+### 147
+
+> **They ask:** What does this line in a technology's effect do?
+>
+> `EffectCommand(4, 869, -1, 0, 20.0)`
+
+**Vitruvius:** It gives the Magyar Huszar 20 more hit points. 4 means "add", 869 is the unit, 0 the hit points.
+
+---
+
+### 148
+
+> **They ask:** Nobody should be able to research Town Watch in my mod.
+
+**Vitruvius:** Take it out of its building, but leave the technology itself where it is:
+
+```python
+from genieutils.datfile import DatFile
+
+dat = DatFile.parse('empires2_x2_p1.dat')
+
+for place in dat.techs[8].research_locations:     # Town Watch
+    place.location_id = -1                     # no building offers it any more
+dat.techs[8].effect_id = -1                     # and it does nothing, whatever happens
+
+dat.save('changed.dat')
+```
+
+The second step matters: the game has technologies without a building that it applies by itself, such as civilization bonuses. Without an effect nothing can happen either way.
+
+Never delete it from `dat.techs`. All technologies behind it would move up by one place, and every number in the game that points to them would then mean something else. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
+
+---
+
 ### 149
 
 > **They ask:** I want a new technology for the Britons: Longbowmen who shoot faster.
@@ -222,9 +304,12 @@ dat = DatFile.parse('empires2_x2_p1.dat')
 
 for place in dat.techs[436].research_locations:     # Parthian Tactics
     place.location_id = -1                     # no building offers it any more
+dat.techs[436].effect_id = -1                     # and it does nothing, whatever happens
 
 dat.save('changed.dat')
 ```
+
+The second step matters: the game has technologies without a building that it applies by itself, such as civilization bonuses. Without an effect nothing can happen either way.
 
 Never delete it from `dat.techs`. All technologies behind it would move up by one place, and every number in the game that points to them would then mean something else. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
 
