@@ -31,3 +31,12 @@ Nothing here has been carried out. Claude checks each point first. Newest at the
   Vitruvius would need an explicitly built, bounded, read-only integration before it could fetch anything itself.
 - **Source:** ustacode/aoe2-apis (docs/01-worldsedge-relic-link.md, docs/05-official-and-legal.md, examples/python/fetch_recent_matches.py). Community-documented; time-sensitive.
 - **State:** open
+
+## 6, 2 January 2027: mandatory local checker on every completed script
+- **Where:** generation of .rms and .per files; currently only enforced in tests and house rules, not in the assistant's own loop
+- **What is wrong or missing:** The model can emit a script that the local checkers would reject. Nothing forces it to run `check_rms.py` or `check_per.py` and revise before the script is returned.
+- **Proposal:** Do both (they complement each other):
+  1. Add multi-turn lessons in `next_class/` that show a draft, the exact checker report, and a corrected script. These teach the model the language of the faults.
+  2. Add a small local wrapper (new file under `scripts/`, not loaded by the current notebook) that, after the model emits a complete script, writes it to a temporary file, runs the matching checker, feeds any findings back, and only returns the script when the checker is silent (or reports remaining faults after a few tries). The loop uses only the existing knowledge tables and checkers; nothing external.
+- **Source:** `scripts/check_rms.py`, `scripts/check_per.py`, `HANDOFF.md` (checking your work), `CLAUDE.md` (run the checker on every script in a lesson). Already used in `tests/test_hooks.py`.
+- **State:** open
