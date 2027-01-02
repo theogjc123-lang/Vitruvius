@@ -1,0 +1,11 @@
+lesson,source,note
+1,pierg123/aoe2-mod-maker references/maps.md,"Gold missing, silent skip + circular placement"
+2,pierg123/aoe2-mod-maker references/maps.md,"percent_chance not summing to 100"
+3,pierg123/aoe2-mod-maker references/maps.md,"Connection stops later orders"
+4,pierg123/aoe2-mod-maker references/facts.md,"return requires brackets"
+5,pierg123/aoe2-mod-maker references/facts.md,"No short-circuit on &&"
+6,pierg123/aoe2-mod-maker references/facts.md and recipes.md,"Nation copies in data mods"
+7,pierg123/aoe2-mod-maker references/facts.md and testing-and-publishing.md,"Missing button / Interface mod"
+8,pierg123/aoe2-mod-maker references/testing-and-publishing.md,"Subscribed copy overrides local"
+9,pierg123/aoe2-mod-maker references/testing-and-publishing.md,"Update Mod 0 MB (share permissions)"
+10,pierg123/aoe2-mod-maker references/recipes.md,"Self-test map pattern"
