@@ -1,0 +1,13 @@
+lesson,source,note
+1,house AI + AIAge,"rule order and attack thresholds"
+2,PER practice,"villager rule blocked or capped"
+3,PER facts,"age check missing"
+4,AIAge DUC,"up- commands need idle valid target"
+5,common PER,"walls without gate or delete"
+6,PER strategic numbers,"town-size cap or order"
+7,PER resource rules,"no existence check"
+8,PER attack,"gather point or defend override"
+9,PER resign,"threshold too low"
+10,PER training,"building id or idle check"
+11,PER evaluation order,"set after rule skipped"
+12,AIAge map detection,"open-map assumption on Arena"
