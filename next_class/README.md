@@ -29,7 +29,8 @@ Septimus reads only `training/`, so nothing here can disturb him. When he is don
 - `checker_v1.jsonl`: multi-turn lessons that show a draft script, the report from `check_rms.py` or `check_per.py`, and a corrected version that silences the checker. Sources in `checker_v1_sources.csv`.
 - `pierg_v1.jsonl`: 26 short lessons drawn from the game-tested notes in [pierg123/aoe2-mod-maker](https://github.com/pierg123/aoe2-mod-maker) (facts.md and maps.md). Covers unit and building quirks, XS syntax, chat and UI, multiplayer testing, and many random-map rules (comments, sections, walls, shared includes, script size). Sources in `pierg_v1_sources.csv`.
 - `pierg_v2.jsonl`: 16 further lessons from the same project's recipes.md and facts.md. Covers waves, heroes, script-only abilities, computer players, self-testing maps, balance, and more unit quirks. Sources in `pierg_v2_sources.csv`.
-- `pierg_v3.jsonl`: 16 lessons from functions.md and testing-and-publishing.md. Covers key script functions, multiplayer messaging, testing pitfalls, and publishing practice. Sources in `pierg_v3_sources.csv`. Not yet turned into a reading page.
+- `pierg_v3.jsonl`: 16 lessons from functions.md and testing-and-publishing.md. Covers key script functions, multiplayer messaging, testing pitfalls, and publishing practice. Sources in `pierg_v3_sources.csv`.
+- `pierg_v4.jsonl`: 12 lessons from art.md. Covers making pictures, readability from far above, putting looks into a data mod, shots, icons, effects, building sizes, and walls. Sources in `pierg_v4_sources.csv`. Not yet turned into a reading page.
 
 `STATUS.csv` says what was checked about each file (made by `scripts/lesson_status.py`); nothing has been played in the game yet. `FROZEN.csv` holds the fingerprints of the folders Septimus uses. `tests/test_house.py` watches both, and all the numbers.
 
