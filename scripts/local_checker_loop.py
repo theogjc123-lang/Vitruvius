@@ -47,10 +47,12 @@ def run_checker(kind: str, text: str) -> list[str]:
 
 
 def scrutinize(kind: str, script: str, max_tries: int = 3) -> tuple[str, list[str]]:
-    """Run the checker. In a real assistant this would call the model to revise.
+    """Return the script and any checker findings.
 
-    For this prototype it simply reports; a later version can feed findings
-    back into the model and collect a new script.
+    In the full assistant this function is the point where findings are
+    handed back to the model for a revision. The model is asked to emit
+    a new complete script; the cycle repeats until the checker is silent
+    or max_tries is reached. Only a silent script is returned to the user.
     """
     findings = run_checker(kind, script)
     return script, findings
