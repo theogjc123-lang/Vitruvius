@@ -40,6 +40,7 @@ Septimus reads only `training/`, so nothing here can disturb him. When he is don
 - `loop_v1.jsonl`: 8 multi-turn checker-loop lessons. The user shows a draft, the checker report, and (in later turns) the next fault that appears after the first fix. Vitruvius diagnoses and supplies the corrected fragment. Sources in `loop_v1_sources.csv`.
 - `know_v1.jsonl`: 6 knowledge-table and cross-source lessons. The user asks for a real unit, button slot, or effect and Vitruvius must pull the numbers from the local tables instead of inventing them. Also resolves two apparent conflicts between Pierg notes and existing lessons, and includes a tiny self-test map. Sources in `know_v1_sources.csv`.
 - `cross_v1.jsonl`: 5 cross-source and self-test lessons. Resolves conflicts between Pierg notes and earlier practice (xsRemoveUnit, no-projectile range hits, silent RMS vs checker). Includes two short self-test maps that log a result and are never published. Sources in `cross_v1_sources.csv`.
+- `community_v1.jsonl`: 6 lessons scraped from community tools. Empire Forge data-mod vs UI-mod selection, skipped exotic bonuses, post-build Python extensions, live DAT reading, KrakenMeister import, and the long-term goals of the genie engine reimplementation. Sources in `community_v1_sources.csv`.
 
 `STATUS.csv` says what was checked about each file (made by `scripts/lesson_status.py`); nothing has been played in the game yet. `FROZEN.csv` holds the fingerprints of the folders Septimus uses. `tests/test_house.py` watches both, and all the numbers.
 
