@@ -1,0 +1,9 @@
+lesson,source,note
+1,pierg123/aoe2-mod-maker references/maps.md,"Gold missing → add set_circular_placement"
+2,pierg123/aoe2-mod-maker references/maps.md,"Connection stops later orders → move it last"
+3,pierg123/aoe2-mod-maker references/facts.md,"return needs brackets"
+4,pierg123/aoe2-mod-maker references/facts.md,"No short-circuit → nested if"
+5,pierg123/aoe2-mod-maker references/facts.md,"Nation copies not updated"
+6,pierg123/aoe2-mod-maker references/facts.md,"Missing button / Interface mod"
+7,pierg123/aoe2-mod-maker references/testing-and-publishing.md,"Subscribed copy overrides local"
+8,pierg123/aoe2-mod-maker references/testing-and-publishing.md,"Update Mod 0 MB"
