@@ -79,6 +79,8 @@ A checker finds wrong words and broken structure. It cannot tell whether a lesso
 
 ## When Septimus is done
 
+The owner's own steps are in [WHEN_SEPTIMUS_IS_DONE.md](WHEN_SEPTIMUS_IS_DONE.md).
+
 1. Read `report.md` with the owner. To beat: 67 of 93 in the old exam, and the best marks so far in the workshop and for whole maps.
 2. Only then move the files of `next_class/` into `training/` and prepare the next notebook.
 3. Choose what comes next by his weakest marks, not by the number of lessons.
