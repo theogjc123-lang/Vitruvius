@@ -12,5 +12,6 @@ Septimus reads only `training/`, so nothing here can disturb him. When he is don
 - `exam_brief.jsonl`: 12 briefs, 73 marks: a whole map that lacks nothing, and every thing the brief names.
 - `rules_v1.jsonl`: real rules of real AIs, to read, write, change and mend ([to read](../reading/rules_v1_01.md)). Single rules are quoted from [darkeclipz/aoe2-ai](https://github.com/darkeclipz/aoe2-ai) (Barbarian by II2N/TheMax, The Horde by Archon, the Training AIs by BearTheGreat, Kaia by darkeclipz) and [AoE2DE_AIBuilder](https://github.com/JackkelDragon/AoE2DE_AIBuilder) (MIT licence; libraries by Jan1302). Our thanks to them all.
 - `exam_rules.jsonl`: 20 tasks, 60 marks, from rules that no lesson shows.
+- `hooks_v1.jsonl`: how the files of a mod take hold of each other ([to read](../reading/hooks_v1_01.md)): the whole [Rubicon](projects/rubicon/README.md), a map with its script and its own computer opponent, and twelve short lessons on `#includeXS`, `include` and `load`. Made by `scripts/hook_lessons.py`.
 
 Made by `scripts/rule_lessons.py` (a few seconds; it needs the two repositories), `scripts/brief_lessons.py` (half a minute), `scripts/grow_lessons.py` (about three minutes), `scripts/tune_lessons.py` and `scripts/great_lessons_2.py` (about one minute each).

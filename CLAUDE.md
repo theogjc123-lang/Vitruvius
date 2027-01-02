@@ -19,6 +19,8 @@ The owner asks for this each time, so that nothing is invented. Do not rely on m
 - Hills see only the terrains laid in `<LAND_GENERATION>`. Lands with `base_elevation` need an `<ELEVATION_GENERATION>` section, even an empty one.
 - `rnd(4,7)` has no space inside. `start_random` cannot be nested.
 
+- In DE a connection sees the ground as it was before all connections. If one builds on another (beach, then water inside it), write `accumulate_connections` first.
+- Every AI runs its XS apart from the map: `xsSetGoal` in a map's script never reaches it. In a `.per`, `include` comes after every `load`.
 - Water cannot be raised in DE: a river falls only by its banks. The game works through the sections in its own order, whatever the order in the file.
 
 ## Always

@@ -1,6 +1,6 @@
 # The lessons of Vitruvius, for reading
 
-All 13,826 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
+All 13,839 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
 
 ## Facts: units, technologies, terrain, commands
 
@@ -178,6 +178,12 @@ All 13,826 lessons, as pages that fit a phone. Where a map or script is long, it
 - [Lessons 654 to 671](grow_v1_32.md)
 - [Lessons 672 to 690](grow_v1_33.md)
 - [Lessons 691 to 697](grow_v1_34.md)
+
+## How the files of a mod take hold of each other: map, XS and computer opponent
+
+13 lessons.
+
+- [Lessons 1 to 13](hooks_v1_01.md)
 
 ## For the next class: real rules of real AIs, to read, write, change and mend
 

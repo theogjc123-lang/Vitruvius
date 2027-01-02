@@ -1,0 +1,89 @@
+; Senatus: a computer opponent who keeps the peace until someone crosses the Rubicon.
+; For the map Rubicon. The game lists this file by its name.
+
+(load "Senatus/town")
+(include "senate.xs")            ; after every load, or the script is not loaded
+
+(defconst gl-crosser @GOAL_CROSSER@)        ; senate.xs writes the number of a player here, or 0
+(defconst gl-war 102)            ; 0 peace, 1 war
+(defconst t-river 1)
+(defconst t-patience 2)
+(defconst t-march 3)
+(defconst host 12)               ; soldiers he wants before he marches
+(defconst patience 1500)         ; seconds of peace, if nobody crosses
+(defconst next-march 180)
+
+(defrule
+	(true)
+=>
+	(set-goal gl-crosser 0)
+	(set-goal gl-war 0)
+	(enable-timer t-river 3)
+	(enable-timer t-patience patience)
+	(set-strategic-number sn-number-attack-groups 0)
+	(chat-to-all "The law is old and the river is small. Do not cross it.")
+	(disable-self)
+)
+
+; Peace: every second he asks the river about one player.
+(defrule
+	(goal gl-war 0)
+	(timer-triggered t-river)
+=>
+	(xs-script-call "askTheRiver")
+	(enable-timer t-river 1)
+)
+; Nobody came. Then he goes himself, against the nearest enemy.
+(defrule
+	(goal gl-war 0)
+	(timer-triggered t-patience)
+=>
+	(up-find-player enemy find-closest gl-crosser)
+	(chat-to-all "We have waited long enough.")
+	(enable-timer t-patience 300)
+)
+(defrule
+	(goal gl-war 0)
+	(up-compare-goal gl-crosser >= 1)
+=>
+	(up-modify-sn sn-target-player-number g:= gl-crosser)
+)
+; An ally, or he himself, may cross. Only an enemy brings war.
+(defrule
+	(goal gl-war 0)
+	(up-compare-goal gl-crosser >= 1)
+	(player-in-game target-player)
+	(stance-toward target-player enemy)
+=>
+	(set-goal gl-war 1)
+	(enable-timer t-march 5)
+	(chat-to-all "Let the consuls see to it that the Republic takes no harm!")
+)
+(defrule
+	(goal gl-war 0)
+=>
+	(set-strategic-number sn-target-player-number 0)
+)
+
+; War: again and again against the one who crossed, until they are gone.
+(defrule
+	(goal gl-war 1)
+	(timer-triggered t-march)
+	(military-population >= host)
+	(player-in-game target-player)
+	(not (town-under-attack))
+=>
+	(set-strategic-number sn-percent-attack-soldiers 90)
+	(attack-now)
+	(enable-timer t-march next-march)
+)
+(defrule
+	(goal gl-war 1)
+	(not (player-in-game target-player))
+=>
+	(up-reset-attack-now)
+	(set-goal gl-war 0)
+	(set-goal gl-crosser 0)
+	(enable-timer t-patience patience)
+	(chat-to-all "The Republic has peace again.")
+)

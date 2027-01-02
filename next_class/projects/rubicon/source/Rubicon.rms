@@ -1,0 +1,163 @@
+/* Rubicon, for Definitive Edition.
+   A small river from the west corner to the east corner, with three fords. Gaul lies north, Italy south.
+   Who leads soldiers across begins a war: see rubicon.xs, and Senatus.per for the computer opponent.
+   build.py fills in the players' places and the widths. */
+
+<PLAYER_SETUP>
+direct_placement
+#includeXS rubicon.xs
+
+<LAND_GENERATION>
+base_terrain GRASS
+
+/* Two small lands at the ends of the river. A connection between them becomes the water. */
+create_land {
+  terrain_type GRASS
+  land_position 2 2
+  base_size 1
+  number_of_tiles 9
+  zone 101
+}
+create_land {
+  terrain_type GRASS
+  land_position 98 98
+  base_size 1
+  number_of_tiles 9
+  zone 102
+}
+
+/* Three fords: a small land on each bank, joined later. */
+@FORD_LANDS@
+
+/* Homes. Odd seats in the lobby have the north bank, even seats the south. */
+@HOMES@
+
+<TERRAIN_GENERATION>
+create_terrain PINE_FOREST {
+  base_terrain GRASS
+  land_percent 5
+  number_of_clumps 8
+  set_scale_by_groups
+  spacing_to_other_terrain_types 4
+  set_avoid_player_start_areas 12
+}
+create_terrain FOREST {
+  base_terrain GRASS
+  land_percent 8
+  number_of_clumps 13
+  set_scale_by_groups
+  spacing_to_other_terrain_types 4
+  set_avoid_player_start_areas 12
+}
+
+<CONNECTION_GENERATION>
+/* Without this line DE looks only at the ground as it was before all connections, and the water would find no bank to lie in. */
+accumulate_connections
+/* Wide first, then narrow: the bank, and the water inside it. The bank clears the trees from the river. */
+create_connect_land_zones 101 102 {
+  default_terrain_replacement BEACH
+  terrain_size GRASS @BEACH@ 0
+  terrain_size PINE_FOREST @BEACH@ 0
+  terrain_size FOREST @BEACH@ 0
+}
+create_connect_land_zones 101 102 {
+  replace_terrain BEACH WATER
+  terrain_size BEACH @RIVER@ 0
+}
+@FORDS@
+
+<OBJECTS_GENERATION>
+create_object TOWN_CENTER {
+  set_place_for_every_player
+  max_distance_to_players 0
+}
+create_object VILLAGER {
+  set_place_for_every_player
+  min_distance_to_players 6
+  max_distance_to_players 7
+}
+create_object SCOUT {
+  set_place_for_every_player
+  min_distance_to_players 8
+  max_distance_to_players 9
+}
+create_object SHEEP {
+  number_of_objects 4
+  set_place_for_every_player
+  set_gaia_object_only
+  min_distance_to_players 7
+  max_distance_to_players 9
+}
+create_object SHEEP {
+  number_of_objects 2
+  number_of_groups 2
+  set_tight_grouping
+  set_place_for_every_player
+  set_gaia_object_only
+  min_distance_to_players 14
+  max_distance_to_players 20
+}
+create_object FORAGE {
+  number_of_objects 6
+  set_tight_grouping
+  set_place_for_every_player
+  set_gaia_object_only
+  min_distance_to_players 9
+  max_distance_to_players 12
+  max_distance_to_other_zones 3
+}
+create_object BOAR {
+  number_of_objects 1
+  number_of_groups 2
+  set_place_for_every_player
+  set_gaia_object_only
+  min_distance_to_players 13
+  max_distance_to_players 18
+  max_distance_to_other_zones 3
+}
+create_object GOLD {
+  number_of_objects 7
+  set_tight_grouping
+  set_place_for_every_player
+  set_gaia_object_only
+  min_distance_to_players 11
+  max_distance_to_players 14
+  max_distance_to_other_zones 3
+}
+create_object STONE {
+  number_of_objects 5
+  set_tight_grouping
+  set_place_for_every_player
+  set_gaia_object_only
+  min_distance_to_players 13
+  max_distance_to_players 17
+  max_distance_to_other_zones 3
+}
+
+/* Farther out, on both sides */
+create_object GOLD {
+  number_of_objects 4
+  number_of_groups 6
+  set_scaling_to_map_size
+  set_tight_grouping
+  set_gaia_object_only
+  min_distance_to_players 26
+  temp_min_distance_group_placement 12
+  max_distance_to_other_zones 4
+}
+create_object RELIC {
+  number_of_objects 5
+  set_gaia_object_only
+  min_distance_to_players 25
+  temp_min_distance_group_placement 18
+}
+create_object DEER {
+  number_of_objects 4
+  number_of_groups 4
+  set_scaling_to_map_size
+  set_loose_grouping
+  set_gaia_object_only
+  min_distance_to_players 22
+}
+
+/* Vitruvio Factum */
