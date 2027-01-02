@@ -1,0 +1,7 @@
+lesson,source,note
+1,Namatjira.rms,"temporary terrains then replace"
+2,Namatjira.rms header + pierg,"hard-coded player counts break"
+3,Winged.rms,"defines and consts for maintainability"
+4,Winged.rms + RMS structure,"constant block before PLAYER_SETUP"
+5,Namatjira.rms,"mask terrains for selective painting"
+6,Winged.rms changelog,"zero line-of-sight on decorative birds"
