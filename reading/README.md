@@ -1,6 +1,6 @@
 # The lessons of Vitruvius, for reading
 
-All 15,420 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
+All 15,497 lessons, as pages that fit a phone. Where a map or script is long, its length is noted here and the whole of it is in the lesson.
 
 ## Facts: units, technologies, terrain, commands
 
@@ -245,6 +245,13 @@ All 15,420 lessons, as pages that fit a phone. Where a map or script is long, it
 
 - [Lessons 1 to 27](rebuilt_v1_01.md)
 - [Lessons 28 to 48](rebuilt_v1_02.md)
+
+## Data mods for the whole game
+
+77 lessons.
+
+- [Lessons 1 to 45](wholegame_v1_01.md)
+- [Lessons 46 to 77](wholegame_v1_02.md)
 
 ## How the files of a mod take hold of each other: map, XS and computer opponent
 
