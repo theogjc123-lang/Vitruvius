@@ -1,0 +1,7 @@
+lesson,source,note
+1,universal-modder + Empire Forge practice,"64th civ is rejected by the hard-coded picker"
+2,napkingcole/aoe2-empire-forge CLAUDE.md,"Internal names are codenames (MONKY, TIGER)"
+3,napkingcole/aoe2-empire-forge CLAUDE.md,"Armour class 31 is useless"
+4,napkingcole/aoe2-empire-forge docs/EXTENDING.md,"Re-run post-build script after every rebuild"
+5,napkingcole/aoe2-empire-forge docs/EXTENDING.md,"Template uses the real Loom effect"
+6,napkingcole/aoe2-empire-forge CLAUDE.md,"When card and effect disagree, check DE first"
