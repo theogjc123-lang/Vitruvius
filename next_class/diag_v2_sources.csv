@@ -1,0 +1,11 @@
+lesson,source,note
+1,pierg123/aoe2-mod-maker references/maps.md,"Wall rings incomplete / cut by edge"
+2,pierg123/aoe2-mod-maker references/facts.md,"Array read before fill can freeze"
+3,pierg123/aoe2-mod-maker references/facts.md,"Aura bits missing, no error"
+4,pierg123/aoe2-mod-maker references/facts.md,"Silent seat still defeated without TC+SW"
+5,pierg123/aoe2-mod-maker references/maps.md,"// is not a comment"
+6,pierg123/aoe2-mod-maker references/facts.md,"No-projectile unit still hits at range"
+7,pierg123/aoe2-mod-maker references/facts.md,"cAttributeCurrentAge only cosmetic"
+8,pierg123/aoe2-mod-maker references/facts.md,"Chat lines in same second lost"
+9,pierg123/aoe2-mod-maker references/facts.md,"Locked civ on empty seat blocks start"
+10,pierg123/aoe2-mod-maker references/maps.md,"maps.json entry fails to start"
