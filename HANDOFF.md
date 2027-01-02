@@ -1,5 +1,7 @@
 # Hand-off: where Vitruvius stands (1 January 2027)
 
+> Copilot may have left advice in `COPILOT_RECOMMENDATIONS.md` (his orders: `COPILOT_HANDOFF.md`). Check every point against the sources before acting, and look with `git log` whether anything else was changed.
+
 For whoever helps next, human or machine. Read this first, then `README.md` and `next_class/README.md`.
 
 ## What this is
@@ -27,8 +29,8 @@ The owner is a beginner and works **only on an Android phone**. Give one step at
 | Where | Lessons | |
 |---|---|---|
 | `training/` | 10,586 | Septimus draws his 3,420 from these |
-| `next_class/` | 5,012 | wait for his successor, whom the owner calls Octavius |
-| **Together** | **15,598** | the wish of 15,000 is fulfilled |
+| `next_class/` | 5,023 | wait for his successor, whom the owner calls Octavius |
+| **Together** | **15,609** | the wish of 15,000 is fulfilled |
 
 One lesson is one line of JSON:
 
@@ -73,7 +75,7 @@ Each new file has a `_sources.csv` beside it that names the map or AI behind eve
 
 - Maps: `python3 scripts/check_rms.py file.rms`. Computer opponents: `python3 scripts/check_per.py file.per`.
 - Tests: each `tests/test_*.py` runs on its own with `python3`. Some need extra packages or files that are not in the repository.
-- On 2 January 2027 all 66 test files passed in our working copy, with the extra packages and files at hand.
+- On 2 January 2027 all 67 test files passed in our working copy, with the extra packages and files at hand.
 
 A checker finds wrong words and broken structure. It cannot tell whether a lesson is true or an answer good, so read samples from every batch with your own eyes. That is where most mistakes were found.
 
