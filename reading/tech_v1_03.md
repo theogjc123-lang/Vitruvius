@@ -1,5 +1,102 @@
 # New technologies: data mods, page 3 of 6
 
+### 54
+
+> **They ask:** The technology can never be researched, its button stays away even in the Imperial Age.
+>
+> ```python
+> tech.required_techs = (103, -1, -1, -1, -1, -1)
+> tech.required_tech_count = 2
+> ```
+
+**Vitruvius:** It waits for two finished technologies, but only one stands in the list. Two can never be reached:
+
+```python
+tech.required_techs = (103, -1, -1, -1, -1, -1)
+tech.required_tech_count = 1
+```
+
+---
+
+### 55
+
+> **They ask:** New tech for the Britons please, called "Sheriff's Watch": tougher towers that see farther.
+
+**Vitruvius:** **Sheriff's Watch**, towers that see who comes. A new technology needs two things in the data file: an **effect**, which says what changes, and the **technology** itself, which says who, where, when and for how much.
+
+- Watch Tower, Guard Tower, Keep: hit points +25 percent, +2 line of sight
+- University, Castle Age, 200 wood and 200 stone, 45 seconds
+
+```python
+import copy
+from genieutils.datfile import DatFile
+from genieutils.effect import Effect, EffectCommand
+from genieutils.tech import ResearchLocation, ResearchResourceCost
+
+dat = DatFile.parse('empires2_x2_p1.dat')
+PATTERN = 3                 # Yeomen, which only the Britons have
+CASTLE_AGE, UNIVERSITY = 102, 209
+FOOD, WOOD, STONE, GOLD = range(4)
+TEXT = 7900                    # check that this number is free, see below
+
+# 1. What it does
+dat.effects.append(Effect("Sheriff's Watch", [
+    EffectCommand(5, 79, -1, 0, 1.25),              # Watch Tower: hit points +25 percent
+    EffectCommand(5, 234, -1, 0, 1.25),             # Guard Tower: hit points +25 percent
+    EffectCommand(5, 235, -1, 0, 1.25),             # Keep: hit points +25 percent
+    EffectCommand(4, 79, -1, 1, 2.0),               # Watch Tower: +2 line of sight
+    EffectCommand(4, 234, -1, 1, 2.0),              # Guard Tower: +2 line of sight
+    EffectCommand(4, 235, -1, 1, 2.0),              # Keep: +2 line of sight
+]))
+
+# 2. The technology: a copy of one that belongs to this civilization
+tech = copy.deepcopy(dat.techs[PATTERN])
+tech.name = "Sheriff's Watch"
+tech.effect_id = len(dat.effects) - 1
+tech.required_techs = (CASTLE_AGE, -1, -1, -1, -1, -1)
+tech.required_tech_count = 1
+tech.resource_costs = (
+    ResearchResourceCost(WOOD, 200, 1),
+    ResearchResourceCost(STONE, 200, 1),
+    ResearchResourceCost(-1, -1, 0),
+)
+tech.language_dll_name, tech.language_dll_description = TEXT, TEXT + 1000
+tech.language_dll_help, tech.language_dll_tech_tree = TEXT + 100000, TEXT + 150000
+
+# 3. A button that nobody uses in this building
+civ = dat.civs[tech.civ]
+taken = {p.button_id for t in dat.techs if t.civ in (-1, tech.civ) for p in t.research_locations if p.location_id == UNIVERSITY}
+taken |= {p.button_id for u in civ.units if u and u.creatable for p in u.creatable.train_locations if p.unit_id == UNIVERSITY}
+free = [b for b in range(1, 16) if b not in taken]
+print(civ.name, 'has these free buttons:', free)
+tech.research_locations = [ResearchLocation(location_id=UNIVERSITY, research_time=45, button_id=free[0], hot_key_id=0)]
+
+dat.techs.append(tech)
+dat.save('changed.dat')
+print("Sheriff's Watch is technology", len(dat.techs) - 1)
+```
+
+**Where things go.** Make **two** mod folders in `mods/local`, one for the data and one for the words. The modders' guide warns that a data mod and another kind of mod in one folder seem not to work together.
+
+- first folder, `resources/_common/dat/empires2_x2_p1.dat`: your `changed.dat`, with this name
+- second folder, `resources/en/strings/key-value/key-value-modded-strings-utf8.txt`: the words
+
+```text
+7900 "Sheriff's Watch"
+8900 "Research Sheriff's Watch"
+28900 "Research <b>Sheriff's Watch</b> (<cost>)<br>\nWatch Tower, Guard Tower, Keep: hit points +25 percent, +2 line of sight"
+17900 "Sheriff's Watch: Watch Tower, Guard Tower, Keep: hit points +25 percent, +2 line of sight"
+```
+
+**Before you trust it**
+1. Look in `key-value-strings-utf8.txt` of the game whether 7900, 8900, 17900 and 28900 are free. If not, choose another `TEXT`.
+2. Work on a **copy** of the data file, and start a game against the computer as the Britons.
+3. Everyone in a multiplayer game needs both mods.
+
+The technology works without standing in the technology tree. That picture comes from another file, `civTechTrees.json`, which I have left alone. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
+
+---
+
 ### 56
 
 > **They ask:** Can you design a new technology for the Magyars? I have no idea yet what it should do.
@@ -57,22 +154,22 @@ dat.save('changed.dat')
 print('Parthian Shot is technology', len(dat.techs) - 1)
 ```
 
-**Where things go.** Make a mod folder of your own in `mods/local` and put into it:
+**Where things go.** Make **two** mod folders in `mods/local`, one for the data and one for the words. The modders' guide warns that a data mod and another kind of mod in one folder seem not to work together.
 
-- `resources/_common/dat/empires2_x2_p1.dat`: your `changed.dat`, with this name
-- `resources/en/strings/key-value/key-value-modded-strings-utf8.txt`: the words
+- first folder, `resources/_common/dat/empires2_x2_p1.dat`: your `changed.dat`, with this name
+- second folder, `resources/en/strings/key-value/key-value-modded-strings-utf8.txt`: the words
 
 ```text
 7900 "Parthian Shot"
 8900 "Research Parthian Shot"
-28900 "Research <b>Parthian Shot</b> (‹cost›)<br>\nMagyar Huszar, Elite Magyar Huszar: +2 line of sight; Cavalry Archer, Heavy Cavalry Archer: speed +5 percent"
+28900 "Research <b>Parthian Shot</b> (<cost>)<br>\nMagyar Huszar, Elite Magyar Huszar: +2 line of sight; Cavalry Archer, Heavy Cavalry Archer: speed +5 percent"
 17900 "Parthian Shot: Magyar Huszar, Elite Magyar Huszar: +2 line of sight; Cavalry Archer, Heavy Cavalry Archer: speed +5 percent"
 ```
 
 **Before you trust it**
 1. Look in `key-value-strings-utf8.txt` of the game whether 7900, 8900, 17900 and 28900 are free. If not, choose another `TEXT`.
 2. Work on a **copy** of the data file, and start a game against the computer as the Magyars.
-3. Everyone in a multiplayer game needs the same mod.
+3. Everyone in a multiplayer game needs both mods.
 
 The technology works without standing in the technology tree. That picture comes from another file, `civTechTrees.json`, which I have left alone. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
 
@@ -136,22 +233,22 @@ dat.save('changed.dat')
 print('House of Wisdom is technology', len(dat.techs) - 1)
 ```
 
-**Where things go.** Make a mod folder of your own in `mods/local` and put into it:
+**Where things go.** Make **two** mod folders in `mods/local`, one for the data and one for the words. The modders' guide warns that a data mod and another kind of mod in one folder seem not to work together.
 
-- `resources/_common/dat/empires2_x2_p1.dat`: your `changed.dat`, with this name
-- `resources/en/strings/key-value/key-value-modded-strings-utf8.txt`: the words
+- first folder, `resources/_common/dat/empires2_x2_p1.dat`: your `changed.dat`, with this name
+- second folder, `resources/en/strings/key-value/key-value-modded-strings-utf8.txt`: the words
 
 ```text
 7900 "House of Wisdom"
 8900 "Research House of Wisdom"
-28900 "Research <b>House of Wisdom</b> (‹cost›)<br>\nTrebuchet (Packed), Trebuchet: +1 range; Mangonel, Onager, Siege Onager: +1 range"
+28900 "Research <b>House of Wisdom</b> (<cost>)<br>\nTrebuchet (Packed), Trebuchet: +1 range; Mangonel, Onager, Siege Onager: +1 range"
 17900 "House of Wisdom: Trebuchet (Packed), Trebuchet: +1 range; Mangonel, Onager, Siege Onager: +1 range"
 ```
 
 **Before you trust it**
 1. Look in `key-value-strings-utf8.txt` of the game whether 7900, 8900, 17900 and 28900 are free. If not, choose another `TEXT`.
 2. Work on a **copy** of the data file, and start a game against the computer as the Saracens.
-3. Everyone in a multiplayer game needs the same mod.
+3. Everyone in a multiplayer game needs both mods.
 
 The technology works without standing in the technology tree. That picture comes from another file, `civTechTrees.json`, which I have left alone. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
 
@@ -178,7 +275,8 @@ from genieutils.datfile import DatFile
 
 dat = DatFile.parse('empires2_x2_p1.dat')
 
-dat.techs[50].research_locations = []        # Masonry: no building offers it any more
+for place in dat.techs[50].research_locations:     # Masonry
+    place.location_id = -1                     # no building offers it any more
 
 dat.save('changed.dat')
 ```
@@ -241,22 +339,22 @@ dat.save('changed.dat')
 print('Repeating Mechanism is technology', len(dat.techs) - 1)
 ```
 
-**Where things go.** Make a mod folder of your own in `mods/local` and put into it:
+**Where things go.** Make **two** mod folders in `mods/local`, one for the data and one for the words. The modders' guide warns that a data mod and another kind of mod in one folder seem not to work together.
 
-- `resources/_common/dat/empires2_x2_p1.dat`: your `changed.dat`, with this name
-- `resources/en/strings/key-value/key-value-modded-strings-utf8.txt`: the words
+- first folder, `resources/_common/dat/empires2_x2_p1.dat`: your `changed.dat`, with this name
+- second folder, `resources/en/strings/key-value/key-value-modded-strings-utf8.txt`: the words
 
 ```text
 7900 "Repeating Mechanism"
 8900 "Research Repeating Mechanism"
-28900 "Research <b>Repeating Mechanism</b> (‹cost›)<br>\nChu Ko Nu, Elite Chu Ko Nu: time between two attacks -15 percent"
+28900 "Research <b>Repeating Mechanism</b> (<cost>)<br>\nChu Ko Nu, Elite Chu Ko Nu: time between two attacks -15 percent"
 17900 "Repeating Mechanism: Chu Ko Nu, Elite Chu Ko Nu: time between two attacks -15 percent"
 ```
 
 **Before you trust it**
 1. Look in `key-value-strings-utf8.txt` of the game whether 7900, 8900, 17900 and 28900 are free. If not, choose another `TEXT`.
 2. Work on a **copy** of the data file, and start a game against the computer as the Chinese.
-3. Everyone in a multiplayer game needs the same mod.
+3. Everyone in a multiplayer game needs both mods.
 
 The technology works without standing in the technology tree. That picture comes from another file, `civTechTrees.json`, which I have left alone. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
 
@@ -361,22 +459,22 @@ dat.save('changed.dat')
 print('Lion of Judah is technology', len(dat.techs) - 1)
 ```
 
-**Where things go.** Make a mod folder of your own in `mods/local` and put into it:
+**Where things go.** Make **two** mod folders in `mods/local`, one for the data and one for the words. The modders' guide warns that a data mod and another kind of mod in one folder seem not to work together.
 
-- `resources/_common/dat/empires2_x2_p1.dat`: your `changed.dat`, with this name
-- `resources/en/strings/key-value/key-value-modded-strings-utf8.txt`: the words
+- first folder, `resources/_common/dat/empires2_x2_p1.dat`: your `changed.dat`, with this name
+- second folder, `resources/en/strings/key-value/key-value-modded-strings-utf8.txt`: the words
 
 ```text
 7900 "Lion of Judah"
 8900 "Research Lion of Judah"
-28900 "Research <b>Lion of Judah</b> (‹cost›)<br>\nShotel Warrior, Elite Shotel Warrior: +10 hit points"
+28900 "Research <b>Lion of Judah</b> (<cost>)<br>\nShotel Warrior, Elite Shotel Warrior: +10 hit points"
 17900 "Lion of Judah: Shotel Warrior, Elite Shotel Warrior: +10 hit points"
 ```
 
 **Before you trust it**
 1. Look in `key-value-strings-utf8.txt` of the game whether 7900, 8900, 17900 and 28900 are free. If not, choose another `TEXT`.
 2. Work on a **copy** of the data file, and start a game against the computer as the Ethiopians.
-3. Everyone in a multiplayer game needs the same mod.
+3. Everyone in a multiplayer game needs both mods.
 
 The technology works without standing in the technology tree. That picture comes from another file, `civTechTrees.json`, which I have left alone. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
 
@@ -438,22 +536,22 @@ dat.save('changed.dat')
 print('Royal Stables is technology', len(dat.techs) - 1)
 ```
 
-**Where things go.** Make a mod folder of your own in `mods/local` and put into it:
+**Where things go.** Make **two** mod folders in `mods/local`, one for the data and one for the words. The modders' guide warns that a data mod and another kind of mod in one folder seem not to work together.
 
-- `resources/_common/dat/empires2_x2_p1.dat`: your `changed.dat`, with this name
-- `resources/en/strings/key-value/key-value-modded-strings-utf8.txt`: the words
+- first folder, `resources/_common/dat/empires2_x2_p1.dat`: your `changed.dat`, with this name
+- second folder, `resources/en/strings/key-value/key-value-modded-strings-utf8.txt`: the words
 
 ```text
 7900 "Royal Stables"
 8900 "Research Royal Stables"
-28900 "Research <b>Royal Stables</b> (‹cost›)<br>\nWar Elephant, Elite War Elephant: speed +15 percent, -30 food cost"
+28900 "Research <b>Royal Stables</b> (<cost>)<br>\nWar Elephant, Elite War Elephant: speed +15 percent, -30 food cost"
 17900 "Royal Stables: War Elephant, Elite War Elephant: speed +15 percent, -30 food cost"
 ```
 
 **Before you trust it**
 1. Look in `key-value-strings-utf8.txt` of the game whether 7900, 8900, 17900 and 28900 are free. If not, choose another `TEXT`.
 2. Work on a **copy** of the data file, and start a game against the computer as the Persians.
-3. Everyone in a multiplayer game needs the same mod.
+3. Everyone in a multiplayer game needs both mods.
 
 The technology works without standing in the technology tree. That picture comes from another file, `civTechTrees.json`, which I have left alone. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
 
@@ -535,22 +633,22 @@ dat.save('changed.dat')
 print('Folded Steel is technology', len(dat.techs) - 1)
 ```
 
-**Where things go.** Make a mod folder of your own in `mods/local` and put into it:
+**Where things go.** Make **two** mod folders in `mods/local`, one for the data and one for the words. The modders' guide warns that a data mod and another kind of mod in one folder seem not to work together.
 
-- `resources/_common/dat/empires2_x2_p1.dat`: your `changed.dat`, with this name
-- `resources/en/strings/key-value/key-value-modded-strings-utf8.txt`: the words
+- first folder, `resources/_common/dat/empires2_x2_p1.dat`: your `changed.dat`, with this name
+- second folder, `resources/en/strings/key-value/key-value-modded-strings-utf8.txt`: the words
 
 ```text
 7900 "Folded Steel"
 8900 "Research Folded Steel"
-28900 "Research <b>Folded Steel</b> (‹cost›)<br>\nSamurai, Elite Samurai: +2 melee attack, +1 melee armour"
+28900 "Research <b>Folded Steel</b> (<cost>)<br>\nSamurai, Elite Samurai: +2 melee attack, +1 melee armour"
 17900 "Folded Steel: Samurai, Elite Samurai: +2 melee attack, +1 melee armour"
 ```
 
 **Before you trust it**
 1. Look in `key-value-strings-utf8.txt` of the game whether 7900, 8900, 17900 and 28900 are free. If not, choose another `TEXT`.
 2. Work on a **copy** of the data file, and start a game against the computer as the Japanese.
-3. Everyone in a multiplayer game needs the same mod.
+3. Everyone in a multiplayer game needs both mods.
 
 The technology works without standing in the technology tree. That picture comes from another file, `civTechTrees.json`, which I have left alone. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
 
@@ -612,22 +710,22 @@ dat.save('changed.dat')
 print('Painted Warriors is technology', len(dat.techs) - 1)
 ```
 
-**Where things go.** Make a mod folder of your own in `mods/local` and put into it:
+**Where things go.** Make **two** mod folders in `mods/local`, one for the data and one for the words. The modders' guide warns that a data mod and another kind of mod in one folder seem not to work together.
 
-- `resources/_common/dat/empires2_x2_p1.dat`: your `changed.dat`, with this name
-- `resources/en/strings/key-value/key-value-modded-strings-utf8.txt`: the words
+- first folder, `resources/_common/dat/empires2_x2_p1.dat`: your `changed.dat`, with this name
+- second folder, `resources/en/strings/key-value/key-value-modded-strings-utf8.txt`: the words
 
 ```text
 7900 "Painted Warriors"
 8900 "Research Painted Warriors"
-28900 "Research <b>Painted Warriors</b> (‹cost›)<br>\nWoad Raider, Elite Woad Raider: +10 hit points, speed +5 percent"
+28900 "Research <b>Painted Warriors</b> (<cost>)<br>\nWoad Raider, Elite Woad Raider: +10 hit points, speed +5 percent"
 17900 "Painted Warriors: Woad Raider, Elite Woad Raider: +10 hit points, speed +5 percent"
 ```
 
 **Before you trust it**
 1. Look in `key-value-strings-utf8.txt` of the game whether 7900, 8900, 17900 and 28900 are free. If not, choose another `TEXT`.
 2. Work on a **copy** of the data file, and start a game against the computer as the Celts.
-3. Everyone in a multiplayer game needs the same mod.
+3. Everyone in a multiplayer game needs both mods.
 
 The technology works without standing in the technology tree. That picture comes from another file, `civTechTrees.json`, which I have left alone. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
 
@@ -689,22 +787,22 @@ dat.save('changed.dat')
 print('Furusiyya is technology', len(dat.techs) - 1)
 ```
 
-**Where things go.** Make a mod folder of your own in `mods/local` and put into it:
+**Where things go.** Make **two** mod folders in `mods/local`, one for the data and one for the words. The modders' guide warns that a data mod and another kind of mod in one folder seem not to work together.
 
-- `resources/_common/dat/empires2_x2_p1.dat`: your `changed.dat`, with this name
-- `resources/en/strings/key-value/key-value-modded-strings-utf8.txt`: the words
+- first folder, `resources/_common/dat/empires2_x2_p1.dat`: your `changed.dat`, with this name
+- second folder, `resources/en/strings/key-value/key-value-modded-strings-utf8.txt`: the words
 
 ```text
 7900 "Furusiyya"
 8900 "Research Furusiyya"
-28900 "Research <b>Furusiyya</b> (‹cost›)<br>\nMameluke, Elite Mameluke: +15 hit points, +2 melee attack"
+28900 "Research <b>Furusiyya</b> (<cost>)<br>\nMameluke, Elite Mameluke: +15 hit points, +2 melee attack"
 17900 "Furusiyya: Mameluke, Elite Mameluke: +15 hit points, +2 melee attack"
 ```
 
 **Before you trust it**
 1. Look in `key-value-strings-utf8.txt` of the game whether 7900, 8900, 17900 and 28900 are free. If not, choose another `TEXT`.
 2. Work on a **copy** of the data file, and start a game against the computer as the Saracens.
-3. Everyone in a multiplayer game needs the same mod.
+3. Everyone in a multiplayer game needs both mods.
 
 The technology works without standing in the technology tree. That picture comes from another file, `civTechTrees.json`, which I have left alone. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
 
@@ -835,22 +933,22 @@ dat.save('changed.dat')
 print('Scourge is technology', len(dat.techs) - 1)
 ```
 
-**Where things go.** Make a mod folder of your own in `mods/local` and put into it:
+**Where things go.** Make **two** mod folders in `mods/local`, one for the data and one for the words. The modders' guide warns that a data mod and another kind of mod in one folder seem not to work together.
 
-- `resources/_common/dat/empires2_x2_p1.dat`: your `changed.dat`, with this name
-- `resources/en/strings/key-value/key-value-modded-strings-utf8.txt`: the words
+- first folder, `resources/_common/dat/empires2_x2_p1.dat`: your `changed.dat`, with this name
+- second folder, `resources/en/strings/key-value/key-value-modded-strings-utf8.txt`: the words
 
 ```text
 7900 "Scourge"
 8900 "Research Scourge"
-28900 "Research <b>Scourge</b> (‹cost›)<br>\nTarkan, Elite Tarkan: +5 attack against buildings, speed +5 percent"
+28900 "Research <b>Scourge</b> (<cost>)<br>\nTarkan, Elite Tarkan: +5 attack against buildings, speed +5 percent"
 17900 "Scourge: Tarkan, Elite Tarkan: +5 attack against buildings, speed +5 percent"
 ```
 
 **Before you trust it**
 1. Look in `key-value-strings-utf8.txt` of the game whether 7900, 8900, 17900 and 28900 are free. If not, choose another `TEXT`.
 2. Work on a **copy** of the data file, and start a game against the computer as the Huns.
-3. Everyone in a multiplayer game needs the same mod.
+3. Everyone in a multiplayer game needs both mods.
 
 The technology works without standing in the technology tree. That picture comes from another file, `civTechTrees.json`, which I have left alone. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
 
@@ -943,22 +1041,22 @@ dat.save('changed.dat')
 print("Sheriff's Watch is technology", len(dat.techs) - 1)
 ```
 
-**Where things go.** Make a mod folder of your own in `mods/local` and put into it:
+**Where things go.** Make **two** mod folders in `mods/local`, one for the data and one for the words. The modders' guide warns that a data mod and another kind of mod in one folder seem not to work together.
 
-- `resources/_common/dat/empires2_x2_p1.dat`: your `changed.dat`, with this name
-- `resources/en/strings/key-value/key-value-modded-strings-utf8.txt`: the words
+- first folder, `resources/_common/dat/empires2_x2_p1.dat`: your `changed.dat`, with this name
+- second folder, `resources/en/strings/key-value/key-value-modded-strings-utf8.txt`: the words
 
 ```text
 7900 "Sheriff's Watch"
 8900 "Research Sheriff's Watch"
-28900 "Research <b>Sheriff's Watch</b> (‹cost›)<br>\nWatch Tower, Guard Tower, Keep: hit points +25 percent, +2 line of sight"
+28900 "Research <b>Sheriff's Watch</b> (<cost>)<br>\nWatch Tower, Guard Tower, Keep: hit points +25 percent, +2 line of sight"
 17900 "Sheriff's Watch: Watch Tower, Guard Tower, Keep: hit points +25 percent, +2 line of sight"
 ```
 
 **Before you trust it**
 1. Look in `key-value-strings-utf8.txt` of the game whether 7900, 8900, 17900 and 28900 are free. If not, choose another `TEXT`.
 2. Work on a **copy** of the data file, and start a game against the computer as the Britons.
-3. Everyone in a multiplayer game needs the same mod.
+3. Everyone in a multiplayer game needs both mods.
 
 The technology works without standing in the technology tree. That picture comes from another file, `civTechTrees.json`, which I have left alone. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
 
@@ -1075,22 +1173,22 @@ dat.save('changed.dat')
 print('Testudo is technology', len(dat.techs) - 1)
 ```
 
-**Where things go.** Make a mod folder of your own in `mods/local` and put into it:
+**Where things go.** Make **two** mod folders in `mods/local`, one for the data and one for the words. The modders' guide warns that a data mod and another kind of mod in one folder seem not to work together.
 
-- `resources/_common/dat/empires2_x2_p1.dat`: your `changed.dat`, with this name
-- `resources/en/strings/key-value/key-value-modded-strings-utf8.txt`: the words
+- first folder, `resources/_common/dat/empires2_x2_p1.dat`: your `changed.dat`, with this name
+- second folder, `resources/en/strings/key-value/key-value-modded-strings-utf8.txt`: the words
 
 ```text
 7900 "Testudo"
 8900 "Research Testudo"
-28900 "Research <b>Testudo</b> (‹cost›)<br>\nMilitia, Man-at-Arms, Long Swordsman, Two-Handed Swordsman, Champion: +2 pierce armour, speed -5 percent"
+28900 "Research <b>Testudo</b> (<cost>)<br>\nMilitia, Man-at-Arms, Long Swordsman, Two-Handed Swordsman, Champion: +2 pierce armour, speed -5 percent"
 17900 "Testudo: Militia, Man-at-Arms, Long Swordsman, Two-Handed Swordsman, Champion: +2 pierce armour, speed -5 percent"
 ```
 
 **Before you trust it**
 1. Look in `key-value-strings-utf8.txt` of the game whether 7900, 8900, 17900 and 28900 are free. If not, choose another `TEXT`.
 2. Work on a **copy** of the data file, and start a game against the computer as the Romans.
-3. Everyone in a multiplayer game needs the same mod.
+3. Everyone in a multiplayer game needs both mods.
 
 The technology works without standing in the technology tree. That picture comes from another file, `civTechTrees.json`, which I have left alone. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
 
@@ -1203,204 +1301,24 @@ dat.save('changed.dat')
 print('Flower War is technology', len(dat.techs) - 1)
 ```
 
-**Where things go.** Make a mod folder of your own in `mods/local` and put into it:
+**Where things go.** Make **two** mod folders in `mods/local`, one for the data and one for the words. The modders' guide warns that a data mod and another kind of mod in one folder seem not to work together.
 
-- `resources/_common/dat/empires2_x2_p1.dat`: your `changed.dat`, with this name
-- `resources/en/strings/key-value/key-value-modded-strings-utf8.txt`: the words
+- first folder, `resources/_common/dat/empires2_x2_p1.dat`: your `changed.dat`, with this name
+- second folder, `resources/en/strings/key-value/key-value-modded-strings-utf8.txt`: the words
 
 ```text
 7900 "Flower War"
 8900 "Research Flower War"
-28900 "Research <b>Flower War</b> (‹cost›)<br>\nJaguar Warrior, Elite Jaguar Warrior: +3 attack against infantry"
+28900 "Research <b>Flower War</b> (<cost>)<br>\nJaguar Warrior, Elite Jaguar Warrior: +3 attack against infantry"
 17900 "Flower War: Jaguar Warrior, Elite Jaguar Warrior: +3 attack against infantry"
 ```
 
 **Before you trust it**
 1. Look in `key-value-strings-utf8.txt` of the game whether 7900, 8900, 17900 and 28900 are free. If not, choose another `TEXT`.
 2. Work on a **copy** of the data file, and start a game against the computer as the Aztecs.
-3. Everyone in a multiplayer game needs the same mod.
+3. Everyone in a multiplayer game needs both mods.
 
 The technology works without standing in the technology tree. That picture comes from another file, `civTechTrees.json`, which I have left alone. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
-
----
-
-### 83
-
-> **They ask:** How do I add a new technology for the Mayans?
-
-**Vitruvius:** With pleasure. You have not said what it should do, so I propose one, and we can change it: **Quetzal Feathers**, light as their crest.
-
-- Plumed Archer, Elite Plumed Archer: speed +5 percent
-- Eagle Scout, Eagle Warrior, Elite Eagle Warrior: +5 hit points
-- Castle, Castle Age, 300 food and 300 gold, 40 seconds
-
-```python
-import copy
-from genieutils.datfile import DatFile
-from genieutils.effect import Effect, EffectCommand
-from genieutils.tech import ResearchLocation, ResearchResourceCost
-
-dat = DatFile.parse('empires2_x2_p1.dat')
-PATTERN = 485                 # Hul'che Javelineers, which only the Mayans have
-CASTLE_AGE, CASTLE = 102, 82
-FOOD, WOOD, STONE, GOLD = range(4)
-TEXT = 7900                    # check that this number is free, see below
-
-# 1. What it does
-dat.effects.append(Effect('Quetzal Feathers', [
-    EffectCommand(5, 763, -1, 5, 1.05),             # Plumed Archer: speed +5 percent
-    EffectCommand(5, 765, -1, 5, 1.05),             # Elite Plumed Archer: speed +5 percent
-    EffectCommand(4, 751, -1, 0, 5.0),              # Eagle Scout: +5 hit points
-    EffectCommand(4, 753, -1, 0, 5.0),              # Eagle Warrior: +5 hit points
-    EffectCommand(4, 752, -1, 0, 5.0),              # Elite Eagle Warrior: +5 hit points
-]))
-
-# 2. The technology: a copy of one that belongs to this civilization
-tech = copy.deepcopy(dat.techs[PATTERN])
-tech.name = 'Quetzal Feathers'
-tech.effect_id = len(dat.effects) - 1
-tech.required_techs = (CASTLE_AGE, -1, -1, -1, -1, -1)
-tech.required_tech_count = 1
-tech.resource_costs = (
-    ResearchResourceCost(FOOD, 300, 1),
-    ResearchResourceCost(GOLD, 300, 1),
-    ResearchResourceCost(-1, -1, 0),
-)
-tech.language_dll_name, tech.language_dll_description = TEXT, TEXT + 1000
-tech.language_dll_help, tech.language_dll_tech_tree = TEXT + 100000, TEXT + 150000
-
-# 3. A button that nobody uses in this building
-civ = dat.civs[tech.civ]
-taken = {p.button_id for t in dat.techs if t.civ in (-1, tech.civ) for p in t.research_locations if p.location_id == CASTLE}
-taken |= {p.button_id for u in civ.units if u and u.creatable for p in u.creatable.train_locations if p.unit_id == CASTLE}
-free = [b for b in range(1, 16) if b not in taken]
-print(civ.name, 'has these free buttons:', free)
-tech.research_locations = [ResearchLocation(location_id=CASTLE, research_time=40, button_id=free[0], hot_key_id=0)]
-
-dat.techs.append(tech)
-dat.save('changed.dat')
-print('Quetzal Feathers is technology', len(dat.techs) - 1)
-```
-
-**Where things go.** Make a mod folder of your own in `mods/local` and put into it:
-
-- `resources/_common/dat/empires2_x2_p1.dat`: your `changed.dat`, with this name
-- `resources/en/strings/key-value/key-value-modded-strings-utf8.txt`: the words
-
-```text
-7900 "Quetzal Feathers"
-8900 "Research Quetzal Feathers"
-28900 "Research <b>Quetzal Feathers</b> (‹cost›)<br>\nPlumed Archer, Elite Plumed Archer: speed +5 percent; Eagle Scout, Eagle Warrior, Elite Eagle Warrior: +5 hit points"
-17900 "Quetzal Feathers: Plumed Archer, Elite Plumed Archer: speed +5 percent; Eagle Scout, Eagle Warrior, Elite Eagle Warrior: +5 hit points"
-```
-
-**Before you trust it**
-1. Look in `key-value-strings-utf8.txt` of the game whether 7900, 8900, 17900 and 28900 are free. If not, choose another `TEXT`.
-2. Work on a **copy** of the data file, and start a game against the computer as the Mayans.
-3. Everyone in a multiplayer game needs the same mod.
-
-The technology works without standing in the technology tree. That picture comes from another file, `civTechTrees.json`, which I have left alone. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
-
----
-
-### 84
-
-> **They ask:** I want a new technology for the Mongols, "The Great Hunt": Mangudai with +2 against siege units and more sight.
-
-**Vitruvius:** **The Great Hunt**, the hunt is a school of war. First the effect, then the technology.
-
-- Mangudai, Elite Mangudai: +2 line of sight, +2 attack against siege units
-- Castle, Imperial Age, 500 food and 500 gold, 50 seconds
-
-```python
-import copy
-from genieutils.datfile import DatFile
-from genieutils.effect import Effect, EffectCommand
-from genieutils.tech import ResearchLocation, ResearchResourceCost
-
-dat = DatFile.parse('empires2_x2_p1.dat')
-PATTERN = 487                 # Nomads, which only the Mongols have
-IMPERIAL_AGE, CASTLE = 103, 82
-FOOD, WOOD, STONE, GOLD = range(4)
-TEXT = 7900                    # check that this number is free, see below
-
-# 1. What it does
-dat.effects.append(Effect('The Great Hunt', [
-    EffectCommand(4, 11, -1, 1, 2.0),               # Mangudai: +2 line of sight
-    EffectCommand(4, 561, -1, 1, 2.0),              # Elite Mangudai: +2 line of sight
-    EffectCommand(4, 11, -1, 9, (20 * 256 + 2)),    # Mangudai: +2 attack against siege units
-    EffectCommand(4, 561, -1, 9, (20 * 256 + 2)),   # Elite Mangudai: +2 attack against siege units
-]))
-
-# 2. The technology: a copy of one that belongs to this civilization
-tech = copy.deepcopy(dat.techs[PATTERN])
-tech.name = 'The Great Hunt'
-tech.effect_id = len(dat.effects) - 1
-tech.required_techs = (IMPERIAL_AGE, -1, -1, -1, -1, -1)
-tech.required_tech_count = 1
-tech.resource_costs = (
-    ResearchResourceCost(FOOD, 500, 1),
-    ResearchResourceCost(GOLD, 500, 1),
-    ResearchResourceCost(-1, -1, 0),
-)
-tech.language_dll_name, tech.language_dll_description = TEXT, TEXT + 1000
-tech.language_dll_help, tech.language_dll_tech_tree = TEXT + 100000, TEXT + 150000
-
-# 3. A button that nobody uses in this building
-civ = dat.civs[tech.civ]
-taken = {p.button_id for t in dat.techs if t.civ in (-1, tech.civ) for p in t.research_locations if p.location_id == CASTLE}
-taken |= {p.button_id for u in civ.units if u and u.creatable for p in u.creatable.train_locations if p.unit_id == CASTLE}
-free = [b for b in range(1, 16) if b not in taken]
-print(civ.name, 'has these free buttons:', free)
-tech.research_locations = [ResearchLocation(location_id=CASTLE, research_time=50, button_id=free[0], hot_key_id=0)]
-
-dat.techs.append(tech)
-dat.save('changed.dat')
-print('The Great Hunt is technology', len(dat.techs) - 1)
-```
-
-**Where things go.** Make a mod folder of your own in `mods/local` and put into it:
-
-- `resources/_common/dat/empires2_x2_p1.dat`: your `changed.dat`, with this name
-- `resources/en/strings/key-value/key-value-modded-strings-utf8.txt`: the words
-
-```text
-7900 "The Great Hunt"
-8900 "Research The Great Hunt"
-28900 "Research <b>The Great Hunt</b> (‹cost›)<br>\nMangudai, Elite Mangudai: +2 line of sight, +2 attack against siege units"
-17900 "The Great Hunt: Mangudai, Elite Mangudai: +2 line of sight, +2 attack against siege units"
-```
-
-**Before you trust it**
-1. Look in `key-value-strings-utf8.txt` of the game whether 7900, 8900, 17900 and 28900 are free. If not, choose another `TEXT`.
-2. Work on a **copy** of the data file, and start a game against the computer as the Mongols.
-3. Everyone in a multiplayer game needs the same mod.
-
-The technology works without standing in the technology tree. That picture comes from another file, `civTechTrees.json`, which I have left alone. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
-
-> **They ask:** Good, but make it half the price.
-
-**Vitruvius:** Gladly. Replace the block with the costs:
-
-```python
-tech.resource_costs = (
-    ResearchResourceCost(FOOD, 250, 1),
-    ResearchResourceCost(GOLD, 250, 1),
-    ResearchResourceCost(-1, -1, 0),
-)
-```
-
-It always has three places; an empty one is `(-1, -1, 0)`.
-
----
-
-### 85
-
-> **They ask:** What does this line in a technology's effect do?
->
-> `EffectCommand(2, 79, 1, -1, 0.0)`
-
-**Vitruvius:** It makes the Watch Tower available. Type 2 switches a unit on (1) or off (0).
 
 ---
 

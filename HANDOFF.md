@@ -81,3 +81,7 @@ A checker finds wrong words and broken structure. It cannot tell whether a lesso
 1. Read `report.md` with the owner. To beat: 67 of 93 in the old exam, and the best marks so far in the workshop and for whole maps.
 2. Only then move the files of `next_class/` into `training/` and prepare the next notebook.
 3. Choose what comes next by his weakest marks, not by the number of lessons.
+
+## Sources for data mods
+
+Before writing a lesson about the data file, look it up in the given folders, not in memory: `Tools/auto-mods-main` (real published mods), `Tools/Advanced-Genie-Editor-master/AGE_Frame` (what each field means), `Tools/adex-master` (unused technologies, XS), `Reference/aoe2techtree-master/scripts`, and the modders' guide at ugc.aoe2.rocks. There is no real `.dat` here, so nothing about data mods has been tried in the game.

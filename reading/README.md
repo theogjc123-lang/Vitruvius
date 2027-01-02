@@ -214,12 +214,12 @@ All 15,174 lessons, as pages that fit a phone. Where a map or script is long, it
 
 171 lessons.
 
-- [Lessons 1 to 27](tech_v1_01.md)
-- [Lessons 28 to 55](tech_v1_02.md)
-- [Lessons 56 to 85](tech_v1_03.md)
-- [Lessons 86 to 119](tech_v1_04.md)
-- [Lessons 120 to 158](tech_v1_05.md)
-- [Lessons 159 to 171](tech_v1_06.md)
+- [Lessons 1 to 26](tech_v1_01.md)
+- [Lessons 27 to 53](tech_v1_02.md)
+- [Lessons 54 to 82](tech_v1_03.md)
+- [Lessons 83 to 114](tech_v1_04.md)
+- [Lessons 115 to 148](tech_v1_05.md)
+- [Lessons 149 to 171](tech_v1_06.md)
 
 ## How the files of a mod take hold of each other: map, XS and computer opponent
 

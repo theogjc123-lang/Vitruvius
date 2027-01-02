@@ -15,6 +15,11 @@ class Tech(unittest.TestCase):
             self.assertEqual([t['role'] for t in c], ['user', 'model'] * (len(c) // 2)); self.assertLess(sum(len(t['parts'][0]['text']) for t in c), 30000)
             for t in c[1::2]: self.assertEqual(t['parts'][0]['text'].count('```') % 2, 0)
 
+    def test_what_the_sources_say(self):
+        for c in LESSONS:
+            a = c[1]['parts'][0]['text']; self.assertNotIn('\u2039', a, 'the game writes <cost>'); self.assertNotIn('research_locations = []', a)
+            if 'empires2_x2_p1.dat`: your' in a: self.assertIn('**two** mod folders', a)
+
     @unittest.skipUnless(genieutils, 'needs genieutils-py')
     def test_every_whole_script_still_runs(self):
         import tech_lessons as L

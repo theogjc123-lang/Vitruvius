@@ -62,7 +62,7 @@ def research(dat, civ_number, tech_number, done=(101, 102, 103)):
     t = dat.techs[tech_number]; c = dat.civs[civ_number]
     if t.civ not in (-1, civ_number): raise PermissionError('belongs to another civilization')
     if sum(r in done for r in t.required_techs if r != -1) < t.required_tech_count: raise PermissionError('something must be researched first')
-    if not t.research_locations: raise PermissionError('no building offers it')
+    if not any(p.location_id >= 0 for p in t.research_locations): raise PermissionError('no building offers it')
     if t.effect_id == -1: return
     for k in dat.effects[t.effect_id].effect_commands:
         if k.type in (0, 4, 5, 10, 14, 15):
