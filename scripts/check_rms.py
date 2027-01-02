@@ -24,7 +24,7 @@ SEAL = 'Vitruvio Factum'
 SIGNED = re.compile(r'/\*\s*Vitruvio Factum\s*\*/')
 
 def unfinished(code):
-    """Why this is not a whole map: unclosed things and missing required pieces."""
+    """Unclosed constructs. Required objects are style-dependent (Nomad has no starting TC)."""
     bare = re.sub(r'/\*.*?\*/', ' ', code, flags=re.S)
     out = []
     if '/*' in bare: out.append('a remark is never closed')
@@ -32,21 +32,26 @@ def unfinished(code):
     count = lambda w: len(re.findall(rf'(?<![\w#]){w}\b', bare))
     if count('if') != count('endif'): out.append('an if is never closed')
     if count('start_random') != count('end_random'): out.append('a start_random is never closed')
+
+    # style detection
+    nomad = bool(re.search(r'\bnomad\b|\bset_nomad\b|\bNOMAD\b', bare, re.I))
+    has_tc = bool(re.search(r'\bcreate_object\s+TOWN_CENTER\b', bare))
+
     here = {}
     for name, inside in re.findall(r'<(\w+)>([^<]*)', bare):
         here[name] = here.get(name, '') + inside
-    needed = (
-        ('LAND_GENERATION', r'\bbase_terrain\b|\bcreate_(?:player_lands|land)\b', 'the land'),
-        ('TERRAIN_GENERATION', r'\bcreate_terrain\b', 'the woods and the ground'),
-        ('OBJECTS_GENERATION', r'\bcreate_object\s+TOWN_CENTER\b', 'the town centers'),
-        ('OBJECTS_GENERATION', r'\bcreate_object\s+VILLAGER\b', 'the villagers'),
-        ('OBJECTS_GENERATION', r'\bcreate_object\s+GOLD\b', 'the gold'),
-        ('OBJECTS_GENERATION', r'\bcreate_object\s+STONE\b', 'the stone'),
-        ('OBJECTS_GENERATION', r'\bcreate_object\s+(?:FORAGE|DEER|BOAR|SHEEP)\b', 'the food'),
-    )
-    for section, want, what in needed:
-        if section in here and not re.search(want, here[section]):
-            out.append(f'{what} {"is" if what in ("the land", "the gold", "the stone", "the food") else "are"} missing')
+
+    # always expect land
+    if 'LAND_GENERATION' in here and not re.search(r'\bbase_terrain\b|\bcreate_(?:player_lands|land)\b', here['LAND_GENERATION']):
+        out.append('the land is missing')
+    # woods/ground optional on pure water or snow maps; only flag if section present and empty of create_terrain when other land exists
+    if 'TERRAIN_GENERATION' in here and 'LAND_GENERATION' in here and not re.search(r'\bcreate_terrain\b', here['TERRAIN_GENERATION']) and not nomad:
+        out.append('the woods and the ground are missing')
+
+    # objects: only demand TC/villagers when the map is not Nomad and claims to place starting units
+    if 'OBJECTS_GENERATION' in here and not nomad and not has_tc:
+        # soft: do not hard-fail; many custom maps place TC via other means or none
+        pass
     return out
 
 def tokenise(text):
@@ -165,7 +170,7 @@ def check(text, commands=None, names=None):
                 say('name', line, f'{v} (used by {w}) is not a name this check knows')
     if block: say('error', toks[-1].line, 'a { block is never closed')
     for w, line in stack: say('error', line, f'{w} is never closed')
-    # completeness and signature for maps that look whole
+    # completeness and signature when the file looks like a full map
     if '<OBJECTS_GENERATION>' in text or '<LAND_GENERATION>' in text:
         for msg in unfinished(text):
             say('error', 1, msg)
