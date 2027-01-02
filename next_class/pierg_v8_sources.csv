@@ -1,0 +1,11 @@
+lesson,source,note
+1,pierg123/aoe2-mod-maker references/recipes.md and README.md,"Multiplayer over the network not yet played [open]"
+2,pierg123/aoe2-mod-maker references/functions.md,"New preview functions not seen in a game yet [reported]"
+3,pierg123/aoe2-mod-maker references/facts.md,"highFrequency sync in multiplayer unknown [open]"
+4,pierg123/aoe2-mod-maker references/facts.md,"AI likely will not train new unit numbers [open]"
+5,pierg123/aoe2-mod-maker references/facts.md,"Data file change behaviour after preview update [reported]"
+6,pierg123/aoe2-mod-maker README.md,"What to send when something fails"
+7,pierg123/aoe2-mod-maker SKILL.md,"What has worked well in these mods"
+8,pierg123/aoe2-mod-maker SKILL.md,"How to record and pass on new facts"
+9,pierg123/aoe2-mod-maker README.md,"Maps not yet played by several people"
+10,pierg123/aoe2-mod-maker references/recipes.md and SKILL.md,"Test the untried thing first"
