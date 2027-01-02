@@ -67,14 +67,16 @@ def research(dat, civ_number, tech_number, done=(101, 102, 103)):
     if t.civ not in (-1, civ_number): raise PermissionError('belongs to another civilization')
     if sum(r in done for r in t.required_techs if r != -1) < t.required_tech_count: raise PermissionError('something must be researched first')
     if not any(p.location_id >= 0 for p in t.research_locations): raise PermissionError('no building offers it')
-    if t.effect_id == -1: return
-    for k in dat.effects[t.effect_id].effect_commands:
+    if t.effect_id != -1: apply(dat, c, dat.effects[t.effect_id])
+def apply(dat, c, e):
+    for k in e.effect_commands:
         if k.type in (0, 4, 5, 10, 14, 15):
             for who in ([c] if k.type < 10 else dat.civs[1:]):
                 for u in who.units:
                     if u is None or not (u.id == k.a if k.b == -1 else u.class_ == k.b): continue
                     get, put = spot(u, k.c, k.d); v = unpack(k.d)[1] if k.c in (8, 9) else k.d; put({0: v, 4: get() + v, 5: get() * v}[k.type % 10])
             continue
+        if k.type in (101, 102, 103): RULES.setdefault(id(c), []).append((k.type, int(k.a), int(k.b), int(k.c), k.d)); continue
         if k.type not in (1, 2, 3, 6, 11, 12, 13, 16): raise NotImplementedError(k.type)
         for who in ([c] if k.type < 10 else dat.civs[1:]):        # every civilization here is an ally
             if k.type % 10 == 1: who.resources[k.a] = k.d if k.b == 0 else who.resources[k.a] + k.d
@@ -88,3 +90,24 @@ def survives(dat):
     for x, cls in [(t, tech.Tech) for t in dat.techs[-3:]] + [(e, effect.Effect) for e in dat.effects[-3:]]:
         v = Version(dat.version); once = x.to_bytes(v); h = ByteHandler(memoryview(once)); h.version = v; y = cls.from_bytes(h); assert y.to_bytes(v) == once and (cls is effect.Effect or y == x), x
         if cls is effect.Effect: assert all((p.type, p.a, p.b, p.c) == (q.type, q.a, q.b, q.c) and abs(p.d - q.d) < 1e-4 for p, q in zip(x.effect_commands, y.effect_commands)), x
+RULES = {}        # what a civilization has changed about technologies: id(civ) -> [(101 cost, 102 away, 103 time ...)]
+
+
+def with_bonuses(dat):
+    """Gives each civilization of the stand-in the three places where bonuses live: its own effect for the start, a team bonus, and one unseen technology "C-Bonus", as in the game"""
+    for n, c in enumerate(dat.civs):
+        c.tech_tree_id = len(dat.effects); dat.effects.append(effect.Effect(c.name + ' Tech Tree', [])); c.team_bonus_id = len(dat.effects); dat.effects.append(effect.Effect(c.name + ' Team Bonus', []))
+    for i, t in enumerate(dat.techs):
+        if t.name.startswith('C-Bonus'): t.civ, t.full_tech_mode, t.required_techs, t.required_tech_count, t.research_locations = 1, 0, (101, -1, -1, -1, -1, -1), 1, [tech.ResearchLocation(-1, 0, 0, 0)]
+def play(dat, ages=(), allies=()):
+    """The start of a game and the ages that follow, for all civilizations. Team bonuses reach the civilization itself and its allies (pairs of numbers)."""
+    for n, c in enumerate(dat.civs):
+        if not n: continue
+        apply(dat, c, dat.effects[c.tech_tree_id])
+        for m, o in enumerate(dat.civs):
+            if m and (m == n or (m, n) in allies or (n, m) in allies): apply(dat, c, dat.effects[o.team_bonus_id])
+    done = set(); used = set()
+    for a in (None, *ages):
+        done.add(a)
+        for i, t in enumerate(dat.techs):
+            if t.civ > 0 and i not in used and t.effect_id >= 0 and all(p.location_id < 0 for p in t.research_locations) and t.required_tech_count and sum(r in done for r in t.required_techs if r != -1) >= t.required_tech_count: used.add(i); apply(dat, dat.civs[t.civ], dat.effects[t.effect_id])
