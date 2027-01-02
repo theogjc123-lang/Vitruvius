@@ -21,4 +21,8 @@ The long-term aim is independence: a system that can generate, verify, and revis
 
 The present version (Septimus) is in training and examination. The next one (Octavius) will inherit everything in `next_class/` plus whatever the marks show is still weak.
 
+## Licence
+
+Our own work is free software under the [GNU GPL, version 3](LICENSE). Maps, scripts and programs by other people remain theirs, also where a lesson quotes them: see [NOTICE.md](NOTICE.md).
+
 This is a fan project. Age of Empires II: Definitive Edition © Microsoft Corporation. Vitruvius is not endorsed by or affiliated with Microsoft.
