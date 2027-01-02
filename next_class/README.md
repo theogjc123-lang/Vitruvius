@@ -24,5 +24,6 @@ Septimus reads only `training/`, so nothing here can disturb him. When he is don
 - `buildings_v1.jsonl`: "a market that also trains camels" ([to read](../reading/buildings_v1_01.md)). 15 new buildings, burning and many arrows, faults. Made by `scripts/building_lessons.py`.
 - `stamps_v1.jsonl`: "a river in the shape of a heart" ([to read](../reading/stamps_v1_01.md), [picture](../reading/stamps.png)). Whole maps drawn with many small calculated lands, arithmetic in scripts. Made by `scripts/stamp_lessons.py`.
 - `modern_v1.jsonl`: whole modern maps by TechChariot and Travis Westura ([to read](../reading/modern_v1_01.md)), from `github_2026/`, where their licences are. Never signed as his.
+- `painted_v1.jsonl`: letters, arcs and skeletons painted upright on the screen, with two tools ([to read](../reading/painted_v1_01.md), [picture](../reading/painted.png)). From three maps the owner brought, in `given_maps/`. Made by `scripts/painted_lessons.py`.
 
 Made by `scripts/rule_lessons.py` (a few seconds; it needs the two repositories), `scripts/brief_lessons.py` (half a minute), `scripts/grow_lessons.py` (about three minutes), `scripts/tune_lessons.py` and `scripts/great_lessons_2.py` (about one minute each).

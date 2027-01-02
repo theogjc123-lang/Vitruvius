@@ -6,7 +6,7 @@
 
 **Vitruvius:** A shape like this cannot be left to chance. One draws it with many small lands, each of which has its own calculated place, like the stones of a mosaic.
 
-- The line: x = 50 + (3 + 2.3 t) cos t, y = 50 + (3 + 2.3 t) sin t, in percent of the map. That gives 40 stamps.
+- The line, in percent of the map: x = 50 + (3 + 2.3 t) cos t, y = 50 + (3 + 2.3 t) sin t. That gives 40 stamps.
 - A stamp is seven tiles wide, and the next one comes before it ends. So the line stays whole on every size of map.
 - The borders around each stamp are so narrow that it cannot wander.
 - There are six gaps in three pairs. In every game one pair is shut, and nobody knows which until he has scouted.
@@ -80,7 +80,7 @@ That gives 14. Brackets within brackets are not allowed, so for longer sums make
 
 **Vitruvius:** A shape like this cannot be left to chance. One draws it with many small lands, each of which has its own calculated place, like the stones of a mosaic.
 
-- The line: x = 50 + 19 cos t, y = 50 + 19 sin t, in percent of the map. That gives 52 stamps.
+- The line, in percent of the map: x = 50 + 19 cos t, y = 50 + 19 sin t. That gives 52 stamps.
 - A stamp is seven tiles wide, and the next one comes before it ends. So the line stays whole on every size of map.
 - The borders around each stamp are so narrow that it cannot wander.
 - There are six fords in three pairs. In every game one pair is shut, and nobody knows which until he has scouted.
@@ -127,12 +127,12 @@ The price is length: his script has over 300,000 characters. I would only do it 
 
 **Vitruvius:** A shape like this cannot be left to chance. One draws it with many small lands, each of which has its own calculated place, like the stones of a mosaic.
 
-- The line: x = 50 + 12 sin 2t, y = 50 + 7 t, in percent of the map. That gives 50 stamps.
+- The line, in percent of the map: x = 50 + 12 sin 2t, y = 50 + 7 t. Then everything is turned by 45 degrees about the middle, because the game shows the map standing on its corner; otherwise the figure would lie crooked on the screen. That gives 48 stamps.
 - A stamp is seven tiles wide, and the next one comes before it ends. So the line stays whole on every size of map.
 - The borders around each stamp are so narrow that it cannot wander.
 - There are six fords in three pairs. In every game one pair is shut, and nobody knows which until he has scouted.
 
-> *[File of 15,691 characters, whole in the lesson itself.]*
+> *[File of 15,237 characters, whole in the lesson itself.]*
 
 I have laid out the stamps for map sizes from Tiny to Gigantic: the line is whole, the open fords cut it, and the towns stand clear of it. I have not played it in the game. The technique is that of Henri Hallik's *Charybdis*, a map with two spirals; the lines here are our own.
 
@@ -156,12 +156,12 @@ The stamps themselves stay as they are, for they only name the gate. That is why
 
 **Vitruvius:** A shape like this cannot be left to chance. One draws it with many small lands, each of which has its own calculated place, like the stones of a mosaic.
 
-- The line: x = 50 + 21 sin t, y = 50 + 13 sin 2t, in percent of the map. That gives 59 stamps.
+- The line, in percent of the map: x = 50 + 21 sin t, y = 50 + 13 sin 2t. Then everything is turned by 45 degrees about the middle, because the game shows the map standing on its corner; otherwise the figure would lie crooked on the screen. That gives 65 stamps.
 - A stamp is seven tiles wide, and the next one comes before it ends. So the line stays whole on every size of map.
 - The borders around each stamp are so narrow that it cannot wander.
 - There are six gaps in three pairs. In every game one pair is shut, and nobody knows which until he has scouted.
 
-> *[File of 17,564 characters, whole in the lesson itself.]*
+> *[File of 18,926 characters, whole in the lesson itself.]*
 
 I have laid out the stamps for map sizes from Tiny to Gigantic: the line is whole, the open gaps cut it, and the towns stand clear of it. I have not played it in the game. The technique is that of Henri Hallik's *Charybdis*, a map with two spirals; the lines here are our own.
 
@@ -249,7 +249,7 @@ That gives 35. To subtract the result, multiply it by -1 and then add the other 
 
 **Vitruvius:** A shape like this cannot be left to chance. One draws it with many small lands, each of which has its own calculated place, like the stones of a mosaic.
 
-- The line: x = 50 + (16 + 5 cos 5t) cos t, y = 50 + (16 + 5 cos 5t) sin t, in percent of the map. That gives 63 stamps.
+- The line, in percent of the map: x = 50 + (16 + 5 cos 5t) cos t, y = 50 + (16 + 5 cos 5t) sin t. Then everything is turned by 45 degrees about the middle, because the game shows the map standing on its corner; otherwise the figure would lie crooked on the screen. That gives 63 stamps.
 - A stamp is seven tiles wide, and the next one comes before it ends. So the line stays whole on every size of map.
 - The borders around each stamp are so narrow that it cannot wander.
 - There are six fords in three pairs. In every game one pair is shut, and nobody knows which until he has scouted.
@@ -309,12 +309,12 @@ With `number_of_tiles 0` the land stays as large as its `base_size` and does not
 
 **Vitruvius:** A shape like this cannot be left to chance. One draws it with many small lands, each of which has its own calculated place, like the stones of a mosaic.
 
-- The line: x = 50 + 21 sin t, y = 50 + 13 sin 2t, in percent of the map. That gives 59 stamps.
+- The line, in percent of the map: x = 50 + 21 sin t, y = 50 + 13 sin 2t. Then everything is turned by 45 degrees about the middle, because the game shows the map standing on its corner; otherwise the figure would lie crooked on the screen. That gives 65 stamps.
 - A stamp is seven tiles wide, and the next one comes before it ends. So the line stays whole on every size of map.
 - The borders around each stamp are so narrow that it cannot wander.
 - There are six fords in three pairs. In every game one pair is shut, and nobody knows which until he has scouted.
 
-> *[File of 17,726 characters, whole in the lesson itself.]*
+> *[File of 19,088 characters, whole in the lesson itself.]*
 
 I have laid out the stamps for map sizes from Tiny to Gigantic: the line is whole, the open fords cut it, and the towns stand clear of it. I have not played it in the game. The technique is that of Henri Hallik's *Charybdis*, a map with two spirals; the lines here are our own.
 
@@ -342,12 +342,12 @@ That gives 16. Brackets within brackets are not allowed, so for longer sums make
 
 **Vitruvius:** A shape like this cannot be left to chance. One draws it with many small lands, each of which has its own calculated place, like the stones of a mosaic.
 
-- The line: the well known heart curve, x = 16 sin³ t and y = 13 cos t - 5 cos 2t - 2 cos 3t - cos 4t, made larger, in percent of the map. That gives 51 stamps.
+- The line, in percent of the map: the well known heart curve, x = 16 sin³ t and y = 13 cos t - 5 cos 2t - 2 cos 3t - cos 4t, made larger. Then everything is turned by 45 degrees about the middle, because the game shows the map standing on its corner; otherwise the figure would lie crooked on the screen. That gives 59 stamps.
 - A stamp is seven tiles wide, and the next one comes before it ends. So the line stays whole on every size of map.
 - The borders around each stamp are so narrow that it cannot wander.
 - There are six fords in three pairs. In every game one pair is shut, and nobody knows which until he has scouted.
 
-> *[File of 15,900 characters, whole in the lesson itself.]*
+> *[File of 17,716 characters, whole in the lesson itself.]*
 
 I have laid out the stamps for map sizes from Tiny to Gigantic: the line is whole, the open fords cut it, and the towns stand clear of it. I have not played it in the game. The technique is that of Henri Hallik's *Charybdis*, a map with two spirals; the lines here are our own.
 
@@ -371,12 +371,12 @@ The stamps themselves stay as they are, for they only name the gate. That is why
 
 **Vitruvius:** A shape like this cannot be left to chance. One draws it with many small lands, each of which has its own calculated place, like the stones of a mosaic.
 
-- The line: the well known heart curve, x = 16 sin³ t and y = 13 cos t - 5 cos 2t - 2 cos 3t - cos 4t, made larger, in percent of the map. That gives 51 stamps.
+- The line, in percent of the map: the well known heart curve, x = 16 sin³ t and y = 13 cos t - 5 cos 2t - 2 cos 3t - cos 4t, made larger. Then everything is turned by 45 degrees about the middle, because the game shows the map standing on its corner; otherwise the figure would lie crooked on the screen. That gives 59 stamps.
 - A stamp is seven tiles wide, and the next one comes before it ends. So the line stays whole on every size of map.
 - The borders around each stamp are so narrow that it cannot wander.
 - There are six gaps in three pairs. In every game one pair is shut, and nobody knows which until he has scouted.
 
-> *[File of 15,738 characters, whole in the lesson itself.]*
+> *[File of 17,554 characters, whole in the lesson itself.]*
 
 I have laid out the stamps for map sizes from Tiny to Gigantic: the line is whole, the open gaps cut it, and the towns stand clear of it. I have not played it in the game. The technique is that of Henri Hallik's *Charybdis*, a map with two spirals; the lines here are our own.
 
@@ -411,12 +411,12 @@ Take it out again before you publish the map.
 
 **Vitruvius:** A shape like this cannot be left to chance. One draws it with many small lands, each of which has its own calculated place, like the stones of a mosaic.
 
-- The line: x = 50 + 12 sin 2t, y = 50 + 7 t, in percent of the map. That gives 50 stamps.
+- The line, in percent of the map: x = 50 + 12 sin 2t, y = 50 + 7 t. Then everything is turned by 45 degrees about the middle, because the game shows the map standing on its corner; otherwise the figure would lie crooked on the screen. That gives 48 stamps.
 - A stamp is seven tiles wide, and the next one comes before it ends. So the line stays whole on every size of map.
 - The borders around each stamp are so narrow that it cannot wander.
 - There are six gaps in three pairs. In every game one pair is shut, and nobody knows which until he has scouted.
 
-> *[File of 15,529 characters, whole in the lesson itself.]*
+> *[File of 15,075 characters, whole in the lesson itself.]*
 
 I have laid out the stamps for map sizes from Tiny to Gigantic: the line is whole, the open gaps cut it, and the towns stand clear of it. I have not played it in the game. The technique is that of Henri Hallik's *Charybdis*, a map with two spirals; the lines here are our own.
 
@@ -428,7 +428,7 @@ I have laid out the stamps for map sizes from Tiny to Gigantic: the line is whol
 
 **Vitruvius:** A shape like this cannot be left to chance. One draws it with many small lands, each of which has its own calculated place, like the stones of a mosaic.
 
-- The line: x = 50 + (16 + 5 cos 5t) cos t, y = 50 + (16 + 5 cos 5t) sin t, in percent of the map. That gives 63 stamps.
+- The line, in percent of the map: x = 50 + (16 + 5 cos 5t) cos t, y = 50 + (16 + 5 cos 5t) sin t. Then everything is turned by 45 degrees about the middle, because the game shows the map standing on its corner; otherwise the figure would lie crooked on the screen. That gives 63 stamps.
 - A stamp is seven tiles wide, and the next one comes before it ends. So the line stays whole on every size of map.
 - The borders around each stamp are so narrow that it cannot wander.
 - There are six gaps in three pairs. In every game one pair is shut, and nobody knows which until he has scouted.
@@ -465,7 +465,7 @@ Fairness means: whatever the dice give to one, they give to the other too.
 
 **Vitruvius:** A shape like this cannot be left to chance. One draws it with many small lands, each of which has its own calculated place, like the stones of a mosaic.
 
-- The line: x = 50 + (3 + 2.3 t) cos t, y = 50 + (3 + 2.3 t) sin t, in percent of the map. That gives 40 stamps.
+- The line, in percent of the map: x = 50 + (3 + 2.3 t) cos t, y = 50 + (3 + 2.3 t) sin t. That gives 40 stamps.
 - A stamp is seven tiles wide, and the next one comes before it ends. So the line stays whole on every size of map.
 - The borders around each stamp are so narrow that it cannot wander.
 - There are six fords in three pairs. In every game one pair is shut, and nobody knows which until he has scouted.
@@ -482,7 +482,7 @@ I have laid out the stamps for map sizes from Tiny to Gigantic: the line is whol
 
 **Vitruvius:** A shape like this cannot be left to chance. One draws it with many small lands, each of which has its own calculated place, like the stones of a mosaic.
 
-- The line: x = 50 + 19 cos t, y = 50 + 19 sin t, in percent of the map. That gives 52 stamps.
+- The line, in percent of the map: x = 50 + 19 cos t, y = 50 + 19 sin t. That gives 52 stamps.
 - A stamp is seven tiles wide, and the next one comes before it ends. So the line stays whole on every size of map.
 - The borders around each stamp are so narrow that it cannot wander.
 - There are six gaps in three pairs. In every game one pair is shut, and nobody knows which until he has scouted.

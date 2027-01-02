@@ -1,0 +1,6224 @@
+/* *** Acropolif *** */
+/*
+ * An Acropolis variant with a white f on a blue circle in the center.
+ * 
+ * created by hszemi, using image-to-rms.aoe2.se
+ * 
+ * Based on:
+ */
+ 
+/* ************ ECL ACROPOLIS ************ */
+/*
+ * Acropolis map for the ECL. Used in the Eastern Europe region.
+ */
+
+
+
+#const ROCKS 40
+
+
+/* ************************************************************************** */
+<PLAYER_SETUP>
+random_placement
+ai_info_map_type ARABIA 0 0 0
+
+
+
+/* ************************************************************************** */
+<LAND_GENERATION>
+base_terrain ROCKS
+
+create_land {
+  terrain_type GRASS2
+  land_position 50 50
+  land_percent 100
+  border_fuzziness 14
+  left_border 42
+  right_border 42
+  top_border 42
+  bottom_border 42
+}
+
+create_land {
+  terrain_type LEAVES
+  number_of_tiles 60
+  border_fuzziness 14
+  start_random
+    percent_chance 25
+      land_position 39 39
+    percent_chance 25
+      land_position 37 39
+    percent_chance 25
+      land_position 39 37
+    percent_chance 25
+      land_position 37 37
+  end_random
+}
+
+create_land {
+  terrain_type LEAVES
+  number_of_tiles 60
+  border_fuzziness 14
+  land_position 36 64
+}
+
+create_land {
+  terrain_type LEAVES
+  number_of_tiles 60
+  border_fuzziness 14
+  land_position 64 36
+}
+
+create_land {
+  terrain_type LEAVES
+  number_of_tiles 60
+  border_fuzziness 14
+  start_random
+    percent_chance 25
+      land_position 61 61
+    percent_chance 25
+      land_position 61 64
+    percent_chance 25
+      land_position 64 61
+    percent_chance 25
+      land_position 64 64
+  end_random
+}
+
+create_land {
+  terrain_type LEAVES
+  number_of_tiles 100
+  border_fuzziness 14
+  start_random
+    percent_chance 33
+      land_position 50 64
+    percent_chance 33
+      land_position 53 64
+    percent_chance 34
+      land_position 47 64
+  end_random
+}
+
+create_land {
+  terrain_type LEAVES
+  number_of_tiles 100
+  border_fuzziness 14
+  start_random
+    percent_chance 33
+      land_position 64 50
+    percent_chance 33
+      land_position 64 53
+    percent_chance 34
+      land_position 64 47
+  end_random
+}
+
+create_land {
+  terrain_type LEAVES
+  number_of_tiles 100
+  border_fuzziness 14
+  start_random
+    percent_chance 33
+      land_position 50 36
+    percent_chance 33
+      land_position 53 36
+    percent_chance 34
+      land_position 47 36
+  end_random
+}
+
+create_land {
+  terrain_type LEAVES
+  number_of_tiles 100
+  border_fuzziness 14
+  start_random
+    percent_chance 33
+      land_position 36 50
+    percent_chance 33
+      land_position 36 47
+    percent_chance 34
+      land_position 36 53
+  end_random
+}
+
+create_player_lands {
+  terrain_type DIRT
+  base_size 10
+  base_elevation 7
+  number_of_tiles 1024
+  clumping_factor 20
+  other_zone_avoidance_distance 10
+  right_border 1
+  left_border 1
+  top_border 1
+  bottom_border 1
+  set_zone_by_team
+}
+
+create_land
+{
+  terrain_type  WATER
+  land_position 33 56
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 33 57
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 33 58
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 33 59
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 33 60
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 33 61
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 33 62
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 33 63
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 33 64
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 34 53
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 34 54
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 34 55
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 34 56
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 34 57
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 34 58
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 34 59
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 34 60
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 34 61
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 34 62
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 34 63
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 34 64
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 34 65
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 34 66
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 35 51
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 35 52
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 35 53
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 35 54
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 35 55
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 35 56
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 35 57
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 35 58
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 35 59
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 35 60
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 35 61
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 35 62
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 35 63
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 35 64
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 35 65
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 35 66
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 36 50
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 36 51
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 36 52
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 36 53
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 36 54
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 36 55
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 36 56
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 36 57
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 36 58
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 36 59
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 36 60
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 36 61
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 36 62
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 36 63
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 36 64
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 36 65
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 36 66
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 36 67
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 37 48
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 37 49
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 37 50
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 37 51
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 37 52
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 37 53
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 37 54
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 37 55
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 37 56
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 37 57
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 37 58
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 37 59
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 37 60
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 37 61
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 37 62
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 37 63
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 37 64
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 37 65
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 37 66
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 37 67
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 38 47
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 38 48
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 38 49
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 38 50
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 38 51
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 38 52
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 38 53
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 38 54
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 38 55
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 38 56
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 38 57
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 38 58
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 38 59
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 38 60
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 38 61
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 38 62
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 38 63
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 38 64
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 38 65
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 38 66
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 38 67
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 39 45
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 39 46
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 39 47
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 39 48
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 39 49
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 39 50
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 39 51
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 39 52
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 39 53
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 39 54
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 39 55
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 39 56
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 39 57
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 39 58
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 39 59
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 39 60
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 39 61
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 39 62
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 39 63
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 39 64
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 39 65
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 39 66
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 39 67
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 40 44
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 40 45
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 40 46
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 40 47
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 40 48
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 40 49
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 40 50
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 40 51
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 40 52
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 40 53
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 40 54
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 40 55
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 40 56
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 40 57
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 40 58
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 40 59
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 40 60
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 40 61
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 40 62
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 40 63
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 40 64
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 40 65
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 40 66
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 40 67
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 41 43
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 41 44
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 41 45
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 41 46
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 41 47
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 41 48
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 41 49
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 41 50
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 41 51
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 41 52
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 41 53
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 41 54
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 41 55
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 41 56
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 41 57
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 41 58
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 41 59
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 41 60
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 41 61
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 41 62
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 41 63
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 41 64
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 41 65
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 41 66
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 41 67
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 42 42
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 42 43
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 42 44
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 42 45
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 42 46
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 42 47
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 42 48
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 42 49
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 42 50
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 42 51
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 42 52
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 42 53
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 42 54
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 42 55
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 42 56
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 42 57
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 42 58
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 42 59
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 42 60
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 42 61
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 42 62
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 42 63
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 42 64
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 42 65
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 42 66
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 42 67
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 43 41
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 43 42
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 43 43
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 43 44
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 43 45
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 43 46
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 43 47
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 43 48
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 43 49
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 43 50
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 43 51
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 43 52
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 43 53
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 43 54
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 43 55
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 43 56
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 43 57
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 43 58
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 43 59
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 43 60
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 43 61
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 43 62
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 43 63
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 43 64
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 43 65
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 43 66
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 43 67
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 44 40
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 44 41
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 44 42
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 44 43
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 44 44
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 44 45
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 44 46
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 44 47
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 44 48
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 44 49
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 44 50
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 44 51
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 44 52
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 44 53
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 44 54
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 44 55
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 44 56
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 44 57
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 44 58
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 44 59
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 44 60
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 44 61
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 44 62
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 44 63
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 44 64
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 44 65
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 44 66
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 44 67
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 45 40
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 45 41
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 45 42
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 45 43
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 45 44
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 45 45
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 45 46
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 45 47
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 45 48
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 45 49
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 45 50
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 45 51
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 45 52
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 45 53
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 45 54
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 45 55
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 45 56
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 45 57
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 45 58
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 45 59
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 45 60
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 45 61
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 45 62
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 45 63
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 45 64
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 45 65
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 45 66
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 45 67
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 46 39
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 46 40
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 46 41
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 46 42
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 46 43
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 46 44
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 46 45
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 46 46
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 46 47
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 46 48
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 46 49
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 46 50
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 46 51
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 46 52
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 46 53
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 46 54
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 46 55
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 46 56
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 46 57
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 46 58
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 46 59
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 46 60
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 46 61
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 46 62
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 46 63
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 46 64
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 46 65
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 46 66
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 47 38
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 47 39
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 47 40
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 47 41
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 47 42
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 47 43
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 47 44
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 47 45
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 47 46
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 47 47
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 47 48
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 47 49
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 47 50
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 47 51
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 47 52
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 47 53
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 47 54
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 47 55
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 47 56
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 47 57
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 47 58
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 47 59
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 47 60
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 47 61
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 47 62
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 47 63
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 47 64
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 47 65
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 47 66
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 48 38
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 48 39
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 48 40
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 48 41
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 48 42
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 48 43
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 48 44
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 48 45
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 48 46
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 48 47
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 48 48
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 48 49
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 48 50
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 48 51
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 48 52
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 48 53
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 48 54
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 48 55
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 48 56
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 48 57
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 48 58
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 48 59
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 48 60
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 48 61
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 48 62
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 48 63
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 48 64
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 48 65
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 49 37
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 49 38
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 49 39
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 49 40
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 49 41
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 49 42
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 49 43
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 49 44
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 49 45
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 49 46
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 49 47
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 49 48
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 49 49
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 49 50
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 49 51
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 49 52
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 49 53
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 49 54
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 49 55
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 49 56
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 49 57
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 49 58
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 49 59
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 49 60
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 49 61
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 49 62
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 49 63
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 49 64
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 49 65
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 50 36
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 50 37
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 50 38
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 50 39
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 50 40
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 50 41
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 50 42
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 50 43
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 50 44
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 50 45
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 50 46
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 50 47
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 50 48
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 50 49
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 50 50
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 50 51
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 50 52
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 50 53
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 50 54
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 50 55
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 50 56
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 50 57
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 50 58
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 50 59
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 50 60
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 50 61
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 50 62
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 50 63
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 50 64
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 51 36
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 51 37
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 51 38
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 51 39
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 51 40
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 51 41
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 51 42
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 51 43
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 51 44
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 51 45
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 51 46
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 51 47
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 51 48
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 51 49
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 51 50
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 51 51
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 51 52
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 51 53
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 51 54
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 51 55
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 51 56
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 51 57
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 51 58
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 51 59
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 51 60
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 51 61
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 51 62
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 51 63
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 51 64
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 52 36
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 52 37
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 52 38
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 52 39
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 52 40
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 52 41
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 52 42
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 52 43
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 52 44
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 52 45
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 52 46
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 52 47
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 52 48
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 52 49
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 52 50
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 52 51
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 52 52
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 52 53
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 52 54
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 52 55
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 52 56
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 52 57
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 52 58
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 52 59
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 52 60
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 52 61
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 52 62
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 52 63
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 53 35
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 53 36
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 53 37
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 53 38
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 53 39
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 53 40
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 53 41
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 53 42
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 53 43
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 53 44
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 53 45
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 53 46
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 53 47
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 53 48
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 53 49
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 53 50
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 53 51
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 53 52
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 53 53
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 53 54
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 53 55
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 53 56
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 53 57
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 53 58
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 53 59
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 53 60
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 53 61
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 53 62
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 53 63
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 54 35
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 54 36
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 54 37
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 54 38
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 54 39
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 54 40
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 54 41
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 54 42
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 54 43
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 54 44
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 54 45
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 54 46
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 54 47
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 54 48
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 54 49
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 54 50
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 54 51
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 54 52
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 54 53
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 54 54
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 54 55
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 54 56
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 54 57
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 54 58
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 54 59
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 54 60
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 54 61
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 54 62
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 55 35
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 55 36
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 55 37
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 55 38
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 55 39
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 55 40
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 55 41
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 55 42
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 55 43
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 55 44
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 55 45
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 55 46
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 55 47
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 55 48
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 55 49
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 55 50
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 55 51
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 55 52
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 55 53
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 55 54
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 55 55
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 55 56
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 55 57
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 55 58
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 55 59
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 55 60
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 55 61
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 56 34
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 56 35
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 56 36
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 56 37
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 56 38
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 56 39
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 56 40
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 56 41
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 56 42
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 56 43
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 56 44
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 56 45
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 56 46
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 56 47
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 56 48
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 56 49
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 56 50
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 56 51
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 56 52
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 56 53
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 56 54
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 56 55
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 56 56
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 56 57
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 56 58
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 56 59
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 56 60
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 57 34
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 57 35
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 57 36
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 57 37
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 57 38
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 57 39
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 57 40
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 57 41
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 57 42
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 57 43
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 57 44
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 57 45
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 57 46
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 57 47
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 57 48
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 57 49
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 57 50
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 57 51
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 57 52
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 57 53
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 57 54
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 57 55
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 57 56
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 57 57
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 57 58
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 57 59
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 58 34
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 58 35
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 58 36
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 58 37
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 58 38
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 58 39
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 58 40
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 58 41
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 58 42
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 58 43
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 58 44
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 58 45
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 58 46
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 58 47
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 58 48
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 58 49
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 58 50
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 58 51
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 58 52
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 58 53
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 58 54
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 58 55
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 58 56
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 58 57
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 58 58
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 59 34
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 59 35
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 59 36
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 59 37
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 59 38
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 59 39
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 59 40
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 59 41
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 59 42
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 59 43
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 59 44
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 59 45
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 59 46
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 59 47
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 59 48
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 59 49
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 59 50
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 59 51
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 59 52
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 59 53
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 59 54
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 59 55
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 59 56
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 59 57
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 60 34
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 60 35
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 60 36
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 60 37
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 60 38
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 60 39
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 60 40
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 60 41
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 60 42
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 60 43
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 60 44
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 60 45
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 60 46
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 60 47
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 60 48
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 60 49
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 60 50
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 60 51
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 60 52
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 60 53
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 60 54
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 60 55
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 60 56
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 61 34
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 61 35
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 61 36
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 61 37
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 61 38
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 61 39
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 61 40
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 61 41
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 61 42
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 61 43
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 61 44
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 61 45
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  SNOW
+  land_position 61 46
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 61 47
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 61 48
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 61 49
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 61 50
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 61 51
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 61 52
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 61 53
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 61 54
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 61 55
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 62 34
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 62 35
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 62 36
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 62 37
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 62 38
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 62 39
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 62 40
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 62 41
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 62 42
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 62 43
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 62 44
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 62 45
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 62 46
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 62 47
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 62 48
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 62 49
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 62 50
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 62 51
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 62 52
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 62 53
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 62 54
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 63 35
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 63 36
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 63 37
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 63 38
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 63 39
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 63 40
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 63 41
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 63 42
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 63 43
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 63 44
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 63 45
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 63 46
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 63 47
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 63 48
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 63 49
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 63 50
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 63 51
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 63 52
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 64 35
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 64 36
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 64 37
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 64 38
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 64 39
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 64 40
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 64 41
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 64 42
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 64 43
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 64 44
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 64 45
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 64 46
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 64 47
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 64 48
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 64 49
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 64 50
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 65 36
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 65 37
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 65 38
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 65 39
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 65 40
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 65 41
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 65 42
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 65 43
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 65 44
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 65 45
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 65 46
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 65 47
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 65 48
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 66 38
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 66 39
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 66 40
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 66 41
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 66 42
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 66 43
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 66 44
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 66 45
+  base_size 1
+  number_of_tiles 0
+}
+create_land
+{
+  terrain_type  WATER
+  land_position 66 46
+  base_size 1
+  number_of_tiles 0
+}
+
+
+/* ************************************************************************** */
+<ELEVATION_GENERATION>
+create_elevation 1
+{
+  base_terrain LEAVES
+if TINY_MAP
+  number_of_clumps 10
+  number_of_tiles 40
+elseif SMALL_MAP
+  number_of_clumps 10
+  number_of_tiles 40
+elseif MEDIUM_MAP
+  number_of_clumps 15
+  number_of_tiles 60
+else
+  number_of_clumps 25
+  number_of_tiles 120
+endif
+  set_scale_by_size
+}
+
+
+/* ************************************************************************** */
+<TERRAIN_GENERATION>
+
+  create_terrain GRASS3
+{
+base_terrain ROCKS
+  land_percent 100
+  number_of_clumps 100
+  clumping_factor 5
+  set_avoid_player_start_areas
+height_limits 0 0
+}
+
+  create_terrain GRASS3
+{
+base_terrain ROCKS
+  land_percent 100
+  number_of_clumps 100
+  clumping_factor 5
+  set_avoid_player_start_areas
+height_limits 0 0
+}
+
+  create_terrain GRASS3
+{
+base_terrain ROCKS
+  land_percent 100
+  number_of_clumps 100
+  clumping_factor 5
+  set_avoid_player_start_areas
+height_limits 0 0
+}
+
+  create_terrain GRASS3
+{
+base_terrain ROCKS
+  land_percent 100
+  number_of_clumps 100
+  clumping_factor 5
+  set_avoid_player_start_areas
+height_limits 0 0
+}
+
+
+create_terrain FOREST
+{
+  base_terrain DIRT
+  number_of_tiles 150
+  number_of_clumps 20
+  clumping_factor 100
+  set_scale_by_groups
+  set_avoid_player_start_areas
+  spacing_to_other_terrain_types 1
+}
+
+create_terrain GRASS
+{
+  base_terrain DIRT
+  land_percent 2
+  number_of_clumps 25
+  clumping_factor 100
+  set_scale_by_groups
+}
+
+create_terrain GRASS3
+{
+  base_terrain LEAVES
+  land_percent 100
+  number_of_clumps 1000
+  clumping_factor 100
+  set_scale_by_groups
+}
+
+create_terrain PINE_FOREST
+{
+  base_terrain GRASS2
+  if TINY_MAP
+    number_of_tiles 70
+  elseif MEDIUM_MAP
+    number_of_tiles 90
+  else
+    number_of_tiles 160
+  endif
+  number_of_clumps 20
+  clumping_factor 20
+}
+
+create_terrain FOREST
+{
+  base_terrain GRASS3
+  land_percent 8
+  number_of_clumps 8
+  clumping_factor 40
+  set_scale_by_groups
+  set_avoid_player_start_areas
+  spacing_to_other_terrain_types 3
+}
+
+create_terrain ROCKS
+{
+  base_terrain GRASS
+  land_percent 100
+  number_of_clumps 100
+  set_avoid_player_start_areas
+  height_limits 2 6
+}
+
+
+create_terrain ROCKS
+{
+  base_terrain GRASS
+  land_percent 100
+  number_of_clumps 100
+  set_avoid_player_start_areas
+  height_limits 2 6
+}
+
+
+create_terrain ROCKS
+{
+  base_terrain GRASS3
+  land_percent 100
+  number_of_clumps 100
+  set_avoid_player_start_areas
+  height_limits 2 6
+}
+
+
+create_terrain ROCKS
+{
+  base_terrain GRASS3
+  land_percent 100
+  number_of_clumps 100
+  set_avoid_player_start_areas
+  height_limits 2 6
+}
+
+  create_terrain GRASS3
+{
+base_terrain ROCKS
+  land_percent 100
+  number_of_clumps 100
+  clumping_factor 5
+  set_avoid_player_start_areas
+height_limits 0 0
+}
+
+  create_terrain GRASS3
+{
+base_terrain ROCKS
+  land_percent 100
+  number_of_clumps 100
+  clumping_factor 5
+  set_avoid_player_start_areas
+height_limits 0 0
+}
+
+  create_terrain GRASS3
+{
+base_terrain ROCKS
+  land_percent 100
+  number_of_clumps 100
+  clumping_factor 5
+  set_avoid_player_start_areas
+height_limits 0 0
+}
+
+  create_terrain GRASS3
+{
+base_terrain ROCKS
+  land_percent 100
+  number_of_clumps 100
+  clumping_factor 5
+  set_avoid_player_start_areas
+height_limits 0 0
+}
+
+create_terrain GRASS {
+  base_terrain GRASS3
+  land_percent 4
+  number_of_clumps 40
+  clumping_factor 15
+  set_avoid_player_start_areas
+  height_limits 0 0
+}
+
+create_terrain DIRT3 {
+  base_terrain GRASS3
+  land_percent 6
+  number_of_clumps 36
+  clumping_factor 15
+  set_avoid_player_start_areas
+  height_limits 0 0
+}
+
+create_terrain PINE_FOREST {
+  land_percent 1
+  base_terrain GRASS3
+  number_of_clumps 30
+  set_scale_by_size
+}
+
+
+/* ************************************************************************** */
+<OBJECTS_GENERATION>
+
+create_object TOWN_CENTER
+{
+     set_place_for_every_player
+     group_placement_radius 18
+     min_distance_to_players 0
+     max_distance_to_players 0
+}
+
+create_object VILLAGER
+{
+     set_place_for_every_player
+     min_distance_to_players 6
+     max_distance_to_players 6
+}
+
+if REGICIDE
+
+create_object VILLAGER
+{
+     number_of_objects 7
+     set_place_for_every_player
+     min_distance_to_players 6
+     max_distance_to_players 6
+}
+
+endif
+
+create_object SCOUT
+{
+     number_of_objects 1
+     set_place_for_every_player
+     min_distance_to_players 7
+     max_distance_to_players 9
+}
+
+if REGICIDE
+
+create_object KING
+{
+     set_place_for_every_player
+     min_distance_to_players 6
+     max_distance_to_players 6
+}
+
+create_object CASTLE
+{
+     set_place_for_every_player
+     min_distance_to_players 9
+     max_distance_to_players 12
+}
+
+endif
+
+
+create_object SHEEP
+{
+  number_of_objects 4
+  number_of_groups 1
+  set_loose_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 9
+  max_distance_to_players 11
+}
+
+create_object SHEEP
+{
+  number_of_objects 2
+  number_of_groups 2
+  set_loose_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 16
+  max_distance_to_players 22
+}
+
+create_object DEER
+{
+  start_random
+    percent_chance 50
+      number_of_objects 4
+    percent_chance 50
+      number_of_objects 3
+  end_random
+  group_placement_radius 3
+  set_loose_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  start_random
+    percent_chance 50
+      min_distance_to_players 14
+      max_distance_to_players 19
+    percent_chance 50
+      min_distance_to_players 23
+      max_distance_to_players 28
+  end_random
+}
+
+create_object BOAR
+{
+     number_of_objects          1
+     number_of_groups 		1
+     set_loose_grouping
+     set_gaia_object_only
+     set_place_for_every_player
+     min_distance_to_players    16
+     max_distance_to_players    21
+}
+
+create_object BOAR
+{
+     number_of_objects          1
+     number_of_groups 		1
+     set_loose_grouping
+     set_gaia_object_only
+     set_place_for_every_player
+     min_distance_to_players    16
+     max_distance_to_players    21
+}
+
+create_object GOLD
+{
+  number_of_objects 7
+  group_placement_radius 2
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 10
+  max_distance_to_players 13
+  min_distance_group_placement 7
+}
+
+create_object STONE
+{
+  number_of_objects 5
+  group_placement_radius 2
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 10
+  max_distance_to_players 13
+  min_distance_group_placement 7
+}
+
+/* Far gold & stone */
+
+create_object GOLD
+{
+  if TINY_MAP
+       number_of_groups           4
+       number_of_objects          4
+  elseif SMALL_MAP
+       number_of_groups           6
+       number_of_objects          4
+  elseif MEDIUM_MAP
+       number_of_groups           8
+       number_of_objects          4
+  elseif LARGE_MAP
+       number_of_groups           11
+       number_of_objects          5
+  elseif HUGE_MAP
+       number_of_groups           14
+       number_of_objects          6
+  elseif GIGANTIC_MAP
+       number_of_groups           14
+       number_of_objects          6
+  else
+       number_of_groups           26
+       number_of_objects          6
+  endif
+  group_placement_radius     2
+  set_tight_grouping
+  set_gaia_object_only
+  min_distance_group_placement  14
+  terrain_to_place_on GRASS3
+}
+
+create_object STONE
+{
+  if TINY_MAP
+       number_of_groups           2
+       number_of_objects          3
+  elseif SMALL_MAP
+       number_of_groups           4
+       number_of_objects          3
+  elseif MEDIUM_MAP
+       number_of_groups           6
+       number_of_objects          4
+  elseif LARGE_MAP
+       number_of_groups           10
+       number_of_objects          4
+  elseif HUGE_MAP
+       number_of_groups           12
+       number_of_objects          5
+  elseif GIGANTIC_MAP
+       number_of_groups           14
+       number_of_objects          5
+  else
+       number_of_groups           26
+       number_of_objects          5
+  endif
+  group_placement_radius     2
+  set_tight_grouping
+  set_gaia_object_only
+  min_distance_group_placement  14
+  terrain_to_place_on GRASS3
+}
+
+create_object FORAGE
+{
+  number_of_objects 6
+  group_placement_radius 3
+  set_tight_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 9
+  max_distance_to_players 16
+  min_distance_group_placement 4
+}
+
+create_object OAK_FOREST_TREE
+{
+  number_of_objects 2
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 4
+  max_distance_to_players 5
+}
+
+create_object OAK_FOREST_TREE
+{
+  number_of_objects 3
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 6
+  max_distance_to_players 8
+}
+
+create_object SEA_ROCKS_1
+{
+  number_of_objects 1
+  set_gaia_object_only
+  terrain_to_place_on MED_WATER
+}
+
+create_object SEA_ROCKS_2
+{
+  number_of_objects 1
+  set_gaia_object_only
+  terrain_to_place_on MED_WATER
+}
+
+create_object ROCK
+{
+  number_of_objects 2
+  set_gaia_object_only
+  set_scaling_to_map_size
+  terrain_to_place_on ROCKS
+}
+
+create_object ROCK
+{
+  number_of_objects 1
+  set_gaia_object_only
+  set_scaling_to_map_size
+  min_distance_to_players 20
+  terrain_to_place_on GRASS3
+}
+
+/* extra deer */
+
+create_object DEER
+{
+  number_of_objects 2
+  group_placement_radius 3
+  set_loose_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 30
+  max_distance_to_players 40
+  min_distance_group_placement 12
+}
+
+/* extra boar */
+
+create_object BOAR
+{
+  number_of_objects 2
+  number_of_groups 1
+  group_placement_radius 4
+  set_loose_grouping
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 42
+  max_distance_to_players 47
+  min_distance_group_placement 12
+}
+
+create_object WOLF
+{
+  number_of_objects 2
+  set_gaia_object_only
+  set_place_for_every_player
+  min_distance_to_players 35
+  min_distance_group_placement 20
+}
+
+create_object RELIC
+{
+  number_of_objects 1
+  set_gaia_object_only
+  terrain_to_place_on GRASS2
+}
+
+create_object RELIC
+{
+  number_of_objects 4
+  set_gaia_object_only
+  terrain_to_place_on GRASS3
+  temp_min_distance_group_placement 20
+}
+
+create_object OAK_FOREST_TREE {
+  number_of_objects 10
+  set_gaia_object_only
+  set_scaling_to_map_size
+  terrain_to_place_on GRASS3
+}

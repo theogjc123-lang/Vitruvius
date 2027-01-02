@@ -37,6 +37,9 @@ SHAPES = {
  'heart': ('a heart', lambda t: (50 + 1.25 * 16 * s(t) ** 3, 48 - 1.25 * (13 * c(t) - 5 * c(2 * t) - 2 * c(3 * t) - c(4 * t))), 0, 2 * math.pi, 'the well known heart curve, x = 16 sin³ t and y = 13 cos t - 5 cos 2t - 2 cos 3t - cos 4t, made larger'),
  'flower': ('a flower with five petals', lambda t: (50 + (16 + 5 * c(5 * t)) * c(t), 50 + (16 + 5 * c(5 * t)) * s(t)), 0, 2 * math.pi, 'x = 50 + (16 + 5 cos 5t) cos t, y = 50 + (16 + 5 cos 5t) sin t'),
 }
+# The game shows the map standing on its corner (0 0 left, 100 0 top, 100 100 right, 0 100 bottom), so a figure with a top and a bottom is turned by 45 degrees to stand upright on the screen
+def upright(f): return lambda t: (lambda x, y: (50 + (x - y) / 2 ** .5, 50 + (x + y) / 2 ** .5))(*(v - 50 for v in f(t)))
+for _k in ('snake', 'eight', 'heart', 'flower'): _w, _f, _a, _b, _t = SHAPES[_k]; SHAPES[_k] = (_w, upright(_f), _a, _b, _t + '. Then everything is turned by 45 degrees about the middle, because the game shows the map standing on its corner; otherwise the figure would lie crooked on the screen')
 KIND = {'water': ('a river in the shape of {}', 'MED_WATER', 'SHALLOW', 'ford', 'GRASS', 'enable_waves 0\n'), 'forest': ('a wall of forest in the shape of {}', 'FOREST', 'DIRT', 'gap', 'GRASS', '')}
 def stamp(x, y, terrain): return f'create_land {{ terrain_type {terrain} number_of_tiles 0 base_size 3 land_position {x} {y} left_border {x - 3} right_border {97 - x} top_border {y - 3} bottom_border {97 - y} border_fuzziness 100 clumping_factor 100 other_zone_avoidance_distance 0 zone 50 }}'
 def gates(pts):
@@ -103,7 +106,7 @@ def own():
             text = prove(shape, kind); bad = checked(text); assert not bad, (shape, kind, bad[:3]); n = text.count('zone 50'); dw = KIND[kind][3]
             w = WHAT[kind][shape]; q = ASK[shape].format(w); a = f'''A shape like this cannot be left to chance. One draws it with many small lands, each of which has its own calculated place, like the stones of a mosaic.
 
-- The line: {SHAPES[shape][4]}, in percent of the map. That gives {n} stamps.
+- The line, in percent of the map: {SHAPES[shape][4]}. That gives {n} stamps.
 - A stamp is seven tiles wide, and the next one comes before it ends. So the line stays whole on every size of map.
 - The borders around each stamp are so narrow that it cannot wander.
 - There are six {dw}s in three pairs. In every game one pair is shut, and nobody knows which until he has scouted.
