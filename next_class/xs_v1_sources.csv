@@ -1,0 +1,13 @@
+lesson,source,note
+1,pierg + diag,"return needs parentheses"
+2,pierg facts.md,"no short-circuit"
+3,diag_v2,"array bounds"
+4,pierg facts.md,"xsChatData unreliable"
+5,pierg facts.md,"highFrequency scheduling"
+6,data-mod practice,"XS changes are runtime only"
+7,hooks_v1 + pierg,"includeXS path and quotes"
+8,XS practice,"stale object id"
+9,XS safety,"no timeout on loops"
+10,XS language,"declare before use"
+11,XS scoping,"file-scope for persistence"
+12,pierg multiplayer,"deterministic only"
