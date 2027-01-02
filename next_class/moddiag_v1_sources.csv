@@ -1,0 +1,12 @@
+lesson,source,note
+1,Empire Forge + pierg art,"icon in UI mod"
+2,data-mod practice,"cost stored in multiple places"
+3,diag_v1 + pierg,"subscribed overrides local"
+4,diag_v1,"Update Mod 0 MB"
+5,Empire Forge,"data mod must be selected"
+6,pierg updates,"ids shift after patch"
+7,community_v2,"64th civ hard-coded picker"
+8,know_v1,"button page and slot"
+9,pierg publishing,"thumbnail path"
+10,community_v2 + EXTENDING.md,"re-run post-build script"
+11,data-mod conflicts,"overlapping ids"
