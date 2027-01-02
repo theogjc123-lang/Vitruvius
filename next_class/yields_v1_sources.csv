@@ -1,0 +1,11 @@
+lesson,source,note
+1,RMS limits + data-mod,"single object yield is fixed in DAT"
+2,data-mod resource type,"custom unit for gold trees"
+3,vanilla vs mod,"boar food is fixed unless overridden"
+4,object model,"one primary resource per object"
+5,standard fish yields,"shore vs deep fish"
+6,RMS placement,"number_of_objects is a request"
+7,relic mechanics,"gold only when carried or garrisoned"
+8,data-mod / triggers,"infinite wood needs DAT or respawn"
+9,unit tasking fields,"resource type + class required"
+10,RMS vs DAT,"cannot scale internal amount by player count"
