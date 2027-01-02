@@ -27,8 +27,8 @@ The owner is a beginner and works **only on an Android phone**. Give one step at
 | Where | Lessons | |
 |---|---|---|
 | `training/` | 10,586 | Septimus draws his 3,420 from these |
-| `next_class/` | 4,957 | wait for his successor, whom the owner calls Octavius |
-| **Together** | **15,543** | the wish of 15,000 is fulfilled |
+| `next_class/` | 4,987 | wait for his successor, whom the owner calls Octavius |
+| **Together** | **15,573** | the wish of 15,000 is fulfilled |
 
 One lesson is one line of JSON:
 
@@ -73,7 +73,7 @@ Each new file has a `_sources.csv` beside it that names the map or AI behind eve
 
 - Maps: `python3 scripts/check_rms.py file.rms`. Computer opponents: `python3 scripts/check_per.py file.per`.
 - Tests: each `tests/test_*.py` runs on its own with `python3`. Some need extra packages or files that are not in the repository.
-- On 2 January 2027 all 64 test files passed in our working copy, with the extra packages and files at hand.
+- On 2 January 2027 all 65 test files passed in our working copy, with the extra packages and files at hand.
 
 A checker finds wrong words and broken structure. It cannot tell whether a lesson is true or an answer good, so read samples from every batch with your own eyes. That is where most mistakes were found.
 
@@ -84,6 +84,7 @@ The owner's own steps are in [WHEN_SEPTIMUS_IS_DONE.md](WHEN_SEPTIMUS_IS_DONE.md
 1. Read `report.md` with the owner. To beat: 67 of 93 in the old exam, and the best marks so far in the workshop and for whole maps.
 2. Only then move the files of `next_class/` into `training/` and prepare the next notebook.
 3. Choose what comes next by his weakest marks, not by the number of lessons.
+4. `modern_v1` holds maps of other authors: put its name into `class_notes.REAL`. The maps themselves are in `next_class/github_2026/`; moved into `rms/` they change the name tables in `knowledge/`, which must then be made again.
 
 ## Sources for data mods
 

@@ -22,5 +22,7 @@ Septimus reads only `training/`, so nothing here can disturb him. When he is don
 - `rebuilt_v1.jsonl`: "redesign the Saracens for me" ([to read](../reading/rebuilt_v1_01.md)). A new unit, technology and bonus, a weakness in return and all texts, in one script that builds both mod folders. Made by `scripts/rebuilt_lessons.py`.
 - `wholegame_v1.jsonl`: "everything takes too long" ([to read](../reading/wholegame_v1_01.md)). Rules for the whole game, whole mods from a vague wish, reports on the data file, comparing after an update, two mods into one, faults. Made by `scripts/whole_game_lessons.py`.
 - `buildings_v1.jsonl`: "a market that also trains camels" ([to read](../reading/buildings_v1_01.md)). 15 new buildings, burning and many arrows, faults. Made by `scripts/building_lessons.py`.
+- `stamps_v1.jsonl`: "a river in the shape of a heart" ([to read](../reading/stamps_v1_01.md), [picture](../reading/stamps.png)). Whole maps drawn with many small calculated lands, arithmetic in scripts. Made by `scripts/stamp_lessons.py`.
+- `modern_v1.jsonl`: whole modern maps by TechChariot and Travis Westura ([to read](../reading/modern_v1_01.md)), from `github_2026/`, where their licences are. Never signed as his.
 
 Made by `scripts/rule_lessons.py` (a few seconds; it needs the two repositories), `scripts/brief_lessons.py` (half a minute), `scripts/grow_lessons.py` (about three minutes), `scripts/tune_lessons.py` and `scripts/great_lessons_2.py` (about one minute each).
