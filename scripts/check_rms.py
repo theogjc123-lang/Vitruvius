@@ -20,6 +20,35 @@ GLOBAL = {'if': 1, 'elseif': 1, 'else': 0, 'endif': 0, 'start_random': 0, 'perce
           '#include_drs': 1, '#includeXS': 1, '#includexs': 1}   # both spellings: check() looks in small letters
 
 
+SEAL = 'Vitruvio Factum'
+SIGNED = re.compile(r'/\*\s*Vitruvio Factum\s*\*/')
+
+def unfinished(code):
+    """Why this is not a whole map: unclosed things and missing required pieces."""
+    bare = re.sub(r'/\*.*?\*/', ' ', code, flags=re.S)
+    out = []
+    if '/*' in bare: out.append('a remark is never closed')
+    if bare.count('{') != bare.count('}'): out.append('a block is never closed')
+    count = lambda w: len(re.findall(rf'(?<![\w#]){w}\b', bare))
+    if count('if') != count('endif'): out.append('an if is never closed')
+    if count('start_random') != count('end_random'): out.append('a start_random is never closed')
+    here = {}
+    for name, inside in re.findall(r'<(\w+)>([^<]*)', bare):
+        here[name] = here.get(name, '') + inside
+    needed = (
+        ('LAND_GENERATION', r'\bbase_terrain\b|\bcreate_(?:player_lands|land)\b', 'the land'),
+        ('TERRAIN_GENERATION', r'\bcreate_terrain\b', 'the woods and the ground'),
+        ('OBJECTS_GENERATION', r'\bcreate_object\s+TOWN_CENTER\b', 'the town centers'),
+        ('OBJECTS_GENERATION', r'\bcreate_object\s+VILLAGER\b', 'the villagers'),
+        ('OBJECTS_GENERATION', r'\bcreate_object\s+GOLD\b', 'the gold'),
+        ('OBJECTS_GENERATION', r'\bcreate_object\s+STONE\b', 'the stone'),
+        ('OBJECTS_GENERATION', r'\bcreate_object\s+(?:FORAGE|DEER|BOAR|SHEEP)\b', 'the food'),
+    )
+    for section, want, what in needed:
+        if section in here and not re.search(want, here[section]):
+            out.append(f'{what} {"is" if what in ("the land", "the gold", "the stone", "the food") else "are"} missing')
+    return out
+
 def tokenise(text):
     """Split into words, dropping /* comments */. Returns (tokens, line of an unclosed comment)."""
     out, depth, opened = [], 0, None
@@ -136,6 +165,12 @@ def check(text, commands=None, names=None):
                 say('name', line, f'{v} (used by {w}) is not a name this check knows')
     if block: say('error', toks[-1].line, 'a { block is never closed')
     for w, line in stack: say('error', line, f'{w} is never closed')
+    # completeness and signature for maps that look whole
+    if '<OBJECTS_GENERATION>' in text or '<LAND_GENERATION>' in text:
+        for msg in unfinished(text):
+            say('error', 1, msg)
+        if not re.search(SIGNED.pattern + r'\s*\Z', text):
+            say('error', 1, f'missing signature: last line must be /* {SEAL} */')
     return found
 
 
