@@ -1,0 +1,6 @@
+lesson,source,note
+1,pierg facts.md,"xsRemoveUnit only works on very new units"
+2,pierg facts.md,"No-projectile range hit is usable for casters"
+3,pierg facts.md + recipes.md,"Self-test for named-unit tech cutoff"
+4,pierg maps.md + local checker,"Trust the checker over the silent game"
+5,pierg maps.md + recipes.md,"Self-test for wall-ring completeness"
