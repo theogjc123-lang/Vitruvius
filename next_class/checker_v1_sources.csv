@@ -1,0 +1,3 @@
+lesson,source,note
+1,scripts/check_rms.py,"Teaching the name-fault pattern; names from knowledge/rms/object_constants.csv"
+2,scripts/check_per.py,"Teaching the timer and attack pattern; structure from examples/opponents/"
