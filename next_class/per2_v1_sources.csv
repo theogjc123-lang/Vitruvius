@@ -1,0 +1,6 @@
+lesson,source,note
+1,knowledge/files/file_types.md,"25 of 26 .per2 are exact copies"
+2,knowledge/files/file_types.md + campaign layout,"game reads the .per"
+3,Skaldr/AoE2-AI-Editor,"simple editor for both extensions"
+4,knowledge/files/file_types.md,"custom AIs need only .per + .ai"
+5,knowledge/files/file_types.md,"identical pairs may be kept in sync"
