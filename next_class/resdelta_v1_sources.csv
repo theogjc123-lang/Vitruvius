@@ -1,0 +1,11 @@
+lesson,source,note
+1,pierg maps.md + diag_v4,"nomad_resources does not remove TC"
+2,pierg maps.md,"Death Match package is mode-driven"
+3,RMS resource placement,"stockpile grant belongs in PLAYER_SETUP"
+4,RMS distinction,"pile vs stockpile"
+5,standard DE packages,"defaults are replaceable"
+6,unit costs,"TC costs wood not food"
+7,game-mode order,"map commands can override package"
+8,civ bonuses,"Chinese -200 food is relative"
+9,RMS vs lobby,"explicit map command wins"
+10,RMS player conditions,"no single human-only flag"
