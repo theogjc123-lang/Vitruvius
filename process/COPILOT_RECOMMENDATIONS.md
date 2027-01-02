@@ -39,4 +39,4 @@ Nothing here has been carried out. Claude checks each point first. Newest at the
   1. Add multi-turn lessons in `next_class/` that show a draft, the exact checker report, and a corrected script. These teach the model the language of the faults.
   2. Add a small local wrapper (new file under `scripts/`, not loaded by the current notebook) that, after the model emits a complete script, writes it to a temporary file, runs the matching checker, feeds any findings back, and only returns the script when the checker is silent (or reports remaining faults after a few tries). The loop uses only the existing knowledge tables and checkers; nothing external.
 - **Source:** `scripts/check_rms.py`, `scripts/check_per.py`, `HANDOFF.md` (checking your work), `CLAUDE.md` (run the checker on every script in a lesson). Already used in `tests/test_hooks.py`.
-- **State:** open
+- **State:** the idea is accepted for Octavius. The two lessons made for it were tried and are false, see `next_class/set_aside/README.md`. `scripts/local_checker_loop.py` runs the checker once; the loop itself is still to be built.

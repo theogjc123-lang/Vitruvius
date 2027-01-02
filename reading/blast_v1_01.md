@@ -54,13 +54,11 @@ Look for those by hand.
 > #includeXS x256tech.xs
 > ```
 
-**Vitruvius:** Yes, a second file: `x256tech.xs`. The map asks for it, and the part with the 256 fold technologies is written there, not in the `.rms`.
+**Vitruvius:** No, if you have the Definitive Edition. `x256tech.xs` comes with the game: the guide by Zetnus tells of its updates, and pierg123, who makes AoE2 Mod Maker, has read it among the files of the game.
 
-- It belongs into the folder `xs`, either that of the game or that of your player profile.
-- The name must be exact, and without quotation marks.
-- In a multiplayer game such files are passed on to the other players by themselves, says the guide by Zetnus. They are not kept with a recorded game.
+The line says: run this script as well. The 256 fold technologies are made there, not in the `.rms`, so you will find nothing about them in the map itself. There is a smaller one too, `x9tech.xs`.
 
-Without the file you have only half the map. Look where you found it, or ask the author, hszemi. I cannot tell you from the one line what is in it, and I will not guess.
+With any **other** name after `#includeXS` the answer may be yes. Then it is probably a script of the author, and you need it beside the map, in the folder `xs` of the game or of your player profile. Write the name without quotation marks. In a multiplayer game it is passed on to the others by itself; it is not kept with a recorded game.
 
 ---
 

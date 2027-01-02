@@ -26,6 +26,7 @@ Why so strict: a training run on Kaggle downloads this repository anew at each s
 - Say which file and which line, what is wrong, what it should be, and **your source**.
 - Sources in this order: `knowledge/rms/de_commands.csv`, the name tables in `knowledge/rms/`, the guide by Zetnus, real maps in `rms/`. Never from memory: the language of `.rms` is easy to believe one knows.
 - The page "Random Map Scripting Commands" (`rmSetMapSize`, `rmCreateArea`) is for Age of Empires III. Do not use it.
+- Never write down what a checker "says" without having run it.
 - If you are not sure, write "not sure". That is no disgrace.
 - Never quote the questions or answers in `exam/`. Never write keys, passwords or e-mail addresses; the repository is public.
 
