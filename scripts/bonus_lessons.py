@@ -106,7 +106,7 @@ def designs():
 HEAD = "from genieutils.datfile import DatFile\nfrom genieutils.effect import EffectCommand\n\ndat = DatFile.parse('empires2_x2_p1.dat')\n"
 def owner(civ): own = S.OWN[civ]; ot = S.TECHS[own]; return f"owner = dat.techs[{own}].civ".ljust(36) + f"# {ot['localised_name'] or ot['internal_name']} belongs to the {civ}\n"
 TEAM = [('Saracens', 'camels see 2 tiles farther', [('camel', 'sight', '+', 2)]), ('Franks', 'the spearman line has 5 more hit points', [('spearman', 'hp', '+', 5)]), ('Goths', 'the militia line moves 5 percent faster', [('militia', 'speed', 'x', 1.05)]), ('Mongols', 'Cavalry Archers see 2 tiles farther', [('horse_archer', 'sight', '+', 2)]), ('Celts', 'rams are 10 percent faster', [('ram', 'speed', 'x', 1.1)]), ('Britons', 'skirmishers have 5 more hit points', [('skirmisher', 'hp', '+', 5)]), ('Slavs', 'monks have 5 more hit points', [('monk', 'hp', '+', 5)]), ('Turks', 'Bombard Cannons cost 5 percent less', M(.95, 'cannon'))]
-FREE = [('Saracens', 22, 'Loom'), ('Romans', 67, 'Forging'), ('Franks', 435, 'Bloodlines'), ('Huns', 39, 'Husbandry'), ('Byzantines', 8, 'Town Watch'), ('Chinese', 93, 'Ballistics'), ('Vikings', 213, 'Wheelbarrow'), ('Japanese', 50, 'Masonry')]
+FREE = [('Saracens', 22, 'Loom'), ('Romans', 67, 'Forging'), ('Franks', 39, 'Husbandry'), ('Huns', 435, 'Bloodlines'), ('Byzantines', 93, 'Ballistics'), ('Chinese', 47, 'Chemistry'), ('Vikings', 50, 'Masonry'), ('Japanese', 213, 'Wheelbarrow')]
 def others():
     out = []; rng = random.Random(6)
     for civ, what, ops in TEAM:

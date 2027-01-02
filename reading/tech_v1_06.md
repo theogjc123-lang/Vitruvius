@@ -880,9 +880,9 @@ A technology is there only once, for all civilizations; you need no loop over th
 
 ### 169
 
-> **They ask:** New tech for the Vikings please, called "Shield Wall": infantry that stands arrows better.
+> **They ask:** New tech for the Vikings please, called "Skjaldborg": infantry that stands arrows better.
 
-**Vitruvius:** **Shield Wall**, shoulder to shoulder. A new technology needs two things in the data file: an **effect**, which says what changes, and the **technology** itself, which says who, where, when and for how much.
+**Vitruvius:** **Skjaldborg**, shoulder to shoulder. A new technology needs two things in the data file: an **effect**, which says what changes, and the **technology** itself, which says who, where, when and for how much.
 
 - Berserk, Elite Berserk: +1 pierce armour
 - Militia, Man-at-Arms, Long Swordsman, Two-Handed Swordsman, Champion: +1 pierce armour
@@ -901,7 +901,7 @@ FOOD, WOOD, STONE, GOLD = range(4)
 TEXT = 7900                    # check that this number is free, see below
 
 # 1. What it does
-dat.effects.append(Effect('Shield Wall', [
+dat.effects.append(Effect('Skjaldborg', [
     EffectCommand(4, 692, -1, 8, (3 * 256 + 1)),    # Berserk: +1 pierce armour
     EffectCommand(4, 694, -1, 8, (3 * 256 + 1)),    # Elite Berserk: +1 pierce armour
     EffectCommand(4, 74, -1, 8, (3 * 256 + 1)),     # Militia: +1 pierce armour
@@ -913,7 +913,7 @@ dat.effects.append(Effect('Shield Wall', [
 
 # 2. The technology: a copy of one that belongs to this civilization
 tech = copy.deepcopy(dat.techs[PATTERN])
-tech.name = 'Shield Wall'
+tech.name = 'Skjaldborg'
 tech.effect_id = len(dat.effects) - 1
 tech.required_techs = (CASTLE_AGE, -1, -1, -1, -1, -1)
 tech.required_tech_count = 1
@@ -935,7 +935,7 @@ tech.research_locations = [ResearchLocation(location_id=BARRACKS, research_time=
 
 dat.techs.append(tech)
 dat.save('changed.dat')
-print('Shield Wall is technology', len(dat.techs) - 1)
+print('Skjaldborg is technology', len(dat.techs) - 1)
 ```
 
 **Where things go.** Make **two** mod folders in `mods/local`, one for the data and one for the words. The modders' guide warns that a data mod and another kind of mod in one folder seem not to work together.
@@ -944,10 +944,10 @@ print('Shield Wall is technology', len(dat.techs) - 1)
 - second folder, `resources/en/strings/key-value/key-value-modded-strings-utf8.txt`: the words
 
 ```text
-7900 "Shield Wall"
-8900 "Research Shield Wall"
-28900 "Research <b>Shield Wall</b> (<cost>)<br>\nBerserk, Elite Berserk: +1 pierce armour; Militia, Man-at-Arms, Long Swordsman, Two-Handed Swordsman, Champion: +1 pierce armour"
-17900 "Shield Wall: Berserk, Elite Berserk: +1 pierce armour; Militia, Man-at-Arms, Long Swordsman, Two-Handed Swordsman, Champion: +1 pierce armour"
+7900 "Skjaldborg"
+8900 "Research Skjaldborg"
+28900 "Research <b>Skjaldborg</b> (<cost>)<br>\nBerserk, Elite Berserk: +1 pierce armour; Militia, Man-at-Arms, Long Swordsman, Two-Handed Swordsman, Champion: +1 pierce armour"
+17900 "Skjaldborg: Berserk, Elite Berserk: +1 pierce armour; Militia, Man-at-Arms, Long Swordsman, Two-Handed Swordsman, Champion: +1 pierce armour"
 ```
 
 **Before you trust it**

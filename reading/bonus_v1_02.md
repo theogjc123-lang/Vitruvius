@@ -36,9 +36,9 @@ I have run the script on a small stand-in for the data file, not on yours, and n
 
 ### 49
 
-> **They ask:** The Franks should not have Bloodlines any more, to balance their new bonus.
+> **They ask:** The Franks should not have Husbandry any more, to balance their new bonus.
 
-**Vitruvius:** The technology tree of a civilization is for the most part a list of what it does **not** have. One more command of type 102 takes Bloodlines away:
+**Vitruvius:** The technology tree of a civilization is for the most part a list of what it does **not** have. One more command of type 102 takes Husbandry away:
 
 ```python
 from genieutils.datfile import DatFile
@@ -48,12 +48,12 @@ dat = DatFile.parse('empires2_x2_p1.dat')
 owner = dat.techs[83].civ           # Bearded Axe belongs to the Franks
 
 start = dat.effects[dat.civs[owner].tech_tree_id]
-start.effect_commands.append(EffectCommand(102, -1, -1, -1, 435.0))      # Bloodlines
+start.effect_commands.append(EffectCommand(102, -1, -1, -1, 39.0))      # Husbandry
 
 dat.save('changed.dat')
 ```
 
-Here the number of the technology stands in the last place, not in the first. If the Franks have no Bloodlines in your version anyway, nothing changes. The picture of the tree comes from `civTechTrees.json` and will still show it. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
+Here the number of the technology stands in the last place, not in the first. If the Franks have no Husbandry in your version anyway, nothing changes. The picture of the tree comes from `civTechTrees.json` and will still show it. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
 
 ---
 
@@ -100,7 +100,7 @@ So 5 percent is a courtesy, 10 to 20 percent is a bonus, and above 30 you should
 
 ### 52
 
-> **They ask:** Town Watch should be free and instant for the Byzantines, but not for the others.
+> **They ask:** Ballistics should be free and instant for the Byzantines, but not for the others.
 
 **Vitruvius:** Leave the technology itself alone, for it is the same for all. Change its price **for one civilization**, in the effect that is applied when the game begins:
 
@@ -113,8 +113,9 @@ owner = dat.techs[464].civ          # Greek Fire belongs to the Byzantines
 
 start = dat.effects[dat.civs[owner].tech_tree_id]
 start.effect_commands += [
-    EffectCommand(101, 8, 0, 0, 0.0),       # Town Watch: food cost is set to 0
-    EffectCommand(103, 8, -1, 0, 0.0),      # Town Watch: time is set to 0
+    EffectCommand(101, 93, 1, 0, 0.0),      # Ballistics: wood cost is set to 0
+    EffectCommand(101, 93, 3, 0, 0.0),      # Ballistics: gold cost is set to 0
+    EffectCommand(103, 93, -1, 0, 0.0),     # Ballistics: time is set to 0
 ]
 
 dat.save('changed.dat')
@@ -428,9 +429,9 @@ To **change** a bonus, take its number from this list and change the last figure
 
 ### 61
 
-> **They ask:** The Huns should not have Husbandry any more, to balance their new bonus.
+> **They ask:** The Huns should not have Bloodlines any more, to balance their new bonus.
 
-**Vitruvius:** The technology tree of a civilization is for the most part a list of what it does **not** have. One more command of type 102 takes Husbandry away:
+**Vitruvius:** The technology tree of a civilization is for the most part a list of what it does **not** have. One more command of type 102 takes Bloodlines away:
 
 ```python
 from genieutils.datfile import DatFile
@@ -440,12 +441,12 @@ dat = DatFile.parse('empires2_x2_p1.dat')
 owner = dat.techs[483].civ          # Marauders belongs to the Huns
 
 start = dat.effects[dat.civs[owner].tech_tree_id]
-start.effect_commands.append(EffectCommand(102, -1, -1, -1, 39.0))      # Husbandry
+start.effect_commands.append(EffectCommand(102, -1, -1, -1, 435.0))      # Bloodlines
 
 dat.save('changed.dat')
 ```
 
-Here the number of the technology stands in the last place, not in the first. If the Huns have no Husbandry in your version anyway, nothing changes. The picture of the tree comes from `civTechTrees.json` and will still show it. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
+Here the number of the technology stands in the last place, not in the first. If the Huns have no Bloodlines in your version anyway, nothing changes. The picture of the tree comes from `civTechTrees.json` and will still show it. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
 
 ---
 
@@ -485,7 +486,7 @@ To **change** a bonus, take its number from this list and change the last figure
 
 ### 63
 
-> **They ask:** How do I make Wheelbarrow free for the Vikings only? Data mod.
+> **They ask:** How do I make Masonry free for the Vikings only? Data mod.
 
 **Vitruvius:** Leave the technology itself alone, for it is the same for all. Change its price **for one civilization**, in the effect that is applied when the game begins:
 
@@ -498,9 +499,9 @@ owner = dat.techs[463].civ          # Chieftains belongs to the Vikings
 
 start = dat.effects[dat.civs[owner].tech_tree_id]
 start.effect_commands += [
-    EffectCommand(101, 213, 0, 0, 0.0),     # Wheelbarrow: food cost is set to 0
-    EffectCommand(101, 213, 1, 0, 0.0),     # Wheelbarrow: wood cost is set to 0
-    EffectCommand(103, 213, -1, 0, 0.0),    # Wheelbarrow: time is set to 0
+    EffectCommand(101, 50, 0, 0, 0.0),      # Masonry: food cost is set to 0
+    EffectCommand(101, 50, 1, 0, 0.0),      # Masonry: wood cost is set to 0
+    EffectCommand(103, 50, -1, 0, 0.0),     # Masonry: time is set to 0
 ]
 
 dat.save('changed.dat')
@@ -544,9 +545,9 @@ I have run the script on a small stand-in for the data file, not on yours, and n
 
 ### 65
 
-> **They ask:** Take Ballistics away from the Chinese.
+> **They ask:** Take Chemistry away from the Chinese.
 
-**Vitruvius:** The technology tree of a civilization is for the most part a list of what it does **not** have. One more command of type 102 takes Ballistics away:
+**Vitruvius:** The technology tree of a civilization is for the most part a list of what it does **not** have. One more command of type 102 takes Chemistry away:
 
 ```python
 from genieutils.datfile import DatFile
@@ -556,12 +557,12 @@ dat = DatFile.parse('empires2_x2_p1.dat')
 owner = dat.techs[462].civ          # Great Wall belongs to the Chinese
 
 start = dat.effects[dat.civs[owner].tech_tree_id]
-start.effect_commands.append(EffectCommand(102, -1, -1, -1, 93.0))      # Ballistics
+start.effect_commands.append(EffectCommand(102, -1, -1, -1, 47.0))      # Chemistry
 
 dat.save('changed.dat')
 ```
 
-Here the number of the technology stands in the last place, not in the first. If the Chinese have no Ballistics in your version anyway, nothing changes. The picture of the tree comes from `civTechTrees.json` and will still show it. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
+Here the number of the technology stands in the last place, not in the first. If the Chinese have no Chemistry in your version anyway, nothing changes. The picture of the tree comes from `civTechTrees.json` and will still show it. I have run the script on a small stand-in for the data file, not on yours, and not in the game.
 
 ---
 
