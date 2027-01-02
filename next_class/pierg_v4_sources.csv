@@ -1,0 +1,13 @@
+lesson,source,note
+1,pierg123/aoe2-mod-maker references/art.md,"New unit is ~960 pictures; kit makes them fast"
+2,pierg123/aoe2-mod-maker references/art.md,"Readability from far above: outline, player color, size"
+3,pierg123/aoe2-mod-maker references/art.md,"S.unit and upgrades are separate units"
+4,pierg123/aoe2-mod-maker references/art.md,"Shot speeds and arcs that look right"
+5,pierg123/aoe2-mod-maker references/art.md,"Icons need a second Interface mod"
+6,pierg123/aoe2-mod-maker references/art.md,"Scenario effects via unused props"
+7,pierg123/aoe2-mod-maker references/art.md,"Building footprint sizes in tiles"
+8,pierg123/aoe2-mod-maker references/art.md,"Smoke and dust without half-transparency"
+9,pierg123/aoe2-mod-maker references/art.md,"Never reuse the game's own pictures for a shared mod"
+10,pierg123/aoe2-mod-maker references/art.md,"Per-nation shots with S.projectile"
+11,pierg123/aoe2-mod-maker references/art.md,"Game unit sizes in pixels"
+12,pierg123/aoe2-mod-maker references/art.md,"Walls and gates from three drawings"
