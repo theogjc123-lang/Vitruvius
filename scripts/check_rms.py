@@ -170,12 +170,12 @@ def check(text, commands=None, names=None):
                 say('name', line, f'{v} (used by {w}) is not a name this check knows')
     if block: say('error', toks[-1].line, 'a { block is never closed')
     for w, line in stack: say('error', line, f'{w} is never closed')
-    # completeness and signature when the file looks like a full map
+    # GOLDEN RULE: no truncation. An unfinished map is worse than any other fault.
     if '<OBJECTS_GENERATION>' in text or '<LAND_GENERATION>' in text:
         for msg in unfinished(text):
-            say('error', 1, msg)
+            say('truncation', 1, 'GOLDEN RULE broken — ' + msg + '. Write the whole script again, to the last line.')
         if not re.search(SIGNED.pattern + r'\s*\Z', text):
-            say('error', 1, f'missing signature: last line must be /* {SEAL} */')
+            say('truncation', 1, f'GOLDEN RULE broken — missing signature. Last line must be /* {SEAL} */')
     return found
 
 
