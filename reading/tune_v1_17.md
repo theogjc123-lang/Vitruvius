@@ -1103,7 +1103,7 @@ terrain_to_place_on MED_WATER
 
 ### 362
 
-> **They ask:** A finished random map for Age of Empires II: Definitive Edition shall grow; a program puts the new piece in. The wish: Change the shore fishs from 25 to 50.
+> **They ask:** A finished random map for Age of Empires II: Definitive Edition shall grow; a program puts the new piece in. The wish: Change the shore fish from 25 to 50.
 >
 > The script has 16,157 characters in 854 lines. What stands where:
 > 38-44 <PLAYER_SETUP>: 0 blocks, 0 `if`
@@ -1413,7 +1413,7 @@ create_object STONE {
 
 ### 365
 
-> **They ask:** A finished random map for Age of Empires II: Definitive Edition shall grow; a program puts the new piece in. The wish: The water has too many shore fishs.
+> **They ask:** A finished random map for Age of Empires II: Definitive Edition shall grow; a program puts the new piece in. The wish: The water has too many shore fish.
 >
 > The script has 17,933 characters in 896 lines. What stands where:
 > 8-12 <PLAYER_SETUP>: 0 blocks, 0 `if`

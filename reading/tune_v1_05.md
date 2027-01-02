@@ -1041,7 +1041,7 @@ create_object STONE
 
 ### 101
 
-> **They ask:** The water has too many shore fishs.
+> **They ask:** The water has too many shore fish.
 >
 > > *[Map of 7,912 characters, whole in the lesson itself.]*
 

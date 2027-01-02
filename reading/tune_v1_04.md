@@ -407,7 +407,7 @@ Instead of lines 3177 to 3184:
 
 ### 71
 
-> **They ask:** A finished random map for Age of Empires II: Definitive Edition shall grow; a program puts the new piece in. The wish: Change the shore fishs from 10 to 5.
+> **They ask:** A finished random map for Age of Empires II: Definitive Edition shall grow; a program puts the new piece in. The wish: Change the shore fish from 10 to 5.
 >
 > The script has 62,026 characters in 2,159 lines. What stands where:
 > 1-699 before the first section: 0 blocks, 0 `if`
@@ -1702,7 +1702,7 @@ create_object BOAR
 
 ### 88
 
-> **They ask:** A finished random map for Age of Empires II: Definitive Edition shall grow; a program puts the new piece in. The wish: Change the shore fishs from 15 to 22.
+> **They ask:** A finished random map for Age of Empires II: Definitive Edition shall grow; a program puts the new piece in. The wish: Change the shore fish from 15 to 22.
 >
 > The script has 26,760 characters in 1,414 lines. What stands where:
 > 1-56 before the first section: 0 blocks, 4 `if`

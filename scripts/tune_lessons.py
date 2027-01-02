@@ -13,7 +13,7 @@ import grow_lessons as L
 W, G, S, V, D = L.W, L.G, L.S, L.V, L.D; EACH, OUT, fence, KNOWN = L.EACH, L.OUT, L.fence, L.KNOWN
 MINE = ' The number is my choice; change it as you like.'
 NAMES = {'GOLD': 'gold', 'STONE': 'stone', 'FORAGE': 'berry bushes', 'SHEEP': 'sheep', 'DEER': 'deer', 'BOAR': 'boars', 'RELIC': 'relics', 'WOLF': 'wolves'}
-def name(o): return NAMES.get(o) or V.called(o) + ('' if V.called(o).endswith('s') else 's')
+def name(o): return NAMES.get(o) or V.called(o) + ('' if V.called(o).endswith(('s', 'fish')) else 's')
 
 
 def bare(t): return re.sub(r'/\*.*?\*/', lambda m: ' ' * len(m[0]), t, flags=re.S)

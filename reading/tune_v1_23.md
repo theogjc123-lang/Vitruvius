@@ -175,7 +175,7 @@ create_player_lands
 
 ### 482
 
-> **They ask:** Change the shore fishs from 35 to 70. The water has too few tunas. Change the salmons from 15 to 22.
+> **They ask:** Change the shore fish from 35 to 70. The water has too few tunas. Change the salmons from 15 to 22.
 >
 > > *[Map of 8,756 characters, whole in the lesson itself.]*
 

@@ -1446,7 +1446,7 @@ All else stays as it was. I have read it, not played it.
 
 ### 212
 
-> **They ask:** The water has too many shore fishs.
+> **They ask:** The water has too many shore fish.
 >
 > > *[Map of 5,215 characters, whole in the lesson itself.]*
 

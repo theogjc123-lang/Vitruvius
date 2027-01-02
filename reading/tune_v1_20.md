@@ -174,7 +174,7 @@ create_object SNAPPER
 
 ### 421
 
-> **They ask:** A finished random map for Age of Empires II: Definitive Edition shall grow; a program puts the new piece in. The wish: The water has too few shore fishs.
+> **They ask:** A finished random map for Age of Empires II: Definitive Edition shall grow; a program puts the new piece in. The wish: The water has too few shore fish.
 >
 > The script has 14,625 characters in 697 lines. What stands where:
 > 1-6 before the first section: 0 blocks, 0 `if`
@@ -1080,7 +1080,7 @@ All else stays as it was. I have read it, not played it.
 
 ### 433
 
-> **They ask:** A finished random map for Age of Empires II: Definitive Edition shall grow; a program puts the new piece in. The wish: Give the lands of the players 29 percent of the map, not 22. The water has too few shore fishs.
+> **They ask:** A finished random map for Age of Empires II: Definitive Edition shall grow; a program puts the new piece in. The wish: Give the lands of the players 29 percent of the map, not 22. The water has too few shore fish.
 >
 > The script has 18,386 characters in 817 lines. What stands where:
 > 2-7 <PLAYER_SETUP>: 0 blocks, 0 `if`

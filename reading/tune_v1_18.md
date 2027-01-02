@@ -419,7 +419,7 @@ Instead of lines 2298 to 2304:
 
 ### 373
 
-> **They ask:** Change the shore fishs from 40 to 80.
+> **They ask:** Change the shore fish from 40 to 80.
 >
 > > *[Map of 5,395 characters, whole in the lesson itself.]*
 
@@ -975,7 +975,7 @@ create_object FORAGE
 
 ### 381
 
-> **They ask:** A finished random map for Age of Empires II: Definitive Edition shall grow; a program puts the new piece in. The wish: Change the shore fishs from 25 to 12.
+> **They ask:** A finished random map for Age of Empires II: Definitive Edition shall grow; a program puts the new piece in. The wish: Change the shore fish from 25 to 12.
 >
 > The script has 25,844 characters in 1,260 lines. What stands where:
 > 38-50 <PLAYER_SETUP>: 0 blocks, 0 `if`
@@ -1306,7 +1306,7 @@ All else stays as it was. I have read it, not played it.
 
 ### 385
 
-> **They ask:** A finished random map for Age of Empires II: Definitive Edition shall grow; a program puts the new piece in. The wish: The water has too many shore fishs. Change the snappers from 100 to 200.
+> **They ask:** A finished random map for Age of Empires II: Definitive Edition shall grow; a program puts the new piece in. The wish: The water has too many shore fish. Change the snappers from 100 to 200.
 >
 > The script has 4,711 characters in 240 lines. What stands where:
 > 1-20 before the first section: 0 blocks, 0 `if`

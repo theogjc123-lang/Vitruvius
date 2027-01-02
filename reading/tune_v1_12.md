@@ -1181,7 +1181,7 @@ create_object RELIC
 
 ### 254
 
-> **They ask:** A finished random map for Age of Empires II: Definitive Edition shall grow; a program puts the new piece in. The wish: Change the shore fishs from 5 to 2.
+> **They ask:** A finished random map for Age of Empires II: Definitive Edition shall grow; a program puts the new piece in. The wish: Change the shore fish from 5 to 2.
 >
 > The script has 15,367 characters in 762 lines. What stands where:
 > 1-11 before the first section: 0 blocks, 0 `if`
@@ -1383,7 +1383,7 @@ Instead of lines 1013 to 1033:
 
 ### 256
 
-> **They ask:** A finished random map for Age of Empires II: Definitive Edition shall grow; a program puts the new piece in. The wish: Change the shore fishs from 25 to 50.
+> **They ask:** A finished random map for Age of Empires II: Definitive Edition shall grow; a program puts the new piece in. The wish: Change the shore fish from 25 to 50.
 >
 > The script has 18,463 characters in 1,034 lines. What stands where:
 > 38-47 <PLAYER_SETUP>: 0 blocks, 0 `if`

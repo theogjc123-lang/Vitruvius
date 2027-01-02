@@ -770,7 +770,7 @@ Instead of lines 214 to 222:
 
 ### 139
 
-> **They ask:** A finished random map for Age of Empires II: Definitive Edition shall grow; a program puts the new piece in. The wish: The water has too few shore fishs.
+> **They ask:** A finished random map for Age of Empires II: Definitive Edition shall grow; a program puts the new piece in. The wish: The water has too few shore fish.
 >
 > The script has 16,999 characters in 851 lines. What stands where:
 > 2-6 <PLAYER_SETUP>: 0 blocks, 0 `if`

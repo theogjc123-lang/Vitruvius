@@ -372,7 +372,7 @@ max_number_of_cliffs 13
 
 ### 330
 
-> **They ask:** A finished random map for Age of Empires II: Definitive Edition shall grow; a program puts the new piece in. The wish: Change the shore fishs from 12 to 6.
+> **They ask:** A finished random map for Age of Empires II: Definitive Edition shall grow; a program puts the new piece in. The wish: Change the shore fish from 12 to 6.
 >
 > The script has 15,279 characters in 731 lines. What stands where:
 > 1-3 before the first section: 0 blocks, 0 `if`

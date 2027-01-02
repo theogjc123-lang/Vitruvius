@@ -1498,7 +1498,7 @@ All else stays as it was. I have read it, not played it.
 
 ### 459
 
-> **They ask:** A finished random map for Age of Empires II: Definitive Edition shall grow; a program puts the new piece in. The wish: Change the shore fishs from 35 to 70.
+> **They ask:** A finished random map for Age of Empires II: Definitive Edition shall grow; a program puts the new piece in. The wish: Change the shore fish from 35 to 70.
 >
 > The script has 17,455 characters in 866 lines. What stands where:
 > 1-6 before the first section: 0 blocks, 0 `if`

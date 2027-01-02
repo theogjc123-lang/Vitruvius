@@ -400,7 +400,7 @@ create_object STONE
 
 ### 285
 
-> **They ask:** A finished random map for Age of Empires II: Definitive Edition shall grow; a program puts the new piece in. The wish: The water has too few shore fishs.
+> **They ask:** A finished random map for Age of Empires II: Definitive Edition shall grow; a program puts the new piece in. The wish: The water has too few shore fish.
 >
 > The script has 6,666 characters in 372 lines. What stands where:
 > 1-2 before the first section: 0 blocks, 0 `if`
@@ -543,7 +543,7 @@ base_terrain GRASS
 
 ### 287
 
-> **They ask:** A finished random map for Age of Empires II: Definitive Edition shall grow; a program puts the new piece in. The wish: The water has too few salmons. Change the shore fishs from 15 to 7.
+> **They ask:** A finished random map for Age of Empires II: Definitive Edition shall grow; a program puts the new piece in. The wish: The water has too few salmons. Change the shore fish from 15 to 7.
 >
 > The script has 26,760 characters in 1,414 lines. What stands where:
 > 1-56 before the first section: 0 blocks, 4 `if`

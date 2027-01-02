@@ -1045,7 +1045,7 @@ create_object FORAGE {
 
 ### 124
 
-> **They ask:** Every player should have 2 deer here, not 4. Change the shore fishs from 30 to 45. The hills are too low.
+> **They ask:** Every player should have 2 deer here, not 4. Change the shore fish from 30 to 45. The hills are too low.
 >
 > > *[Map of 5,827 characters, whole in the lesson itself.]*
 

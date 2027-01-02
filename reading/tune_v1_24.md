@@ -953,7 +953,7 @@ create_object RELIC
 
 ### 517
 
-> **They ask:** The berry bushes should lie 16 to 18 tiles from the town. A few more deer for every player. Change the shore fishs from 100 to 200.
+> **They ask:** The berry bushes should lie 16 to 18 tiles from the town. A few more deer for every player. Change the shore fish from 100 to 200.
 >
 > > *[Map of 7,703 characters, whole in the lesson itself.]*
 

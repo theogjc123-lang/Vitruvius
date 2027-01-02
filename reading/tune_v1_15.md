@@ -404,7 +404,7 @@ create_object WOLF {
 
 ### 306
 
-> **They ask:** A finished random map for Age of Empires II: Definitive Edition shall grow; a program puts the new piece in. The wish: Change the shore fishs from 25 to 50.
+> **They ask:** A finished random map for Age of Empires II: Definitive Edition shall grow; a program puts the new piece in. The wish: Change the shore fish from 25 to 50.
 >
 > The script has 14,975 characters in 738 lines. What stands where:
 > 2-11 <PLAYER_SETUP>: 0 blocks, 0 `if`
@@ -712,7 +712,7 @@ create_object STONE /* primary */
 
 ### 311
 
-> **They ask:** A finished random map for Age of Empires II: Definitive Edition shall grow; a program puts the new piece in. The wish: Change the shore fishs from 25 to 50.
+> **They ask:** A finished random map for Age of Empires II: Definitive Edition shall grow; a program puts the new piece in. The wish: Change the shore fish from 25 to 50.
 >
 > The script has 18,936 characters in 924 lines. What stands where:
 > 4-7 <PLAYER_SETUP>: 0 blocks, 0 `if`
