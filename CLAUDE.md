@@ -1,5 +1,9 @@
 # Rules for whoever works on Vitruvius
 
+## First of all
+- Read `HANDOFF.md`: it says what is running and what is unfinished.
+- **Until Septimus has finished his exams**, change nothing in `training/`, `exam/`, `knowledge/`, `single_maps/`, nor `colab/seventh_run*.ipynb` and the modules they load. Every sitting downloads the repository again. New lessons are new files in `next_class/`.
+
 ## Before every batch of map lessons: study the dictionary again
 The owner asks for this each time, so that nothing is invented. Do not rely on memory: the syntax of `.rms` is easy to believe you know.
 1. Read `knowledge/rms/de_commands.csv` whole: every command, where it may stand, its arguments, what excludes what.
@@ -32,5 +36,5 @@ The owner asks for this each time, so that nothing is invented. Do not rely on m
 
 ## Giant maps
 
-- This is the heart of Vitruvius: scripts of 100,000 to 300,000 characters. `colab/great.py` writes them chapter by chapter and never hands out a map that lacks one. `great_lessons.py` must ask in the very words of `great.py`.
+- This is the heart of Vitruvius: one wish, one long map, up to about 500,000 characters. The owner does not want map packs from him. `colab/great.py` writes them chapter by chapter and never hands out a map that lacks one. `great_lessons.py` must ask in the very words of `great.py`.
 - Maps of other authors must stand in `class_notes.REAL`, or the notebook signs them as his. New lesson files on real maps belong there.

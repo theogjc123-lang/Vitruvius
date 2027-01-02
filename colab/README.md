@@ -1,11 +1,11 @@
-# Training on Google Colab
+# Training on Google Colab and Kaggle
 
-A phone is enough. There are eight notebooks:
+A phone is enough. **Septimus is at work on Kaggle since 1 January 2027; start no other training.** These are the notebooks:
 
 - **[The great workshop](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/great.ipynb)**: one giant map, written chapter by chapter from his own table of contents. For Septimus alone, **after** his training. Every chapter is checked and kept; only a whole map becomes a file. Nothing is trained.
 - **[The giant workshop](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/giant.ipynb)**: one wish becomes a map with up to 30 layouts, drawn point by point, with a picture of each. Nothing is trained.
-- **[The seventh training run](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/seventh_run.ipynb)**: Septimus, the builder of giants. **This is the one to run now.** He starts afresh on clean lessons, 3,418 of them, each read once, and learns to write giant maps chapter by chapter. He needs several sittings, about three or four with Google's free GPU, and after that the exams. When Google stops him, open the page again the next day and choose *Run all*: he goes on where he stopped.
-- **[The seventh run on Kaggle](https://www.kaggle.com/notebooks/welcome?src=https://github.com/theogjc123-lang/Vitruvius/blob/main/colab/seventh_run_kaggle.ipynb&accelerator=nvidiaTeslaT4)**: the same Septimus, for a Kaggle account. He works with the page closed, stops by himself before the time runs out, and goes on in the next sitting. Use one of the two pages, not both.
+- **[The seventh training run](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/seventh_run.ipynb)**: Septimus, the builder of giants. **Paused below step 200, and continued on Kaggle instead (next entry). Do not run this page.** He starts afresh on clean lessons, 3,418 of them, each read once, and learns to write giant maps chapter by chapter. He needs several sittings, about three or four with Google's free GPU, and after that the exams. When Google stops him, open the page again the next day and choose *Run all*: he goes on where he stopped.
+- **[The seventh run on Kaggle](https://www.kaggle.com/notebooks/welcome?src=https://github.com/theogjc123-lang/Vitruvius/blob/main/colab/seventh_run_kaggle.ipynb&accelerator=nvidiaTeslaT4)**: the same Septimus, for a Kaggle account. **This is the one in use.** There he reads 3,420 lessons in 428 steps. His results stay in the Output tab on Kaggle; nothing goes to GitHub or Google Drive by itself. He works with the page closed, stops by himself before the time runs out, and goes on in the next sitting. Use one of the two pages, not both.
 - [The sixth training run](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/sixth_run.ipynb): Sextus. **Given up at step 150 of 372**, because many of his lessons took a whole pack of maps for one map. Do not go on with it.
 - **[The Map Doctor](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/doctor.ipynb)**: bring any map script. He finds what is broken, writes a mended copy, draws the map, looks whether it is fair, and writes a briefing for the players. No GPU, no Drive, no model. ([a visit to read](../examples/The_Sick_River_report.md))
 - **[The fifth training run](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/fifth_run.ipynb)**: the workshop. He has run: 66 of 76 in the workshop (untrained 38), but 56 of 93 in the old exam (to beat: 67), so he was not crowned. His files were lost, because Google Drive had not opened and the notebook went on without it. Now every training notebook stops at box 2 if Drive does not open. Full strength, by part: plans 10 of 12, lands 6, heights 8, forests 8, ground 6, roads 8, town 8, far resources 8, wild things 4, each of 8.
@@ -16,7 +16,7 @@ A phone is enough. There are eight notebooks:
 - [The second training run](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/second_run.ipynb): done on 30 December 2026.
 - [Put him on Hugging Face](https://colab.research.google.com/github/theogjc123-lang/Vitruvius/blob/main/colab/publish.ipynb): copies the trained Vitruvius there, in public. It needs no GPU.
 
-For all of them:
+For all the Colab pages:
 
 1. Sign in with the same Google account as before, so that the results in Drive are found.
 2. Menu: **Runtime**, then **Run all**. The free T4 GPU is already chosen.

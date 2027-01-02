@@ -16,6 +16,8 @@ The owner is a beginner and works **only on an Android phone**. Give one step at
 - 3,420 lessons, 428 steps, one reading. The first sitting began on 1 January at 11:05 (owner's time) and stops by itself after about 8.5 hours.
 - **Next sitting:** open the notebook, Edit, Add Input (the output of this notebook), change `SITTING = 1` to `2` in box 2, Save Version, Save & Run All. `HOW_FAR.md` in the output says where he stands.
 - The kernel died on the first tries, seemingly in box 4. Turning off `UNSLOTH_BLOCK_COMPILE` was followed by a run that went on. That this was the cause is likely, not proven.
+- **Later on 1 January:** the log showed the first exam (`workshop half: 58 of 58`) after about 4 1/4 hours, so the 428 steps are done and the exams are under way. His marks are not known yet.
+- His results stay in the **Output** tab of the notebook on Kaggle. Nothing is sent to GitHub, Google Drive or Hugging Face by itself. `colab/publish.ipynb` was made for Tertius.
 - At the end, `report.md` holds his marks and `septimus.zip` holds him.
 
 **Until he has finished, do not change** `training/`, `exam/`, `colab/seventh_run*.ipynb`, `knowledge/`, `single_maps/`, or the modules his notebook loads (`colab/helpers.py`, `library.py`, `class_notes.py`, and the exam and lesson scripts they import). A new sitting downloads the repository again.
@@ -25,7 +27,7 @@ The owner is a beginner and works **only on an Android phone**. Give one step at
 | Where | Lessons | |
 |---|---|---|
 | `training/` | 10,586 | Septimus draws his 3,420 from these |
-| `next_class/` | 3,240 | wait for his successor |
+| `next_class/` | 3,240 | wait for his successor, whom the owner calls Octavius |
 | **Together** | **13,826** | the wish is 15,000 or more |
 
 One lesson is one line of JSON:
@@ -67,7 +69,7 @@ Each new file has a `_sources.csv` beside it that names the map or AI behind eve
 
 - Maps: `python3 scripts/check_rms.py file.rms`. Computer opponents: `python3 scripts/check_per.py file.per`.
 - Tests: each `tests/test_*.py` runs on its own with `python3`. Some need extra packages or files that are not in the repository.
-- On the last run 52 test files passed; the one for the map of Italy was left out.
+- On 1 January 2027 all 52 test files passed in our working copy, with the extra packages and files at hand.
 
 A checker finds wrong words and broken structure. It cannot tell whether a lesson is true or an answer good, so read samples from every batch with your own eyes. That is where most mistakes were found.
 
