@@ -1,0 +1,11 @@
+lesson,source,note
+1,pierg maps.md,"wall section order and closed rings"
+2,house AI rules + pierg,"rule order / priority"
+3,pierg maps.md,"create_object placement and footprints"
+4,know_v1 + pierg,"button slots and Interface mod"
+5,pierg maps.md,"player section scoping for resources"
+6,pierg facts.md,"tech must point at current unit id"
+7,diag_v2 + pierg,"chat lines overwrite in the same second"
+8,pierg facts.md,"highFrequency requires AI slot and firable rules"
+9,pierg maps.md,"create_object walls do not auto-connect"
+10,diag_v1 + pierg,"subscribed copy overrides local"
