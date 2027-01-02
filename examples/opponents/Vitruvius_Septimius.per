@@ -1,0 +1,548 @@
+; Septimius: he builds a wonder and dares you to stop it
+; Vitruvio Factum
+
+; ------------------------------------------------------------
+; 1. Names. Every name and number. Change them here and nowhere else.
+; ------------------------------------------------------------
+(defconst gl-saving 101)
+(defconst hands-dark 24)        ; villagers before he saves for the Feudal Age
+(defconst hands-feudal 38)      ; villagers before he saves for the Castle Age
+(defconst hands-castle 75)      ; villagers before he saves for the Imperial Age
+(defconst hands-imperial 110)   ; the most villagers he ever wants
+
+; ------------------------------------------------------------
+; 2. Start. Said once, in the first moment.
+; ------------------------------------------------------------
+(defrule
+	(true)
+=>
+	(set-strategic-number sn-do-not-scale-for-difficulty-level 1)
+	(set-strategic-number sn-cap-civilian-builders 200)
+	(set-strategic-number sn-cap-civilian-explorers 0)
+	(set-strategic-number sn-percent-civilian-explorers 0)
+	(set-strategic-number sn-initial-exploration-required 0)
+	(set-strategic-number sn-total-number-explorers 1)
+	(set-strategic-number sn-number-explore-groups 1)
+	(set-strategic-number sn-enable-boar-hunting 1)
+	(set-strategic-number sn-minimum-number-hunters 2)
+	(set-strategic-number sn-maximum-town-size 24)
+	(set-strategic-number sn-camp-max-distance 30)
+	(set-strategic-number sn-mill-max-distance 25)
+	(disable-self)
+)
+(defrule
+	(true)
+=>
+	(set-strategic-number sn-maximum-food-drop-distance 20)
+	(set-strategic-number sn-maximum-wood-drop-distance 20)
+	(set-strategic-number sn-maximum-gold-drop-distance 20)
+	(set-strategic-number sn-maximum-stone-drop-distance 20)
+	(set-strategic-number sn-maximum-hunt-drop-distance 30)
+	(set-strategic-number sn-dropsite-separation-distance 3)
+	(set-strategic-number sn-percent-enemy-sighted-response 100)
+	(set-strategic-number sn-enemy-sighted-response-distance 40)
+	(set-strategic-number sn-number-attack-groups 0)
+	(disable-self)
+)
+(defrule
+	(true)
+=>
+	(chat-to-all "I am going to build something. You may watch.")
+	(disable-self)
+)
+
+; ------------------------------------------------------------
+; 3. Gatherers. Who gathers what. The four numbers of a rule make 100.
+; ------------------------------------------------------------
+(defrule
+	(current-age == dark-age)
+=>
+	(set-strategic-number sn-food-gatherer-percentage 65)
+	(set-strategic-number sn-wood-gatherer-percentage 35)
+	(set-strategic-number sn-gold-gatherer-percentage 0)
+	(set-strategic-number sn-stone-gatherer-percentage 0)
+)
+(defrule
+	(current-age == feudal-age)
+=>
+	(set-strategic-number sn-food-gatherer-percentage 48)
+	(set-strategic-number sn-wood-gatherer-percentage 32)
+	(set-strategic-number sn-gold-gatherer-percentage 12)
+	(set-strategic-number sn-stone-gatherer-percentage 8)
+)
+(defrule
+	(current-age == castle-age)
+=>
+	(set-strategic-number sn-food-gatherer-percentage 42)
+	(set-strategic-number sn-wood-gatherer-percentage 24)
+	(set-strategic-number sn-gold-gatherer-percentage 22)
+	(set-strategic-number sn-stone-gatherer-percentage 12)
+)
+(defrule
+	(current-age >= imperial-age)
+=>
+	(set-strategic-number sn-food-gatherer-percentage 34)
+	(set-strategic-number sn-wood-gatherer-percentage 26)
+	(set-strategic-number sn-gold-gatherer-percentage 25)
+	(set-strategic-number sn-stone-gatherer-percentage 15)
+)
+
+; ------------------------------------------------------------
+; 4. Growth. Villagers and roofs come before everything else.
+; ------------------------------------------------------------
+(defrule
+	(current-age == dark-age)
+	(unit-type-count-total villager < hands-dark)
+	(can-train villager)
+=>
+	(train villager)
+)
+(defrule
+	(current-age == feudal-age)
+	(unit-type-count-total villager < hands-feudal)
+	(can-train villager)
+=>
+	(train villager)
+)
+(defrule
+	(current-age == castle-age)
+	(unit-type-count-total villager < hands-castle)
+	(can-train villager)
+=>
+	(train villager)
+)
+(defrule
+	(current-age >= imperial-age)
+	(unit-type-count-total villager < hands-imperial)
+	(can-train villager)
+=>
+	(train villager)
+)
+(defrule
+	(housing-headroom < 5)
+	(population-headroom > 0)
+	(can-build house)
+=>
+	(build house)
+)
+(defrule
+	(building-type-count-total town-center < 1)
+	(can-build town-center)
+=>
+	(build town-center)
+)
+
+; ------------------------------------------------------------
+; 5. Ages. One step at a time. While gl-saving is 1, soldiers and lesser things wait.
+; ------------------------------------------------------------
+(defrule
+	(true)
+=>
+	(set-goal gl-saving 0)
+)
+(defrule
+	(current-age == dark-age)
+	(unit-type-count villager >= hands-dark)
+	(not (town-under-attack))
+=>
+	(set-goal gl-saving 1)
+)
+(defrule
+	(current-age == feudal-age)
+	(unit-type-count villager >= hands-feudal)
+	(not (town-under-attack))
+=>
+	(set-goal gl-saving 1)
+)
+(defrule
+	(current-age == castle-age)
+	(unit-type-count villager >= hands-castle)
+	(not (town-under-attack))
+=>
+	(set-goal gl-saving 1)
+)
+(defrule
+	(unit-type-count villager >= hands-dark)
+	(can-research feudal-age)
+=>
+	(research feudal-age)
+	(chat-to-allies "The foundations of the foundations.")
+)
+(defrule
+	(unit-type-count villager >= hands-feudal)
+	(can-research castle-age)
+=>
+	(research castle-age)
+	(chat-to-allies "The quarry is open.")
+)
+(defrule
+	(unit-type-count villager >= hands-castle)
+	(can-research imperial-age)
+=>
+	(research imperial-age)
+	(chat-to-allies "Now the real work begins.")
+)
+
+; ------------------------------------------------------------
+; 6. Camps. The first of each at once, and new ones when the walk grows long. 255 would mean: none to be found.
+; ------------------------------------------------------------
+(defrule
+	(building-type-count-total lumber-camp < 1)
+	(resource-found wood)
+	(can-build lumber-camp)
+=>
+	(build lumber-camp)
+)
+(defrule
+	(building-type-count-total mill < 1)
+	(unit-type-count-total villager >= 8)
+	(can-build mill)
+=>
+	(build mill)
+)
+(defrule
+	(current-age >= feudal-age)
+	(building-type-count-total mining-camp < 1)
+	(resource-found gold)
+	(can-build mining-camp)
+=>
+	(build mining-camp)
+)
+(defrule
+	(building-type-count-total lumber-camp < 4)
+	(dropsite-min-distance wood > 5)
+	(dropsite-min-distance wood < 200)
+	(can-build lumber-camp)
+=>
+	(build lumber-camp)
+)
+(defrule
+	(current-age >= feudal-age)
+	(building-type-count-total mining-camp < 4)
+	(dropsite-min-distance gold > 5)
+	(dropsite-min-distance gold < 200)
+	(can-build mining-camp)
+=>
+	(build mining-camp)
+)
+
+; ------------------------------------------------------------
+; 7. Farms. A few at a time, never while one lies idle.
+; ------------------------------------------------------------
+(defrule
+	(sheep-and-forage-too-far)
+	(building-type-count-total farm < 8)
+	(idle-farm-count < 1)
+	(can-build farm)
+=>
+	(build farm)
+)
+(defrule
+	(current-age >= feudal-age)
+	(building-type-count-total farm < 16)
+	(idle-farm-count < 1)
+	(can-build farm)
+=>
+	(build farm)
+)
+(defrule
+	(current-age >= castle-age)
+	(building-type-count-total farm < 30)
+	(idle-farm-count < 1)
+	(can-build farm)
+=>
+	(build farm)
+)
+(defrule
+	(current-age >= imperial-age)
+	(building-type-count-total farm < 40)
+	(idle-farm-count < 1)
+	(can-build farm)
+=>
+	(build farm)
+)
+
+; ------------------------------------------------------------
+; 8. Buildings. Each building asks for its age, its limit and its price.
+; ------------------------------------------------------------
+(defrule
+	(unit-type-count-total villager >= 18)
+	(building-type-count-total barracks < 1)
+	(can-build barracks)
+=>
+	(build barracks)
+)
+(defrule
+	(current-age >= feudal-age)
+	(building-type-count-total archery-range < 1)
+	(can-build archery-range)
+=>
+	(build archery-range)
+)
+(defrule
+	(current-age >= feudal-age)
+	(building-type-count-total blacksmith < 1)
+	(can-build blacksmith)
+=>
+	(build blacksmith)
+)
+(defrule
+	(current-age >= castle-age)
+	(building-type-count-total castle < 1)
+	(can-build castle)
+=>
+	(build castle)
+)
+(defrule
+	(current-age >= castle-age)
+	(building-type-count-total university < 1)
+	(can-build university)
+=>
+	(build university)
+)
+(defrule
+	(current-age >= castle-age)
+	(building-type-count-total barracks < 2)
+	(can-build barracks)
+=>
+	(build barracks)
+)
+(defrule
+	(current-age >= castle-age)
+	(building-type-count-total siege-workshop < 1)
+	(can-build siege-workshop)
+=>
+	(build siege-workshop)
+)
+(defrule
+	(current-age >= feudal-age)
+	(building-type-count-total tower-class < 6)
+	(can-build watch-tower)
+=>
+	(build watch-tower)
+)
+(defrule
+	(current-age >= imperial-age)
+	(building-type-count-total wonder < 1)
+	(can-build wonder)
+=>
+	(build wonder)
+	(chat-to-all "Behold, it rises. Come and try.")
+)
+
+; ------------------------------------------------------------
+; 9. Army. Soldiers, the most wanted first. While he saves they wait, unless the town is under attack.
+; ------------------------------------------------------------
+(defrule
+	(current-age >= feudal-age)
+	(or (goal gl-saving 0) (town-under-attack))
+	(unit-type-count-total spearman-line < 25)
+	(can-train spearman-line)
+=>
+	(train spearman-line)
+)
+(defrule
+	(current-age >= feudal-age)
+	(or (goal gl-saving 0) (town-under-attack))
+	(unit-type-count-total skirmisher-line < 25)
+	(can-train skirmisher-line)
+=>
+	(train skirmisher-line)
+)
+(defrule
+	(current-age >= castle-age)
+	(or (goal gl-saving 0) (town-under-attack))
+	(unit-type-count-total my-unique-unit-line < 20)
+	(can-train my-unique-unit-line)
+=>
+	(train my-unique-unit-line)
+)
+
+; ------------------------------------------------------------
+; 10. Learning. Better tools and arms, when nothing larger is being saved for.
+; ------------------------------------------------------------
+(defrule
+	(unit-type-count-total villager >= hands-dark)
+	(can-research ri-loom)
+=>
+	(research ri-loom)
+)
+(defrule
+	(current-age >= feudal-age)
+	(goal gl-saving 0)
+	(can-research ri-double-bit-axe)
+=>
+	(research ri-double-bit-axe)
+)
+(defrule
+	(current-age >= feudal-age)
+	(goal gl-saving 0)
+	(can-research ri-horse-collar)
+=>
+	(research ri-horse-collar)
+)
+(defrule
+	(current-age >= feudal-age)
+	(goal gl-saving 0)
+	(can-research ri-wheel-barrow)
+=>
+	(research ri-wheel-barrow)
+)
+(defrule
+	(current-age >= feudal-age)
+	(goal gl-saving 0)
+	(can-research ri-gold-mining)
+=>
+	(research ri-gold-mining)
+)
+(defrule
+	(current-age >= castle-age)
+	(goal gl-saving 0)
+	(can-research ri-bow-saw)
+=>
+	(research ri-bow-saw)
+)
+(defrule
+	(current-age >= castle-age)
+	(goal gl-saving 0)
+	(can-research ri-heavy-plow)
+=>
+	(research ri-heavy-plow)
+)
+(defrule
+	(current-age >= castle-age)
+	(goal gl-saving 0)
+	(can-research ri-hand-cart)
+=>
+	(research ri-hand-cart)
+)
+(defrule
+	(current-age >= feudal-age)
+	(goal gl-saving 0)
+	(can-research ri-fletching)
+=>
+	(research ri-fletching)
+)
+(defrule
+	(current-age >= feudal-age)
+	(goal gl-saving 0)
+	(can-research ri-padded-archer-armor)
+=>
+	(research ri-padded-archer-armor)
+)
+(defrule
+	(current-age >= castle-age)
+	(goal gl-saving 0)
+	(can-research ri-elite-skirmisher)
+=>
+	(research ri-elite-skirmisher)
+)
+(defrule
+	(current-age >= castle-age)
+	(goal gl-saving 0)
+	(can-research ri-bodkin-arrow)
+=>
+	(research ri-bodkin-arrow)
+)
+(defrule
+	(current-age >= castle-age)
+	(goal gl-saving 0)
+	(can-research ri-leather-archer-armor)
+=>
+	(research ri-leather-archer-armor)
+)
+(defrule
+	(current-age >= imperial-age)
+	(goal gl-saving 0)
+	(can-research ri-bracer)
+=>
+	(research ri-bracer)
+)
+(defrule
+	(current-age >= feudal-age)
+	(goal gl-saving 0)
+	(can-research ri-scale-mail)
+=>
+	(research ri-scale-mail)
+)
+(defrule
+	(current-age >= feudal-age)
+	(goal gl-saving 0)
+	(can-research ri-forging)
+=>
+	(research ri-forging)
+)
+(defrule
+	(current-age >= castle-age)
+	(goal gl-saving 0)
+	(can-research ri-pikeman)
+=>
+	(research ri-pikeman)
+)
+(defrule
+	(current-age >= castle-age)
+	(goal gl-saving 0)
+	(can-research ri-chain-mail)
+=>
+	(research ri-chain-mail)
+)
+(defrule
+	(current-age >= imperial-age)
+	(goal gl-saving 0)
+	(can-research ri-halberdier)
+=>
+	(research ri-halberdier)
+)
+(defrule
+	(current-age >= castle-age)
+	(goal gl-saving 0)
+	(can-research ri-murder-holes)
+=>
+	(research ri-murder-holes)
+)
+(defrule
+	(current-age >= imperial-age)
+	(goal gl-saving 0)
+	(can-research ri-architecture)
+=>
+	(research ri-architecture)
+)
+
+; ------------------------------------------------------------
+; 11. Market. The market turns what is too much into what is missing.
+; ------------------------------------------------------------
+(defrule
+	(wood-amount > 1500)
+	(gold-amount < 400)
+	(can-sell-commodity wood)
+=>
+	(sell-commodity wood)
+)
+(defrule
+	(food-amount > 1500)
+	(gold-amount < 400)
+	(can-sell-commodity food)
+=>
+	(sell-commodity food)
+)
+(defrule
+	(gold-amount > 1500)
+	(food-amount < 300)
+	(can-buy-commodity food)
+=>
+	(buy-commodity food)
+)
+
+; ------------------------------------------------------------
+; 12. The end. With no home and no hands left, he yields.
+; ------------------------------------------------------------
+(defrule
+	(building-type-count-total town-center == 0)
+	(civilian-population == 0)
+	(military-population < 3)
+	(game-time > 60)
+=>
+	(chat-to-all "It would have been beautiful.")
+	(resign)
+	(disable-self)
+)

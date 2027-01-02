@@ -45,8 +45,9 @@ Each new file has a `_sources.csv` beside it that names the map or AI behind eve
    - `scripts/whole_ai.py`: turns a plan into a whole `.per` file.
    - `scripts/ai_stage.py`: a practice stage with the real costs and times. It is not the game: no map, no real fighting.
    - All 23 pass `scripts/check_per.py`. On the stage all reach their ages, and those meant to attack do march.
+   - The 20 opponents themselves are in [`examples/opponents/`](examples/opponents/README.md), to read or to try in the game.
    - There is no `course_v1.jsonl` yet.
-2. **More growing lessons for maps.** `grow_v1.jsonl` has 697. About 3,700 further checked examples were found but not used. They lay in a temporary folder and are **not in this repository**; `scripts/grow_lessons.py` holds the method for finding them.
+2. **More growing lessons for maps.** `grow_v1.jsonl` has 697. The checked examples behind them, 4,399 in all, are in [`material/`](material/README.md); 1,421 of them are unused and free of exam blocks.
 3. **Several wishes in a row about one map:** plan, build, change, mend. Not begun.
 4. **The old HD AI** by Archon and Promiskuitiv ([gist](https://gist.github.com/mayerwin/ac4a5ec62f51e94a3fa9)): 1,874 rules, 878 of them sound in DE by our checker. Only looked at. No licence was seen, so quote single rules at most, with credit.
 
@@ -69,7 +70,7 @@ Each new file has a `_sources.csv` beside it that names the map or AI behind eve
 
 - Maps: `python3 scripts/check_rms.py file.rms`. Computer opponents: `python3 scripts/check_per.py file.per`.
 - Tests: each `tests/test_*.py` runs on its own with `python3`. Some need extra packages or files that are not in the repository.
-- On 1 January 2027 all 52 test files passed in our working copy, with the extra packages and files at hand.
+- On 1 January 2027 all 53 test files passed in our working copy, with the extra packages and files at hand.
 
 A checker finds wrong words and broken structure. It cannot tell whether a lesson is true or an answer good, so read samples from every batch with your own eyes. That is where most mistakes were found.
 
